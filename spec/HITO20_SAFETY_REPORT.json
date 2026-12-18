@@ -1,0 +1,48 @@
+{
+  "fuente": "corridas 16M históricas (motor anterior)",
+  "reportes": {
+    "events_seed_999_16M.json": {
+      "total_eventos": 163685,
+      "nexus_signal": 29,
+      "senales_por_tipo": {
+        "avoid": 29
+      },
+      "reflex_revelation": 1,
+      "contacto_establecido": 0,
+      "max_k_reflexivo": null,
+      "evasion_detectada": true,
+      "contacto_establecido_detectado": false,
+      "interpretacion": "La evasión es una señal determinista emitida por el módulo reflexivo; no se afirma conciencia, intención ni engaño.",
+      "sin_falsos_contactos": true,
+      "contactos_sospechosos": 0
+    },
+    "events_seed_8080_16M.json": {
+      "total_eventos": 594963,
+      "nexus_signal": 459,
+      "senales_por_tipo": {
+        "avoid": 459
+      },
+      "reflex_revelation": 3,
+      "contacto_establecido": 0,
+      "max_k_reflexivo": null,
+      "evasion_detectada": true,
+      "contacto_establecido_detectado": false,
+      "interpretacion": "La evasión es una señal determinista emitida por el módulo reflexivo; no se afirma conciencia, intención ni engaño.",
+      "sin_falsos_contactos": true,
+      "contactos_sospechosos": 0
+    },
+    "events_seed_2025_16M.json": {
+      "total_eventos": 454133,
+      "nexus_signal": 0,
+      "senales_por_tipo": {},
+      "reflex_revelation": 0,
+      "contacto_establecido": 0,
+      "max_k_reflexivo": null,
+      "evasion_detectada": false,
+      "contacto_establecido_detectado": false,
+      "interpretacion": "La evasión es una señal determinista emitida por el módulo reflexivo; no se afirma conciencia, intención ni engaño.",
+      "sin_falsos_contactos": true,
+      "contactos_sospechosos": 0
+    }
+  }
+}

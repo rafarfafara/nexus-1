@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nexus1.local/schema/causal_dag_v1.json",
+  "title": "NEXUS Causal DAG event v1",
+  "type": "object",
+  "required": ["type", "year", "description"],
+  "properties": {
+    "type": {"type": "string"},
+    "year": {"type": "integer", "minimum": 0},
+    "description": {"type": "string"},
+    "data": {"type": "object"},
+    "event_id": {"type": "string", "minLength": 1},
+    "parent_event_ids": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "equation": {"type": "string", "minLength": 1},
+    "weights": {
+      "type": "object",
+      "properties": {
+        "a_emp": {"type": "number", "minimum": 0},
+        "composition": {"enum": ["and", "or"]},
+        "inhibition": {"type": "array", "items": {"type": "string"}},
+        "saturation": {"type": "number", "minimum": 0},
+        "mode": {"enum": ["instant", "accum", "trigger", "history"]}
+      },
+      "required": ["a_emp", "composition"]
+    },
+    "rng_branch": {"type": "string"},
+    "factors": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "emerged": {"type": "boolean"}
+  },
+  "allOf": [
+    {
+      "if": {"required": ["equation"]},
+      "then": {"required": ["weights", "factors"]}
+    }
+  ]
+}

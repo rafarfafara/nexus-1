@@ -1,0 +1,26 @@
+{
+  "title": "NEXUS-0: deterministic counterfactual worlds with auditable causal provenance",
+  "description": "14 counterfactuals of 8,000,000 years (434,717 events) from a deterministic 22-module engine, with per-file SHA-256, species phenotypes and byte-identical golden runs.",
+  "license": "Apache-2.0",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "NEXUS-0 contributors"
+    }
+  ],
+  "keywords": [
+    "counterfactual",
+    "causal inference",
+    "deterministic simulation",
+    "agent evaluation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:PENDING",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    }
+  ],
+  "notes": "Local preparation only. No upload performed; requires explicit user approval.",
+  "generated": "2026-12-18T17:25:03"
+}

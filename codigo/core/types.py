@@ -681,11 +681,31 @@ class Event:
     year: int
     description: str
     data: dict = field(default_factory=dict)
+    # Causal DAG v1: vacíos por defecto; el flag NEXUS_CAUSAL_DAG los rellena.
+    event_id: str = ""
+    parent_event_ids: list = field(default_factory=list)
+    equation: str = ""
+    weights: dict = field(default_factory=dict)
+    rng_branch: str = ""
+    factors: dict = field(default_factory=dict)
+    emerged: bool = False
 
     def to_dict(self) -> dict:
-        return {
+        base = {
             "type": self.type.value,
             "year": self.year,
             "description": self.description,
             "data": self.data,
         }
+        # Con el flag apagado el JSON es byte-idéntico al de NEXUS-0 v3.
+        if self.event_id:
+            base.update({
+                "event_id": self.event_id,
+                "parent_event_ids": self.parent_event_ids,
+                "equation": self.equation,
+                "weights": self.weights,
+                "rng_branch": self.rng_branch,
+                "factors": self.factors,
+                "emerged": self.emerged,
+            })
+        return base

@@ -11,6 +11,7 @@ import json
 from typing import Callable
 
 from core.types import Event, EventType
+from core import causal_dag
 
 
 class EventBus:
@@ -24,6 +25,9 @@ class EventBus:
         self._subs.setdefault(event_type, []).append(callback)
 
     def emit(self, event: Event) -> None:
+        # Causal DAG v1 (flag OFF por defecto): enriquecer antes de archivar.
+        if causal_dag.ENABLED:
+            causal_dag.enrich(event, self.log, len(self.log))
         self.log.append(event)
         evt_key = event.type.value
         self._counts[evt_key] = self._counts.get(evt_key, 0) + 1

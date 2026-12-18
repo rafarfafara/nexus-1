@@ -1,0 +1,12 @@
+{
+  "estado": "plantilla_local_no_publicada",
+  "metric": "counterfactual_intervention_accuracy",
+  "baselines_locales": [
+    {"sistema": "marginal", "accuracy": 0.3570, "fuente": "PAPER_NEXUS0.md:118"},
+    {"sistema": "Markov-1", "accuracy": 0.5821, "fuente": "PAPER_NEXUS0.md:119"},
+    {"sistema": "Markov-2 (lambda=0.4)", "accuracy": 0.6046, "fuente": "PAPER_NEXUS0.md:120"},
+    {"sistema": "random", "accuracy": 0.1667, "fuente": "PAPER_NEXUS0.md:136"}
+  ],
+  "modelos_frontera": [],
+  "nota": "No se evaluó a GPT/Claude/Gemini/Llama/DeepSeek. Requiere aprobación y créditos."
+}

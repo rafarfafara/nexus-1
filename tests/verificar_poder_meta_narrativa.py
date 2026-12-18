@@ -163,6 +163,40 @@ meta_events = [e for e in bus.log if e.type == EventType.META_QSD_MUTATED]
 assert any(e.data.get("trigger_event") == "civil_war" for e in meta_events), \
     [e.data.get("trigger_event") for e in meta_events]
 
+# M9: con flag ON, una revoluci?n reconfigura el vector en vez de cambiar la etiqueta.
+from core.config import Config
+from modules.m9_politics import PoliticsModule
+
+class _AlwaysRng:
+    def __init__(self):
+        self._r = Rng(11)
+    def chance(self, p):
+        return True
+    def fork(self, salt=""):
+        return self._r.fork(salt=salt)
+    def __getattr__(self, name):
+        return getattr(self._r, name)
+
+s5 = fresh_state()
+civ5 = high_civ(s5, cid=6)
+civ5.stability = 0.1
+civ5.wars = 1
+s5.year = 10_000
+s5.rng = _AlwaysRng()
+bus5 = EventBus(verbose=False)
+pol = PoliticsModule(Config(verbose=False), bus5)
+pol.setup(s5)
+gov_before = civ5.government
+pol._maybe_revolution(s5)
+revs = [e for e in bus5.log if e.type == EventType.REVOLUTION]
+assert revs, "revoluci?n esperada"
+d = revs[0].data
+rec5 = pv.ensure_archive(civ5, s5)
+assert d["from"] != d["to"] and "op" in d and "novel" in d, d
+assert civ5.government == gov_before, "flag ON no debe elegir etiqueta nueva"
+assert d["to"] == rec5["hash"] and d["from"] == rec5["history"][-1]["before_hash"]
+assert len(rec5["history"]) >= 1
+
 # ---------------- C: traductor narrativo externo (sin LLM en el motor) ----------------
 from narrative import translator
 

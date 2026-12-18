@@ -796,6 +796,10 @@ class CivilizationModule(Module):
         ))
 
     def _update_government(self, state: SimState, civ: Civilization) -> None:
+        # NEXUS-1 (A): con el flag ON el sistema político es el vector continuo;
+        # no se elige una etiqueta de gobierno por umbral de población.
+        if os.environ.get("NEXUS_POWER_VECTOR") == "1":
+            return
         new_gov = _government_for_population(civ.population)
         if new_gov == civ.government:
             return

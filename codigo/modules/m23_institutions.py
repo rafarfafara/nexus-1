@@ -51,12 +51,6 @@ class MetaInstitutionsModule(Module):
         pv_on = power_vector.enabled()
         mq_on = meta_qsd.enabled()
         for civ in state.living_civilizations():
-            if pv_on:
-                rec = power_vector.ensure_archive(civ, state)
-                if rec.get("created_year") != state.year:
-                    step = power_vector.evolution_step(civ, state)
-                    if step:
-                        self._emit_power(civ, state, step)
             if mq_on:
                 rules = meta_qsd.ensure_rules(civ, state)
                 # Evaluación periódica con factores reales (siempre actualizada).
@@ -65,6 +59,17 @@ class MetaInstitutionsModule(Module):
                 mut = meta_qsd.maybe_mutate(civ, state)
                 if mut:
                     self._emit_meta(civ, state, mut)
+            if pv_on:
+                rec = power_vector.ensure_archive(civ, state)
+                if rec.get("created_year") != state.year:
+                    extra_p = 0.0
+                    if mq_on:
+                        mq_rec = (getattr(state, "meta_qsd_archives", {}) or {}).get(civ.id)
+                        if mq_rec and mq_rec.get("last_report"):
+                            extra_p = float(mq_rec["last_report"].get("p", 0.0))
+                    step = power_vector.evolution_step(civ, state, extra_p=extra_p)
+                    if step:
+                        self._emit_power(civ, state, step)
 
     # -- eventos ------------------------------------------------------------
 

@@ -210,8 +210,38 @@ class PoliticsModule(Module):
                 continue
 
             old_gov = civ.government
-            alternatives = [g for g in ("tribal", "chiefdom", "estado", "imperio") if g != old_gov]
-            civ.government = state.rng.choice(alternatives)
+            pv_after = None
+            if __import__("os").environ.get("NEXUS_POWER_VECTOR") == "1":
+                # NEXUS-1 (A): la revolución reconfigura el vector/grafo de poder
+                # en vez de elegir otra etiqueta de gobierno de una lista fija.
+                from core import power_vector as _pv
+                rec = _pv.ensure_archive(civ, state)
+                before_hash = rec["hash"]
+                rng_pv = state.rng.fork(salt=f"instvec:rev:{civ.id}:{state.year}")
+                vec, graph, rep = _pv.mutate_power_state(rec["vector"], rec["graph"], rng_pv)
+                h = _pv.structural_hash(vec, graph)
+                reg = _pv.ensure_registry(state)
+                novel = h not in reg
+                if novel:
+                    reg[h] = {"year": state.year, "civ_id": civ.id,
+                              "source": f"revolucion:{rep['op']}", "leap": False}
+                rec["vector"] = vec
+                rec["graph"] = graph
+                rec["hash"] = h
+                rec["tlv_hex"] = _pv.encode_power_tlv(vec, graph).hex()
+                rec["last_mutation_year"] = state.year
+                if novel:
+                    rec["novel_count"] = rec.get("novel_count", 0) + 1
+                rec["history"].append({
+                    "year": state.year, "op": "revolucion:" + rep["op"], "leap": False,
+                    "before_hash": before_hash, "after_hash": h, "novel": novel,
+                    "detail": rep,
+                })
+                pv_after = {"before": before_hash, "after": h, "op": rep["op"],
+                            "novel": novel, "detail": rep}
+            else:
+                alternatives = [g for g in ("tribal", "chiefdom", "estado", "imperio") if g != old_gov]
+                civ.government = state.rng.choice(alternatives)
             civ.stability = min(1.0, civ.stability + 0.25)
 
             new_ruler_obj = new_ruler(state, civ.id, state.year, dynasty_name=f"dinastia-revolucion-{civ.name}")
@@ -219,10 +249,15 @@ class PoliticsModule(Module):
             civ.ruler_id = new_ruler_obj.id
             civ.dynasty_name = new_ruler_obj.dynasty_name
 
-            self.bus.emit(Event(
-                type=EventType.REVOLUTION,
-                year=state.year,
-                description=f"{civ.name}: revolucion derroca '{old_gov}', se instaura '{civ.government}'",
-                data={"civ_id": civ.id, "from": old_gov, "to": civ.government,
-                      "reflex_coherence": round(coherence, 4)},
-            ))
+            if pv_after is not None:
+                desc = (f"{civ.name}: revolucion reconfigura la estructura de poder "
+                        f"({pv_after['before'][:8]}→{pv_after['after'][:8]}, {pv_after['op']})")
+                data = {"civ_id": civ.id, "from": pv_after["before"], "to": pv_after["after"],
+                        "op": pv_after["op"], "novel": pv_after["novel"], "detail": pv_after["detail"],
+                        "reflex_coherence": round(coherence, 4)}
+            else:
+                desc = f"{civ.name}: revolucion derroca '{old_gov}', se instaura '{civ.government}'"
+                data = {"civ_id": civ.id, "from": old_gov, "to": civ.government,
+                        "reflex_coherence": round(coherence, 4)}
+            self.bus.emit(Event(type=EventType.REVOLUTION, year=state.year,
+                                description=desc, data=data))

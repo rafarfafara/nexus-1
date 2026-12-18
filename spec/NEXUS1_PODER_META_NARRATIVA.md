@@ -41,6 +41,11 @@ Archivo: `codigo/core/power_vector.py`.
   `INSTITUTIONAL_VECTOR_MUTATED` / `INSTITUTIONAL_NOVELTY_EMERGED`.
 - **Export:** `institutions.json` + campos `power_vector` en `civilizations.json` (sólo
   flags ON).
+- **Reemplazo de etiquetas con flag ON:** en `m5_civilization._update_government` se
+  omite el cambio de etiqueta por población; en `m9_politics._maybe_revolution` la
+  revolución reconfigura el vector/grafo (`REVOLUTION.data.from/to` = hashes
+  estructurales) en lugar de elegir otro gobierno de la lista fija. Con flag OFF ambas
+  rutas conservan el código original (verificado por la compuerta de hash).
 
 ## B. Meta-QSD: reglas que modifican reglas
 
@@ -62,6 +67,9 @@ Archivo: `codigo/core/meta_qsd.py`.
   real y TLV. `ensure_rules` evalúa la ley con factores reales del `SimState`
   (`estabilidad`, `legitimidad`, `riesgo`, `innovacion`, `escasez`, `entropia`,
   `cohesion`, `memoria`).
+- **Acoplamiento A↔B:** la evaluación `p` de la ley social mutada alimenta
+  `power_vector.evolution_step(..., extra_p=p)`, de modo que una regla reescrita sesga
+  el cambio estructural siguiente.
 
 ## C. LLM sólo como traductor narrativo externo
 
@@ -79,7 +87,7 @@ Archivo: `narrative/translator.py` (fuera de `codigo/`, nunca importado por el m
 
 | Prueba | Resultado |
 |---|---|
-| `tests/verificar_poder_meta_narrativa.py` | **PASS** (A/B/C, 4 ops, salto `457b166bd9916566`, novedad=True, enabling 1/1/1; sin condiciones enabling no hay salto; motor no importa narrativa) |
+| `tests/verificar_poder_meta_narrativa.py` | **PASS** (A/B/C, 4 ops, salto `457b166bd9916566`, novedad=True, enabling 1/1/1; sin condiciones enabling no hay salto; revolución M9 con flag ON cambia hash y no cambia etiqueta; motor no importa narrativa) |
 | `tests/verificar_integracion_poder_meta.py` | **PASS** Engine real → module tick → export `institutions.json` (8.686 B) → traductor; 1 `institutional_novelty_emerged`, 2 `meta_qsd_mutated` |
 | `tests/verificar_dag_v2.py` | **PASS** flag OFF hash `88a6519a…` idéntico |
 | CLI traductor `--mode template` y `--mode brief` | OK sobre `institutions.json` exportado |

@@ -1,13 +1,13 @@
 # Estado consolidado de los 20 hitos — NEXUS-1
 
-**Fecha:** 18/12/2026 · **Repo aislado:** `C:\Users\29647\Projects\nexus1` · **Commits:** 22
+**Fecha:** 18/12/2026 · **Repo aislado:** `C:\Users\29647\Projects\nexus1` · **Commits:** 24
 
 Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión, credenciales o toolchain.
 
 | # | Hito | Estado | Evidencia / bloqueo | Modelo responsable |
 |---:|---|---|---|---|
 | 1 | Licencia Apache 2.0 | ◐ | `LICENSE` en la copia; original intacto (sin tocar) | `volume` |
-| 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 22 commits acumulados | `volume` |
+| 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 24 commits acumulados | `volume` |
 | 3 | Preprint arXiv | ◐ | `preprint/nexus1.tex` balanceado; sin pdflatex, no enviado | `architect` |
 | 4 | Dataset con DOI | ◐ | 71 hashes en `MANIFEST_SHA256.csv`; `PUBLISH.sh` no ejecutado | `volume` |
 | 5 | Instalación reproducible | ◐ | smoke EXIT=0; determinismo byte-idéntico verificado | `implementer` |
@@ -127,6 +127,10 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   (incluye `duplicacion` que agrega `f_memoria` y `f_escasez`, y `punto` disparado por
   `war_declared` en 600k); 1 `institutional_vector_mutated`; `institutions.json` 21.052 B;
   CLI del traductor `--mode template` y `--mode brief` OK (`BRIEF_EXIT=0`, 7.010 B).
+- **Reemplazo real de etiquetas con flag ON:** `m5_civilization._update_government`
+  no cambia etiqueta por población; `m9_politics._maybe_revolution` reconfigura el
+  vector/grafo (probado: `from/to` = hashes, `government` no cambia). La evaluación `p`
+  de la ley Meta-QSD sesga `evolution_step(extra_p=p)` (acoplamiento A↔B).
 - **Compuerta flag OFF:** `tests/verificar_dag_v2.py` PASS, hash `88a6519a…` idéntico.
 - **Detalle honesto:** el salto arquitectónico está probado de forma determinista con
   condiciones altas; en la corrida natural de 700k no se alcanzó K≥8, no se observó

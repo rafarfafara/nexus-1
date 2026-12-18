@@ -448,8 +448,13 @@ def architectural_leap(vector: dict, graph, rng=None) -> tuple[dict, list, dict]
     return vec, graph_edges(edges), {"op": "salto_arquitectonico"}
 
 
-def evolution_step(civ, state, rng=None, op: str | None = None) -> dict | None:
-    """Un paso de evolución institucional. Devuelve el registro o None."""
+def evolution_step(civ, state, rng=None, op: str | None = None,
+                   extra_p: float = 0.0) -> dict | None:
+    """Un paso de evolución institucional. Devuelve el registro o None.
+
+    `extra_p` permite que la ley social mutada por Meta-QSD sesgue la presión
+    de cambio institucional (las reglas reescritas influyen en la estructura).
+    """
     rec = ensure_archive(civ, state)
     if rng is None:
         rng = state.rng.fork(salt=f"instvec:{civ.id}:{state.year}")
@@ -467,7 +472,7 @@ def evolution_step(civ, state, rng=None, op: str | None = None) -> dict | None:
             op = rep["op"]
     if not leap:
         k = clamp(getattr(civ, "kardashev_reflexive", 0.0) / 10.0)
-        p = clamp(0.05 + 0.25 * k + 0.20 * score)
+        p = clamp(0.05 + 0.25 * k + 0.20 * score + 0.25 * clamp(extra_p))
         if op is None and not rng.chance(p):
             return None
         other = None

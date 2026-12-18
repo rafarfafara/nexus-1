@@ -19,14 +19,15 @@ from typing import Iterable
 # Con el flag apagado NO se ejecuta nada de esto: el motor es byte-idéntico al v3.
 _CAPTURE_ENABLED = os.environ.get("NEXUS_CAUSAL_DAG") == "1"
 _CAPTURE: deque = deque(maxlen=256)
-_SEQ = [0]
+_COUNT = [0]   # último seq emitido
+_TAKEN = [0]   # último seq consumido por take_reports()
 
 
 def take_reports() -> list[dict]:
     """Devuelve y consume los reportes capturados desde la última llamada."""
-    out = [r for r in _CAPTURE if r["seq"] > _SEQ[0]]
+    out = [r for r in _CAPTURE if r["seq"] > _TAKEN[0]]
     if out:
-        _SEQ[0] = out[-1]["seq"]
+        _TAKEN[0] = out[-1]["seq"]
     return out
 
 
@@ -137,9 +138,9 @@ def pressure(
         "state": st,
     }
     if _CAPTURE_ENABLED:
-        _SEQ[0] += 1
+        _COUNT[0] += 1
         saved = {k: v for k, v in report.items() if k != "state"}
-        saved["seq"] = _SEQ[0]
+        saved["seq"] = _COUNT[0]
         _CAPTURE.append(saved)
     return report
 

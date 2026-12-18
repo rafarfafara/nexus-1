@@ -1,21 +1,21 @@
 # Estado consolidado de los 20 hitos — NEXUS-1
 
-**Fecha:** 18/12/2026 · **Repo aislado:** `%TEMP%\opencode\nexus1\repo` · **Commits:** 13
+**Fecha:** 18/12/2026 · **Repo aislado:** `C:\Users\29647\Projects\nexus1` · **Commits:** 20
 
 Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión, credenciales o toolchain.
 
 | # | Hito | Estado | Evidencia / bloqueo | Modelo responsable |
 |---:|---|---|---|---|
 | 1 | Licencia Apache 2.0 | ◐ | `LICENSE` en la copia; original intacto (sin tocar) | `volume` |
-| 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 13 commits acumulados | `volume` |
+| 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 20 commits acumulados | `volume` |
 | 3 | Preprint arXiv | ◐ | `preprint/nexus1.tex` balanceado; sin pdflatex, no enviado | `architect` |
 | 4 | Dataset con DOI | ◐ | 71 hashes en `MANIFEST_SHA256.csv`; `PUBLISH.sh` no ejecutado | `volume` |
 | 5 | Instalación reproducible | ◐ | smoke EXIT=0; determinismo byte-idéntico verificado | `implementer` |
 | 6 | Esquema Causal DAG | ✅ | 434.717 eventos validados, 0 errores; v2 falla correctamente | `architect` |
-| 7 | Core Rust | ◐ | `cargo check` OK, SHA validado; **sin `link.exe` MSVC** | `architect` |
-| 8 | Bindings PyO3 | ⛔ | depende del linker y de descargar `pyo3` (poco disco) | `architect` |
+| 7 | Core Rust | ◐ | compila con GNU; `nexus_core.dll` cargada y ejecutada vía `ctypes`; `.exe` de tests bloqueado por política | `architect` |
+| 8 | Bindings PyO3 | ◐ | **C ABI + `ctypes` funcional y verificado** (diferencial PASS); PyO3 pendiente por linker/disco | `architect` |
 | 9 | Arrow/Parquet | ⛔ | no hay `pyarrow`; spec escrita, sin round-trip | `implementer` |
-| 10 | Benchmark de velocidad | ◐ | **2.522,1 años/s medidos**; comparación Rust pendiente | `volume` |
+| 10 | Benchmark de velocidad | ◐ | **2.522,1 años/s** motor Python; primitiva RNG Rust **65,5 M draws/s vs 241.319 Python → 271,6×** | `volume` |
 | 11 | Coeficientes 100 % | ✅ | flag ON: 0 eventos sin campos; flag OFF conserva hash | `implementer` |
 | 12 | `parent_event_ids` | ✅ | validador v2 PASS, padres anteriores y acíclicos | `implementer` |
 | 13 | Gramática abierta | ◐ | prototipo con flag; no reemplaza listas del motor | `decision`+`implementer` |
@@ -24,7 +24,7 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 | 16 | Datasets públicos | ◐ | release local preparado; sin subida externa | `volume` |
 | 17 | Leaderboard HF | ⛔ | protocolo + plantilla; sin credenciales HF ni publicación | `architect`+`decision` |
 | 18 | Evaluar modelos frontera | ⛔ | arnés escrito; **no ejecutado** (créditos/aprobación) | `architect` |
-| 19 | Modo Mundo Real | ⛔ | esquema con procedencia; sin fuentes reales autorizadas | `decision`+`implementer` |
+| 19 | Modo Mundo Real | ◐ | **piloto real: 72 obs, 11 variables, 4 fuentes CC BY 4.0 con SHA-256**; sin calibrar | `decision`+`implementer` |
 | 20 | AI Safety `m22_reflex` | ✅ | 16 M: avoid 29/459/0, 0 contactos, 0 falsos contactos | `decision`+`auditor` |
 
 ## Verificación global

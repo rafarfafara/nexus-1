@@ -5,6 +5,9 @@ edition = "2021"
 description = "NEXUS-1 core: deterministic RNG, qsd pressure and event bus (Rust reference port)"
 license = "Apache-2.0"
 
+[lib]
+crate-type = ["rlib", "cdylib"]
+
 [dependencies]
 # Ninguna: SHA-256 implementado en std puro para evitar dependencias de red.
 

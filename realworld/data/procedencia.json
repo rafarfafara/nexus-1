@@ -1,0 +1,29 @@
+{
+  "pais": "ARG",
+  "anios": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "licencia": "CC BY 4.0",
+  "fuentes": [
+    {
+      "variable": "inflacion_anual_pct",
+      "url": "https://ourworldindata.org/grapher/inflation-of-consumer-prices.csv",
+      "archivo": "owid_inflation.csv",
+      "sha256": "a632b8fdcf044a4e11265a3034b460140655eef4f43d95ad72cbae734e291b09",
+      "observaciones": 7
+    },
+    {
+      "variable": "co2_per_capita",
+      "url": "https://ourworldindata.org/grapher/co-emissions-per-capita.csv",
+      "archivo": "owid_co2.csv",
+      "sha256": "95b2a79d143adaa3cfee68332ac09a0223cc3e6bbb483c7c78d1db119bb97d39",
+      "observaciones": 7
+    }
+  ]
+}

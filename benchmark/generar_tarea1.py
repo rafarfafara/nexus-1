@@ -9,11 +9,11 @@ DISTRACTORS = ["anomalia_termica", "deficit_alimentario", "alfabetizacion", "gue
 
 # Mapeo de claves reales del estado a las cinco variables semánticas de la Tarea 1.
 SEMANTIC = {
-    "anomalia_termica": ("temp", "co2", "climate", "calor", "emision"),
-    "deficit_alimentario": ("food", "hunger", "agricultura", "resource", "alimento"),
-    "alfabetizacion": ("literacy", "education", "knowledge", "alfabet"),
-    "guerra_externa": ("war", "conflict", "diplom", "battle", "guerra"),
-    "corrupcion": ("corrupt", "gini", "justice", "law", "crimen"),
+    "anomalia_termica": ("anomalia", "desajuste_termico", "temperatura", "temp", "co2", "climate", "estres", "calor"),
+    "deficit_alimentario": ("escasez", "recursos", "alimento", "food", "hunger", "agricultura"),
+    "alfabetizacion": ("f_lit", "alfabet", "lit", "education", "knowledge", "conocimiento"),
+    "guerra_externa": ("guerra", "war", "conflict", "beligerancia", "battle"),
+    "corrupcion": ("corrupcion", "corrupción", "corrupt", "gini", "crimen"),
 }
 
 

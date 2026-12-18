@@ -10,8 +10,24 @@ Este archivo es NUEVO: no es importado por el motor actual, así que no altera
 ninguna corrida en marcha. Se integrará cuando terminen.
 """
 from __future__ import annotations
+import os
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Iterable
+
+# Captura de coeficientes en el tick para NEXUS-CausalBench (flag NEXUS_CAUSAL_DAG=1).
+# Con el flag apagado NO se ejecuta nada de esto: el motor es byte-idéntico al v3.
+_CAPTURE_ENABLED = os.environ.get("NEXUS_CAUSAL_DAG") == "1"
+_CAPTURE: deque = deque(maxlen=256)
+_SEQ = [0]
+
+
+def take_reports() -> list[dict]:
+    """Devuelve y consume los reportes capturados desde la última llamada."""
+    out = [r for r in _CAPTURE if r["seq"] > _SEQ[0]]
+    if out:
+        _SEQ[0] = out[-1]["seq"]
+    return out
 
 
 def clamp(x: float) -> float:
@@ -107,7 +123,7 @@ def pressure(
     prod = clamp(prod)
     p = compose_saturation(max(0.0, float(a_emp)) * prod, saturation)
 
-    return {
+    report = {
         "a": float(a_emp),
         "p": round(p, 10),
         "factors": {k: round(v, 10) for k, v in effective.items()},
@@ -120,6 +136,12 @@ def pressure(
         "emerged": p >= 0.5,
         "state": st,
     }
+    if _CAPTURE_ENABLED:
+        _SEQ[0] += 1
+        saved = {k: v for k, v in report.items() if k != "state"}
+        saved["seq"] = _SEQ[0]
+        _CAPTURE.append(saved)
+    return report
 
 
 def report_dict(report: dict) -> dict:

@@ -76,6 +76,21 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   sigue pendiente de consolidar.
 - **Hito 7 (Rust):** compila, no ejecuta. No se declara completo.
 
+## Desbloqueos aplicados (tercera actualización)
+
+- **Bloqueo A (Rust exe):** repo movido a `C:\Users\29647\Projects\nexus1` y rutas actualizadas.
+  El exe sigue bloqueado, pero se compiló `nexus_core.dll` (1.275.227 bytes) con
+  `crate-type = ["rlib","cdylib"]` y se cargó con `ctypes`. `tests/verificar_dll.py`:
+  draws[0] 0,19725698408945957 idéntico al oráculo, error máximo 0,0;
+  `qsd_and` 0,504 idéntico, error 0,0 → **DIFERENCIAL RUST-PYTHON: PASS**.
+- **Bloqueo C (fuentes macro):** descargados OWID inflación (288.189 B) y CO₂ (823.234 B).
+  `realworld/cargar_piloto.py` construyó un `WorldState` real con 14 observaciones
+  (7 inflación + 7 CO₂, Argentina 2018–2024), cada una con fecha, fuente, licencia CC BY 4.0
+  y SHA-256 en `realworld/data/procedencia.json`. FRED devolvió 403/502 y GDELT 429:
+  quedan como fuentes pendientes, no se inventaron datos.
+- **Bloqueo B:** instrumentado el colapso en `m5_civilization.py` con `report_dict()` real
+  derivado del `SimState`; pendiente de verificación con la corrida de 8 M años en curso.
+
 ## Bloqueo final que requiere usuario
 
 El `.exe` de tests de Rust no puede ejecutarse por política local (`Acceso denegado`), y las

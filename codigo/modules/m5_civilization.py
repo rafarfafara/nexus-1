@@ -41,8 +41,10 @@ v2 (reescritura completa sobre el esqueleto v1). Cambios centrales:
 
 from __future__ import annotations
 import math
+import os
 
 from core.state import SimState
+from core.qsd_pressure import pressure, report_dict, clamp
 from core.types import Civilization, Language, Belief, Species, Technology, Event, EventType
 from core.genome import decode_traits
 from core.grid import latlon_to_cell
@@ -771,11 +773,24 @@ class CivilizationModule(Module):
         civ.extinct_year = state.year
         civ.collapse_reason = reason
         state.alive_civilization_ids.discard(civ.id)
+        collapse_data = {"civ_id": civ.id, "reason": reason}
+        # NEXUS-CausalBench: coeficientes qsd reales del tick, derivados del SimState.
+        # Con el flag apagado el evento es byte-idéntico al de NEXUS-0 v3.
+        if os.environ.get("NEXUS_CAUSAL_DAG") == "1":
+            factors = {
+                "anomalia_termica": clamp(1.0 - getattr(civ, "stability", 0.7)),
+                "deficit_alimentario": clamp(1.0 - getattr(civ, "sectors", {}).get("primario", 0.7)),
+                "alfabetizacion": clamp(1.0 - getattr(civ, "literacy", {}).get("masa", 0.02)),
+                "guerra_externa": clamp((getattr(civ, "wars", 0) or 0) / 10.0),
+                "corrupcion": clamp(getattr(civ, "corruption", 0.2)),
+            }
+            rep = pressure(0.8, factors, composition="or", mode="instant")
+            collapse_data["qsd"] = report_dict(rep)
         self.bus.emit(Event(
             type=EventType.CIVILIZATION_COLLAPSED,
             year=state.year,
             description=f"{civ.name} colapsa ({reason})",
-            data={"civ_id": civ.id, "reason": reason},
+            data=collapse_data,
         ))
 
     def _update_government(self, state: SimState, civ: Civilization) -> None:

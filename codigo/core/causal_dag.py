@@ -14,6 +14,7 @@ import os
 from typing import Iterable
 
 from core.types import Event
+from core.qsd_pressure import take_reports
 
 ENABLED = os.environ.get("NEXUS_CAUSAL_DAG") == "1"
 
@@ -46,7 +47,15 @@ def enrich(event: Event, history: list[Event], index: int) -> None:
     event.event_id = _event_id(event.year, index, t)
     event.parent_event_ids = _parents(history, event.year, t)
 
+    # Reportes qsd reales calculados en este tick (capturados en pressure()).
+    reports = take_reports()
+    if reports and isinstance(event.data, dict):
+        event.data["qsd_reports"] = reports
     qsd = event.data.get("qsd") if isinstance(event.data, dict) else None
+    if qsd is None and reports:
+        qsd = max(reports, key=lambda r: len(r.get("factors", {})))
+        if isinstance(event.data, dict):
+            event.data["qsd"] = qsd
     if isinstance(qsd, dict):
         event.equation = qsd.get("equation", "p=clamp(a_emp*prod(f_i),0,1)")
         event.weights = {
@@ -54,7 +63,7 @@ def enrich(event: Event, history: list[Event], index: int) -> None:
             "composition": qsd.get("composition", "and"),
             "inhibition": qsd.get("inhibition", []),
             "saturation": qsd.get("saturation", 0.0),
-            "source": "original",
+            "source": "tick_capture" if reports else "original",
         }
         event.factors = {k: float(v) for k, v in qsd.get("factors", {}).items()}
         event.emerged = bool(qsd.get("emerged", True))

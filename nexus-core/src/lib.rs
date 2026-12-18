@@ -3,6 +3,7 @@
 //! Licencia Apache-2.0.
 
 pub mod events;
+pub mod ffi;
 pub mod qsd;
 pub mod rng;
 pub mod sha256;

@@ -1,5 +1,5 @@
 import os, sys, json
-REPO = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo"
+REPO = r"C:\Users\29647\Projects\nexus1"
 sys.path.insert(0, os.path.join(REPO, "nexus-causal"))
 from nexus_causal import columnar as col
 p = r"C:\Users\29647\OneDrive - Plan Sarmiento\Documentos\Proyecto predeterminado\NEXUS0_DOCUMENTACION\barrido_8m_v3_full\events_seed_7.json"

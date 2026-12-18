@@ -1,7 +1,7 @@
 """Compuerta de los hitos 11/12: flag OFF conserva el golden; flag ON da DAG al 100%."""
 import os, sys, subprocess, shutil, hashlib, json, collections
 
-REPO = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo"
+REPO = r"C:\Users\29647\Projects\nexus1"
 CODE = os.path.join(REPO, "codigo")
 PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
 CFG = os.path.join(CODE, "tests", "config_smoke_v3_999.toml")

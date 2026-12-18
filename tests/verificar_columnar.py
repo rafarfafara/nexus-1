@@ -1,7 +1,7 @@
 """Hito 9 (prototipo CSV, no Parquet): round-trip exacto sobre datos reales."""
 import os, sys, json
 
-REPO = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo"
+REPO = r"C:\Users\29647\Projects\nexus1"
 sys.path.insert(0, os.path.join(REPO, "nexus-causal"))
 from nexus_causal import columnar as col
 

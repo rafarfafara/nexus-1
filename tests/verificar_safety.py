@@ -1,7 +1,7 @@
 """Hito 20: informe de AI Safety sobre corridas largas históricas (16 M)."""
 import os, sys, json, glob
 
-REPO = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo"
+REPO = r"C:\Users\29647\Projects\nexus1"
 sys.path.insert(0, os.path.join(REPO, "codigo"))
 from core.safety_reflex import analyze, verify_no_false_contact
 

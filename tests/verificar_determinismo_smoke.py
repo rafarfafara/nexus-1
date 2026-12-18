@@ -1,7 +1,7 @@
 """Doble corrida smoke con hash seeds 0 y 1, salidas separadas, comparación byte a byte."""
 import os, sys, subprocess, hashlib, shutil, json
 
-CODE = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo\codigo"
+CODE = r"C:\Users\29647\Projects\nexus1\codigo"
 PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
 CFG = os.path.join(CODE, "tests", "config_smoke_v3_999.toml")
 TMP = r"C:\Users\29647\AppData\Local\Temp\opencode\det_smoke"

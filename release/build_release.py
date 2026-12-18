@@ -1,7 +1,7 @@
 """Construye un zip LOCAL del release v4. NUNCA sube nada a servicios externos."""
 import os, zipfile, hashlib
 
-REPO = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo"
+REPO = r"C:\Users\29647\Projects\nexus1"
 DATA = os.path.join(REPO, "documentacion", "barrido_8m_v3_full")
 MORF = os.path.join(REPO, "documentacion", "morfologia_real")
 OUT = os.path.join(REPO, "release", "nexus_v4_dataset_local.zip")

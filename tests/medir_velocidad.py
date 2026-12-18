@@ -1,7 +1,7 @@
 """Mide años/s del motor Python sobre una corrida acotada (evidencia del hito 10)."""
 import os, sys, time, subprocess, shutil, json
 
-CODE = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo\codigo"
+CODE = r"C:\Users\29647\Projects\nexus1\codigo"
 PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
 CFG = os.path.join(CODE, "tests", "config_smoke_v3_999.toml")
 TMP = r"C:\Users\29647\AppData\Local\Temp\opencode\bench10"

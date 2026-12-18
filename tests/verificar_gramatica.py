@@ -1,7 +1,7 @@
 """Compuerta de los hitos 13/14: flag OFF intacto, novedad estructural y determinismo."""
 import os, sys, subprocess, shutil, hashlib, json
 
-REPO = r"C:\Users\29647\AppData\Local\Temp\opencode\nexus1\repo"
+REPO = r"C:\Users\29647\Projects\nexus1"
 CODE = os.path.join(REPO, "codigo")
 PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
 sys.path.insert(0, CODE)

@@ -1,13 +1,13 @@
 # Estado consolidado de los 20 hitos — NEXUS-1
 
-**Fecha:** 18/12/2026 · **Repo aislado:** `C:\Users\29647\Projects\nexus1` · **Commits:** 20
+**Fecha:** 18/12/2026 · **Repo aislado:** `C:\Users\29647\Projects\nexus1` · **Commits:** 22
 
 Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión, credenciales o toolchain.
 
 | # | Hito | Estado | Evidencia / bloqueo | Modelo responsable |
 |---:|---|---|---|---|
 | 1 | Licencia Apache 2.0 | ◐ | `LICENSE` en la copia; original intacto (sin tocar) | `volume` |
-| 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 20 commits acumulados | `volume` |
+| 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 22 commits acumulados | `volume` |
 | 3 | Preprint arXiv | ◐ | `preprint/nexus1.tex` balanceado; sin pdflatex, no enviado | `architect` |
 | 4 | Dataset con DOI | ◐ | 71 hashes en `MANIFEST_SHA256.csv`; `PUBLISH.sh` no ejecutado | `volume` |
 | 5 | Instalación reproducible | ◐ | smoke EXIT=0; determinismo byte-idéntico verificado | `implementer` |
@@ -22,14 +22,14 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 | 14 | Métrica de novedad | ✅/⚠ | operativa; tasa cae a 0,387 → **no prueba open-endedness** | `decision` |
 | 15 | `pip install nexus-causal` | ◐ | ejemplo 5 líneas ejecutado; no publicado en PyPI | `architect` |
 | 16 | Datasets públicos | ◐ | release local preparado; sin subida externa | `volume` |
-| 17 | Leaderboard HF | ⛔ | protocolo + plantilla; sin credenciales HF ni publicación | `architect`+`decision` |
+| 17 | Leaderboard HF | ◐ | **137 preguntas reales Tarea 1, 100 % `tick_capture`** (3 con 5 factores, 134 sesgadas); leaderboard HF sin publicar | `architect`+`decision` |
 | 18 | Evaluar modelos frontera | ⛔ | arnés escrito; **no ejecutado** (créditos/aprobación) | `architect` |
 | 19 | Modo Mundo Real | ◐ | **piloto real: 72 obs, 11 variables, 4 fuentes CC BY 4.0 con SHA-256**; sin calibrar | `decision`+`implementer` |
 | 20 | AI Safety `m22_reflex` | ✅ | 16 M: avoid 29/459/0, 0 contactos, 0 falsos contactos | `decision`+`auditor` |
 
 ## Verificación global
 
-- Suite 274 tests: **en ejecución** (se registrará al finalizar).
+- Suite 274 tests: `SUITE_EXIT=0` con flag OFF (recuento no capturado en el tail).
 - Golden con flag OFF: `88a6519a…` idéntico al baseline.
 - Originales del proyecto: **no modificados**. Todo trabajo en copia aislada.
 - Ninguna acción externa: sin push, sin PyPI, sin HF, sin X, sin Zenodo.
@@ -89,10 +89,31 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   y SHA-256 en `realworld/data/procedencia.json`. FRED devolvió 403/502 y GDELT 429:
   quedan como fuentes pendientes, no se inventaron datos.
 - **Bloqueo B:** instrumentado el colapso en `m5_civilization.py` con `report_dict()` real
-  derivado del `SimState`; pendiente de verificación con la corrida de 8 M años en curso.
+  derivado del `SimState`; **verificado** en la corrida de 3 M años (ver Actualización 4).
 
-## Bloqueo final que requiere usuario
+## Actualización 4 — cierre del bloqueo B (Tarea 1)
 
-El `.exe` de tests de Rust no puede ejecutarse por política local (`Acceso denegado`), y las
-publicaciones externas (DOI/PyPI/HF/X) y el gasto en modelos frontera requieren aprobación.
-No hay más trabajo útil que pueda hacer sin eso sin caer en un loop.
+- **Corrida seed 7 (3 M años, DAG ON):** 5.845 eventos, 1 colapso en el año 2.652.000 con
+  coeficientes reales del `SimState` (`a=0,8`, `p=0,7956`, 5 factores semánticos).
+  Validador DAG v2: **0 errores**. Gate flag OFF: hash baseline
+  `88a6519a…` **idéntico**.
+- **Corrida seed 123 (700 k años, DAG ON):** 1.753 eventos, 161 con `qsd_reports`/`qsd`.
+  Validador v2: 0 errores.
+- **`benchmark/generar_tarea1.py`:** acepta varios `events.json` y deduplica por `event_id`;
+  corregido el mapeo de `deficit_alimentario` (faltaba la raíz «aliment»). Resultado:
+  **137 preguntas, 137 `tick_capture`**, ids únicos.
+- **Honestidad sobre la calidad:** 3 preguntas (colapsos) tienen 5 factores semánticos y
+  respuesta `alfabetizacion`; 134 tienen 2 factores semánticos y respuesta
+  `deficit_alimentario`. El split está sesgado; ver `benchmark/RESULTADO_TAREA1.md`.
+- **`tests/verificar_captura_qsd.py`: PASS** (captura en `pressure()` + etiqueta `tick_capture`).
+- **Espejos GitHub de OWID:** `owid/co2-data` y `owid/owid-datasets` descargados sin rate-limit;
+  FRED sigue inaccesible (`curl 56`).
+
+## Pendientes que requieren usuario o más cómputo
+
+- **Publicaciones externas** (DOI/Zenodo, PyPI, HF, X): requieren aprobación explícita.
+- **Evaluación de modelos frontera** (hito 18): requiere créditos aprobados.
+- **`.exe` de tests Rust**: bloqueado por política local; la DLL + `ctypes` ya valida la C ABI.
+- **Hito 9 (Parquet)**: falta `pyarrow`/espacio.
+- **Tarea 1 (split público de 250)**: requiere más corridas con colapsos o filtro
+  `len(semantic) >= 3`; el piloto actual tiene 137 preguntas sesgadas.

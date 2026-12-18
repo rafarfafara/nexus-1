@@ -10,7 +10,7 @@ DISTRACTORS = ["anomalia_termica", "deficit_alimentario", "alfabetizacion", "gue
 # Mapeo de claves reales del estado a las cinco variables semánticas de la Tarea 1.
 SEMANTIC = {
     "anomalia_termica": ("anomalia", "desajuste_termico", "temperatura", "temp", "co2", "climate", "estres", "calor"),
-    "deficit_alimentario": ("escasez", "recursos", "alimento", "food", "hunger", "agricultura"),
+    "deficit_alimentario": ("escasez", "recursos", "aliment", "food", "hunger", "agricultura", "hambre", "desnutric"),
     "alfabetizacion": ("f_lit", "alfabet", "lit", "education", "knowledge", "conocimiento"),
     "guerra_externa": ("guerra", "war", "conflict", "beligerancia", "battle"),
     "corrupcion": ("corrupcion", "corrupción", "corrupt", "gini", "crimen"),
@@ -77,11 +77,19 @@ def generate(events, limit: int) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("events")
+    ap.add_argument("events", nargs="+", help="uno o más events.json de corridas con DAG ON")
     ap.add_argument("--limit", type=int, default=250)
     ap.add_argument("--out", default="tarea1.jsonl")
     a = ap.parse_args()
-    events = json.load(open(a.events, encoding="utf-8"))
+    events, seen = [], set()
+    for path in a.events:
+        for e in json.load(open(path, encoding="utf-8")):
+            eid = e.get("event_id")
+            if eid and eid in seen:
+                continue
+            if eid:
+                seen.add(eid)
+            events.append(e)
     rows = generate(events, a.limit)
     with open(a.out, "w", encoding="utf-8") as f:
         for r in rows:

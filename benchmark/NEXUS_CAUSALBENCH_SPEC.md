@@ -78,8 +78,25 @@ no se materializa como campos en el JSON exportado.
 Consecuencia: el ground truth de la Tarea 1 **no puede derivarse del JSON histórico**. Debe
 capturarse en el tick, mediante un hook sobre el reporte de `qsd_pressure` (o sobre los call
 sites que hoy calculan la presión), y exportarse en el registro del benchmark. El generador
-`generar_tarea1.py` quedó como andamiaje y hoy produce **0 preguntas** sobre datos reales
+`generar_tarea1.py` quedó como andamiaje y sobre JSON archivados produce **0 preguntas**
 por esta razón, no por un bug del script.
+
+**Resuelto en la copia NEXUS-1 (18/12/2026):** se implementó la captura en el tick con el flag
+`NEXUS_CAUSAL_DAG=1`:
+- hook en `qsd_pressure.pressure()` (`take_reports()`) que adjunta los `report_dict()` reales al
+  siguiente evento del tick y los expone en `data.qsd_reports`;
+- en `m5_civilization.py`, el colapso calcula `report_dict()` desde el `SimState` real
+  (estabilidad, sector primario, alfabetización, guerras, corrupción) y lo adjunta en `data.qsd`;
+- `causal_dag.enrich()` usa ese `qsd` y etiqueta `weights.source = "tick_capture"`.
+
+Resultado medido en dos corridas reales (semillas 7 y 123):
+- **5.845 eventos** (seed 7, 3 M años): 1 colapso → **1 pregunta** con 5 factores semánticos.
+- **1.753 eventos** (seed 123, 700 k años): 161 eventos con `qsd_reports` → **136 preguntas**.
+- **Total combinado: 137 preguntas, 100 % `tick_capture`**; validador DAG v2: 0 errores.
+- **Advertencia de calidad:** 134 preguntas provienen de eventos con sólo 2 factores semánticos
+  y respuesta `deficit_alimentario`; sólo 3 (colapsos) tienen los 5 factores. La distribución
+  está sesgada y el split público requiere más corridas o filtro `len(semantic) >= 3`.
+  Los detalles están en `benchmark/RESULTADO_TAREA1.md`.
 
 ## Estado real
 
@@ -87,7 +104,8 @@ por esta razón, no por un bug del script.
 |---|---|
 | Especificación de las 4 tareas | ✅ |
 | Esquema JSON/Parquet | ✅ |
-| Generador Tarea 1 sobre datos reales | ✅ ver `generar_tarea1.py` |
+| Captura qsd en el tick (flag ON) | ✅ verificada; flag OFF conserva hash baseline |
+| Generador Tarea 1 sobre datos reales | ✅ 137 preguntas (`benchmark/tarea1.jsonl`); distribución sesgada |
 | Tareas 2–4 ejecutables | ◐ (Tarea 4 usa el informe real del hito 20; Tarea 2 requiere Rust enlazado) |
 | Publicación HF/X | ⛔ credenciales y aprobación |
 | Resultados de modelos frontera | ⛔ créditos aprobados |

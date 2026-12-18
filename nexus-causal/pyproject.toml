@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-causal"
+version = "0.1.0"
+description = "Gymnasium-like interface for NEXUS-0 counterfactual causal reasoning"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = ["numpy>=1.24"]
+
+[tool.setuptools]
+packages = ["nexus_causal"]

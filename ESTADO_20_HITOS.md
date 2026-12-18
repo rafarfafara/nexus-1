@@ -1,0 +1,53 @@
+# Estado consolidado de los 20 hitos — NEXUS-1
+
+**Fecha:** 18/12/2026 · **Repo aislado:** `%TEMP%\opencode\nexus1\repo` · **Commits:** 13
+
+Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión, credenciales o toolchain.
+
+| # | Hito | Estado | Evidencia / bloqueo | Modelo responsable |
+|---:|---|---|---|---|
+| 1 | Licencia Apache 2.0 | ◐ | `LICENSE` en la copia; original intacto (sin tocar) | `volume` |
+| 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 13 commits acumulados | `volume` |
+| 3 | Preprint arXiv | ◐ | `preprint/nexus1.tex` balanceado; sin pdflatex, no enviado | `architect` |
+| 4 | Dataset con DOI | ◐ | 71 hashes en `MANIFEST_SHA256.csv`; `PUBLISH.sh` no ejecutado | `volume` |
+| 5 | Instalación reproducible | ◐ | smoke EXIT=0; determinismo byte-idéntico verificado | `implementer` |
+| 6 | Esquema Causal DAG | ✅ | 434.717 eventos validados, 0 errores; v2 falla correctamente | `architect` |
+| 7 | Core Rust | ◐ | `cargo check` OK, SHA validado; **sin `link.exe` MSVC** | `architect` |
+| 8 | Bindings PyO3 | ⛔ | depende del linker y de descargar `pyo3` (poco disco) | `architect` |
+| 9 | Arrow/Parquet | ⛔ | no hay `pyarrow`; spec escrita, sin round-trip | `implementer` |
+| 10 | Benchmark de velocidad | ◐ | **2.522,1 años/s medidos**; comparación Rust pendiente | `volume` |
+| 11 | Coeficientes 100 % | ✅ | flag ON: 0 eventos sin campos; flag OFF conserva hash | `implementer` |
+| 12 | `parent_event_ids` | ✅ | validador v2 PASS, padres anteriores y acíclicos | `implementer` |
+| 13 | Gramática abierta | ◐ | prototipo con flag; no reemplaza listas del motor | `decision`+`implementer` |
+| 14 | Métrica de novedad | ✅/⚠ | operativa; tasa cae a 0,387 → **no prueba open-endedness** | `decision` |
+| 15 | `pip install nexus-causal` | ◐ | ejemplo 5 líneas ejecutado; no publicado en PyPI | `architect` |
+| 16 | Datasets públicos | ◐ | release local preparado; sin subida externa | `volume` |
+| 17 | Leaderboard HF | ⛔ | protocolo + plantilla; sin credenciales HF ni publicación | `architect`+`decision` |
+| 18 | Evaluar modelos frontera | ⛔ | arnés escrito; **no ejecutado** (créditos/aprobación) | `architect` |
+| 19 | Modo Mundo Real | ⛔ | esquema con procedencia; sin fuentes reales autorizadas | `decision`+`implementer` |
+| 20 | AI Safety `m22_reflex` | ✅ | 16 M: avoid 29/459/0, 0 contactos, 0 falsos contactos | `decision`+`auditor` |
+
+## Verificación global
+
+- Suite 274 tests: **en ejecución** (se registrará al finalizar).
+- Golden con flag OFF: `88a6519a…` idéntico al baseline.
+- Originales del proyecto: **no modificados**. Todo trabajo en copia aislada.
+- Ninguna acción externa: sin push, sin PyPI, sin HF, sin X, sin Zenodo.
+
+## Lo que solo el usuario puede desbloquear
+
+1. **DOI / Zenodo** (hito 4): aprobación de subida y token.
+2. **PyPI** (hito 15): aprobación de publicación y vendorizado del motor.
+3. **Hugging Face + X** (hitos 16–17): credenciales y aprobación.
+4. **Créditos para modelos frontera** (hito 18): aprobación explícita de gasto.
+5. **Fuentes de datos macro con licencia** (hito 19): provisión o aprobación de descarga.
+6. **Linker MSVC / más disco** (hitos 7–9): para compilar Rust y instalar `pyarrow`.
+
+## Correcciones honestas durante la ejecución
+
+- Mi primer test de determinismo estaba mal: el config tiene `save_dir` fijo y la segunda corrida
+  sobrescribía la primera. Se corrigió con dos configs separados.
+- `ground_truth()` del wrapper trataba objetos `Event` como diccionarios: bug real, corregido.
+- El analizador de Safety buscaba `kind` cuando el campo real es `intent`: corregido; el informe
+  pasó de «evasión no detectada» a `avoid` 29 y 459.
+- Instalé Rust y lo reparé; quedó `rustc 1.100.1`, pero sin linker MSVC y con 0,3 GB libres.

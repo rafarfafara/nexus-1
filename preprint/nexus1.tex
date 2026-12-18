@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{hyphenat}
+\hyphenation{con-tra-fac-tual de-ter-mi-nis-ta re-pro-duci-bi-li-dad}
+
+\title{NEXUS-0: deterministically reproducible counterfactual worlds\\with auditable causal provenance}
+\author{Anonymous submission for double-blind review}
+\date{Draft --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe NEXUS-0, a deterministic simulation engine of 22 coupled modules over a shared state
+and an event bus. Each emergent phenomenon is produced by a canonical qsd pressure
+$p = \mathrm{clamp}(a_{\mathrm{emp}}\prod_i f_i(v_i),0,1)$ whose draw is isolated via
+\texttt{rng.fork(salt=\ldots)}; every event reports its coefficients, and absence of emergence is a
+valid outcome rather than missing data. We release 14 counterfactuals of eight million years each
+(434\,717 events, 94.8\,MB) generated under a single configuration, with a canonical golden run
+that is byte-identical under \texttt{PYTHONHASHSEED=0} and \texttt{1}. A structural audit covers
+726 subcategories (268 with structured mechanism, none at zero). Diagnostic models show real
+signal (Markov-1 0.5821 versus 0.3570 marginal; seed classifier 0.4933 $\pm$ 0.0814) and we report
+negative results (five worlds underperform one by 5.3 points at equal data; only 2 of 10
+morphological modules active). The contribution is not volume or benchmark accuracy but
+\emph{causal traceability with bit-level reproducibility}. We discuss how this substrate can become
+an open counterfactual reasoning benchmark for AI agents, and state explicitly what is not yet
+implemented.
+\end{abstract}
+
+\section{Introduction}
+Two problems dominate current AI evaluation. First, language models predict text but cannot answer
+``what exactly would happen if variable $X$ changed in a complex system'' without inventing a
+plausible chain. Second, society and market simulators driven by language models are expensive in
+tokens and fail to reproduce the same result twice. Static benchmarks are saturating: Vals AI
+archived SWE-bench Verified in September 2026 after scores approached 97\%, noting that models can
+memorise the corpus. A benchmark whose episodes are \emph{unseen generated worlds} cannot be
+memorised; the only strategy is to reason about the transition itself.
+
+NEXUS-0 is a candidate substrate for such a benchmark. It is headless, uses no LLM at runtime, and
+records the cause of each event. This paper reports the current system and its measured results;
+the counterfactual benchmark itself is a proposal, not a deployed artifact.
+
+\section{System}
+
+\subsection{Architecture}
+The engine consists of 22 modules in fixed physical order over \texttt{SimState} and an
+\texttt{EventBus}. Modules communicate only through shared state and emitted events; there is no
+direct coupling and no asynchronous queue. The clock advances in steps of 100 years. The RNG is
+SplitMix64 for in-branch draws and SHA-256 only when deriving a fork, so each mechanism has its
+own domain instead of sharing one global stream. A documented fix replaced three
+set-ordering dependencies with \texttt{sorted()}, closing a divergence of roughly 57 events
+between otherwise identical runs.
+
+\subsection{Emergence rule}
+For each phenomenon,
+\begin{equation}
+p = \mathrm{clamp}\!\left(a_{\mathrm{emp}}\cdot\prod_i f_i(v_i),\,0,\,1\right),
+\qquad \text{draw with } \texttt{state.rng.fork(salt)} .
+\end{equation}
+Factors are dimensionless and derived from the actual state. The report includes amplitude,
+effective factors, composition, inhibition, saturation and the boolean outcome. Non-emergence is
+a legitimate result. Coefficients are present in only 1.21\% of archived events (2\,448 of
+203\,083 in the six seeds used by the classifier); this is a limitation we address below.
+
+\subsection{What is not in the engine}
+No neural networks, reinforcement learning, LLMs, external APIs, GPU kernels, spatial chunks,
+copy-on-write, partial differential equations or game-engine physics. The diagnostic models are
+external pure-Python scripts and never participate in the simulation loop.
+
+\section{Experimental method}
+Fourteen runs share the same configuration (\texttt{difficulty=easy}, \texttt{stop\_at=8\,000\,000},
+\texttt{year\_step=100}, \texttt{PYTHONHASHSEED=0}) and differ only in seed: 7, 11, 13, 123, 777,
+1618, 2024, 2025, 2026, 2718, 999, 8080, 31415, 314159. Each run exports 16 JSON files including
+\texttt{species.json}, with SHA-256 per file. The canonical golden hash is
+\texttt{17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef} with
+\texttt{events\_hash b875b80cbc37eddf\ldots}, verified byte-identically under hash seeds 0 and 1.
+Earlier datasets (\texttt{barrido\_8m}, \texttt{barrido\_8m\_v2}, \texttt{barrido\_8m\_v3}) were
+generated by earlier engines and are excluded from every reported figure.
+
+\section{Results}
+
+\subsection{Distribution across counterfactuals}
+Total: 434\,717 events. First civilisation appears between 0.5\,M and 5.5\,M years for the same
+engine and configuration. Maximum reflexive Kardashev level is 10.4; no seed reaches XI at 8\,M.
+Seeds 1618 and 8080 are degenerate cases, reported as real outcomes rather than discarding them.
+
+\subsection{Audit of depth}
+A 726-subcategory audit yields D0 235, D1 111, D2 112, D3 182, D4 86, i.e.\ 268/726 at D3+ and
+zero categories at zero. D is a count of subcategories with a structured mechanism, not a
+completeness percentage; 235 D0 entries are deliberate.
+
+\subsection{Diagnostic models}
+A Markov-1 model over 80 event types with leave-one-seed-out evaluation reaches 0.5821 accuracy
+against a 0.3570 marginal baseline; Markov-2 interpolated at $\lambda=0.4$ reaches 0.6046.
+Conditional entropy drops from 2.0590 to 1.2221 ($-40.6\%$). A seed classifier using
+$\log 1p$ frequencies over 60 types reaches $0.4933\pm0.0814$ across 10 splits, versus 0.3833 raw
+and 0.1667 random.
+
+\subsection{Negative results}
+At equal data volume, five worlds score 0.5265 versus 0.5792 for one world: a 5.3 point
+\emph{drop}. Rarity coverage improves (zero to three missing types with one world, zero to one
+with five). Long-run extensions (16\,M and 40\,M years) were produced with earlier engines and are
+labelled historical; observer evasion appears in two of three, with no stable contact. The 40\,M
+run exhausted its disk budget and has no exported event file.
+
+\subsection{Phenotype V2}
+The exported \texttt{species.json} contains a 256-byte TLV genome, developmental graph and module
+presence. Only two of ten morphological modules (\texttt{thermoregulation}, \texttt{reproduccion})
+appear in every species; three to four distinct shapes per seed. Forty-two deterministic PNGs with
+a manifest are archived. The mechanism is auditable but the explored morphological space is small.
+
+\section{Limitations}
+\begin{enumerate}
+  \item No external validation: no foreign model was trained on these data.
+  \item Small sample: 14 seeds, 99 windows, 5--10 splits.
+  \item Unoptimised engine: roughly 5\,000 years/s; the 40\,M run fell to about 1\,190 years/s
+        with 130 civilisations.
+  \item Coefficients on only 1.21\% of events; models use event types.
+  \item Natively born civilisations lack their own \texttt{civilization\_born} event; documented,
+        not fixed.
+  \item No quality or potential metric: D3+ is a structural count.
+  \item Earlier datasets are obsolete and retained only as history.
+  \item Morphological diversity is low (2/10 modules, 3--4 shapes per seed).
+  \item The observer is passive; bilateral contact was never exercised.
+  \item A verification script still checks v2 totals (512\,791 events) while the paper reports
+        v3 (434\,717); this drift is being corrected.
+\end{enumerate}
+
+\section{Reproducibility}
+\texttt{PYTHONHASHSEED=0 python scripts/sim_runner.py tests/config\_sweep\_v3\_999.toml
+--checkpoint <temp>/sweep\_v3\_999.pkl --budget 1800 --stop-at 8000000}.
+Suite: 274 tests. License: Apache 2.0. Nothing was published, uploaded or sent to external
+services at the time of writing.
+
+\section{Conclusion}
+The demonstrable asset is a set of reproducible counterfactuals in which each event declares its
+cause, paired with an audit that states explicitly what is not modelled. The immediate next step
+is to turn this substrate into an open counterfactual benchmark with unseen seeds; that step is
+proposed here, not claimed as a result.
+
+\end{document}

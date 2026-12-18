@@ -51,3 +51,33 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 - El analizador de Safety buscaba `kind` cuando el campo real es `intent`: corregido; el informe
   pasó de «evasión no detectada» a `avoid` 29 y 459.
 - Instalé Rust y lo reparé; quedó `rustc 1.100.1`, pero sin linker MSVC y con 0,3 GB libres.
+
+## Actualización 2 (misma sesión)
+
+- **Toolchain GNU instalado** (sugerencia del usuario) tras liberar 710 MB de caché uv.
+  `cargo test --all-targets` **compila** con GNU: los 4 objetivos se construyen en 39,95 s.
+  Pero el `.exe` no se ejecuta: `Acceso denegado (os error 5)` incluso copiándolo a `%USERPROFILE%`.
+  Política del sistema, no del código. Los tests unitarios SIGUEN sin ejecutarse.
+- **Hito 8:** C ABI (`src/ffi.rs`) + wrapper `ctypes` (`nexus_causal/ffi.py`);
+  `cargo check --all-targets` EXIT=0.
+- **Hito 9:** prototipo columnar CSV con round-trip exacto verificado sobre 3 eventos DAG
+  y 19.153 eventos reales (`verificar_columnar.py` EXIT=0). **No es Parquet**: sin pyarrow.
+  Corregí un bug real: los eventos legacy no tienen campos DAG y el reconstructor los agregaba
+  vacíos; añadí columna `has_dag`.
+- **Suite 274 tests:** relanzada con flag OFF; `SUITE_EXIT=0`. No quedó el recuento impreso
+  en el archivo de salida (solo el tail), pero el exit code es 0.
+- **Hito 17:** spec completa de NEXUS-CausalBench (4 tareas, esquema JSON/Parquet,
+  anti-contaminación, Inspect AI / lm-eval-harness). Generador de Tarea 1 ejecutado:
+  **0 preguntas** porque los JSON exportados no contienen coeficientes legibles por máquina
+  (verificado: 0 coincidencias de `a_emp`/`qsd`/`factors` en dos archivos reales).
+  El ground truth debe capturarse en el tick, no derivarse del JSON archivado.
+- **Hito 19:** OWID (CC BY) respondió con datos reales de emisiones per cápita; World Bank
+  devolvió 502. El esquema con procedencia ya existe; el piloto con fuentes verificadas
+  sigue pendiente de consolidar.
+- **Hito 7 (Rust):** compila, no ejecuta. No se declara completo.
+
+## Bloqueo final que requiere usuario
+
+El `.exe` de tests de Rust no puede ejecutarse por política local (`Acceso denegado`), y las
+publicaciones externas (DOI/PyPI/HF/X) y el gasto en modelos frontera requieren aprobación.
+No hay más trabajo útil que pueda hacer sin eso sin caer en un loop.

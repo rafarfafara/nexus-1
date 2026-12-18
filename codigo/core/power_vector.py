@@ -28,6 +28,30 @@ def enabled() -> bool:
     return os.environ.get(FLAG) == "1"
 
 
+# Backend Rust opcional (NEXUS_POWER_RUST=1): el motor puede delegar hash, TLV y
+# salto arquitectónico a nexus_core.dll. Flag OFF => todo sigue en Python.
+_RUST: list = [None, False]
+
+
+def _rust_bridge():
+    if os.environ.get("NEXUS_POWER_RUST") != "1":
+        return None
+    if _RUST[1]:
+        return _RUST[0]
+    from core.rust_bridge import get_bridge
+    _RUST[0] = get_bridge()
+    _RUST[1] = True
+    return _RUST[0]
+
+
+def _vec_arrays(vector: dict):
+    return (
+        [vector["politica"][k] for k in PRIMITIVES["politica"]],
+        [vector["economia"][k] for k in PRIMITIVES["economia"]],
+        [vector["ia"][k] for k in PRIMITIVES["ia"]],
+    )
+
+
 # Las tres esferas que el pedido exige tratar con el mismo mecanismo.
 DOMAINS = ("politica", "economia", "ia")
 
@@ -153,6 +177,10 @@ def structural_hash(vector: dict, graph) -> str:
     No incluye nombres de civilización, etiquetas de gobierno ni textos:
     renombrar no cambia el hash; cambiar una propiedad o una arista sí.
     """
+    bridge = _rust_bridge()
+    if bridge is not None:
+        pol, econ, ia = _vec_arrays(vector)
+        return bridge.power_structural_hash(pol, econ, ia, graph_to_bytes(graph))
     q = {
         dom: {k: round(clamp(vector[dom].get(k, 0.0)) * 4.0) / 4.0
               for k in PRIMITIVES[dom]}
@@ -167,6 +195,10 @@ def structural_hash(vector: dict, graph) -> str:
 
 def encode_power_tlv(vector: dict, graph) -> bytes:
     """Serializa vector (3 dominios) + grafo a genoma TLV (reusa genome_tlv)."""
+    bridge = _rust_bridge()
+    if bridge is not None:
+        pol, econ, ia = _vec_arrays(vector)
+        return bridge.power_tlv_encode(pol, econ, ia, graph_to_bytes(graph))
     blocks = {}
     for dom in DOMAINS:
         vals = [clamp(vector[dom].get(k, 0.0)) for k in PRIMITIVES[dom]]
@@ -400,6 +432,17 @@ def architectural_leap(vector: dict, graph, rng=None) -> tuple[dict, list, dict]
     decisión pase por archivo + agente autónomo + consenso, sin monopolio del
     nodo humano. La estructura resultante es la que se hashea y compara.
     """
+    bridge = _rust_bridge()
+    if bridge is not None:
+        conc = round(clamp(0.25 + 0.10 * (_random_delta(rng) + 0.5)), 6) if rng else 0.30
+        pol, econ, ia = _vec_arrays(vector)
+        vals, bits = bridge.power_architectural_leap(pol, econ, ia, graph_to_bytes(graph), conc)
+        new_vec = {
+            "politica": {k: round(vals[i], 6) for i, k in enumerate(PRIMITIVES["politica"])},
+            "economia": {k: round(vals[5 + i], 6) for i, k in enumerate(PRIMITIVES["economia"])},
+            "ia": {k: round(vals[10 + i], 6) for i, k in enumerate(PRIMITIVES["ia"])},
+        }
+        return new_vec, graph_edges(bytes_to_graph(bits)), {"op": "salto_arquitectonico"}
     vec = copy.deepcopy(vector)
     edges = set(_graph_key(graph))
     # Quitar monopolios del decidor humano sobre ejecución/coerción/asignación.

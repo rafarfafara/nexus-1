@@ -4,9 +4,12 @@
 
 pub mod events;
 pub mod ffi;
+pub mod meta;
+pub mod power;
 pub mod qsd;
 pub mod rng;
 pub mod sha256;
+pub mod tlv;
 
 pub const YEAR_STEP: u64 = 100;
 

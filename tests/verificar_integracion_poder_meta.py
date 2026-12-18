@@ -76,8 +76,24 @@ brief = translator.build_brief(rec)
 assert inst["hash"] in txt and "simulación, no pronóstico" in txt
 assert brief["hash_estructural"] == inst["hash"]
 assert any("decision:archivo -> decision:consenso" == e for e in brief["grafo_aristas"])
+rust_info = None
+if os.environ.get("NEXUS_POWER_RUST") == "1":
+    from core import power_vector as _pv
+    bridge = _pv._rust_bridge()
+    assert bridge is not None and _pv._RUST[1] is True
+    leap_events = [e for e in eng.bus.log
+                   if e.type == EventType.INSTITUTIONAL_NOVELTY_EMERGED]
+    assert leap_events, "evento de novedad debe salir por el camino Rust"
+    le = leap_events[0].data
+    pol, econ, ia = _pv._vec_arrays(le["vector"])
+    h_rs = bridge.power_structural_hash(pol, econ, ia, _pv.graph_to_bytes(le["graph"]))
+    assert h_rs == le["after_hash"] == "457b166bd9916566"
+    assert bridge.calls["leap"] >= 1 and bridge.calls["hash"] >= 1 and bridge.calls["tlv"] >= 1
+    rust_info = dict(bridge.calls)
+
 print("INTEGRACION ENGINE->EXPORT->TRADUCTOR: PASS", {
     "institutions_bytes": os.path.getsize(inst_path),
     "events": {t: types.count(t) for t in sorted(set(types)) if "institutional" in t or "meta_qsd" in t},
     "hash": inst["hash"], "history": len(inst["history"]), "meta_history": len(mq["history"]),
+    "rust_calls": rust_info,
 })

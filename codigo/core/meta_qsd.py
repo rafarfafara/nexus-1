@@ -38,6 +38,58 @@ def enabled() -> bool:
     return os.environ.get(FLAG) == "1"
 
 
+_RUST: list = [None, False]
+
+
+def _rust_bridge():
+    """Backend Rust opcional para mutar reglas (NEXUS_META_QSD_RUST=1)."""
+    if os.environ.get("NEXUS_META_QSD_RUST") != "1":
+        return None
+    if _RUST[1]:
+        return _RUST[0]
+    from core.rust_bridge import get_bridge
+    _RUST[0] = get_bridge()
+    _RUST[1] = True
+    return _RUST[0]
+
+
+def _mutate_rules_rust(bridge, rec: dict, rng, op: str) -> tuple[dict, dict]:
+    """Extrae los mismos randint que Python y delega la mutación TLV a Rust."""
+    rules = rec["rules"]
+    terms = rules["terms"]
+    n = len(terms)
+    tlv = bytes.fromhex(rec["tlv_hex"])
+    if op == "punto":
+        i = rng.randint(0, n - 1)
+        v = rng.randint(0, 200)
+        out = bridge.meta_mutate(tlv, 0, i, v, 0, 0)
+    elif op == "duplicacion":
+        if n >= MAX_TERMS:
+            i = rng.randint(0, n - 1)
+            out = bridge.meta_mutate(tlv, 1, i, 0, 0, 0)
+        else:
+            i = rng.randint(0, n - 1)
+            used = {t["base"] for t in terms}
+            free = [b for b in FACTOR_POOL if b not in used]
+            fi = rng.randint(0, len(free) - 1) if free else 0
+            p2 = rng.randint(0, 100)
+            p3 = rng.randint(0, 1)
+            out = bridge.meta_mutate(tlv, 1, i, fi, p2, p3)
+    elif op == "delecion":
+        i = rng.randint(0, n - 1)
+        out = bridge.meta_mutate(tlv, 2, i, 0, 0, 0)
+    elif op == "recombinacion":
+        i = rng.randint(0, n - 1)
+        p1 = rng.randint(0, 50)
+        out = bridge.meta_mutate(tlv, 3, i, p1, 0, 0)
+    else:
+        raise ValueError("operador desconocido: %s" % op)
+    new_rules = decode_rules(out)
+    rep = {"op": op, "equation_before": equation_string(rules),
+           "equation_after": equation_string(new_rules), "rust": True}
+    return new_rules, rep
+
+
 def clamp(x: float) -> float:
     return max(0.0, min(1.0, float(x)))
 
@@ -244,7 +296,11 @@ def maybe_mutate(civ, state, rng=None, extreme: bool = False) -> dict | None:
         return None
     ops = ("punto", "duplicacion", "delecion", "recombinacion")
     op = ops[rng.randint(0, len(ops) - 1)]
-    new_rules, rep = mutate_rules(rec["rules"], op, rng)
+    bridge = _rust_bridge()
+    if bridge is not None:
+        new_rules, rep = _mutate_rules_rust(bridge, rec, rng, op)
+    else:
+        new_rules, rep = mutate_rules(rec["rules"], op, rng)
     before_hash = rec["hash"]
     new_hash = rules_hash(new_rules)
     factors = state_factors(civ, state)

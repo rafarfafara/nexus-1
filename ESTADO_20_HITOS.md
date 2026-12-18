@@ -132,6 +132,15 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   vector/grafo (probado: `from/to` = hashes, `government` no cambia). La evaluación `p`
   de la ley Meta-QSD sesga `evolution_step(extra_p=p)` (acoplamiento A↔B).
 - **Compuerta flag OFF:** `tests/verificar_dag_v2.py` PASS, hash `88a6519a…` idéntico.
+- **Port Rust (`nexus-core`):** `tlv.rs`, `power.rs`, `meta.rs` + C ABI en `ffi.rs`;
+  puente `codigo/core/rust_bridge.py`. `tests/verificar_rust_power_meta.py` **PASS**:
+  paridad exacta hash/TLV/decodificación, salto `457b166bd9916566`, Meta-QSD default
+  TLV/ecuación/p en 3 juegos de factores y 4 operaciones + cadena de 3 mutaciones
+  (`hash_final=82954641f39087cb`). DLL recompilada con `cargo build --release --lib`.
+- **Salto por camino Rust en Engine:** con `NEXUS_POWER_VECTOR=1 NEXUS_META_QSD=1
+  NEXUS_POWER_RUST=1 NEXUS_META_QSD_RUST=1`, `tests/verificar_integracion_poder_meta.py`
+  **PASS**: `institutional_novelty_emerged` hash `457b166bd9916566`, contadores
+  `rust_calls={'hash':7,'tlv':2,'leap':1,'meta':2}`.
 - **Detalle honesto:** el salto arquitectónico está probado de forma determinista con
   condiciones altas; en la corrida natural de 700k no se alcanzó K≥8, no se observó
   novedad `leap` espontánea (sí mutaciones de vector y de reglas). Ver

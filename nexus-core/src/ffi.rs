@@ -7,6 +7,8 @@ use std::os::raw::{c_char, c_double, c_uint, c_void};
 
 use crate::qsd::clamp;
 use crate::rng::Rng;
+use crate::{meta, power};
+use std::slice;
 
 #[no_mangle]
 pub extern "C" fn nexus_version() -> *const c_char {
@@ -67,6 +69,168 @@ pub extern "C" fn nexus_bench_rng(seed: u64, n: u64) -> c_double {
 #[no_mangle]
 pub extern "C" fn nexus_hello() -> *mut c_char {
     CString::new("nexus-core C ABI listo").unwrap().into_raw()
+}
+
+// ---------------------------------------------------------------------------
+// NEXUS-1 A/B: primitivas de poder y Meta-QSD (C ABI, buffers del llamador).
+// ---------------------------------------------------------------------------
+
+fn write_out(data: &[u8], out: *mut u8, cap: u32, out_len: *mut u32) -> i32 {
+    if out.is_null() || out_len.is_null() { return -1; }
+    unsafe { *out_len = data.len() as u32; }
+    if cap < data.len() as u32 { return -2; }
+    unsafe { std::ptr::copy_nonoverlapping(data.as_ptr(), out, data.len()); }
+    0
+}
+
+unsafe fn read5(p: *const f64) -> [f64; 5] {
+    let mut a = [0.0f64; 5];
+    a.copy_from_slice(slice::from_raw_parts(p, 5));
+    a
+}
+
+unsafe fn read_graph(p: *const u8) -> [u8; power::GRAPH_BYTES] {
+    let mut g = [0u8; power::GRAPH_BYTES];
+    g.copy_from_slice(slice::from_raw_parts(p, power::GRAPH_BYTES));
+    g
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_power_structural_hash(
+    pol: *const f64, econ: *const f64, ia: *const f64, graph: *const u8,
+    out: *mut u8, cap: u32, out_len: *mut u32,
+) -> i32 {
+    if pol.is_null() || econ.is_null() || ia.is_null() || graph.is_null() { return -1; }
+    let (p, e, i, g) = unsafe { (read5(pol), read5(econ), read5(ia), read_graph(graph)) };
+    let h = power::structural_hash(&p, &e, &i, &g);
+    write_out(h.as_bytes(), out, cap, out_len)
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_power_tlv_encode(
+    pol: *const f64, econ: *const f64, ia: *const f64, graph: *const u8,
+    out: *mut u8, cap: u32, out_len: *mut u32,
+) -> i32 {
+    if pol.is_null() || econ.is_null() || ia.is_null() || graph.is_null() { return -1; }
+    let (p, e, i, g) = unsafe { (read5(pol), read5(econ), read5(ia), read_graph(graph)) };
+    match power::encode_power_tlv(&p, &e, &i, &g) {
+        Ok(bytes) => write_out(&bytes, out, cap, out_len),
+        Err(_) => -3,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_power_tlv_decode(
+    data: *const u8, len: u32, out_vecs: *mut f64, out_graph: *mut u8,
+) -> i32 {
+    if data.is_null() || out_vecs.is_null() || out_graph.is_null() { return -1; }
+    let bytes = unsafe { slice::from_raw_parts(data, len as usize) };
+    match power::decode_power_tlv(bytes) {
+        Ok((p, e, i, g)) => {
+            unsafe {
+                let dst = slice::from_raw_parts_mut(out_vecs, 15);
+                dst[0..5].copy_from_slice(&p);
+                dst[5..10].copy_from_slice(&e);
+                dst[10..15].copy_from_slice(&i);
+                std::ptr::copy_nonoverlapping(g.as_ptr(), out_graph, power::GRAPH_BYTES);
+            }
+            0
+        }
+        Err(_) => -3,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_power_architectural_leap(
+    pol: *const f64, econ: *const f64, ia: *const f64, graph: *const u8,
+    concentracion: f64, out_vecs: *mut f64, out_graph: *mut u8,
+) -> i32 {
+    if pol.is_null() || econ.is_null() || ia.is_null() || graph.is_null()
+        || out_vecs.is_null() || out_graph.is_null() { return -1; }
+    let (p, e, i, g) = unsafe { (read5(pol), read5(econ), read5(ia), read_graph(graph)) };
+    let (np, ne, ni, ng) = power::architectural_leap(&p, &e, &i, &g, concentracion);
+    unsafe {
+        let dst = slice::from_raw_parts_mut(out_vecs, 15);
+        dst[0..5].copy_from_slice(&np);
+        dst[5..10].copy_from_slice(&ne);
+        dst[10..15].copy_from_slice(&ni);
+        std::ptr::copy_nonoverlapping(ng.as_ptr(), out_graph, power::GRAPH_BYTES);
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_power_legacy_graph(out_graph: *mut u8) -> i32 {
+    if out_graph.is_null() { return -1; }
+    let g = power::legacy_graph_bits();
+    unsafe { std::ptr::copy_nonoverlapping(g.as_ptr(), out_graph, power::GRAPH_BYTES); }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_metaqsd_default_tlv(
+    out: *mut u8, cap: u32, out_len: *mut u32,
+) -> i32 {
+    match meta::encode_rules(&meta::default_rules()) {
+        Ok(bytes) => write_out(&bytes, out, cap, out_len),
+        Err(_) => -3,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_metaqsd_mutate(
+    tlv_in: *const u8, in_len: u32, op: u32,
+    p0: i32, p1: i32, p2: i32, p3: i32,
+    out: *mut u8, cap: u32, out_len: *mut u32,
+) -> i32 {
+    if tlv_in.is_null() { return -1; }
+    let bytes = unsafe { slice::from_raw_parts(tlv_in, in_len as usize) };
+    let rules = match meta::decode_rules(bytes) { Ok(r) => r, Err(_) => return -3 };
+    let new_rules = match meta::mutate_rules(&rules, op, p0, p1, p2, p3) {
+        Ok(r) => r, Err(_) => return -4,
+    };
+    match meta::encode_rules(&new_rules) {
+        Ok(b) => write_out(&b, out, cap, out_len),
+        Err(_) => -3,
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_metaqsd_evaluate(
+    tlv_in: *const u8, in_len: u32, factors: *const f64, out_p: *mut f64,
+) -> i32 {
+    if tlv_in.is_null() || factors.is_null() || out_p.is_null() { return -1; }
+    let bytes = unsafe { slice::from_raw_parts(tlv_in, in_len as usize) };
+    let rules = match meta::decode_rules(bytes) { Ok(r) => r, Err(_) => return -3 };
+    let mut fac = [0.5f64; 8];
+    unsafe { fac.copy_from_slice(slice::from_raw_parts(factors, 8)); }
+    let p = meta::evaluate(&rules, &fac);
+    unsafe { *out_p = p; }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_metaqsd_equation(
+    tlv_in: *const u8, in_len: u32, out: *mut u8, cap: u32, out_len: *mut u32,
+) -> i32 {
+    if tlv_in.is_null() { return -1; }
+    let bytes = unsafe { slice::from_raw_parts(tlv_in, in_len as usize) };
+    let rules = match meta::decode_rules(bytes) { Ok(r) => r, Err(_) => return -3 };
+    let eq = meta::equation_string(&rules);
+    write_out(eq.as_bytes(), out, cap, out_len)
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_metaqsd_rules_hash(
+    tlv_in: *const u8, in_len: u32, out: *mut u8, cap: u32, out_len: *mut u32,
+) -> i32 {
+    if tlv_in.is_null() { return -1; }
+    let bytes = unsafe { slice::from_raw_parts(tlv_in, in_len as usize) };
+    let rules = match meta::decode_rules(bytes) { Ok(r) => r, Err(_) => return -3 };
+    match meta::rules_hash(&rules) {
+        Ok(h) => write_out(h.as_bytes(), out, cap, out_len),
+        Err(_) => -3,
+    }
 }
 
 #[cfg(test)]

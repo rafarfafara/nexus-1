@@ -94,6 +94,29 @@ Archivo: `narrative/translator.py` (fuera de `codigo/`, nunca importado por el m
 | Smoke flags ON (100k años, `meta_smoke`) | `SIM_EXIT=0`; `institutions.json` escrito |
 | Corrida real 700k años seed 123 con flags ON (`meta_123`) | `SIM_EXIT=0`; 1.758 eventos; **4 `meta_qsd_mutated`** (recombinación 500k, duplicación 540k que agrega `f_memoria`, punto por **`war_declared`** 600k, duplicación 620k que agrega `f_escasez`) y **1 `institutional_vector_mutated`** (580k, `punto`, novel=False); `institutions.json` 21.052 B con 3 civilizaciones; traductor leyó la ecuación real y devolvió texto |
 
+## Port Rust en `nexus-core` (DLL) y paridad
+
+Archivos nuevos: `nexus-core/src/tlv.rs`, `power.rs`, `meta.rs`; C ABI en `ffi.rs`;
+puente Python `codigo/core/rust_bridge.py`.
+
+- **Power vector:** `nexus_power_structural_hash`, `nexus_power_tlv_encode`,
+  `nexus_power_tlv_decode`, `nexus_power_architectural_leap`, `nexus_power_legacy_graph`.
+  Grafo 16×16 bits, TLV bloques 10–13, hash cuantizado con redondeo half-even Python.
+- **Meta-QSD:** `nexus_metaqsd_default_tlv`, `nexus_metaqsd_mutate` (ops 0 punto,
+  1 duplicación, 2 deleción, 3 recombinación con parámetros deterministas),
+  `nexus_metaqsd_evaluate`, `nexus_metaqsd_equation`, `nexus_metaqsd_rules_hash`.
+- **Backend opcional en el motor:** `NEXUS_POWER_RUST=1` (hash/TLV/salto vía DLL) y
+  `NEXUS_META_QSD_RUST=1` (mutaciones de reglas vía DLL). Sin esos flags, todo sigue
+  en Python y con flags base OFF el hash del baseline no cambia.
+- **Paridad (`tests/verificar_rust_power_meta.py`): PASS** — 3 muestras de vector+grafo,
+  `hash`, TLV y decodificación idénticos; salto `457b166bd9916566` idéntico; Meta-QSD
+  default TLV 310 B idéntico, ecuación/`p` idénticos en 3 juegos de factores y en las
+  4 operaciones + cadena de 3 mutaciones (`hash_final=82954641f39087cb`).
+- **Corrida del salto por camino Rust:** `NEXUS_POWER_VECTOR=1 NEXUS_META_QSD=1
+  NEXUS_POWER_RUST=1 NEXUS_META_QSD_RUST=1 python tests/verificar_integracion_poder_meta.py`
+  → **PASS**, evento `institutional_novelty_emerged` (hash `457b166bd9916566`),
+  `rust_calls={'hash':7,'tlv':2,'leap':1,'meta':2}`; `institutions.json` 8.579 B.
+
 ## Límites honestos
 
 - El salto arquitectónico se verificó de forma determinista con un estado de alta

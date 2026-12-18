@@ -42,6 +42,7 @@ from modules.m19_security import SecurityModule
 from modules.m20_memory import MemoryModule
 from modules.m21_emergence import EmergenceModule
 from modules.m22_reflex import ReflexModule
+from modules.m23_institutions import MetaInstitutionsModule, module_enabled as _meta_inst_enabled
 
 
 def _json_safe(o):
@@ -116,6 +117,10 @@ class Engine:
             ReflexModule(config, self.bus),  # Fase B: escala reflexiva
             FiguresModule(config, self.bus),
         ]
+        # NEXUS-1: primitivas de poder + meta-QSD (sólo con flags ON).
+        # Con flags OFF la lista y el consumo de RNG quedan idénticos a v3.
+        if _meta_inst_enabled():
+            self.modules.append(MetaInstitutionsModule(config, self.bus))
         self._t0 = 0.0
         self._t1 = 0.0
         # Serie de tiempo para graficos: una entrada por snapshot (cada
@@ -538,6 +543,32 @@ class Engine:
             }
             for c in self.state.civilizations.values()
         ]
+        # NEXUS-1: archivos estructurales y meta-QSD (sólo con flags ON).
+        from core import power_vector as _pv, meta_qsd as _mq
+        if _pv.enabled() or _mq.enabled():
+            for c in civs:
+                inst = (self.state.institutional_archives or {}).get(c["id"])
+                if inst:
+                    c["power_vector"] = {
+                        "vector": inst["vector"], "graph": inst["graph"],
+                        "hash": inst["hash"], "tlv_hex": inst["tlv_hex"],
+                        "novel_count": inst.get("novel_count", 0),
+                    }
+                mq = (self.state.meta_qsd_archives or {}).get(c["id"])
+                if mq:
+                    c["meta_qsd"] = {
+                        "hash": mq["hash"], "rules": mq["rules"],
+                        "equation": _mq.equation_string(mq["rules"]),
+                        "tlv_hex": mq["tlv_hex"], "last_report": mq.get("last_report"),
+                    }
+            with open(os.path.join(out_dir, "institutions.json"), "w", encoding="utf-8") as f:
+                json.dump({
+                    "power_enabled": _pv.enabled(), "meta_qsd_enabled": _mq.enabled(),
+                    "registry": self.state.institutional_registry,
+                    "institutions": self.state.institutional_archives,
+                    "meta_qsd": self.state.meta_qsd_archives,
+                }, f, ensure_ascii=False, default=_json_safe, indent=1)
+
         figures = [
             {
                 "id": f.id, "name": f.name, "civ_id": f.civ_id,

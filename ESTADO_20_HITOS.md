@@ -109,6 +109,30 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 - **Espejos GitHub de OWID:** `owid/co2-data` y `owid/owid-datasets` descargados sin rate-limit;
   FRED sigue inaccesible (`curl 56`).
 
+## Actualización 5 — A/B/C: primitivas de poder, Meta-QSD y traductor externo
+
+- **A.** `codigo/core/power_vector.py`: vectores continuos de política/economía/IA +
+  grafo de roles en TLV (16 nodos, matriz 16×16), hash estructural sin etiquetas,
+  registro de novedad y `salto_arquitectonico` habilitado por AIEntity + K_reflexivo +
+  memoria digital. `tests/verificar_poder_meta_narrativa.py`: PASS
+  (`leap_hash=457b166bd9916566`, `novel=True`, `enabling={'ai_entity':1.0,'k_reflexivo':1.0,'memoria_digital':1.0}`).
+- **B.** `codigo/core/meta_qsd.py`: leyes sociales en genoma TLV; punto/duplicación/
+  deleción/recombinación; K≥8 o evento extremo; `META_QSD_MUTATED`.
+- **C.** `narrative/translator.py`: brief para LLM externo + plantilla local; el motor
+  no importa narrativa ni LLM (verificado en test); `translate_with_llm` exige callable.
+- **Integración:** `modules/m23_institutions.py` + `engine.py` (módulo condicional y
+  export `institutions.json`); `tests/verificar_integracion_poder_meta.py`: PASS
+  (Engine real → export 8.686 B → traductor; 1 novelty + 2 meta mutaciones).
+- **Corrida real 700k (seed 123, flags ON):** 1.758 eventos; 4 `meta_qsd_mutated`
+  (incluye `duplicacion` que agrega `f_memoria` y `f_escasez`, y `punto` disparado por
+  `war_declared` en 600k); 1 `institutional_vector_mutated`; `institutions.json` 21.052 B;
+  CLI del traductor `--mode template` y `--mode brief` OK (`BRIEF_EXIT=0`, 7.010 B).
+- **Compuerta flag OFF:** `tests/verificar_dag_v2.py` PASS, hash `88a6519a…` idéntico.
+- **Detalle honesto:** el salto arquitectónico está probado de forma determinista con
+  condiciones altas; en la corrida natural de 700k no se alcanzó K≥8, no se observó
+  novedad `leap` espontánea (sí mutaciones de vector y de reglas). Ver
+  `spec/NEXUS1_PODER_META_NARRATIVA.md`.
+
 ## Pendientes que requieren usuario o más cómputo
 
 - **Publicaciones externas** (DOI/Zenodo, PyPI, HF, X): requieren aprobación explícita.

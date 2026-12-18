@@ -179,6 +179,11 @@ class EventType(Enum):
     PEACE_CULTURE_MILESTONE = "peace_culture_milestone"
     DISARMAMENT = "disarmament"
 
+    # -- NEXUS-1: primitivas de poder (A) y meta-QSD (B) --
+    INSTITUTIONAL_VECTOR_MUTATED = "institutional_vector_mutated"
+    INSTITUTIONAL_NOVELTY_EMERGED = "institutional_novelty_emerged"
+    META_QSD_MUTATED = "meta_qsd_mutated"
+
 
 class RelationshipType(Enum):
     """Tipos de relación entre agentes."""

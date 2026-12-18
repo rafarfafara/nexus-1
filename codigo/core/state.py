@@ -79,6 +79,10 @@ class SimState:
     philosophy_archives: dict = field(default_factory=dict)  # civ_id -> articulaciones de worldview
     ledger_archives: dict = field(default_factory=dict)      # civ_id -> registros distribuidos (modo/auditorias)
     shared_worlds: dict = field(default_factory=dict)        # id -> entorno compartido (mode/governance/participants)
+    # NEXUS-1 (flags NEXUS_POWER_VECTOR / NEXUS_META_QSD): archivos estructurales.
+    institutional_archives: dict = field(default_factory=dict)  # civ_id -> vector/grafo/historial
+    institutional_registry: dict = field(default_factory=dict)  # hash -> primera vez
+    meta_qsd_archives: dict = field(default_factory=dict)       # civ_id -> genoma de reglas
 
     # Clima / catastrofe global
     co2_ppm: float = 400.0

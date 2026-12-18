@@ -1,0 +1,39 @@
+# NEXUS-0 · configuracion
+# Valores "qsd" = que se defina: el sistema elige segun probabilidades.
+
+[simulation]
+max_years      = 4_000_000_000   # duracion total (años)
+year_step      = 100             # granularidad del loop
+snapshot_every = 500_000         # cada cuantos años imprime snapshot
+stop_at        = 100_000_000     # 0 = correr hasta max_years (benchmark: 100M)
+verbose        = true
+save_dir       = "./data"
+
+[world]
+seed           = 42
+radius_km      = 6371.0
+num_plates     = 14
+ocean_fraction = 0.70
+star_age_ga    = 5.0
+
+[atmosphere]
+n2_pct       = 78.0
+o2_pct       = 21.0
+co2_ppm      = 400.0
+pressure_kpa = 101.3
+
+[life]
+initial_population = 100_000_000
+origin             = "ocean_deep"   # ocean_deep | hydrothermal | mantle
+metabolism         = "qsd"
+
+[evolution]
+mutation_rate_pct       = 0.1
+speciation_threshold    = 80
+extinction_every_my     = 100
+extinction_severity_pct = 75.0
+
+[civilization]
+tech_speed          = "normal"      # fast | normal | slow | qsd
+war_probability_pct = 50.0
+dominant_belief     = "qsd"

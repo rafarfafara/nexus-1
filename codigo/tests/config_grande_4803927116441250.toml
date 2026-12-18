@@ -1,0 +1,38 @@
+# Config de test para el laboratorio de memoria: corrida corta y determinista.
+[simulation]
+max_years      = 100_000_000
+year_step      = 100
+snapshot_every = 10_000_000
+stop_at        = 32000000
+verbose        = false
+save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/grande_4803927116441250"
+difficulty     = "easy"
+
+[world]
+seed           = 4803927116441250
+radius_km      = 6371.0
+num_plates     = 14
+ocean_fraction = 0.70
+star_age_ga    = 5.0
+
+[atmosphere]
+n2_pct       = 78.0
+o2_pct       = 21.0
+co2_ppm      = 400.0
+pressure_kpa = 101.3
+
+[life]
+initial_population = 100_000_000
+origin             = "ocean_deep"
+metabolism         = "qsd"
+
+[evolution]
+mutation_rate_pct       = 0.5
+speciation_threshold    = 80
+extinction_every_my     = 100
+extinction_severity_pct = 75.0
+
+[civilization]
+tech_speed          = "fast"
+war_probability_pct = 50.0
+dominant_belief     = "qsd"

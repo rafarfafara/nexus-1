@@ -1,0 +1,1 @@
+[{"id": 1, "civ_id": 1, "name": "moneda-civ-1", "year_created": 2050000, "backing_type": "hybrid", "collapse_year": null, "collapse_reason": null, "accepted_by": [1]}, {"id": 2, "civ_id": 2, "name": "moneda-nativo-2", "year_created": 2100000, "backing_type": "hybrid", "collapse_year": null, "collapse_reason": null, "accepted_by": [2]}]

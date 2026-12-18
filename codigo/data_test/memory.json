@@ -1,0 +1,38 @@
+[
+  {
+    "civ_id": 1,
+    "civ_name": "civ-1",
+    "official_count": 1,
+    "myth_count": 0,
+    "monuments": [
+      {
+        "kind": "santuario",
+        "founded_year": 1540000,
+        "salience": 0.853
+      }
+    ],
+    "total_retellings": 5,
+    "distortion_events": 5,
+    "recovered_count": 0,
+    "myths_formed": 0,
+    "institutionalized_count": 1,
+    "digitalized_year": null,
+    "divergence_peak": 0.0,
+    "popular_memory_count": 10
+  },
+  {
+    "civ_id": 2,
+    "civ_name": "nativo-2",
+    "official_count": 0,
+    "myth_count": 0,
+    "monuments": [],
+    "total_retellings": 0,
+    "distortion_events": 0,
+    "recovered_count": 0,
+    "myths_formed": 0,
+    "institutionalized_count": 0,
+    "digitalized_year": null,
+    "divergence_peak": 0.0,
+    "popular_memory_count": 1
+  }
+]

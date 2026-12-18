@@ -1,0 +1,273 @@
+{
+ "archives": [
+  {
+   "civ_id": 1,
+   "digitalized_year": 700000,
+   "distortion_events": 90,
+   "divergence_peak": 0.0,
+   "monuments": [
+    [
+     "santuario",
+     540000
+    ]
+   ],
+   "myths": 0,
+   "official": 1,
+   "popular": [
+    {
+     "decay": 0.05,
+     "distortion_bits": 0,
+     "fingerprint": "e64a61045642c2eb25ee85ada10e2b4694e420ece8ea9c6364657d2886fa1eb5",
+     "institutionalized": true,
+     "intensity": 0.8,
+     "retellings": 9,
+     "sacralized": false,
+     "type": "triumph",
+     "year": 500000
+    },
+    {
+     "decay": 0.066025,
+     "distortion_bits": 0,
+     "fingerprint": "7500ce885a577ef27b2bb4c18d87d79ae4ea454a33e65320434021da6f9aae74",
+     "institutionalized": false,
+     "intensity": 0.5,
+     "retellings": 6,
+     "sacralized": false,
+     "type": "social",
+     "year": 1553000
+    },
+    {
+     "decay": 0.0,
+     "distortion_bits": 0,
+     "fingerprint": "73d8afc6753f1749c82a1d81f0a097d1dccd7b0555f6a48e0d718d302aad8187",
+     "institutionalized": false,
+     "intensity": 0.5,
+     "retellings": 0,
+     "sacralized": false,
+     "type": "social",
+     "year": 1587000
+    }
+   ],
+   "retellings": 90
+  },
+  {
+   "civ_id": 2,
+   "digitalized_year": 800000,
+   "distortion_events": 108,
+   "divergence_peak": 0.0,
+   "monuments": [
+    [
+     "archivo",
+     720000
+    ]
+   ],
+   "myths": 3,
+   "official": 1,
+   "popular": [
+    {
+     "decay": 0.958797,
+     "distortion_bits": 0,
+     "fingerprint": "f35d1a337726be943d39de3a44fd6c2eb0d75ee2ecb9e0225b7e30e7c308a346",
+     "institutionalized": false,
+     "intensity": 0.012711,
+     "retellings": 45,
+     "sacralized": true,
+     "type": "trauma",
+     "year": 702000
+    },
+    {
+     "decay": 0.05,
+     "distortion_bits": 0,
+     "fingerprint": "2ec509c08220268de583d463e1f74468002f9215e47eecbe65490dc11d034d7d",
+     "institutionalized": true,
+     "intensity": 0.65,
+     "retellings": 3,
+     "sacralized": false,
+     "type": "triumph",
+     "year": 702000
+    },
+    {
+     "decay": 0.958435,
+     "distortion_bits": 0,
+     "fingerprint": "abae377d867c126630d31732a6d77c15f62cf34da0dd93e834b9045d118f61de",
+     "institutionalized": false,
+     "intensity": 0.012711,
+     "retellings": 48,
+     "sacralized": true,
+     "type": "trauma",
+     "year": 706000
+    },
+    {
+     "decay": 0.958344,
+     "distortion_bits": 7,
+     "fingerprint": "c8caad7c714b9b9e597f87ef413b5b7ffd0618c55d8504d1518ebdf3c514316f",
+     "institutionalized": false,
+     "intensity": 0.012711,
+     "retellings": 48,
+     "sacralized": true,
+     "type": "trauma",
+     "year": 707000
+    },
+    {
+     "decay": 0.0,
+     "distortion_bits": 0,
+     "fingerprint": "35add7c35d7c1325089ef94251030707488c1b13bc5e620420b1b9275b34c573",
+     "institutionalized": false,
+     "intensity": 0.5,
+     "retellings": 0,
+     "sacralized": false,
+     "type": "social",
+     "year": 1580000
+    }
+   ],
+   "retellings": 108
+  },
+  {
+   "civ_id": 3,
+   "digitalized_year": 800000,
+   "distortion_events": 70,
+   "divergence_peak": 0.005859,
+   "monuments": [
+    [
+     "oraculo",
+     720000
+    ],
+    [
+     "templo",
+     1040000
+    ],
+    [
+     "archivo",
+     1080000
+    ],
+    [
+     "biblioteca",
+     1180000
+    ],
+    [
+     "mausoleo",
+     1240000
+    ],
+    [
+     "archivo",
+     1500000
+    ],
+    [
+     "monumento",
+     1580000
+    ],
+    [
+     "monumento",
+     1580000
+    ]
+   ],
+   "myths": 3,
+   "official": 8,
+   "popular": [
+    {
+     "decay": 0.05,
+     "distortion_bits": 0,
+     "fingerprint": "0befa12e1b9e8ac14370ade2b973293223a8aa3fd83b1fdd341347b038d62590",
+     "institutionalized": true,
+     "intensity": 0.85,
+     "retellings": 6,
+     "sacralized": true,
+     "type": "trauma",
+     "year": 700000
+    },
+    {
+     "decay": 0.958245,
+     "distortion_bits": 0,
+     "fingerprint": "f36478eff23beaf18451e2f481f0b5f5e95fbf58e3feca4f0f51d1ee06249beb",
+     "institutionalized": false,
+     "intensity": 0.012711,
+     "retellings": 48,
+     "sacralized": true,
+     "type": "trauma",
+     "year": 706000
+    },
+    {
+     "decay": 0.05,
+     "distortion_bits": 0,
+     "fingerprint": "77cc40eb426187cd8939f1ae79eaf25be92ba17c37f6b9f65022b3aa8b454c22",
+     "institutionalized": true,
+     "intensity": 0.5,
+     "retellings": 3,
+     "sacralized": false,
+     "type": "social",
+     "year": 1039000
+    },
+    {
+     "decay": 0.05,
+     "distortion_bits": 0,
+     "fingerprint": "982f2590ba1305456787e37dcae63e82ea75274506dfb7583bfdf6f6ef0b5982",
+     "institutionalized": true,
+     "intensity": 0.7,
+     "retellings": 3,
+     "sacralized": true,
+     "type": "trauma",
+     "year": 1080000
+    },
+    {
+     "decay": 0.05,
+     "distortion_bits": 0,
+     "fingerprint": "e08add774509a63b20994130bb1a15e910c10259d274f91e83b8a9466ddf204d",
+     "institutionalized": true,
+     "intensity": 0.5,
+     "retellings": 6,
+     "sacralized": false,
+     "type": "social",
+     "year": 1153000
+    },
+    {
+     "decay": 0.05,
+     "distortion_bits": 6,
+     "fingerprint": "e8288ac3e1bf857c226ab10581c82b333dda443e5c24cf45f8656233af16840f",
+     "institutionalized": true,
+     "intensity": 0.5,
+     "retellings": 6,
+     "sacralized": false,
+     "type": "social",
+     "year": 1211000
+    },
+    {
+     "decay": 0.05,
+     "distortion_bits": 3,
+     "fingerprint": "99fe55d1456257b51bab76a0a7ffad1613c1de0adf038bd56f49b6d31d2fff95",
+     "institutionalized": true,
+     "intensity": 0.7,
+     "retellings": 3,
+     "sacralized": false,
+     "type": "trauma",
+     "year": 1500000
+    },
+    {
+     "decay": 0.05,
+     "distortion_bits": 4,
+     "fingerprint": "5273fd1016b6f51ec06041fd48a1282a1a9f0b4ccf6dbd9474c94bdc339d35c7",
+     "institutionalized": true,
+     "intensity": 0.5,
+     "retellings": 6,
+     "sacralized": false,
+     "type": "social",
+     "year": 1552000
+    },
+    {
+     "decay": 0.037501,
+     "distortion_bits": 0,
+     "fingerprint": "dec9984aa2170bfc42322ff4f7c63d0ed78f6c24d3439a22b76e4cb4890655bb",
+     "institutionalized": true,
+     "intensity": 0.5,
+     "retellings": 6,
+     "sacralized": false,
+     "type": "social",
+     "year": 1560000
+    }
+   ],
+   "retellings": 70
+  }
+ ],
+ "events_hash": "b875b80cbc37eddf35b7403075d40fca09034b43e6d6ea558a3114aca1604f90",
+ "total_civilizations": 3,
+ "year": 1600000
+}

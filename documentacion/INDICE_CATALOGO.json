@@ -1,0 +1,5900 @@
+[
+  {
+    "num": 0,
+    "nombre": "COSMOGONÍA",
+    "linea": 31,
+    "fin": 293,
+    "subcategorias": [
+      {
+        "nombre": "Semilla universal",
+        "linea": 32,
+        "fin": 75,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Constantes físicas",
+        "linea": 76,
+        "fin": 117,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Dimensionalidad",
+        "linea": 118,
+        "fin": 158,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Energía inicial",
+        "linea": 159,
+        "fin": 208,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Entropía base",
+        "linea": 209,
+        "fin": 254,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Modo de Civilización (NUEVO — INTEGRADO EN COSMOGONÍA)",
+        "linea": 255,
+        "fin": 293,
+        "preguntas": 2,
+        "respuestas": 2
+      }
+    ]
+  },
+  {
+    "num": 1,
+    "nombre": "ASTRONOMÍA",
+    "linea": 294,
+    "fin": 756,
+    "subcategorias": [
+      {
+        "nombre": "Estrella central",
+        "linea": 295,
+        "fin": 396,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Sistema planetario",
+        "linea": 397,
+        "fin": 475,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Lunas",
+        "linea": 476,
+        "fin": 551,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Asteroides / cometas",
+        "linea": 552,
+        "fin": 616,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Radiación cósmica",
+        "linea": 617,
+        "fin": 682,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Vecindario estelar",
+        "linea": 683,
+        "fin": 756,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 2,
+    "nombre": "GEOLOGÍA",
+    "linea": 757,
+    "fin": 1365,
+    "subcategorias": [
+      {
+        "nombre": "Forma global",
+        "linea": 760,
+        "fin": 827,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Tamaño",
+        "linea": 828,
+        "fin": 889,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Estructura interna",
+        "linea": 890,
+        "fin": 951,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Tectónica de placas",
+        "linea": 952,
+        "fin": 1010,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Vulcanismo",
+        "linea": 1011,
+        "fin": 1068,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Sismicidad",
+        "linea": 1069,
+        "fin": 1127,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Magnetosfera",
+        "linea": 1128,
+        "fin": 1184,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Erosión",
+        "linea": 1185,
+        "fin": 1244,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Ciclo del carbono / nitrógeno / azufre",
+        "linea": 1245,
+        "fin": 1303,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Minerales y recursos",
+        "linea": 1304,
+        "fin": 1365,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 3,
+    "nombre": "HIDROGRAFÍA",
+    "linea": 1366,
+    "fin": 1778,
+    "subcategorias": [
+      {
+        "nombre": "Océanos",
+        "linea": 1369,
+        "fin": 1432,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Mares cerrados",
+        "linea": 1433,
+        "fin": 1483,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Lagos",
+        "linea": 1484,
+        "fin": 1539,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Ríos",
+        "linea": 1540,
+        "fin": 1588,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Glaciares",
+        "linea": 1589,
+        "fin": 1641,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Agua subterránea",
+        "linea": 1642,
+        "fin": 1687,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Ciclo hidrológico",
+        "linea": 1688,
+        "fin": 1734,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Hielo polar",
+        "linea": 1735,
+        "fin": 1778,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 4,
+    "nombre": "ATMÓSFERA",
+    "linea": 1779,
+    "fin": 2186,
+    "subcategorias": [
+      {
+        "nombre": "Composición",
+        "linea": 1782,
+        "fin": 1831,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Presión",
+        "linea": 1832,
+        "fin": 1876,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Estructura vertical",
+        "linea": 1877,
+        "fin": 1916,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Dinámica",
+        "linea": 1917,
+        "fin": 1967,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Clima global",
+        "linea": 1968,
+        "fin": 2011,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Eventos extremos",
+        "linea": 2012,
+        "fin": 2068,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Cambio climático",
+        "linea": 2069,
+        "fin": 2133,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Calidad del aire",
+        "linea": 2134,
+        "fin": 2186,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 5,
+    "nombre": "BIOGEOGRAFÍA",
+    "linea": 2187,
+    "fin": 2651,
+    "subcategorias": [
+      {
+        "nombre": "Biomas terrestres",
+        "linea": 2190,
+        "fin": 2263,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Biomas acuáticos",
+        "linea": 2264,
+        "fin": 2328,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Biomas extremos",
+        "linea": 2329,
+        "fin": 2392,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Corredores biológicos",
+        "linea": 2393,
+        "fin": 2455,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Islas",
+        "linea": 2456,
+        "fin": 2521,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Fragmentación",
+        "linea": 2522,
+        "fin": 2586,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Sucesión ecológica",
+        "linea": 2587,
+        "fin": 2651,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 6,
+    "nombre": "TAXONOMÍA",
+    "linea": 2652,
+    "fin": 3228,
+    "subcategorias": [
+      {
+        "nombre": "Dominios",
+        "linea": 2655,
+        "fin": 2721,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Reinos",
+        "linea": 2722,
+        "fin": 2785,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Filos",
+        "linea": 2786,
+        "fin": 2849,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Clases",
+        "linea": 2850,
+        "fin": 2913,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Órdenes",
+        "linea": 2914,
+        "fin": 2977,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Familias, géneros, especies",
+        "linea": 2978,
+        "fin": 3039,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Especies icónicas",
+        "linea": 3040,
+        "fin": 3102,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Extinciones masivas",
+        "linea": 3103,
+        "fin": 3165,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Radiaciones adaptativas",
+        "linea": 3166,
+        "fin": 3228,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 7,
+    "nombre": "ECOLOGÍA",
+    "linea": 3229,
+    "fin": 3917,
+    "subcategorias": [
+      {
+        "nombre": "Cadenas tróficas",
+        "linea": 3232,
+        "fin": 3293,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Redes alimentarias",
+        "linea": 3294,
+        "fin": 3355,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Simbiosis",
+        "linea": 3356,
+        "fin": 3418,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Competencia",
+        "linea": 3419,
+        "fin": 3480,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Depredación",
+        "linea": 3481,
+        "fin": 3542,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Polinización / dispersión",
+        "linea": 3543,
+        "fin": 3604,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Ciclos biogeoquímicos",
+        "linea": 3605,
+        "fin": 3667,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Dinámica de poblaciones",
+        "linea": 3668,
+        "fin": 3730,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Sucesión ecológica",
+        "linea": 3731,
+        "fin": 3793,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Biodiversidad",
+        "linea": 3794,
+        "fin": 3854,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Servicios ecosistémicos",
+        "linea": 3855,
+        "fin": 3917,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 8,
+    "nombre": "EVOLUCIÓN",
+    "linea": 3918,
+    "fin": 4552,
+    "subcategorias": [
+      {
+        "nombre": "Variación genética",
+        "linea": 3921,
+        "fin": 3984,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Selección natural",
+        "linea": 3985,
+        "fin": 4049,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Deriva genética",
+        "linea": 4050,
+        "fin": 4111,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Especiación",
+        "linea": 4112,
+        "fin": 4174,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Extinción",
+        "linea": 4175,
+        "fin": 4237,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Coevolución",
+        "linea": 4238,
+        "fin": 4299,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Convergencia",
+        "linea": 4300,
+        "fin": 4360,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Vestigialidad",
+        "linea": 4361,
+        "fin": 4424,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Evolución cultural",
+        "linea": 4425,
+        "fin": 4489,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Evolución extendida",
+        "linea": 4490,
+        "fin": 4552,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 9,
+    "nombre": "ANATOMÍA Y FISIOLOGÍA",
+    "linea": 4553,
+    "fin": 5195,
+    "subcategorias": [
+      {
+        "nombre": "Sistemas corporales",
+        "linea": 4556,
+        "fin": 4618,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Metabolismo",
+        "linea": 4619,
+        "fin": 4681,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Percepción",
+        "linea": 4682,
+        "fin": 4743,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Locomoción",
+        "linea": 4744,
+        "fin": 4808,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Manipulación",
+        "linea": 4809,
+        "fin": 4871,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Comunicación",
+        "linea": 4872,
+        "fin": 4937,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Cognición",
+        "linea": 4938,
+        "fin": 5002,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Socialidad",
+        "linea": 5003,
+        "fin": 5065,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Longevidad",
+        "linea": 5066,
+        "fin": 5129,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Sexualidad",
+        "linea": 5130,
+        "fin": 5195,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 10,
+    "nombre": "HOMINIZACIÓN",
+    "linea": 5196,
+    "fin": 5853,
+    "subcategorias": [
+      {
+        "nombre": "Bipedismo",
+        "linea": 5199,
+        "fin": 5267,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Manipulación manual",
+        "linea": 5268,
+        "fin": 5331,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Cerebro",
+        "linea": 5332,
+        "fin": 5397,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Lenguaje",
+        "linea": 5398,
+        "fin": 5463,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Fuego",
+        "linea": 5464,
+        "fin": 5533,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Tecnología acumulativa",
+        "linea": 5534,
+        "fin": 5595,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Cooperación",
+        "linea": 5596,
+        "fin": 5657,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Moralidad",
+        "linea": 5658,
+        "fin": 5721,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Conciencia",
+        "linea": 5722,
+        "fin": 5789,
+        "preguntas": 5,
+        "respuestas": 5
+      },
+      {
+        "nombre": "Cultura",
+        "linea": 5790,
+        "fin": 5853,
+        "preguntas": 5,
+        "respuestas": 5
+      }
+    ]
+  },
+  {
+    "num": 11,
+    "nombre": "DEMOGRAFÍA",
+    "linea": 5854,
+    "fin": 6180,
+    "subcategorias": [
+      {
+        "nombre": "Natalidad",
+        "linea": 5857,
+        "fin": 5892,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Mortality",
+        "linea": 5893,
+        "fin": 5928,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Migración",
+        "linea": 5929,
+        "fin": 5964,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estructura por edad",
+        "linea": 5965,
+        "fin": 6000,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estructura por sexo",
+        "linea": 6001,
+        "fin": 6036,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Urbanización",
+        "linea": 6037,
+        "fin": 6072,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Densidad",
+        "linea": 6073,
+        "fin": 6108,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Crecimiento",
+        "linea": 6109,
+        "fin": 6144,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Transición demográfica",
+        "linea": 6145,
+        "fin": 6180,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 12,
+    "nombre": "ANTROPOLOGÍA FÍSICA",
+    "linea": 6181,
+    "fin": 6434,
+    "subcategorias": [
+      {
+        "nombre": "Morfología",
+        "linea": 6184,
+        "fin": 6219,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Genética poblacional",
+        "linea": 6220,
+        "fin": 6255,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Nutrición",
+        "linea": 6256,
+        "fin": 6291,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Salud",
+        "linea": 6292,
+        "fin": 6326,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Deporte",
+        "linea": 6327,
+        "fin": 6362,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Belleza",
+        "linea": 6363,
+        "fin": 6398,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Longevidad",
+        "linea": 6399,
+        "fin": 6434,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 13,
+    "nombre": "LINGÜÍSTICA",
+    "linea": 6435,
+    "fin": 6796,
+    "subcategorias": [
+      {
+        "nombre": "Fonología",
+        "linea": 6438,
+        "fin": 6473,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Morfología",
+        "linea": 6474,
+        "fin": 6509,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sintaxis",
+        "linea": 6510,
+        "fin": 6544,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Semántica",
+        "linea": 6545,
+        "fin": 6580,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Pragmática",
+        "linea": 6581,
+        "fin": 6616,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Lexicología",
+        "linea": 6617,
+        "fin": 6652,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Escritura",
+        "linea": 6653,
+        "fin": 6688,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Dialectología",
+        "linea": 6689,
+        "fin": 6724,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Contacto lingüístico",
+        "linea": 6725,
+        "fin": 6760,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Evolución del lenguaje",
+        "linea": 6761,
+        "fin": 6796,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 14,
+    "nombre": "TECNOLOGÍA",
+    "linea": 6797,
+    "fin": 7195,
+    "subcategorias": [
+      {
+        "nombre": "Materiales",
+        "linea": 6800,
+        "fin": 6835,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Energía",
+        "linea": 6836,
+        "fin": 6871,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Agricultura",
+        "linea": 6872,
+        "fin": 6907,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Manufactura",
+        "linea": 6908,
+        "fin": 6943,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Transporte",
+        "linea": 6944,
+        "fin": 6979,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Comunicación",
+        "linea": 6980,
+        "fin": 7015,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Información",
+        "linea": 7016,
+        "fin": 7051,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Medicina",
+        "linea": 7052,
+        "fin": 7087,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Construcción",
+        "linea": 7088,
+        "fin": 7123,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Militar",
+        "linea": 7124,
+        "fin": 7159,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Exploración",
+        "linea": 7160,
+        "fin": 7195,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 15,
+    "nombre": "ECONOMÍA",
+    "linea": 7196,
+    "fin": 7558,
+    "subcategorias": [
+      {
+        "nombre": "Sistemas de producción",
+        "linea": 7199,
+        "fin": 7234,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Propiedad",
+        "linea": 7235,
+        "fin": 7270,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Intercambio",
+        "linea": 7271,
+        "fin": 7306,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Mercados",
+        "linea": 7307,
+        "fin": 7342,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sectores",
+        "linea": 7343,
+        "fin": 7378,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Finanzas",
+        "linea": 7379,
+        "fin": 7414,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desigualdad",
+        "linea": 7415,
+        "fin": 7450,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Comercio internacional",
+        "linea": 7451,
+        "fin": 7486,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Recursos naturales",
+        "linea": 7487,
+        "fin": 7522,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desarrollo",
+        "linea": 7523,
+        "fin": 7558,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 16,
+    "nombre": "POLÍTICA",
+    "linea": 7559,
+    "fin": 7921,
+    "subcategorias": [
+      {
+        "nombre": "Formas de gobierno",
+        "linea": 7562,
+        "fin": 7597,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estructura del Estado",
+        "linea": 7598,
+        "fin": 7633,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Separación de poderes",
+        "linea": 7634,
+        "fin": 7669,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Partidos e ideologías",
+        "linea": 7670,
+        "fin": 7705,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Elecciones y representación",
+        "linea": 7706,
+        "fin": 7741,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Burocracia",
+        "linea": 7742,
+        "fin": 7777,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Derechos",
+        "linea": 7778,
+        "fin": 7813,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Relaciones internacionales",
+        "linea": 7814,
+        "fin": 7849,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Organismos supranacionales",
+        "linea": 7850,
+        "fin": 7885,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Revolución y cambio",
+        "linea": 7886,
+        "fin": 7921,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 17,
+    "nombre": "DERECHO",
+    "linea": 7922,
+    "fin": 8211,
+    "subcategorias": [
+      {
+        "nombre": "Fuentes del derecho",
+        "linea": 7925,
+        "fin": 7960,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ramas",
+        "linea": 7961,
+        "fin": 7996,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sistemas jurídicos",
+        "linea": 7997,
+        "fin": 8032,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Derechos fundamentales",
+        "linea": 8033,
+        "fin": 8068,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Proceso judicial",
+        "linea": 8069,
+        "fin": 8104,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Penas",
+        "linea": 8105,
+        "fin": 8139,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Justicia transicional",
+        "linea": 8140,
+        "fin": 8175,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Derecho internacional",
+        "linea": 8176,
+        "fin": 8211,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 18,
+    "nombre": "SOCIOLOGÍA",
+    "linea": 8212,
+    "fin": 8574,
+    "subcategorias": [
+      {
+        "nombre": "Estratificación",
+        "linea": 8215,
+        "fin": 8250,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Movilidad social",
+        "linea": 8251,
+        "fin": 8286,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Instituciones",
+        "linea": 8287,
+        "fin": 8322,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desviación",
+        "linea": 8323,
+        "fin": 8358,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Control social",
+        "linea": 8359,
+        "fin": 8394,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Redes sociales",
+        "linea": 8395,
+        "fin": 8430,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Identidad",
+        "linea": 8431,
+        "fin": 8466,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Movimientos sociales",
+        "linea": 8467,
+        "fin": 8502,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Urbanismo",
+        "linea": 8503,
+        "fin": 8538,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Anomia",
+        "linea": 8539,
+        "fin": 8574,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 19,
+    "nombre": "PSICOLOGÍA",
+    "linea": 8575,
+    "fin": 8937,
+    "subcategorias": [
+      {
+        "nombre": "Cognición",
+        "linea": 8578,
+        "fin": 8613,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Emoción",
+        "linea": 8614,
+        "fin": 8649,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Motivación",
+        "linea": 8650,
+        "fin": 8685,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Personalidad",
+        "linea": 8686,
+        "fin": 8721,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desarrollo",
+        "linea": 8722,
+        "fin": 8757,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aprendizaje",
+        "linea": 8758,
+        "fin": 8793,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Consciencia",
+        "linea": 8794,
+        "fin": 8829,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Salud mental",
+        "linea": 8830,
+        "fin": 8865,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Interpersonal",
+        "linea": 8866,
+        "fin": 8901,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Grupal",
+        "linea": 8902,
+        "fin": 8937,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 20,
+    "nombre": "CULTURA",
+    "linea": 8938,
+    "fin": 9372,
+    "subcategorias": [
+      {
+        "nombre": "Religión",
+        "linea": 8941,
+        "fin": 8976,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Mitolología",
+        "linea": 8977,
+        "fin": 9012,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ritual",
+        "linea": 9013,
+        "fin": 9048,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Arte",
+        "linea": 9049,
+        "fin": 9084,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estética",
+        "linea": 9085,
+        "fin": 9120,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Gastronomía",
+        "linea": 9121,
+        "fin": 9156,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Juegos",
+        "linea": 9157,
+        "fin": 9192,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ocio",
+        "linea": 9193,
+        "fin": 9228,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tradición",
+        "linea": 9229,
+        "fin": 9264,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Subculturas",
+        "linea": 9265,
+        "fin": 9300,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Contracultura",
+        "linea": 9301,
+        "fin": 9336,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Globalización cultural",
+        "linea": 9337,
+        "fin": 9372,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 21,
+    "nombre": "RELIGIÓN",
+    "linea": 9373,
+    "fin": 9699,
+    "subcategorias": [
+      {
+        "nombre": "Creencia",
+        "linea": 9376,
+        "fin": 9411,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Práctica",
+        "linea": 9412,
+        "fin": 9447,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Organización",
+        "linea": 9448,
+        "fin": 9483,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Experiencia",
+        "linea": 9484,
+        "fin": 9519,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética religiosa",
+        "linea": 9520,
+        "fin": 9555,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Secularización",
+        "linea": 9556,
+        "fin": 9591,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Fundamentalismo",
+        "linea": 9592,
+        "fin": 9627,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Nuevos movimientos",
+        "linea": 9628,
+        "fin": 9663,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Religión civil",
+        "linea": 9664,
+        "fin": 9699,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 22,
+    "nombre": "EDUCACIÓN",
+    "linea": 9700,
+    "fin": 9990,
+    "subcategorias": [
+      {
+        "nombre": "Sistemas educativos",
+        "linea": 9703,
+        "fin": 9738,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Currículo",
+        "linea": 9739,
+        "fin": 9774,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Métodos",
+        "linea": 9775,
+        "fin": 9810,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Acceso",
+        "linea": 9811,
+        "fin": 9846,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Evaluación",
+        "linea": 9847,
+        "fin": 9882,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Alfabetización",
+        "linea": 9883,
+        "fin": 9918,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Investigación",
+        "linea": 9919,
+        "fin": 9954,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Filosofía de la educación",
+        "linea": 9955,
+        "fin": 9990,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 23,
+    "nombre": "CIENCIA",
+    "linea": 9991,
+    "fin": 10316,
+    "subcategorias": [
+      {
+        "nombre": "Disciplinas",
+        "linea": 9994,
+        "fin": 10028,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Método científico",
+        "linea": 10029,
+        "fin": 10064,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Revoluciones científicas",
+        "linea": 10065,
+        "fin": 10100,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Instituciones",
+        "linea": 10101,
+        "fin": 10136,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Financiamiento",
+        "linea": 10137,
+        "fin": 10172,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 10173,
+        "fin": 10208,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Divulgación",
+        "linea": 10209,
+        "fin": 10244,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Big Science",
+        "linea": 10245,
+        "fin": 10280,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ciencia ciudadana",
+        "linea": 10281,
+        "fin": 10316,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 24,
+    "nombre": "FILOSOFÍA",
+    "linea": 10317,
+    "fin": 10678,
+    "subcategorias": [
+      {
+        "nombre": "Metafísica",
+        "linea": 10320,
+        "fin": 10355,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Epistemología",
+        "linea": 10356,
+        "fin": 10390,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 10391,
+        "fin": 10426,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estética",
+        "linea": 10427,
+        "fin": 10462,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Lógica",
+        "linea": 10463,
+        "fin": 10498,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Filosofía política",
+        "linea": 10499,
+        "fin": 10534,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Filosofía de la mente",
+        "linea": 10535,
+        "fin": 10570,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Filosofía de la ciencia",
+        "linea": 10571,
+        "fin": 10606,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Existencialismo",
+        "linea": 10607,
+        "fin": 10642,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Postmodernismo",
+        "linea": 10643,
+        "fin": 10678,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 25,
+    "nombre": "ARTE",
+    "linea": 10679,
+    "fin": 11041,
+    "subcategorias": [
+      {
+        "nombre": "Literatura",
+        "linea": 10682,
+        "fin": 10717,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Música",
+        "linea": 10718,
+        "fin": 10753,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Visual",
+        "linea": 10754,
+        "fin": 10789,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Arquitectura",
+        "linea": 10790,
+        "fin": 10825,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cine y video",
+        "linea": 10826,
+        "fin": 10861,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Danza",
+        "linea": 10862,
+        "fin": 10897,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Diseño",
+        "linea": 10898,
+        "fin": 10933,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Arte digital",
+        "linea": 10934,
+        "fin": 10969,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Patrimonio",
+        "linea": 10970,
+        "fin": 11005,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Mercado del arte",
+        "linea": 11006,
+        "fin": 11041,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 26,
+    "nombre": "MEDIOS",
+    "linea": 11042,
+    "fin": 11368,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 11045,
+        "fin": 11080,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Propiedad",
+        "linea": 11081,
+        "fin": 11116,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Regulación",
+        "linea": 11117,
+        "fin": 11152,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Economía",
+        "linea": 11153,
+        "fin": 11188,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 11189,
+        "fin": 11224,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Periodismo",
+        "linea": 11225,
+        "fin": 11260,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Propaganda",
+        "linea": 11261,
+        "fin": 11296,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Redes sociales",
+        "linea": 11297,
+        "fin": 11332,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "IA generativa",
+        "linea": 11333,
+        "fin": 11368,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 27,
+    "nombre": "MEDICINA",
+    "linea": 11369,
+    "fin": 11731,
+    "subcategorias": [
+      {
+        "nombre": "Especialidades",
+        "linea": 11372,
+        "fin": 11407,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sistemas de salud",
+        "linea": 11408,
+        "fin": 11443,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Prevención",
+        "linea": 11444,
+        "fin": 11479,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Diagnóstico",
+        "linea": 11480,
+        "fin": 11515,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tratamiento",
+        "linea": 11516,
+        "fin": 11551,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Medicina alternativa",
+        "linea": 11552,
+        "fin": 11587,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética médica",
+        "linea": 11588,
+        "fin": 11623,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Epidemiología",
+        "linea": 11624,
+        "fin": 11659,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Salud pública",
+        "linea": 11660,
+        "fin": 11695,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Longevidad",
+        "linea": 11696,
+        "fin": 11731,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 28,
+    "nombre": "GUERRA",
+    "linea": 11732,
+    "fin": 12095,
+    "subcategorias": [
+      {
+        "nombre": "Causas",
+        "linea": 11735,
+        "fin": 11771,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tipos",
+        "linea": 11772,
+        "fin": 11807,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estrategia",
+        "linea": 11808,
+        "fin": 11843,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Táctica",
+        "linea": 11844,
+        "fin": 11879,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Logística",
+        "linea": 11880,
+        "fin": 11915,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 11916,
+        "fin": 11951,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Consecuencias",
+        "linea": 11952,
+        "fin": 11987,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Post-conflicto",
+        "linea": 11988,
+        "fin": 12023,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Guerra fría",
+        "linea": 12024,
+        "fin": 12059,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Guerra total",
+        "linea": 12060,
+        "fin": 12095,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 29,
+    "nombre": "DIPLOMACIA",
+    "linea": 12096,
+    "fin": 12349,
+    "subcategorias": [
+      {
+        "nombre": "Bilateral",
+        "linea": 12099,
+        "fin": 12134,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Multilateral",
+        "linea": 12135,
+        "fin": 12170,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Económica",
+        "linea": 12171,
+        "fin": 12206,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cultural",
+        "linea": 12207,
+        "fin": 12242,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Secreta",
+        "linea": 12243,
+        "fin": 12277,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Crisis",
+        "linea": 12278,
+        "fin": 12313,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Derecho internacional",
+        "linea": 12314,
+        "fin": 12349,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 30,
+    "nombre": "HISTORIA",
+    "linea": 12350,
+    "fin": 12675,
+    "subcategorias": [
+      {
+        "nombre": "Periodización",
+        "linea": 12353,
+        "fin": 12388,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Fuentes",
+        "linea": 12389,
+        "fin": 12424,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Narrativas",
+        "linea": 12425,
+        "fin": 12460,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Memoria",
+        "linea": 12461,
+        "fin": 12496,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Historiografía",
+        "linea": 12497,
+        "fin": 12532,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Patrones",
+        "linea": 12533,
+        "fin": 12568,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Microhistoria",
+        "linea": 12569,
+        "fin": 12603,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Historia global",
+        "linea": 12604,
+        "fin": 12639,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Historia alternativa",
+        "linea": 12640,
+        "fin": 12675,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 31,
+    "nombre": "MEMORIA",
+    "linea": 12676,
+    "fin": 13000,
+    "subcategorias": [
+      {
+        "nombre": "Individual",
+        "linea": 12679,
+        "fin": 12717,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Colectiva",
+        "linea": 12718,
+        "fin": 12757,
+        "preguntas": 9,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Histórica",
+        "linea": 12758,
+        "fin": 12797,
+        "preguntas": 9,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Traumática",
+        "linea": 12798,
+        "fin": 12838,
+        "preguntas": 9,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Digital",
+        "linea": 12839,
+        "fin": 12878,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Monumentos",
+        "linea": 12879,
+        "fin": 12919,
+        "preguntas": 9,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Archivos",
+        "linea": 12920,
+        "fin": 12959,
+        "preguntas": 9,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Arqueología",
+        "linea": 12960,
+        "fin": 13000,
+        "preguntas": 9,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 32,
+    "nombre": "FUTURO",
+    "linea": 13001,
+    "fin": 13290,
+    "subcategorias": [
+      {
+        "nombre": "Utopía",
+        "linea": 13004,
+        "fin": 13039,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Distopía",
+        "linea": 13040,
+        "fin": 13075,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ciencia ficción",
+        "linea": 13076,
+        "fin": 13111,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Prospectiva",
+        "linea": 13112,
+        "fin": 13147,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Transhumanismo",
+        "linea": 13148,
+        "fin": 13183,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Colapso",
+        "linea": 13184,
+        "fin": 13219,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Renacimiento",
+        "linea": 13220,
+        "fin": 13254,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Eternidad",
+        "linea": 13255,
+        "fin": 13290,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 33,
+    "nombre": "ÉTICA",
+    "linea": 13291,
+    "fin": 13581,
+    "subcategorias": [
+      {
+        "nombre": "Teorías normativas",
+        "linea": 13294,
+        "fin": 13329,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética aplicada",
+        "linea": 13330,
+        "fin": 13365,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Bioética",
+        "linea": 13366,
+        "fin": 13401,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética animal",
+        "linea": 13402,
+        "fin": 13437,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética ambiental",
+        "linea": 13438,
+        "fin": 13473,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética de la IA",
+        "linea": 13474,
+        "fin": 13509,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética del cuidado",
+        "linea": 13510,
+        "fin": 13545,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética existencial",
+        "linea": 13546,
+        "fin": 13581,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 34,
+    "nombre": "ESTÉTICA",
+    "linea": 13582,
+    "fin": 13836,
+    "subcategorias": [
+      {
+        "nombre": "Teorías",
+        "linea": 13585,
+        "fin": 13620,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Categorías",
+        "linea": 13621,
+        "fin": 13656,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Juicio",
+        "linea": 13657,
+        "fin": 13692,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Experiencia",
+        "linea": 13693,
+        "fin": 13728,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Naturaleza",
+        "linea": 13729,
+        "fin": 13764,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cuerpo",
+        "linea": 13765,
+        "fin": 13800,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 13801,
+        "fin": 13836,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 35,
+    "nombre": "SEXUALIDAD Y GÉNERO",
+    "linea": 13837,
+    "fin": 14127,
+    "subcategorias": [
+      {
+        "nombre": "Identidad de género",
+        "linea": 13840,
+        "fin": 13875,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Orientación sexual",
+        "linea": 13876,
+        "fin": 13911,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Expresión de género",
+        "linea": 13912,
+        "fin": 13947,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Roles de género",
+        "linea": 13948,
+        "fin": 13983,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Reproducción",
+        "linea": 13984,
+        "fin": 14019,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Placer",
+        "linea": 14020,
+        "fin": 14055,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política sexual",
+        "linea": 14056,
+        "fin": 14091,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Violencia",
+        "linea": 14092,
+        "fin": 14127,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 36,
+    "nombre": "FAMILIA",
+    "linea": 14128,
+    "fin": 14382,
+    "subcategorias": [
+      {
+        "nombre": "Estructuras",
+        "linea": 14131,
+        "fin": 14166,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Funciones",
+        "linea": 14167,
+        "fin": 14202,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Dinámicas",
+        "linea": 14203,
+        "fin": 14238,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ciclo vital",
+        "linea": 14239,
+        "fin": 14274,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Parentesco",
+        "linea": 14275,
+        "fin": 14310,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Violencia familiar",
+        "linea": 14311,
+        "fin": 14346,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Políticas familiares",
+        "linea": 14347,
+        "fin": 14382,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 37,
+    "nombre": "EDAD Y GENERACIONES",
+    "linea": 14383,
+    "fin": 14637,
+    "subcategorias": [
+      {
+        "nombre": "Infancia",
+        "linea": 14386,
+        "fin": 14421,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Adolescencia",
+        "linea": 14422,
+        "fin": 14457,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Adultez joven",
+        "linea": 14458,
+        "fin": 14493,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Adultez media",
+        "linea": 14494,
+        "fin": 14529,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Vejez",
+        "linea": 14530,
+        "fin": 14565,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Generaciones",
+        "linea": 14566,
+        "fin": 14601,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Intergeneracional",
+        "linea": 14602,
+        "fin": 14637,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 38,
+    "nombre": "DISCAPACIDAD Y NEURODIVERSIDAD",
+    "linea": 14638,
+    "fin": 14856,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 14641,
+        "fin": 14676,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Modelos",
+        "linea": 14677,
+        "fin": 14712,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Accesibilidad",
+        "linea": 14713,
+        "fin": 14748,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Neurodiversidad",
+        "linea": 14749,
+        "fin": 14784,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Inclusión",
+        "linea": 14785,
+        "fin": 14820,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología asistiva",
+        "linea": 14821,
+        "fin": 14856,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 39,
+    "nombre": "MIGRACIÓN",
+    "linea": 14857,
+    "fin": 15148,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 14860,
+        "fin": 14895,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Causas",
+        "linea": 14896,
+        "fin": 14932,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Rutas",
+        "linea": 14933,
+        "fin": 14968,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Fronteras",
+        "linea": 14969,
+        "fin": 15004,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Integración",
+        "linea": 15005,
+        "fin": 15040,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Remesas",
+        "linea": 15041,
+        "fin": 15076,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Refugiados",
+        "linea": 15077,
+        "fin": 15112,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Diáspora",
+        "linea": 15113,
+        "fin": 15148,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 40,
+    "nombre": "CRIMEN Y JUSTICIA",
+    "linea": 15149,
+    "fin": 15403,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 15152,
+        "fin": 15187,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Causas",
+        "linea": 15188,
+        "fin": 15224,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Policía",
+        "linea": 15225,
+        "fin": 15260,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Prisiones",
+        "linea": 15261,
+        "fin": 15296,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Justicia restaurativa",
+        "linea": 15297,
+        "fin": 15332,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Crimen organizado",
+        "linea": 15333,
+        "fin": 15368,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Terrorismo",
+        "linea": 15369,
+        "fin": 15403,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 41,
+    "nombre": "CORRUPCIÓN",
+    "linea": 15404,
+    "fin": 15586,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 15407,
+        "fin": 15442,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Niveles",
+        "linea": 15443,
+        "fin": 15478,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Causas",
+        "linea": 15479,
+        "fin": 15515,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Consecuencias",
+        "linea": 15516,
+        "fin": 15551,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Anticorrupción",
+        "linea": 15552,
+        "fin": 15586,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 42,
+    "nombre": "TECNOLOGÍA Y SOCIEDAD",
+    "linea": 15587,
+    "fin": 15949,
+    "subcategorias": [
+      {
+        "nombre": "Determinismo tecnológico",
+        "linea": 15590,
+        "fin": 15625,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Constructivismo social",
+        "linea": 15626,
+        "fin": 15661,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Co-construcción",
+        "linea": 15662,
+        "fin": 15697,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Adopción",
+        "linea": 15698,
+        "fin": 15733,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Resistencia",
+        "linea": 15734,
+        "fin": 15769,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desempleo tecnológico",
+        "linea": 15770,
+        "fin": 15805,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Vigilancia",
+        "linea": 15806,
+        "fin": 15841,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Privacidad",
+        "linea": 15842,
+        "fin": 15877,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Dependencia",
+        "linea": 15878,
+        "fin": 15913,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Singularidad",
+        "linea": 15914,
+        "fin": 15949,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 43,
+    "nombre": "INTELIGENCIA ARTIFICIAL",
+    "linea": 15950,
+    "fin": 16240,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 15953,
+        "fin": 15988,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aprendizaje",
+        "linea": 15989,
+        "fin": 16024,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Arquitecturas",
+        "linea": 16025,
+        "fin": 16060,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aplicaciones",
+        "linea": 16061,
+        "fin": 16096,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 16097,
+        "fin": 16132,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Riesgos",
+        "linea": 16133,
+        "fin": 16168,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Regulación",
+        "linea": 16169,
+        "fin": 16204,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Consciencia artificial",
+        "linea": 16205,
+        "fin": 16240,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 44,
+    "nombre": "ESPACIO",
+    "linea": 16241,
+    "fin": 16493,
+    "subcategorias": [
+      {
+        "nombre": "Exploración",
+        "linea": 16244,
+        "fin": 16279,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Militarización",
+        "linea": 16280,
+        "fin": 16314,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Recursos",
+        "linea": 16315,
+        "fin": 16349,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Colonización",
+        "linea": 16350,
+        "fin": 16385,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Terraformación",
+        "linea": 16386,
+        "fin": 16421,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Contacto extraterrestre",
+        "linea": 16422,
+        "fin": 16457,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cosmismo",
+        "linea": 16458,
+        "fin": 16493,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 45,
+    "nombre": "ENERGÍA",
+    "linea": 16494,
+    "fin": 16748,
+    "subcategorias": [
+      {
+        "nombre": "Fuentes",
+        "linea": 16497,
+        "fin": 16532,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Transición",
+        "linea": 16533,
+        "fin": 16568,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Almacenamiento",
+        "linea": 16569,
+        "fin": 16604,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Redes",
+        "linea": 16605,
+        "fin": 16640,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Geopolítica",
+        "linea": 16641,
+        "fin": 16676,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Eficiencia",
+        "linea": 16677,
+        "fin": 16712,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Futuro",
+        "linea": 16713,
+        "fin": 16748,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 46,
+    "nombre": "CLIMA Y AMBIENTE",
+    "linea": 16749,
+    "fin": 17037,
+    "subcategorias": [
+      {
+        "nombre": "Cambio climático",
+        "linea": 16752,
+        "fin": 16786,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Consecuencias",
+        "linea": 16787,
+        "fin": 16822,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Mitigación",
+        "linea": 16823,
+        "fin": 16858,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Adaptación",
+        "linea": 16859,
+        "fin": 16893,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Biodiversidad",
+        "linea": 16894,
+        "fin": 16929,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Contaminación",
+        "linea": 16930,
+        "fin": 16965,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 16966,
+        "fin": 17001,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Justicia ambiental",
+        "linea": 17002,
+        "fin": 17037,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 47,
+    "nombre": "ALIMENTACIÓN",
+    "linea": 17038,
+    "fin": 17364,
+    "subcategorias": [
+      {
+        "nombre": "Sistemas",
+        "linea": 17041,
+        "fin": 17076,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Seguridad alimentaria",
+        "linea": 17077,
+        "fin": 17112,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Nutrición",
+        "linea": 17113,
+        "fin": 17148,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Agricultura",
+        "linea": 17149,
+        "fin": 17184,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ganadería",
+        "linea": 17185,
+        "fin": 17220,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Pesca",
+        "linea": 17221,
+        "fin": 17256,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Biotecnología",
+        "linea": 17257,
+        "fin": 17292,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desperdicio",
+        "linea": 17293,
+        "fin": 17328,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cultura alimentaria",
+        "linea": 17329,
+        "fin": 17364,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 48,
+    "nombre": "AGUA",
+    "linea": 17365,
+    "fin": 17582,
+    "subcategorias": [
+      {
+        "nombre": "Disponibilidad",
+        "linea": 17368,
+        "fin": 17403,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Acceso",
+        "linea": 17404,
+        "fin": 17438,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Calidad",
+        "linea": 17439,
+        "fin": 17474,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Gestión",
+        "linea": 17475,
+        "fin": 17510,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Escasez",
+        "linea": 17511,
+        "fin": 17546,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 17547,
+        "fin": 17582,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 49,
+    "nombre": "URBANISMO",
+    "linea": 17583,
+    "fin": 17909,
+    "subcategorias": [
+      {
+        "nombre": "Historia",
+        "linea": 17586,
+        "fin": 17621,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Planificación",
+        "linea": 17622,
+        "fin": 17657,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Transporte",
+        "linea": 17658,
+        "fin": 17693,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Vivienda",
+        "linea": 17694,
+        "fin": 17729,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Infraestructura",
+        "linea": 17730,
+        "fin": 17765,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Espacio público",
+        "linea": 17766,
+        "fin": 17801,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad urbana",
+        "linea": 17802,
+        "fin": 17837,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Smart cities",
+        "linea": 17838,
+        "fin": 17873,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Megaciudades",
+        "linea": 17874,
+        "fin": 17909,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 50,
+    "nombre": "ARQUITECTURA",
+    "linea": 17910,
+    "fin": 18164,
+    "subcategorias": [
+      {
+        "nombre": "Estilos",
+        "linea": 17913,
+        "fin": 17948,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Función",
+        "linea": 17949,
+        "fin": 17984,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Materiales",
+        "linea": 17985,
+        "fin": 18020,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 18021,
+        "fin": 18056,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 18057,
+        "fin": 18092,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Significado",
+        "linea": 18093,
+        "fin": 18128,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Patrimonio",
+        "linea": 18129,
+        "fin": 18164,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 51,
+    "nombre": "MODA",
+    "linea": 18165,
+    "fin": 18453,
+    "subcategorias": [
+      {
+        "nombre": "Función",
+        "linea": 18168,
+        "fin": 18203,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Industria",
+        "linea": 18204,
+        "fin": 18238,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ciclos",
+        "linea": 18239,
+        "fin": 18274,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Género",
+        "linea": 18275,
+        "fin": 18309,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Subculturas",
+        "linea": 18310,
+        "fin": 18345,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 18346,
+        "fin": 18381,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 18382,
+        "fin": 18417,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política",
+        "linea": 18418,
+        "fin": 18453,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 52,
+    "nombre": "DEPORTE",
+    "linea": 18454,
+    "fin": 18744,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 18457,
+        "fin": 18492,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Historia",
+        "linea": 18493,
+        "fin": 18528,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Profesionalización",
+        "linea": 18529,
+        "fin": 18564,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 18565,
+        "fin": 18600,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Megaeventos",
+        "linea": 18601,
+        "fin": 18636,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política",
+        "linea": 18637,
+        "fin": 18672,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Salud",
+        "linea": 18673,
+        "fin": 18708,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "E-sports",
+        "linea": 18709,
+        "fin": 18744,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 53,
+    "nombre": "OCIO Y TURISMO",
+    "linea": 18745,
+    "fin": 18927,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 18748,
+        "fin": 18783,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Impacto",
+        "linea": 18784,
+        "fin": 18819,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 18820,
+        "fin": 18855,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 18856,
+        "fin": 18891,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Industria",
+        "linea": 18892,
+        "fin": 18927,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 54,
+    "nombre": "JUEGOS Y GAMIFICACIÓN",
+    "linea": 18928,
+    "fin": 19182,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 18931,
+        "fin": 18966,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Mecánicas",
+        "linea": 18967,
+        "fin": 19002,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Industria",
+        "linea": 19003,
+        "fin": 19038,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cultura",
+        "linea": 19039,
+        "fin": 19074,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Psicología",
+        "linea": 19075,
+        "fin": 19110,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Gamificación",
+        "linea": 19111,
+        "fin": 19146,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Metaverso",
+        "linea": 19147,
+        "fin": 19182,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 55,
+    "nombre": "DERECHOS HUMANOS",
+    "linea": 19183,
+    "fin": 19401,
+    "subcategorias": [
+      {
+        "nombre": "Generaciones",
+        "linea": 19186,
+        "fin": 19221,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Universalidad",
+        "linea": 19222,
+        "fin": 19257,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Protección",
+        "linea": 19258,
+        "fin": 19293,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Violaciones",
+        "linea": 19294,
+        "fin": 19329,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Defensores",
+        "linea": 19330,
+        "fin": 19365,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Nuevos derechos",
+        "linea": 19366,
+        "fin": 19401,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 56,
+    "nombre": "GÉNERO Y FEMINISMO",
+    "linea": 19402,
+    "fin": 19656,
+    "subcategorias": [
+      {
+        "nombre": "Olas",
+        "linea": 19405,
+        "fin": 19440,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Interseccionalidad",
+        "linea": 19441,
+        "fin": 19476,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cuerpo",
+        "linea": 19477,
+        "fin": 19512,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Trabajo",
+        "linea": 19513,
+        "fin": 19548,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política",
+        "linea": 19549,
+        "fin": 19584,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Masculinidades",
+        "linea": 19585,
+        "fin": 19620,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Transfeminismo",
+        "linea": 19621,
+        "fin": 19656,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 57,
+    "nombre": "RAZA Y ETNICIDAD",
+    "linea": 19657,
+    "fin": 19875,
+    "subcategorias": [
+      {
+        "nombre": "Construcción social",
+        "linea": 19660,
+        "fin": 19695,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Racismo",
+        "linea": 19696,
+        "fin": 19731,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Colonialismo",
+        "linea": 19732,
+        "fin": 19767,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Decolonialidad",
+        "linea": 19768,
+        "fin": 19803,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Multiculturalismo",
+        "linea": 19804,
+        "fin": 19839,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Identidad étnica",
+        "linea": 19840,
+        "fin": 19875,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 58,
+    "nombre": "CLASE SOCIAL",
+    "linea": 19876,
+    "fin": 20094,
+    "subcategorias": [
+      {
+        "nombre": "Marxismo",
+        "linea": 19879,
+        "fin": 19914,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Weberiano",
+        "linea": 19915,
+        "fin": 19950,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desigualdad",
+        "linea": 19951,
+        "fin": 19986,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Precariedad",
+        "linea": 19987,
+        "fin": 20022,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Elite",
+        "linea": 20023,
+        "fin": 20058,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Lucha de clases",
+        "linea": 20059,
+        "fin": 20094,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 59,
+    "nombre": "NACIONALISMO E IDENTIDAD",
+    "linea": 20095,
+    "fin": 20312,
+    "subcategorias": [
+      {
+        "nombre": "Origen",
+        "linea": 20098,
+        "fin": 20134,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tipos",
+        "linea": 20135,
+        "fin": 20170,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Funciones",
+        "linea": 20171,
+        "fin": 20205,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Globalización",
+        "linea": 20206,
+        "fin": 20241,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Nacionalismos periféricos",
+        "linea": 20242,
+        "fin": 20277,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Postnacionalismo",
+        "linea": 20278,
+        "fin": 20312,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 60,
+    "nombre": "GLOBALIZACIÓN",
+    "linea": 20313,
+    "fin": 20566,
+    "subcategorias": [
+      {
+        "nombre": "Dimensiones",
+        "linea": 20316,
+        "fin": 20351,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Actores",
+        "linea": 20352,
+        "fin": 20387,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Flujos",
+        "linea": 20388,
+        "fin": 20423,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Resistencias",
+        "linea": 20424,
+        "fin": 20458,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desigualdad global",
+        "linea": 20459,
+        "fin": 20494,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Gobernanza global",
+        "linea": 20495,
+        "fin": 20530,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Futuro",
+        "linea": 20531,
+        "fin": 20566,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 61,
+    "nombre": "DESARROLLO",
+    "linea": 20567,
+    "fin": 20784,
+    "subcategorias": [
+      {
+        "nombre": "Indicadores",
+        "linea": 20570,
+        "fin": 20604,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Teorías",
+        "linea": 20605,
+        "fin": 20640,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cooperación",
+        "linea": 20641,
+        "fin": 20676,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Emergentes",
+        "linea": 20677,
+        "fin": 20712,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 20713,
+        "fin": 20748,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología para el desarrollo",
+        "linea": 20749,
+        "fin": 20784,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 62,
+    "nombre": "POBLACIÓN Y DEMOGRAFÍA",
+    "linea": 20785,
+    "fin": 21002,
+    "subcategorias": [
+      {
+        "nombre": "Transición demográfica",
+        "linea": 20788,
+        "fin": 20823,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Pirámides",
+        "linea": 20824,
+        "fin": 20859,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Migración",
+        "linea": 20860,
+        "fin": 20895,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Políticas",
+        "linea": 20896,
+        "fin": 20931,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Envejecimiento",
+        "linea": 20932,
+        "fin": 20967,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Juventud",
+        "linea": 20968,
+        "fin": 21002,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 63,
+    "nombre": "SALUD PÚBLICA",
+    "linea": 21003,
+    "fin": 21258,
+    "subcategorias": [
+      {
+        "nombre": "Epidemiología",
+        "linea": 21006,
+        "fin": 21041,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Prevención",
+        "linea": 21042,
+        "fin": 21077,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sistemas",
+        "linea": 21078,
+        "fin": 21113,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Determinantes sociales",
+        "linea": 21114,
+        "fin": 21150,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Emergencias",
+        "linea": 21151,
+        "fin": 21186,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Salud mental",
+        "linea": 21187,
+        "fin": 21222,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Salud ambiental",
+        "linea": 21223,
+        "fin": 21258,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 64,
+    "nombre": "SEGURIDAD",
+    "linea": 21259,
+    "fin": 21477,
+    "subcategorias": [
+      {
+        "nombre": "Seguridad humana",
+        "linea": 21262,
+        "fin": 21297,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Seguridad nacional",
+        "linea": 21298,
+        "fin": 21333,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Seguridad internacional",
+        "linea": 21334,
+        "fin": 21369,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Riesgos sistémicos",
+        "linea": 21370,
+        "fin": 21405,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Resiliencia",
+        "linea": 21406,
+        "fin": 21441,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Gestión del riesgo",
+        "linea": 21442,
+        "fin": 21477,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 65,
+    "nombre": "COMUNICACIÓN",
+    "linea": 21478,
+    "fin": 21731,
+    "subcategorias": [
+      {
+        "nombre": "Verbal",
+        "linea": 21481,
+        "fin": 21516,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "No verbal",
+        "linea": 21517,
+        "fin": 21552,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Masiva",
+        "linea": 21553,
+        "fin": 21588,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Interpersonal",
+        "linea": 21589,
+        "fin": 21624,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Organizacional",
+        "linea": 21625,
+        "fin": 21660,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política",
+        "linea": 21661,
+        "fin": 21696,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Salud",
+        "linea": 21697,
+        "fin": 21731,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 66,
+    "nombre": "TRANSPORTE",
+    "linea": 21732,
+    "fin": 21950,
+    "subcategorias": [
+      {
+        "nombre": "Modos",
+        "linea": 21735,
+        "fin": 21770,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Infraestructura",
+        "linea": 21771,
+        "fin": 21806,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 21807,
+        "fin": 21842,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Logística",
+        "linea": 21843,
+        "fin": 21878,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Impacto",
+        "linea": 21879,
+        "fin": 21914,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Futuro",
+        "linea": 21915,
+        "fin": 21950,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 67,
+    "nombre": "INDUSTRIA",
+    "linea": 21951,
+    "fin": 22169,
+    "subcategorias": [
+      {
+        "nombre": "Revoluciones",
+        "linea": 21954,
+        "fin": 21989,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sectores",
+        "linea": 21990,
+        "fin": 22025,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Manufactura",
+        "linea": 22026,
+        "fin": 22061,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Automatización",
+        "linea": 22062,
+        "fin": 22097,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 22098,
+        "fin": 22133,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Geopolítica",
+        "linea": 22134,
+        "fin": 22169,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 68,
+    "nombre": "FINANZAS",
+    "linea": 22170,
+    "fin": 22387,
+    "subcategorias": [
+      {
+        "nombre": "Sistemas",
+        "linea": 22173,
+        "fin": 22207,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Instrumentos",
+        "linea": 22208,
+        "fin": 22243,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Crisis",
+        "linea": 22244,
+        "fin": 22279,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política monetaria",
+        "linea": 22280,
+        "fin": 22315,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Inclusión",
+        "linea": 22316,
+        "fin": 22351,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Riesgos",
+        "linea": 22352,
+        "fin": 22387,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 69,
+    "nombre": "COMERCIO",
+    "linea": 22388,
+    "fin": 22604,
+    "subcategorias": [
+      {
+        "nombre": "Teorías",
+        "linea": 22391,
+        "fin": 22426,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política",
+        "linea": 22427,
+        "fin": 22462,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Organizaciones",
+        "linea": 22463,
+        "fin": 22498,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cadenas globales",
+        "linea": 22499,
+        "fin": 22534,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Comercio digital",
+        "linea": 22535,
+        "fin": 22569,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Comercio justo",
+        "linea": 22570,
+        "fin": 22604,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 70,
+    "nombre": "PROPIEDAD INTELECTUAL",
+    "linea": 22605,
+    "fin": 22822,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 22608,
+        "fin": 22643,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Debates",
+        "linea": 22644,
+        "fin": 22679,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Digital",
+        "linea": 22680,
+        "fin": 22715,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Biotecnología",
+        "linea": 22716,
+        "fin": 22751,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "IA",
+        "linea": 22752,
+        "fin": 22787,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Global",
+        "linea": 22788,
+        "fin": 22822,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 71,
+    "nombre": "TRABAJO",
+    "linea": 22823,
+    "fin": 23041,
+    "subcategorias": [
+      {
+        "nombre": "Evolución",
+        "linea": 22826,
+        "fin": 22861,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Derechos",
+        "linea": 22862,
+        "fin": 22897,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Precariedad",
+        "linea": 22898,
+        "fin": 22933,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Futuro",
+        "linea": 22934,
+        "fin": 22969,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Significado",
+        "linea": 22970,
+        "fin": 23005,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política laboral",
+        "linea": 23006,
+        "fin": 23041,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 72,
+    "nombre": "CONSUMO",
+    "linea": 23042,
+    "fin": 23260,
+    "subcategorias": [
+      {
+        "nombre": "Teorías",
+        "linea": 23045,
+        "fin": 23080,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Marketing",
+        "linea": 23081,
+        "fin": 23116,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Plataformas",
+        "linea": 23117,
+        "fin": 23152,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 23153,
+        "fin": 23188,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Crédito",
+        "linea": 23189,
+        "fin": 23224,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cultura",
+        "linea": 23225,
+        "fin": 23260,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 73,
+    "nombre": "VIVIENDA",
+    "linea": 23261,
+    "fin": 23478,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 23264,
+        "fin": 23299,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tenencia",
+        "linea": 23300,
+        "fin": 23335,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Mercado",
+        "linea": 23336,
+        "fin": 23371,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política",
+        "linea": 23372,
+        "fin": 23407,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Calidad",
+        "linea": 23408,
+        "fin": 23442,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Derecho",
+        "linea": 23443,
+        "fin": 23478,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 74,
+    "nombre": "MIGRACIÓN CLIMÁTICA",
+    "linea": 23479,
+    "fin": 23661,
+    "subcategorias": [
+      {
+        "nombre": "Causas",
+        "linea": 23482,
+        "fin": 23518,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tipos",
+        "linea": 23519,
+        "fin": 23554,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Marco legal",
+        "linea": 23555,
+        "fin": 23590,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Impacto",
+        "linea": 23591,
+        "fin": 23626,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Prevención",
+        "linea": 23627,
+        "fin": 23661,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 75,
+    "nombre": "RESILIENCIA",
+    "linea": 23662,
+    "fin": 23845,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 23665,
+        "fin": 23700,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Factores",
+        "linea": 23701,
+        "fin": 23737,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "vs Eficiencia",
+        "linea": 23738,
+        "fin": 23773,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Construcción",
+        "linea": 23774,
+        "fin": 23809,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Medición",
+        "linea": 23810,
+        "fin": 23845,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 76,
+    "nombre": "ANTIFRAGILIDAD",
+    "linea": 23846,
+    "fin": 24028,
+    "subcategorias": [
+      {
+        "nombre": "Concepto",
+        "linea": 23849,
+        "fin": 23884,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sistemas",
+        "linea": 23885,
+        "fin": 23920,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estrategias",
+        "linea": 23921,
+        "fin": 23956,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "vs Resiliencia",
+        "linea": 23957,
+        "fin": 23992,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Riesgos",
+        "linea": 23993,
+        "fin": 24028,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 77,
+    "nombre": "COMPLEJIDAD",
+    "linea": 24029,
+    "fin": 24247,
+    "subcategorias": [
+      {
+        "nombre": "Propiedades",
+        "linea": 24032,
+        "fin": 24067,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Redes",
+        "linea": 24068,
+        "fin": 24103,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Caos",
+        "linea": 24104,
+        "fin": 24139,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sistemas adaptativos",
+        "linea": 24140,
+        "fin": 24175,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Modelado",
+        "linea": 24176,
+        "fin": 24211,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aplicaciones",
+        "linea": 24212,
+        "fin": 24247,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 78,
+    "nombre": "SISTEMAS ADAPTATIVOS COMPLEJOS",
+    "linea": 24248,
+    "fin": 24429,
+    "subcategorias": [
+      {
+        "nombre": "Agentes",
+        "linea": 24251,
+        "fin": 24286,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Interacciones",
+        "linea": 24287,
+        "fin": 24322,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Emergencia",
+        "linea": 24323,
+        "fin": 24358,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Fases",
+        "linea": 24359,
+        "fin": 24394,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aplicaciones",
+        "linea": 24395,
+        "fin": 24429,
+        "preguntas": 7,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 79,
+    "nombre": "TEORÍA DE JUEGOS",
+    "linea": 24430,
+    "fin": 24612,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 24433,
+        "fin": 24468,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Estrategias",
+        "linea": 24469,
+        "fin": 24504,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Dilemas",
+        "linea": 24505,
+        "fin": 24540,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aplicaciones",
+        "linea": 24541,
+        "fin": 24576,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Evolutivos",
+        "linea": 24577,
+        "fin": 24612,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 80,
+    "nombre": "REDES",
+    "linea": 24613,
+    "fin": 24795,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 24616,
+        "fin": 24651,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Propiedades",
+        "linea": 24652,
+        "fin": 24687,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Dinámicas",
+        "linea": 24688,
+        "fin": 24723,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Resiliencia",
+        "linea": 24724,
+        "fin": 24759,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aplicaciones",
+        "linea": 24760,
+        "fin": 24795,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 81,
+    "nombre": "INFORMACIÓN",
+    "linea": 24796,
+    "fin": 25014,
+    "subcategorias": [
+      {
+        "nombre": "Teoría",
+        "linea": 24799,
+        "fin": 24834,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Procesamiento",
+        "linea": 24835,
+        "fin": 24870,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Big Data",
+        "linea": 24871,
+        "fin": 24906,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Privacidad",
+        "linea": 24907,
+        "fin": 24942,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desinformación",
+        "linea": 24943,
+        "fin": 24978,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Soberanía",
+        "linea": 24979,
+        "fin": 25014,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 82,
+    "nombre": "CONOCIMIENTO",
+    "linea": 25015,
+    "fin": 25233,
+    "subcategorias": [
+      {
+        "nombre": "Epistemología",
+        "linea": 25018,
+        "fin": 25053,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tipos",
+        "linea": 25054,
+        "fin": 25089,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Instituciones",
+        "linea": 25090,
+        "fin": 25125,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Validación",
+        "linea": 25126,
+        "fin": 25161,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Frontera",
+        "linea": 25162,
+        "fin": 25197,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Obsolescencia",
+        "linea": 25198,
+        "fin": 25233,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 83,
+    "nombre": "EDUCACIÓN SUPERIOR",
+    "linea": 25234,
+    "fin": 25452,
+    "subcategorias": [
+      {
+        "nombre": "Modelos",
+        "linea": 25237,
+        "fin": 25272,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Financiamiento",
+        "linea": 25273,
+        "fin": 25308,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Investigación",
+        "linea": 25309,
+        "fin": 25344,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ranking",
+        "linea": 25345,
+        "fin": 25380,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Crisis",
+        "linea": 25381,
+        "fin": 25416,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Futuro",
+        "linea": 25417,
+        "fin": 25452,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 84,
+    "nombre": "CIENCIA CIUDADANA",
+    "linea": 25453,
+    "fin": 25634,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 25456,
+        "fin": 25490,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Plataformas",
+        "linea": 25491,
+        "fin": 25526,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Calidad",
+        "linea": 25527,
+        "fin": 25562,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Impacto",
+        "linea": 25563,
+        "fin": 25598,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 25599,
+        "fin": 25634,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 85,
+    "nombre": "OPEN SOURCE",
+    "linea": 25635,
+    "fin": 25817,
+    "subcategorias": [
+      {
+        "nombre": "Licencias",
+        "linea": 25638,
+        "fin": 25673,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Comunidades",
+        "linea": 25674,
+        "fin": 25709,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sostenibilidad",
+        "linea": 25710,
+        "fin": 25745,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Gobierno",
+        "linea": 25746,
+        "fin": 25781,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Impacto",
+        "linea": 25782,
+        "fin": 25817,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 86,
+    "nombre": "BLOCKCHAIN",
+    "linea": 25818,
+    "fin": 26000,
+    "subcategorias": [
+      {
+        "nombre": "Tecnología",
+        "linea": 25821,
+        "fin": 25856,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Criptomonedas",
+        "linea": 25857,
+        "fin": 25892,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aplicaciones",
+        "linea": 25893,
+        "fin": 25928,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Críticas",
+        "linea": 25929,
+        "fin": 25964,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Futuro",
+        "linea": 25965,
+        "fin": 26000,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 87,
+    "nombre": "METAVERSO",
+    "linea": 26001,
+    "fin": 26183,
+    "subcategorias": [
+      {
+        "nombre": "Tecnología",
+        "linea": 26004,
+        "fin": 26039,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Economía",
+        "linea": 26040,
+        "fin": 26075,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Identidad",
+        "linea": 26076,
+        "fin": 26111,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Gobernanza",
+        "linea": 26112,
+        "fin": 26147,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Críticas",
+        "linea": 26148,
+        "fin": 26183,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 88,
+    "nombre": "CIBERSEGURIDAD",
+    "linea": 26184,
+    "fin": 26366,
+    "subcategorias": [
+      {
+        "nombre": "Amenazas",
+        "linea": 26187,
+        "fin": 26222,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Defensa",
+        "linea": 26223,
+        "fin": 26258,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Guerra cibernética",
+        "linea": 26259,
+        "fin": 26294,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Privacidad",
+        "linea": 26295,
+        "fin": 26330,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Resiliencia",
+        "linea": 26331,
+        "fin": 26366,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 89,
+    "nombre": "GUERRA DEL FUTURO",
+    "linea": 26367,
+    "fin": 26584,
+    "subcategorias": [
+      {
+        "nombre": "Autonomía",
+        "linea": 26370,
+        "fin": 26404,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cibernética",
+        "linea": 26405,
+        "fin": 26440,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Espacial",
+        "linea": 26441,
+        "fin": 26476,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Biotecnológica",
+        "linea": 26477,
+        "fin": 26512,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Nuclear",
+        "linea": 26513,
+        "fin": 26548,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Híbrida",
+        "linea": 26549,
+        "fin": 26584,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 90,
+    "nombre": "PAZ",
+    "linea": 26585,
+    "fin": 26767,
+    "subcategorias": [
+      {
+        "nombre": "Tipos",
+        "linea": 26588,
+        "fin": 26623,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Construcción",
+        "linea": 26624,
+        "fin": 26659,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Justicia transicional",
+        "linea": 26660,
+        "fin": 26695,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Desarme",
+        "linea": 26696,
+        "fin": 26731,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Cultura de paz",
+        "linea": 26732,
+        "fin": 26767,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 91,
+    "nombre": "DERECHO INTERNACIONAL HUMANITARIO",
+    "linea": 26768,
+    "fin": 26949,
+    "subcategorias": [
+      {
+        "nombre": "Principios",
+        "linea": 26771,
+        "fin": 26805,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Protección",
+        "linea": 26806,
+        "fin": 26841,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Armas prohibidas",
+        "linea": 26842,
+        "fin": 26877,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tribunales",
+        "linea": 26878,
+        "fin": 26913,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Compliance",
+        "linea": 26914,
+        "fin": 26949,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 92,
+    "nombre": "DESARROLLO SOSTENIBLE",
+    "linea": 26950,
+    "fin": 27132,
+    "subcategorias": [
+      {
+        "nombre": "Tres pilares",
+        "linea": 26953,
+        "fin": 26988,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "ODS",
+        "linea": 26989,
+        "fin": 27024,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Trade-offs",
+        "linea": 27025,
+        "fin": 27060,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Implementación",
+        "linea": 27061,
+        "fin": 27096,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Críticas",
+        "linea": 27097,
+        "fin": 27132,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 93,
+    "nombre": "ECONOMÍA CIRCULAR",
+    "linea": 27133,
+    "fin": 27315,
+    "subcategorias": [
+      {
+        "nombre": "Principios",
+        "linea": 27136,
+        "fin": 27171,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Modelos de negocio",
+        "linea": 27172,
+        "fin": 27207,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Industrial",
+        "linea": 27208,
+        "fin": 27243,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Consumo",
+        "linea": 27244,
+        "fin": 27279,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Política",
+        "linea": 27280,
+        "fin": 27315,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 94,
+    "nombre": "ECONOMÍA DEL COMPORTAMIENTO",
+    "linea": 27316,
+    "fin": 27497,
+    "subcategorias": [
+      {
+        "nombre": "Sesgos",
+        "linea": 27319,
+        "fin": 27354,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Heurísticas",
+        "linea": 27355,
+        "fin": 27390,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Nudges",
+        "linea": 27391,
+        "fin": 27426,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 27427,
+        "fin": 27461,
+        "preguntas": 7,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Aplicaciones",
+        "linea": 27462,
+        "fin": 27497,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 95,
+    "nombre": "ECONOMÍA DE LA ATENCIÓN",
+    "linea": 27498,
+    "fin": 27680,
+    "subcategorias": [
+      {
+        "nombre": "Mercado",
+        "linea": 27501,
+        "fin": 27536,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Técnicas",
+        "linea": 27537,
+        "fin": 27572,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Impacto",
+        "linea": 27573,
+        "fin": 27608,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Resistencia",
+        "linea": 27609,
+        "fin": 27644,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Regulación",
+        "linea": 27645,
+        "fin": 27680,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 96,
+    "nombre": "ECONOMÍA DE LA EXPERIENCIA",
+    "linea": 27681,
+    "fin": 27827,
+    "subcategorias": [
+      {
+        "nombre": "Evolución",
+        "linea": 27684,
+        "fin": 27719,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Diseño",
+        "linea": 27720,
+        "fin": 27755,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 27756,
+        "fin": 27791,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Críticas",
+        "linea": 27792,
+        "fin": 27827,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 97,
+    "nombre": "ECONOMÍA DE LA LONGEVIDAD",
+    "linea": 27828,
+    "fin": 28010,
+    "subcategorias": [
+      {
+        "nombre": "Ciencia",
+        "linea": 27831,
+        "fin": 27866,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnologías",
+        "linea": 27867,
+        "fin": 27902,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Industria",
+        "linea": 27903,
+        "fin": 27938,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 27939,
+        "fin": 27974,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sociedad",
+        "linea": 27975,
+        "fin": 28010,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 98,
+    "nombre": "ECONOMÍA DEL ESPACIO",
+    "linea": 28011,
+    "fin": 28193,
+    "subcategorias": [
+      {
+        "nombre": "Recursos",
+        "linea": 28014,
+        "fin": 28049,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Actores",
+        "linea": 28050,
+        "fin": 28085,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Marco legal",
+        "linea": 28086,
+        "fin": 28121,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 28122,
+        "fin": 28157,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 28158,
+        "fin": 28193,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 99,
+    "nombre": "ECONOMÍA DE LA SIMULACIÓN",
+    "linea": 28194,
+    "fin": 28376,
+    "subcategorias": [
+      {
+        "nombre": "Hipótesis",
+        "linea": 28197,
+        "fin": 28232,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tecnología",
+        "linea": 28233,
+        "fin": 28268,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ética",
+        "linea": 28269,
+        "fin": 28304,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Filosofía",
+        "linea": 28305,
+        "fin": 28340,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Práctica",
+        "linea": 28341,
+        "fin": 28376,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 100,
+    "nombre": "CATEGORÍAS META",
+    "linea": 28377,
+    "fin": 28595,
+    "subcategorias": [
+      {
+        "nombre": "Emergencia",
+        "linea": 28380,
+        "fin": 28415,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Olvido",
+        "linea": 28416,
+        "fin": 28451,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Sesgo",
+        "linea": 28452,
+        "fin": 28487,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Evolución",
+        "linea": 28488,
+        "fin": 28523,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Límites",
+        "linea": 28524,
+        "fin": 28559,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Reflexividad",
+        "linea": 28560,
+        "fin": 28595,
+        "preguntas": 8,
+        "respuestas": 0
+      }
+    ]
+  },
+  {
+    "num": 101,
+    "nombre": "SISTEMA NEXUS-0",
+    "linea": 28596,
+    "fin": 28865,
+    "subcategorias": [
+      {
+        "nombre": "Arquitectura",
+        "linea": 28599,
+        "fin": 28634,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Escalabilidad",
+        "linea": 28635,
+        "fin": 28670,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Observador",
+        "linea": 28671,
+        "fin": 28706,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Tiempo comprimido",
+        "linea": 28707,
+        "fin": 28742,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Figuras históricas",
+        "linea": 28743,
+        "fin": 28778,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Escala de Kardashov",
+        "linea": 28779,
+        "fin": 28823,
+        "preguntas": 8,
+        "respuestas": 0
+      },
+      {
+        "nombre": "Ejemplo de salida \"qsd\":",
+        "linea": 28824,
+        "fin": 28865,
+        "preguntas": 3,
+        "respuestas": 0
+      }
+    ]
+  }
+]

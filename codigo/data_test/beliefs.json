@@ -1,0 +1,18 @@
+[
+  {
+    "civ_id": 1,
+    "civ_name": "civ-1",
+    "beliefs_held": {
+      "1": 0.8968
+    },
+    "dominant_belief": 1,
+    "conversions_in": 0,
+    "conversions_out": 0,
+    "secularization_events": 0,
+    "beliefs_lost": 0,
+    "fundamentalism_peak": 0.1676,
+    "fundamentalist_now": false,
+    "syncretisms": 0,
+    "civil_religion_year": null
+  }
+]

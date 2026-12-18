@@ -1,0 +1,81 @@
+{
+  "year": 5850100,
+  "total_civilizations": 2,
+  "living_civilizations": 2,
+  "memory_events": 350,
+  "civs": [
+    {
+      "civ_id": 1,
+      "name": "civ-1",
+      "born_year": 1500000,
+      "extinct_year": null,
+      "lifespan_years": 4350100,
+      "belief": "ateismo",
+      "sacredness": 0.25,
+      "trauma_memories": 0,
+      "popular": 46,
+      "official": 44,
+      "myths": 0,
+      "monuments": 44,
+      "retellings": 683,
+      "distortion_events": 683,
+      "excavated": 0,
+      "adopted_myths": 0,
+      "monuments_destroyed": 0,
+      "digitalized_year": 1700000,
+      "divergence_peak": 0.0163,
+      "immortal_memories": 44,
+      "half_life_median_years": 0.0007617972216211074,
+      "distortion_per_retell": 0.01155
+    },
+    {
+      "civ_id": 2,
+      "name": "nativo-2",
+      "born_year": 1570000,
+      "extinct_year": null,
+      "lifespan_years": 4280100,
+      "belief": "monoteismo",
+      "sacredness": 1.0,
+      "trauma_memories": 6,
+      "popular": 75,
+      "official": 74,
+      "myths": 6,
+      "monuments": 74,
+      "retellings": 296,
+      "distortion_events": 296,
+      "excavated": 0,
+      "adopted_myths": 0,
+      "monuments_destroyed": 0,
+      "digitalized_year": 1750000,
+      "divergence_peak": 0.0075,
+      "immortal_memories": 74,
+      "half_life_median_years": 0.0007630405711391665,
+      "distortion_per_retell": 0.00625
+    }
+  ],
+  "summary": {
+    "total_popular_memories": 121,
+    "myths_total": 6,
+    "immortal_memories_total": 118,
+    "excavated_total": 0,
+    "adopted_myths_total": 0,
+    "monuments_destroyed_total": 0,
+    "half_life_popular_median_years": 0.0007617972216211074,
+    "half_life_immortal": "inf (sacralizada o institucionalizada: no decae)",
+    "distortion_per_retell_median": 0.0,
+    "trauma_religion_pairs": [
+      {
+        "civ": "civ-1",
+        "trauma_memories": 0,
+        "sacredness": 0.25,
+        "myths": 0
+      },
+      {
+        "civ": "nativo-2",
+        "trauma_memories": 6,
+        "sacredness": 1.0,
+        "myths": 6
+      }
+    ]
+  }
+}

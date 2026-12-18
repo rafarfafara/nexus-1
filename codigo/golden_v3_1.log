@@ -1,0 +1,28 @@
+
+================================================================
+NEXUS-0 · SETUP
+================================================================
+  dificultad: easy
+  ✓ PlanetModule
+  ✓ ClimateModule
+  ✓ LifeModule
+  ✓ EvolutionModule
+  ✓ CivilizationModule
+  ✓ EconomyModule
+  ✓ DiplomacyModule
+  ✓ PoliticsModule
+  ✓ MemoryModule
+  ✓ SocietyModule
+  ✓ LawModule
+  ✓ KnowledgeModule
+  ✓ Economy2Module
+  ✓ TechnosocietyModule
+  ✓ SecurityModule
+  ✓ CultureModule
+  ✓ ClimateFeedbackModule
+  ✓ PlanetEcologyModule
+  ✓ HistoryModule
+  ✓ FiguresModule
+
+  estado inicial: 1 especie(s), 2000 agentes
+tanda incompleta: año 1,385,100 (checkpoint guardado)

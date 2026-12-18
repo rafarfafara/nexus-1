@@ -1,0 +1,118 @@
+== LABORATORIO DE MEMORIA (año 8,345,100) ==
+{
+  "total_popular_memories": 106,
+  "myths_total": 0,
+  "immortal_memories_total": 8,
+  "excavated_total": 0,
+  "adopted_myths_total": 0,
+  "monuments_destroyed_total": 0,
+  "half_life_popular_median_years": 40452.64017932969,
+  "half_life_immortal": "inf (sacralizada o institucionalizada: no decae)",
+  "distortion_per_retell_median": 0.0,
+  "trauma_religion_pairs": [
+    {
+      "civ": "civ-1",
+      "trauma_memories": 0,
+      "sacredness": 1.0,
+      "myths": 0
+    },
+    {
+      "civ": "nativo-2",
+      "trauma_memories": 2,
+      "sacredness": 0.8,
+      "myths": 0
+    },
+    {
+      "civ": "nativo-3",
+      "trauma_memories": 2,
+      "sacredness": 0.15,
+      "myths": 0
+    },
+    {
+      "civ": "civ-4",
+      "trauma_memories": 3,
+      "sacredness": 0.9,
+      "myths": 0
+    },
+    {
+      "civ": "civ-5",
+      "trauma_memories": 3,
+      "sacredness": 0.85,
+      "myths": 0
+    },
+    {
+      "civ": "civ-6",
+      "trauma_memories": 3,
+      "sacredness": 0.85,
+      "myths": 0
+    },
+    {
+      "civ": "civ-7",
+      "trauma_memories": 2,
+      "sacredness": 0.65,
+      "myths": 0
+    },
+    {
+      "civ": "civ-8",
+      "trauma_memories": 2,
+      "sacredness": 0.6,
+      "myths": 0
+    },
+    {
+      "civ": "civ-9",
+      "trauma_memories": 2,
+      "sacredness": 0.7,
+      "myths": 0
+    },
+    {
+      "civ": "civ-10",
+      "trauma_memories": 2,
+      "sacredness": 0.6,
+      "myths": 0
+    },
+    {
+      "civ": "civ-11",
+      "trauma_memories": 2,
+      "sacredness": 0.8,
+      "myths": 0
+    },
+    {
+      "civ": "civ-12",
+      "trauma_memories": 2,
+      "sacredness": 0.6,
+      "myths": 0
+    },
+    {
+      "civ": "civ-13",
+      "trauma_memories": 2,
+      "sacredness": 0.25,
+      "myths": 0
+    },
+    {
+      "civ": "civ-14",
+      "trauma_memories": 2,
+      "sacredness": 0.8,
+      "myths": 0
+    },
+    {
+      "civ": "civ-15",
+      "trauma_memories": 2,
+      "sacredness": 0.6,
+      "myths": 0
+    },
+    {
+      "civ": "civ-16",
+      "trauma_memories": 2,
+      "sacredness": 0.05,
+      "myths": 0
+    },
+    {
+      "civ": "civ-17",
+      "trauma_memories": 2,
+      "sacredness": 0.95,
+      "myths": 0
+    }
+  ]
+}
+
+reporte completo: data_lab\memory_lab_report.json

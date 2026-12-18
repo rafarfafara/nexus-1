@@ -1,0 +1,1136 @@
+[
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed11_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 11,
+  "species_id": 2,
+  "species_name": "nativo-mars"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed11_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "0cfe68b6305c62bf8f819fbb1837286ae37b47827929e0511bf0ee0c2fbde2e3",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 11,
+  "species_id": 4,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed11_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "0cfe68b6305c62bf8f819fbb1837286ae37b47827929e0511bf0ee0c2fbde2e3",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 11,
+  "species_id": 5,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed123_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 123,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed123_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "4fa73a31b3b679433f9f4ff589b20acb4a749e9557748e3c47fc8f0166e82835",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 123,
+  "species_id": 4,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed123_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "4fa73a31b3b679433f9f4ff589b20acb4a749e9557748e3c47fc8f0166e82835",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 123,
+  "species_id": 5,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed13_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 13,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed13_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "4fa73a31b3b679433f9f4ff589b20acb4a749e9557748e3c47fc8f0166e82835",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 13,
+  "species_id": 4,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed13_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "4fa73a31b3b679433f9f4ff589b20acb4a749e9557748e3c47fc8f0166e82835",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 13,
+  "species_id": 5,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed1618_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "3a23aa4d52cc4a1f82baddc611062af2967af9a6985eeefa34f800b807090694",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 1618,
+  "species_id": 2,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed1618_sp3.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "3a23aa4d52cc4a1f82baddc611062af2967af9a6985eeefa34f800b807090694",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 1618,
+  "species_id": 3,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed1618_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "3a23aa4d52cc4a1f82baddc611062af2967af9a6985eeefa34f800b807090694",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 1618,
+  "species_id": 4,
+  "species_name": "sp-3"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2024_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2024,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2024_sp3.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "05b8b90cb1957dc8bab5231a061e94fd1a3d6358e74722a77e56305079f72396",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2024,
+  "species_id": 3,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2024_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "05b8b90cb1957dc8bab5231a061e94fd1a3d6358e74722a77e56305079f72396",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2024,
+  "species_id": 4,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2025_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2025,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2025_sp3.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "19e9a05542e527fae018598509a9ff282618cbc4fbca054fd416abd2f2c63288",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2025,
+  "species_id": 3,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2025_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "19e9a05542e527fae018598509a9ff282618cbc4fbca054fd416abd2f2c63288",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2025,
+  "species_id": 4,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2026_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2026,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2026_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "812282cf93d552ac68ad98099e9bb54fd23e3461db3d1b97d379f224411bdced",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2026,
+  "species_id": 4,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2026_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "812282cf93d552ac68ad98099e9bb54fd23e3461db3d1b97d379f224411bdced",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2026,
+  "species_id": 5,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2718_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2718,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2718_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "993308257fe3cc787f80c7afc8010e4bf0ab42c112ffe6cebb9ddc349e8c1e6e",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2718,
+  "species_id": 4,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed2718_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "993308257fe3cc787f80c7afc8010e4bf0ab42c112ffe6cebb9ddc349e8c1e6e",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 2718,
+  "species_id": 5,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed31415_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 31415,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed31415_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "d82645660c1a6c38ecfbc7b79639d84e3fd1cb1ae528d352e82f26b61616a19d",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 31415,
+  "species_id": 5,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed31415_sp6.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "d82645660c1a6c38ecfbc7b79639d84e3fd1cb1ae528d352e82f26b61616a19d",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 31415,
+  "species_id": 6,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed314159_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 314159,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed314159_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "49cb7211bd143ce863e2805b9e62ad681a9ed5c6368d635b19386a0626e9e903",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 314159,
+  "species_id": 4,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed314159_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "49cb7211bd143ce863e2805b9e62ad681a9ed5c6368d635b19386a0626e9e903",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 314159,
+  "species_id": 5,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed7_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 7,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed7_sp3.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "aa8736a61f54456469fbc2ce4bb5e85114aa41e404e257c678a7bc798d41d2ad",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 7,
+  "species_id": 3,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed7_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "aa8736a61f54456469fbc2ce4bb5e85114aa41e404e257c678a7bc798d41d2ad",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 7,
+  "species_id": 4,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed777_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 777,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed777_sp3.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "0092c61e1242340d389859ecf90cd45f580de8f8d0eb73d9b80fd5a90566694f",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 777,
+  "species_id": 3,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed777_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "0092c61e1242340d389859ecf90cd45f580de8f8d0eb73d9b80fd5a90566694f",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 777,
+  "species_id": 4,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed8080_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "993308257fe3cc787f80c7afc8010e4bf0ab42c112ffe6cebb9ddc349e8c1e6e",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 8080,
+  "species_id": 2,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed8080_sp3.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "993308257fe3cc787f80c7afc8010e4bf0ab42c112ffe6cebb9ddc349e8c1e6e",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 8080,
+  "species_id": 3,
+  "species_name": "sp-2"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed8080_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "993308257fe3cc787f80c7afc8010e4bf0ab42c112ffe6cebb9ddc349e8c1e6e",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 8080,
+  "species_id": 4,
+  "species_name": "sp-3"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed999_sp2.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "56fc12a0135e6870fcfd1a7a280b58ad7735aa62beb7efa9f3ba38ebcb20fec9",
+  "genome_hash": "9c602e500b89bb12f4389cde498ced3fe006fda0f89b8ddc6343727fe3789191",
+  "form_hash": "8acb36ddbf6866c0aa57c49bdacd184aab1a26ddd155d392a669a5088a240808",
+  "nodes": 16,
+  "edges": 16,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 999,
+  "species_id": 2,
+  "species_name": "nativo-multiverse"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed999_sp4.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "164038a4f5e1761cc14735c5706a74eed1325289549937323350594d91794e94",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 999,
+  "species_id": 4,
+  "species_name": "sp-1"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\morfologia_real\\seed999_sp5.png",
+  "width": 96,
+  "height": 96,
+  "sha256": "c9caf69904f84441b455a8aa6fb545397001b4b112a19852c5b2f92a69087432",
+  "genome_hash": "164038a4f5e1761cc14735c5706a74eed1325289549937323350594d91794e94",
+  "form_hash": "16076401055f9e768059fb924b2583e6465a6e40745f32ad78d6f9ea09ce02a6",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "thermoregulation",
+   "reproduccion"
+  ],
+  "modulos_ausentes": [
+   "body_plan",
+   "locomotion",
+   "sensory",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "seed": 999,
+  "species_id": 5,
+  "species_name": "sp-2"
+ }
+]

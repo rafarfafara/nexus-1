@@ -1,0 +1,57 @@
+[
+  {
+    "civ_id": 1,
+    "civ_name": "civ-1",
+    "beliefs_held": {
+      "107": 0.1228,
+      "108": 0.1058,
+      "111": 0.0828,
+      "114": 0.0554
+    },
+    "dominant_belief": 107,
+    "conversions_in": 538,
+    "conversions_out": 561,
+    "secularization_events": 168,
+    "beliefs_lost": 536,
+    "fundamentalism_peak": 0.4296,
+    "fundamentalist_now": false,
+    "syncretisms": 0,
+    "civil_religion_year": null
+  },
+  {
+    "civ_id": 2,
+    "civ_name": "nativo-2",
+    "beliefs_held": {
+      "2": 0.6747,
+      "3": 0.3004
+    },
+    "dominant_belief": 2,
+    "conversions_in": 2,
+    "conversions_out": 4,
+    "secularization_events": 2,
+    "beliefs_lost": 2,
+    "fundamentalism_peak": 0.1563,
+    "fundamentalist_now": false,
+    "syncretisms": 0,
+    "civil_religion_year": null
+  },
+  {
+    "civ_id": 3,
+    "civ_name": "nativo-3",
+    "beliefs_held": {
+      "109": 0.0781,
+      "110": 0.0651,
+      "112": 0.0622,
+      "113": 0.1316
+    },
+    "dominant_belief": 109,
+    "conversions_in": 559,
+    "conversions_out": 534,
+    "secularization_events": 156,
+    "beliefs_lost": 567,
+    "fundamentalism_peak": 0.2006,
+    "fundamentalist_now": false,
+    "syncretisms": 0,
+    "civil_religion_year": null
+  }
+]

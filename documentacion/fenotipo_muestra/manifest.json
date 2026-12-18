@@ -1,0 +1,164 @@
+[
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_filamento.png",
+  "width": 56,
+  "height": 40,
+  "sha256": "a7bc4ba91ca39d93500bd9079142766de7c0034f9879d1b906af5c96b648c9e1",
+  "genome_hash": "7584be1bf780a0e4667bd810941ee31f88d4f996df47e944fceb4ea0668acf5e",
+  "form_hash": "26bb81bfccfd0fbed2e31669c71b65b9eef7aa4c67713a6bd434cc62f852e3f6",
+  "nodes": 4,
+  "edges": 3,
+  "modulos_presentes": [
+   "body_plan",
+   "locomotion",
+   "thermoregulation"
+  ],
+  "modulos_ausentes": [
+   "sensory",
+   "digestivo",
+   "reproduccion",
+   "senalizacion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "nombre": "filamento",
+  "genoma_hash": "7584be1bf780a0e4667bd810941ee31f88d4f996df47e944fceb4ea0668acf5e",
+  "nota": "genoma sintetico de prueba, no extraido de una corrida"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_red.png",
+  "width": 72,
+  "height": 56,
+  "sha256": "1ce336ffb020f17c2cd616f8ef05220a320fece0a9bca9299dc4fa89b6b56d89",
+  "genome_hash": "bb54723812c27df8b3f93469080df7ab8887e04d6049cf6b60a5567aa836675f",
+  "form_hash": "fd327dac97b14727f022c1c28051db13bd084a66e88c8323ba72db4ac59783a8",
+  "nodes": 16,
+  "edges": 15,
+  "modulos_presentes": [
+   "body_plan",
+   "sensory",
+   "simbiosis"
+  ],
+  "modulos_ausentes": [
+   "locomotion",
+   "thermoregulation",
+   "digestivo",
+   "reproduccion",
+   "senalizacion",
+   "manipulacion",
+   "neurologia"
+  ],
+  "nombre": "red",
+  "genoma_hash": "bb54723812c27df8b3f93469080df7ab8887e04d6049cf6b60a5567aa836675f",
+  "nota": "genoma sintetico de prueba, no extraido de una corrida"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_colonia.png",
+  "width": 56,
+  "height": 48,
+  "sha256": "8ff0b3d215e3f582588c4e37a1e0f2b5890ea7197d5d8698bf873a51443639b2",
+  "genome_hash": "5519d64f307deca6a85f90f5f34cd5d41f0eeb07efb712ecf7d62ad239e09f87",
+  "form_hash": "8430de9c073ea06d9ddf459d99053a1b1c42c587312e7f1212eb28808fc89dc6",
+  "nodes": 8,
+  "edges": 7,
+  "modulos_presentes": [
+   "body_plan",
+   "digestivo",
+   "senalizacion"
+  ],
+  "modulos_ausentes": [
+   "locomotion",
+   "sensory",
+   "thermoregulation",
+   "reproduccion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "nombre": "colonia",
+  "genoma_hash": "5519d64f307deca6a85f90f5f34cd5d41f0eeb07efb712ecf7d62ad239e09f87",
+  "nota": "genoma sintetico de prueba, no extraido de una corrida"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_cristal.png",
+  "width": 40,
+  "height": 40,
+  "sha256": "cd58b099899a2e883dcc620f9a24cd316c3471b31c90c64bfa4392b1385e5435",
+  "genome_hash": "25d2191bf5ddf19681b3d812356e76d9183c397b6f6c2cd1637bb81a201a8e79",
+  "form_hash": "0685950bb3881001f82720fe07ea6268733e043b4669f9a9a3fa178f912acaaa",
+  "nodes": 1,
+  "edges": 0,
+  "modulos_presentes": [
+   "body_plan",
+   "manipulacion",
+   "neurologia"
+  ],
+  "modulos_ausentes": [
+   "locomotion",
+   "sensory",
+   "thermoregulation",
+   "digestivo",
+   "reproduccion",
+   "senalizacion",
+   "simbiosis"
+  ],
+  "nombre": "cristal",
+  "genoma_hash": "25d2191bf5ddf19681b3d812356e76d9183c397b6f6c2cd1637bb81a201a8e79",
+  "nota": "genoma sintetico de prueba, no extraido de una corrida"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_simbionte.png",
+  "width": 56,
+  "height": 64,
+  "sha256": "80f9d897151670f39f6c36a08837f2ffaf08a7c06c9abbd86b1568964daea98b",
+  "genome_hash": "9d5ab672502d6367dd6fc283ab076c9aa3e5940fec89fc7764395f002c86b0e4",
+  "form_hash": "1914954884d0f4f1023f4f8b5625f4297b3a919fb088a60fcdfdd2dc30059e61",
+  "nodes": 12,
+  "edges": 11,
+  "modulos_presentes": [
+   "body_plan",
+   "reproduccion",
+   "simbiosis"
+  ],
+  "modulos_ausentes": [
+   "locomotion",
+   "sensory",
+   "thermoregulation",
+   "digestivo",
+   "senalizacion",
+   "manipulacion",
+   "neurologia"
+  ],
+  "nombre": "simbionte",
+  "genoma_hash": "9d5ab672502d6367dd6fc283ab076c9aa3e5940fec89fc7764395f002c86b0e4",
+  "nota": "genoma sintetico de prueba, no extraido de una corrida"
+ },
+ {
+  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_enjambre.png",
+  "width": 48,
+  "height": 48,
+  "sha256": "63c11d0634f3efa0f312aca2c2fba7c344beb9ba69d82181798e1760a6ef617e",
+  "genome_hash": "9292fcc920fc4624add9ec690691d108cf079211117f7ecd7ae5a6eae0816449",
+  "form_hash": "106da74cd3b79bc441a6f64af6b563884ff27e9a7512f193d378500ecfd90927",
+  "nodes": 6,
+  "edges": 5,
+  "modulos_presentes": [
+   "body_plan",
+   "locomotion",
+   "senalizacion"
+  ],
+  "modulos_ausentes": [
+   "sensory",
+   "thermoregulation",
+   "digestivo",
+   "reproduccion",
+   "manipulacion",
+   "neurologia",
+   "simbiosis"
+  ],
+  "nombre": "enjambre",
+  "genoma_hash": "9292fcc920fc4624add9ec690691d108cf079211117f7ecd7ae5a6eae0816449",
+  "nota": "genoma sintetico de prueba, no extraido de una corrida"
+ }
+]

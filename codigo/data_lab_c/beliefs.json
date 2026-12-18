@@ -1,0 +1,30 @@
+[
+  {
+    "civ_id": 1,
+    "civ_name": "civ-1",
+    "beliefs_held": {},
+    "dominant_belief": null,
+    "conversions_in": 44,
+    "conversions_out": 33,
+    "secularization_events": 44,
+    "beliefs_lost": 45,
+    "fundamentalism_peak": 0.0636,
+    "fundamentalist_now": false,
+    "syncretisms": 0,
+    "civil_religion_year": null
+  },
+  {
+    "civ_id": 2,
+    "civ_name": "nativo-2",
+    "beliefs_held": {},
+    "dominant_belief": null,
+    "conversions_in": 33,
+    "conversions_out": 44,
+    "secularization_events": 34,
+    "beliefs_lost": 34,
+    "fundamentalism_peak": 0.2702,
+    "fundamentalist_now": false,
+    "syncretisms": 0,
+    "civil_religion_year": null
+  }
+]

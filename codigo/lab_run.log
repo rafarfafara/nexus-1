@@ -1,0 +1,6 @@
+[checkpoint] reanudando en año 7,645,100 (civs=14)
+  [ 135.1s] año    8,000,000 | agents=  7982 civs=14 memorias=14
+[tanda] 281.1s -> año 8,345,100 (29,692 años/s)
+  civs totales: 17 | vivas: 1 | inteligencia: 15
+  eventos memoria: agent_memory=265 agent_relationship=0 agent_learned=1 memory_divergence=0
+[checkpoint] guardado en lab_checkpoint.pkl (año 8,345,100)

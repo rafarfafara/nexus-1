@@ -1,0 +1,624 @@
+[
+  {
+    "civ_id": 1,
+    "civ_name": "civ-1",
+    "official_count": 44,
+    "myth_count": 0,
+    "monuments": [
+      {
+        "kind": "biblioteca",
+        "founded_year": 1540000,
+        "salience": 1.0
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 1540000,
+        "salience": 0.693
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 1540000,
+        "salience": 0.693
+      },
+      {
+        "kind": "templo",
+        "founded_year": 1680000,
+        "salience": 0.59
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 1680000,
+        "salience": 0.573
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 1780000,
+        "salience": 0.541
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 1920000,
+        "salience": 0.526
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 2040000,
+        "salience": 0.606
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 2080000,
+        "salience": 0.539
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 2220000,
+        "salience": 0.519
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 2340000,
+        "salience": 0.591
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 2380000,
+        "salience": 0.538
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 2740000,
+        "salience": 0.554
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 2740000,
+        "salience": 0.526
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 2880000,
+        "salience": 0.534
+      },
+      {
+        "kind": "templo",
+        "founded_year": 3180000,
+        "salience": 0.58
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 3240000,
+        "salience": 0.544
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 3640000,
+        "salience": 0.504
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 3780000,
+        "salience": 0.552
+      },
+      {
+        "kind": "templo",
+        "founded_year": 3840000,
+        "salience": 0.544
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 3840000,
+        "salience": 0.547
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 3840000,
+        "salience": 0.571
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 3980000,
+        "salience": 0.533
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 4040000,
+        "salience": 0.53
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 4040000,
+        "salience": 0.541
+      },
+      {
+        "kind": "estela",
+        "founded_year": 4140000,
+        "salience": 0.52
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 4140000,
+        "salience": 0.54
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 4180000,
+        "salience": 0.525
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 4340000,
+        "salience": 0.526
+      },
+      {
+        "kind": "templo",
+        "founded_year": 4340000,
+        "salience": 0.511
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 4380000,
+        "salience": 0.529
+      },
+      {
+        "kind": "estela",
+        "founded_year": 4580000,
+        "salience": 0.558
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 4880000,
+        "salience": 0.53
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 5020000,
+        "salience": 0.527
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 5140000,
+        "salience": 0.552
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 5180000,
+        "salience": 0.647
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 5180000,
+        "salience": 0.515
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 5240000,
+        "salience": 0.617
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 5360000,
+        "salience": 0.498
+      },
+      {
+        "kind": "estela",
+        "founded_year": 5520000,
+        "salience": 0.617
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 5620000,
+        "salience": 0.644
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 5660000,
+        "salience": 0.539
+      },
+      {
+        "kind": "estela",
+        "founded_year": 5720000,
+        "salience": 0.555
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 5820000,
+        "salience": 0.675
+      }
+    ],
+    "total_retellings": 683,
+    "distortion_events": 683,
+    "recovered_count": 0,
+    "myths_formed": 0,
+    "institutionalized_count": 44,
+    "digitalized_year": 1700000,
+    "divergence_peak": 0.0163,
+    "popular_memory_count": 46
+  },
+  {
+    "civ_id": 2,
+    "civ_name": "nativo-2",
+    "official_count": 74,
+    "myth_count": 6,
+    "monuments": [
+      {
+        "kind": "monumento",
+        "founded_year": 1620000,
+        "salience": 0.692
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 1620000,
+        "salience": 0.692
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 1640000,
+        "salience": 0.839
+      },
+      {
+        "kind": "templo",
+        "founded_year": 1680000,
+        "salience": 0.611
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 1740000,
+        "salience": 0.576
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 1740000,
+        "salience": 0.583
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 1880000,
+        "salience": 0.642
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 1880000,
+        "salience": 0.535
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 1980000,
+        "salience": 0.529
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 2120000,
+        "salience": 0.528
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 2320000,
+        "salience": 0.589
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 2320000,
+        "salience": 0.597
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 2320000,
+        "salience": 0.545
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 2380000,
+        "salience": 0.587
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 2440000,
+        "salience": 0.528
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 2520000,
+        "salience": 0.641
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 2620000,
+        "salience": 0.488
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 2640000,
+        "salience": 0.63
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 2720000,
+        "salience": 0.49
+      },
+      {
+        "kind": "estela",
+        "founded_year": 2820000,
+        "salience": 0.583
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 2820000,
+        "salience": 0.491
+      },
+      {
+        "kind": "estela",
+        "founded_year": 2880000,
+        "salience": 0.537
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 2960000,
+        "salience": 0.491
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 3040000,
+        "salience": 0.6
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 3060000,
+        "salience": 0.495
+      },
+      {
+        "kind": "estela",
+        "founded_year": 3060000,
+        "salience": 0.497
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 3080000,
+        "salience": 0.642
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 3220000,
+        "salience": 0.506
+      },
+      {
+        "kind": "estela",
+        "founded_year": 3320000,
+        "salience": 0.638
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 3320000,
+        "salience": 0.59
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 3360000,
+        "salience": 0.543
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 3360000,
+        "salience": 0.482
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 3380000,
+        "salience": 0.709
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 3420000,
+        "salience": 0.554
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 3440000,
+        "salience": 0.499
+      },
+      {
+        "kind": "templo",
+        "founded_year": 3480000,
+        "salience": 0.495
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 3480000,
+        "salience": 0.496
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 3540000,
+        "salience": 0.595
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 3580000,
+        "salience": 0.602
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 3640000,
+        "salience": 0.612
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 3640000,
+        "salience": 0.565
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 3740000,
+        "salience": 0.57
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 3820000,
+        "salience": 0.515
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 3940000,
+        "salience": 0.632
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 3960000,
+        "salience": 0.689
+      },
+      {
+        "kind": "templo",
+        "founded_year": 4020000,
+        "salience": 0.487
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 4080000,
+        "salience": 0.541
+      },
+      {
+        "kind": "templo",
+        "founded_year": 4140000,
+        "salience": 0.59
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 4280000,
+        "salience": 0.605
+      },
+      {
+        "kind": "templo",
+        "founded_year": 4420000,
+        "salience": 0.626
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 4440000,
+        "salience": 0.525
+      },
+      {
+        "kind": "estela",
+        "founded_year": 4480000,
+        "salience": 0.583
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 4520000,
+        "salience": 0.643
+      },
+      {
+        "kind": "oraculo",
+        "founded_year": 4620000,
+        "salience": 0.497
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 4660000,
+        "salience": 0.521
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 4660000,
+        "salience": 0.738
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 4680000,
+        "salience": 0.598
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 4680000,
+        "salience": 0.706
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 4740000,
+        "salience": 0.654
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 4780000,
+        "salience": 0.598
+      },
+      {
+        "kind": "mausoleo",
+        "founded_year": 4840000,
+        "salience": 0.642
+      },
+      {
+        "kind": "templo",
+        "founded_year": 4880000,
+        "salience": 0.549
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 4880000,
+        "salience": 0.494
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 5020000,
+        "salience": 0.545
+      },
+      {
+        "kind": "monumento",
+        "founded_year": 5040000,
+        "salience": 0.488
+      },
+      {
+        "kind": "biblioteca",
+        "founded_year": 5060000,
+        "salience": 0.483
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 5180000,
+        "salience": 0.641
+      },
+      {
+        "kind": "santuario",
+        "founded_year": 5240000,
+        "salience": 0.62
+      },
+      {
+        "kind": "estela",
+        "founded_year": 5460000,
+        "salience": 0.46
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 5520000,
+        "salience": 0.607
+      },
+      {
+        "kind": "escuela",
+        "founded_year": 5540000,
+        "salience": 0.659
+      },
+      {
+        "kind": "estela",
+        "founded_year": 5640000,
+        "salience": 0.596
+      },
+      {
+        "kind": "fortaleza_memorial",
+        "founded_year": 5720000,
+        "salience": 0.548
+      },
+      {
+        "kind": "archivo",
+        "founded_year": 5840000,
+        "salience": 0.599
+      }
+    ],
+    "total_retellings": 296,
+    "distortion_events": 296,
+    "recovered_count": 0,
+    "myths_formed": 6,
+    "institutionalized_count": 74,
+    "digitalized_year": 1750000,
+    "divergence_peak": 0.0075,
+    "popular_memory_count": 75
+  }
+]

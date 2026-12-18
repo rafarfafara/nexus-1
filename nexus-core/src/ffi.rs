@@ -63,12 +63,10 @@ mod tests {
     }
     #[test]
     fn abi_rng_roundtrip() {
-        unsafe {
-            let r = nexus_rng_new(999);
-            let a = nexus_rng_next_f01(r);
-            let b = nexus_rng_next_f01(r);
-            assert!(a >= 0.0 && b >= 0.0);
-            nexus_rng_free(r);
-        }
+        let r = nexus_rng_new(999);
+        let a = nexus_rng_next_f01(r);
+        let b = nexus_rng_next_f01(r);
+        assert!(a >= 0.0 && b >= 0.0);
+        nexus_rng_free(r);
     }
 }

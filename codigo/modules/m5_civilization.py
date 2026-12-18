@@ -785,7 +785,9 @@ class CivilizationModule(Module):
                 "corrupcion": clamp(getattr(civ, "corruption", 0.2)),
             }
             rep = pressure(0.8, factors, composition="or", mode="instant")
-            collapse_data["qsd"] = report_dict(rep)
+            q = report_dict(rep)
+            q["source"] = "tick_capture"  # coeficientes derivados del SimState en este tick
+            collapse_data["qsd"] = q
         self.bus.emit(Event(
             type=EventType.CIVILIZATION_COLLAPSED,
             year=state.year,

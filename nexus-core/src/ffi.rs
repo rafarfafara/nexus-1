@@ -48,6 +48,22 @@ pub extern "C" fn nexus_qsd_and(a_emp: c_double, factors: *const c_double, n: c_
     clamp(a_emp * prod)
 }
 
+/// Benchmark interno del núcleo: dibuja `n` uniformes y devuelve segundos transcurridos.
+/// No sustituye al benchmark del motor completo; mide la primitiva RNG de Rust.
+#[no_mangle]
+pub extern "C" fn nexus_bench_rng(seed: u64, n: u64) -> c_double {
+    let t0 = std::time::Instant::now();
+    let mut r = Rng::new(seed);
+    let mut acc = 0.0f64;
+    for _ in 0..n {
+        acc += r.next_f01();
+    }
+    let elapsed = t0.elapsed().as_secs_f64();
+    // Evita que el optimizador elimine el bucle.
+    std::hint::black_box(acc);
+    elapsed
+}
+
 #[no_mangle]
 pub extern "C" fn nexus_hello() -> *mut c_char {
     CString::new("nexus-core C ABI listo").unwrap().into_raw()

@@ -1,29 +1,33 @@
 {
   "pais": "ARG",
-  "anios": [
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023,
-    2024
-  ],
   "licencia": "CC BY 4.0",
+  "nota": "Piloto real; las variables cubren ventanas distintas según disponibilidad de la fuente.",
   "fuentes": [
     {
-      "variable": "inflacion_anual_pct",
       "url": "https://ourworldindata.org/grapher/inflation-of-consumer-prices.csv",
       "archivo": "owid_inflation.csv",
       "sha256": "a632b8fdcf044a4e11265a3034b460140655eef4f43d95ad72cbae734e291b09",
       "observaciones": 7
     },
     {
-      "variable": "co2_per_capita",
       "url": "https://ourworldindata.org/grapher/co-emissions-per-capita.csv",
       "archivo": "owid_co2.csv",
       "sha256": "95b2a79d143adaa3cfee68332ac09a0223cc3e6bbb483c7c78d1db119bb97d39",
       "observaciones": 7
+    },
+    {
+      "url": "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv",
+      "archivo": "owid_co2_data_argentina.csv",
+      "sha256": "948666ba7c0f2c66c8d6c84e7b6615b48644e45ee814652ddac1cd6dc82d9137",
+      "observaciones": 54,
+      "sha256_fuente_original": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/owid/owid-datasets/master/datasets/Prevalence%20of%20undernourishment%20-%20World%20Bank%20(2017)%20%26%20UN%20SOFI%20(2018)/Prevalence%20of%20undernourishment%20-%20World%20Bank%20(2017)%20%26%20UN%20SOFI%20(2018).csv",
+      "archivo": "owid_undernourishment_argentina.csv",
+      "sha256": "54bd485952d9017764e91f2fdc783a4180f912ce2b9742170e503ec8bd6c6140",
+      "observaciones": 4,
+      "sha256_fuente_original": "65f230421d2d0d8314309c8f5fa6a7c31fd056b94bd824aff94b22dbe7aa3fef"
     }
   ]
 }

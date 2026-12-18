@@ -63,7 +63,7 @@ def enrich(event: Event, history: list[Event], index: int) -> None:
             "composition": qsd.get("composition", "and"),
             "inhibition": qsd.get("inhibition", []),
             "saturation": qsd.get("saturation", 0.0),
-            "source": "tick_capture" if reports else "original",
+            "source": "tick_capture" if (reports or qsd.get("source") == "tick_capture") else "original",
         }
         event.factors = {k: float(v) for k, v in qsd.get("factors", {}).items()}
         event.emerged = bool(qsd.get("emerged", True))

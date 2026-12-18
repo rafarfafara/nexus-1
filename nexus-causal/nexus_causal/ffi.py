@@ -28,6 +28,8 @@ class NexusCoreFFI:
         self.lib.nexus_rng_free.argtypes = [ctypes.c_void_p]
         self.lib.nexus_qsd_and.argtypes = [ctypes.c_double, ctypes.POINTER(ctypes.c_double), ctypes.c_uint]
         self.lib.nexus_qsd_and.restype = ctypes.c_double
+        self.lib.nexus_bench_rng.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+        self.lib.nexus_bench_rng.restype = ctypes.c_double
 
     def draw(self, seed: int, n: int) -> list[float]:
         r = self.lib.nexus_rng_new(seed)
@@ -39,6 +41,10 @@ class NexusCoreFFI:
     def qsd_and(self, a_emp: float, factors: Sequence[float]) -> float:
         arr = (ctypes.c_double * len(factors))(*factors)
         return self.lib.nexus_qsd_and(a_emp, arr, len(factors))
+
+    def bench_rng(self, seed: int, n: int) -> float:
+        """Segundos que tarda el núcleo Rust en dibujar `n` uniformes (bucle interno)."""
+        return float(self.lib.nexus_bench_rng(seed, n))
 
 
 def demo(seed: int = 999) -> None:

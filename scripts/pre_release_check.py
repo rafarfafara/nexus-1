@@ -140,8 +140,8 @@ def run_suite():  # pragma: no cover - ejecutado por CLI completa
         env.pop(k, None)
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONHASHSEED"] = "0"
-    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "codigo/tests", "-q"],
-                       cwd=str(ROOT), env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
+                       cwd=str(ROOT / "codigo"), env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     if r.returncode != 0:
         problems.append("unittest codigo/tests rc=%s: %s" % (r.returncode, r.stderr.decode("utf-8", "ignore")[-400:]))
     return problems

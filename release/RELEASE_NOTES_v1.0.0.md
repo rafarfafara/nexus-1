@@ -39,7 +39,7 @@ de 500 ítems. Licencia Apache 2.0.
 
 - Repositorio: <https://github.com/rafarfafara/nexus-1>
 - Demo interactiva (GitHub Pages): <https://rafarfafara.github.io/nexus-1/>
-- Dataset (Hugging Face, pendiente de subida): `nexus-causal-bench-v2`
+- Dataset (Hugging Face): <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2>
 
 ## Límites honestos
 

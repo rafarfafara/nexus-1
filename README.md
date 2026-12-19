@@ -120,8 +120,9 @@ No se publicó, subió ni envió nada a servicios externos. Licencia: **Apache L
   (`benchmark/blind_filter.py`), split privado fresco con
   `python benchmark/generar_split_privado.py --secret-seed N`, y evaluación v2 con
   trazas SHA-256, `leaderboard.json` (sección v2) y `benchmark/LEADERBOARD_V2.md`.
-- **Estado:** generado y verificado offline (`tests/verificar_bench_v2.py`). No se
-  corrieron modelos reales ni se publicó en Hugging Face: requiere aprobación y keys.
+- **Estado:** generado y verificado offline (`tests/verificar_bench_v2.py`). Dataset
+  público en Hugging Face: <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2>.
+  No se corrieron modelos reales (requiere aprobación y keys).
   Especificación y límites en `benchmark/PRUEBA_MAXIMA_V2.md`.
 
 ## Enlaces
@@ -131,4 +132,4 @@ No se publicó, subió ni envió nada a servicios externos. Licencia: **Apache L
 - Demo interactiva (GitHub Pages): <https://rafarfafara.github.io/nexus-1/>
 - Preprint PDF: [`preprint/NEXUS-1_Preprint.pdf`](preprint/NEXUS-1_Preprint.pdf)
 - Notas de la release v1.0.0: [`release/RELEASE_NOTES_v1.0.0.md`](release/RELEASE_NOTES_v1.0.0.md)
-- Dataset card para Hugging Face: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md)
+- Dataset en Hugging Face: <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> (dataset card: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md))

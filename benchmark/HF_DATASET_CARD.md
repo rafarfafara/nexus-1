@@ -21,7 +21,8 @@ size_categories:
 Benchmark reproducible de **500 ítems (5 niveles x 100)** para evaluar razonamiento
 causal en modelos de lenguaje y agentes, con ground truth derivado del motor
 determinista NEXUS-0. Repositorio: <https://github.com/rafarfafara/nexus-1>
-(Apache 2.0). Demo: <https://rafarfafara.github.io/nexus-1/>.
+(Apache 2.0). Demo: <https://rafarfafara.github.io/nexus-1/>. Dataset:
+<https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2>.
 
 ## Archivos del dataset
 

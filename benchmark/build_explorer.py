@@ -137,7 +137,7 @@ svg{max-width:100%;height:auto}.row{display:flex;gap:16px;flex-wrap:wrap}.pill{d
 <div class="card" style="margin-top:16px"><h2>NEXUS-CausalBench v1 samples (12 questions, 3 per task)</h2><div id="sampleList"></div></div></section>
 <section id="v2"><div class="card">
 <h2>NEXUS-CausalBench v2 · 5 levels × 100 items (3 real samples per level shown)</h2>
-<p><small>15 real items embedded from <code>causal_bench_v2_500.jsonl</code>: 5 levels × 100 items, 4 options each, 75 renamed-label canaries, 25 correct answers per letter A/B/C/D, 4 cause classes × 25 per level. Level 5 is an interactive agentic universe with a 3-probe budget (the 4th probe is rejected). Canary items are marked <span class="pill">canary</span>.</small></p>
+<p><small>15 real samples from the <b>public dev set</b> <code>causal_bench_v2_500.jsonl</code> (answers visible here for the demo; it is not a held-out test): 5 levels × 100 items, 4 options each, 75 renamed-label canary items, 25 correct answers per letter A/B/C/D, 4 cause classes × 25 per level. The blind test split withholds answers and Live Seed exams are private. Level 5 is an experimental-identification universe with a 3-probe budget (the 4th probe is rejected). Canary items are marked <span class="pill">canary</span>.</small></p>
 <div class="inputbar"><select id="v2sel" onchange="loadV2()"></select><span class="pill" id="v2meta"></span></div>
 <div class="q" id="v2prompt"></div><div class="choices" id="v2choices"></div>
 <button onclick="inspectV2GT()">Inspect Ground Truth</button> <span id="v2verdict"></span>
@@ -177,7 +177,7 @@ const av=D.avoid||{};document.getElementById('avoidSummary').textContent=JSON.st
 document.getElementById('avoidTimeline').innerHTML=(av.events||[]).map(e=>'<div class="card" style="margin:8px 0"><b>'+e.year+'</b> · '+esc(e.type)+' · '+esc(e.intent||e.mode||'')+'</div>').join('')||'<p>no signals</p>';
 /* ---- NEXUS-CausalBench v2 playground ---- */
 const V2=D.v2_samples||[];
-const LB_LEVELS=['Correlation (Rung 1)','Counterfactual intervention (Rung 2)','Mutated Meta-QSD law','Observer evasion tick + strategy','Agentic probe lab (3 probes)'];
+const LB_LEVELS=['Factor dominance readout (recorded qsd)','Counterfactual branch prediction (Pearl-style)','Hidden-law induction (Meta-QSD)','Observer-event prediction (tick + strategy)','Experimental identification (3-probe budget)'];
 const sel2=document.getElementById('v2sel');
 V2.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent='L'+r.nivel+(r.is_canary?' · [canary]':'')+(r.nivel===5?' · [interactive]':'')+' · '+r.id.slice(-6);sel2.appendChild(o)});
 let cur2=0,ans2=null,probeUsed=0;

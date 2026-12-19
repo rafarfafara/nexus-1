@@ -1,4 +1,4 @@
-# Hito 17, NEXUS Causal Reasoning Benchmark (protocolo, NO publicado)
+# Hito 17, NEXUS Causal Reasoning Benchmark (protocolo; actualizado 2026-12-19)
 
 **Modelo responsable:** `architect` (GLM 5.3) + `decision` (Gemini 4 Argon)
 
@@ -26,18 +26,28 @@ Dado un mundo generado con semilla **secreta** y una intervención `do(X=x)`:
 
 ## Estado
 
-**PREPARADO, NO PUBLICADO.** Necesita aprobación para subir a Hugging Face y anunciar en X.
-Sin credenciales HF no se crea el repo ni el leaderboard en vivo.
-`leaderboard.json` es una plantilla local con los baselines, no resultados de modelos frontera.
+**Publicado como set de desarrollo** (repo: <https://github.com/rafarfafara/nexus-1>;
+dataset: <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2>; DOI
+v1.0.0: <https://doi.org/10.5281/zenodo.25423451>). El archivo público
+`causal_bench_v2_500.jsonl` incluye respuestas: **es un set de desarrollo, no un test
+held-out ni "sin contaminar"**. `leaderboard.json` es una plantilla local con los
+baselines; no hay resultados de modelos frontera todavía.
 
-## Live Seed v2
+## Splits v2: dev, ciego y Live Seed
 
-Para generar un examen privado fresco de 500 ítems (5 niveles) sin reutilizar los ids
-del split público:
+- **Dev público:** `benchmark/causal_bench_v2_500.jsonl` (respuestas incluidas; dev/training).
+- **Test ciego:** `benchmark/causal_bench_v2_500_blind.jsonl` (sin respuestas ni ground truth;
+  clave privada en `benchmark/private/v2_answer_key.json`, ignorado por git) generado con
+  `python benchmark/export_splits.py`. Evaluar con
+  `run_evals.py --bench ..._blind.jsonl --answer-key benchmark/private/v2_answer_key.json --run ...`.
+- **Live Seed:** examen privado fresco de 500 ítems (5 niveles) sin reutilizar ids del
+  split público:
 
 ```bash
 python benchmark/generar_split_privado.py --secret-seed <N> --assert-fresh
 ```
 
-El archivo queda en `benchmark/private/` (ignorado por git). La especificación completa
-de la versión de 5 niveles está en `benchmark/PRUEBA_MAXIMA_V2.md`.
+El archivo queda en `benchmark/private/` (ignorado por git). Live Seed cambia selección,
+ventanas, señuelos, orden de opciones y etiquetas sobre los pools reales fijos; **no**
+genera cinco mundos causales nuevos. La especificación completa, los límites y el estado
+de la auditoría externa están en `benchmark/PRUEBA_MAXIMA_V2.md`.

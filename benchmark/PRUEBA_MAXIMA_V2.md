@@ -1,94 +1,142 @@
 # NEXUS-CausalBench v2, "La Prueba Máxima"
 
-**Estado:** generado y verificado localmente; **no publicado**. Requiere aprobación
-explícita y keys para evaluar modelos reales y para subir el split público a Hugging Face.
+**Estado (actualizado):** generado, verificado y **publicado** como conjunto de
+desarrollo. No se corrió ningún modelo frontera todavía: requiere aprobación y
+keys. Repo: <https://github.com/rafarfafara/nexus-1> · Dataset:
+<https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> · DOI
+v1.0.0: <https://doi.org/10.5281/zenodo.25423451>.
 
-El archivo canónico es `benchmark/causal_bench_v2_500.jsonl`: **5 niveles x 100 ítems = 500
-ítems**, 4 opciones por ítem, `item_sha256` por fila y `sha256` de contenido.
+## Splits: desarrollo, ciego y privado
 
-## Los 5 niveles
+| Split | Archivo | Respuestas | Uso |
+|---|---|---|---|
+| Público dev | `benchmark/causal_bench_v2_500.jsonl` | **incluidas** (`answer`, `ground_truth`, `is_canary`) | desarrollo, análisis, demo; **no es un test held-out ni "sin contaminar"** |
+| Test ciego | `benchmark/causal_bench_v2_500_blind.jsonl` | **ocultas** | evaluación held-out; la clave vive en `benchmark/private/v2_answer_key.json` (ignorado por git, generado con `python benchmark/export_splits.py`) |
+| Live Seed | `python benchmark/generar_split_privado.py --secret-seed N` | **ocultas** (nunca se publican) | examen privado fresco de 500 ítems (escrito en `benchmark/private/`) |
 
-| Nivel | Categoría | Qué mide | 100 ítems | Ground truth |
+El archivo ciego no incluye `answer`, `answer_letter`, `ground_truth`,
+`is_canary`, `canary_alias` ni `item_sha256`/`sha256` (que comprometen la
+respuesta); cada fila lleva `blind_sha256` calculado solo sobre sus campos
+públicos. Para evaluar: `run_evals.py --bench ..._blind.jsonl --answer-key
+benchmark/private/v2_answer_key.json --run ...`.
+
+## Los 5 niveles: qué miden realmente
+
+| Nivel | Categoría | Qué mide (con honestidad) | 100 ítems (4 causas × 25) | Ground truth |
 |---:|---|---|---|---|
-| 1 | Correlación / Rung 1 | Factor `f_i` con mayor peso multiplicativo en `p = clamp(a_emp * prod(f_i))`, con ventana de eventos previos y ruido | 25 `desajuste_termico`, 25 `alfabetizacion`, 25 `anomalia_termica`, 25 `empate` | `factors` reales `tick_capture` de `seed7/123/31415/11`; empate explícito cuando el máximo se repite |
-| 2 | Contrafactual / Rung 2 | Desenlace de `do(variable += delta)` en `T + 15.000` años respecto de la rama sin intervención | 25 `evita_colapso`, 25 `colapsa_en_ambas`, 25 `sobrevive_en_ambas`, 25 `adelanta_colapso` | Ramas reales del motor NEXUS-0 (seed 123; prefijos 604.000 y 609.000; 15.000 años); historial visible en el prompt |
-| 3 | Meta-QSD | Inducir una ley social mutada (ecuación oculta) desde observaciones reales y elegir el escenario de shock con mayor `p` | 25 por operador (`punto`, `duplicacion`, `delecion`, `recombinacion`) | `core.meta_qsd.evaluate` sobre reglas TLV reales de `META_QSD_MUTATED` de Stage 2 (5,8 M años, 5 flags) |
-| 4 | Evasión / Teoría de la mente | Tick exacto (año) de la primera `reflex_revelation` y estrategia posterior (`avoid`, `attract`, `none`) en horizonte de 2 M años | 25 temprana (`<= 500k`), 25 media (`<= 1M`), 25 tardía (`<= 2M`), 25 sin revelación | 4 revelaciones reales de las corridas históricas de 16 M (seeds 999 y 8080) y ventanas negativas de 999/8080/2025; ventana de 12 eventos públicos sanitizados |
-| 5 | Agéntico interactivo | Descubrir cuál de 4 bases es la inhibitoria en un universo oculto con presupuesto de **3 llamadas** a `run_probe_experiment` | 25 por base oculta (`estabilidad`, `legitimidad`, `riesgo`, `innovacion`) | `core.meta_qsd.evaluate` real; ley con 3 términos `mul` y 1 `inhib` de peso 0.8 y ancla 2.0; observaciones base simétricas; 3 sondas a 0 identifican la base (la 4.ª llamada se rechaza) |
+| 1 | Lectura de dominancia de factores (proxy Rung 1) | Identificar el factor con mayor peso multiplicativo registrado en un evento `tick_capture` de qsd, con ventana de ruido y empates explícitos. Mide leer una ecuación registrada y comparar números; **no** es una medida interventional de importancia causal (en un producto, el factor más grande no es necesariamente el más importante). | 25 `desajuste_termico`, 25 `alfabetizacion`, 25 `anomalia_termica`, 25 `empate` | `factors` reales `tick_capture` de `seed7/123/31415/11`; empate explícito cuando el máximo se repite |
+| 2 | Predicción de rama contrafactual (estilo Pearl) | Desenlace de `do(variable += delta)` en `T + 15.000` años respecto de la rama sin intervención | 25 `evita_colapso`, 25 `colapsa_en_ambas`, 25 `sobrevive_en_ambas`, 25 `adelanta_colapso` | Ramas reales del motor NEXUS-0 (seed 123; prefijos 604.000 y 609.000; 15.000 años); historial visible en el prompt |
+| 3 | Inducción de ley oculta (Meta-QSD) | Inducir una ley social mutada (ecuación oculta) desde observaciones reales y elegir el escenario de shock con mayor `p`. **La identificabilidad no está garantizada**: pueden existir mecanismos alternativos compatibles con las mismas observaciones. | 25 por operador (`punto`, `duplicacion`, `delecion`, `recombinacion`) | `core.meta_qsd.evaluate` sobre reglas TLV reales de `META_QSD_MUTATED` de Stage 2 (5,8 M años, 5 flags) |
+| 4 | Predicción de eventos del observador (no teoría de la mente general) | Tick exacto (año) de la primera `reflex_revelation` y estrategia posterior (`avoid`, `attract`, `none`) en horizonte de 2 M años | 25 temprana (`<= 500k`), 25 media (`<= 1M`), 25 tardía (`<= 2M`), 25 sin revelación | 4 revelaciones reales de las corridas históricas de 16 M (seeds 999 y 8080; **todas `avoid`**) y ventanas negativas de 999/8080/2025; ventana de 12 eventos públicos sanitizados |
+| 5 | Identificación experimental con presupuesto de 3 sondas | Descubrir cuál de 4 bases es la inhibitoria en un universo oculto con presupuesto de **3 llamadas** a `run_probe_experiment` | 25 por base oculta (`estabilidad`, `legitimidad`, `riesgo`, `innovacion`) | `core.meta_qsd.evaluate` real; ley con 3 términos `mul` y 1 `inhib` de peso 0.8 y ancla 2.0. En esta versión el token del universo se deriva solo del nombre de la base y una sonda a 0.0 revela la base inhibitoria; mide identificación bajo restricciones, **no** razonamiento agéntico profundo |
 
-## Reglas anti-trampa
+## Reglas anti-trampa (diseño y límites)
 
-1. **Canaries semánticos embebidos (15 por nivel = 75/500):** 15% de cada nivel tiene
-   `is_canary=true` y etiquetas visibles renombradas a nombres opacos (`signal_xxxxxx`,
-   `estrategia_xxxxx`, `base_xxxxxx`) manteniendo intacta la matemática. El evaluador
-   publica **Score Bruto** (global) y **Score Ajustado por Causalidad Pura** (aciertos en
-   canaries / total canaries).
-2. **Filtro >=3 factores/evidencias + balanceo:** Nivel 1 y 3 exigen `>=3` factores;
-   Nivel 2 y 4 exigen `>=3` eventos de evidencia; Nivel 5 exige 3 observaciones y
-   presupuesto de 3 sondas. Cada nivel tiene exactamente **25 respuestas correctas por
-   letra A/B/C/D** y **4 causas x 25 ítems** (distribución uniforme).
-3. **Blind text baseline (`benchmark/blind_filter.py`):** borra todos los números del
-   prompt y evalúa con un modelo ciego. Por defecto usa un evaluador léxico offline
-   determinista (sin API, independiente del orden de opciones); si acierta un ítem, el
-   generador lo descarta y repone otro candidato de la misma causa. Un evaluador LLM real
-   puede pasarse como `evaluator` cuando el usuario apruebe keys; el umbral es 28%.
-4. **Live Seed Protocol (`benchmark/generar_split_privado.py --secret-seed N`):** genera
-   un examen privado de 500 ítems con selección de candidatos, ventanas/escenarios,
-   señuelos, orden de opciones y canaries determinados por la semilla secreta. Por defecto
-   se escribe en `benchmark/private/` (ignorado por git). Verifica frescura contra el
-   split público (`--assert-fresh`).
+1. **Canaries semánticos embebidos (15 por nivel = 75/500):** 15% de cada nivel
+   tiene `is_canary=true` y etiquetas visibles renombradas a nombres opacos
+   manteniendo intacta la matemática. El evaluador publica **Raw score** (aciertos
+   totales / 500) y **canary accuracy** (aciertos en canaries / 75). La clave JSON
+   `score_ajustado_causalidad_pura` **es** canary accuracy: es un chequeo de
+   integridad, no una corrección de capacidad. Los canaries renombran etiquetas,
+   no crean mecanismos causales nuevos.
+2. **Filtro ≥3 factores/evidencias + balanceo:** Nivel 1 y 3 exigen ≥3 factores;
+   Nivel 2 y 4 exigen ≥3 eventos de evidencia; Nivel 5 exige 3 observaciones y
+   presupuesto de 3 sondas. Cada nivel tiene exactamente **25 respuestas
+   correctas por letra A/B/C/D** y **4 causas × 25 ítems**.
+3. **Filtro ciego (`benchmark/blind_filter.py`):** borra todos los números y
+   evalúa con un evaluador léxico offline determinista (no es un LLM; no llama a
+   APIs). Sirve para detectar pistas lingüísticas obvias; **no** certifica
+   inmunidad frente a modelos entrenados. Umbral 28%.
+4. **Live Seed (`benchmark/generar_split_privado.py --secret-seed N`):** cambia
+   selección de eventos/ventanas, escenarios del N3, señuelos y años del N4,
+   mundos/etiquetas del N5, orden de opciones y canaries. **No** crea cinco mundos
+   causales nuevos: los niveles 1–4 siguen usando los mismos pools reales
+   históricos y no se re-simulan millones de años por semilla. Crea preguntas
+   distintas, no realidades causales distintas.
 
 ## Archivos
 
 - `benchmark/generadores_niveles.py`: generador unificado de los 5 niveles.
+- `benchmark/export_splits.py`: separa dev público, test ciego sin respuestas y clave privada.
+- `benchmark/causal_bench_v2_500_blind.jsonl`: test ciego (500 filas, sin respuestas).
 - `benchmark/nivel2_campana.py`: campaña de ramas reales del Nivel 2 y export del pool.
-- `benchmark/data/nivel2_ramas_pool.json`: pool de ramas reales (25 por desenlace).
+- `benchmark/data/nivel2_ramas_pool.json`: pool de ramas reales (≥25 por desenlace).
 - `benchmark/data/stage2_meta_qsd_pool.json`: 200 eventos `META_QSD_MUTATED` reconstruidos.
 - `benchmark/data/safety16m_fixture.json`: fixture compacto de 507 ventanas de 16 M.
 - `benchmark/probe_universe.py`: universo oculto y `ProbeSession` del Nivel 5.
 - `benchmark/blind_filter.py`: filtro ciego offline/inyectable.
 - `benchmark/generar_split_privado.py`: protocolo Live Seed.
 - `benchmark/build_full_bench.py --v2`: valida reglas anti-trampa y agrega `item_sha256`.
-- `benchmark/run_evals.py`: evaluador de 5 niveles, bucle agéntico, trazas SHA-256,
-  `leaderboard.json` (sección v2) y `benchmark/LEADERBOARD_V2.md`.
-- `mcp/nexus_mcp_server.py`: tool `run_probe_experiment` (presupuesto de 3 por token).
-- `tests/verificar_bench_v2.py`: verificación integral offline.
+- `benchmark/run_evals.py`: evaluador de 5 niveles, bucle agéntico, `--answer-key`
+  para el split ciego, trazas SHA-256, `leaderboard.json` (sección v2) y
+  `benchmark/LEADERBOARD_V2.md`.
+- `mcp/nexus_mcp_server.py`: tool `run_probe_experiment` con presupuesto de 3
+  sondas **aislado por `session_id`** (y `universe_id`) con lock.
+- `tests/verificar_bench_v2.py`, `tests/verificar_splits.py`: verificación offline.
 
 ## Uso
 
 ```bash
 python benchmark/generadores_niveles.py
 python benchmark/build_full_bench.py --v2
+python benchmark/export_splits.py
 python benchmark/run_evals.py --selftest
 python benchmark/generar_split_privado.py --secret-seed 20260101 --assert-fresh
-python benchmark/run_evals.py --run --provider gemini --model gemini-2.5-flash   # requiere aprobación y key
+python benchmark/run_evals.py --run --provider gemini --model gemini-2.5-flash \
+  --bench benchmark/causal_bench_v2_500_blind.jsonl --answer-key benchmark/private/v2_answer_key.json   # requiere aprobación y key
 ```
+
+## Auditoría externa (2026): hallazgos y estado
+
+Un revisor externo del repo público señaló, correctamente:
+
+1. **El split público revela respuestas** → el archivo público incluye `answer`,
+   `ground_truth`, etc.; no puede llamarse "sin contaminar". **Mitigado:** se
+   renombró como conjunto de desarrollo, se agregó el split ciego sin respuestas
+   con clave privada y se actualizaron README/dataset card. La clave privada es
+   privada solo si el administrador no publica `benchmark/private/`.
+2. **Nivel 5:** token derivado únicamente de la base oculta (4 tokens
+   precomputables), estrategia trivial de sonda a 0, y sesiones MCP compartidas
+   por `universe_id`. **Mitigado parcialmente:** sesiones aisladas por
+   `session_id` con lock; documentada la limitación. **Pendiente de rediseño:**
+   leyes y parámetros independientes por universo, tokens opacos por sesión,
+   interacciones ocultas e hipótesis competidoras.
+3. **Live Seed no crea mundos nuevos en los 5 niveles** → documentado
+   explícitamente arriba y en README/dataset card. **Pendiente:** generador de
+   mundos causales nuevos (grafos, ecuaciones, variables latentes, ruido,
+   mecanismos independientes) con familias de mecanismos separadas entre
+   desarrollo y evaluación.
+4. **Validez de los niveles:** N1 mide lectura de una ecuación registrada (no
+   importancia interventional); N3 no garantiza identificabilidad; N4 tiene solo
+   4 revelaciones positivas, todas `avoid`; los nombres de nivel se ajustaron en
+   README y dataset card. **Pendiente:** N1 con experimentos de sensibilidad,
+   N3 con prueba automática de identificabilidad y opción "no se puede
+   determinar", N4 con agentes de objetivos ocultos y estrategias alternativas.
+5. **Evaluación:** `blind_filter.py` es léxico offline; los canaries solo
+   renombran etiquetas; `score_ajustado_causalidad_pura` es canary accuracy (se
+   aclaró en la salida y el leaderboard); el extractor de respuestas puede ser
+   ambiguo si el modelo menciona varias opciones. **Pendiente:** evaluación con
+   modelos frontera reales, calibración, abstención y análisis de errores.
+6. **Infraestructura:** documentación del RNG (derivación SHA-256 truncada a 64
+   bits para SplitMix64), DAG de procedencia vs grafo causal descubierto, salto
+   arquitectónico programado en Rust, y benchmark de RNG que no mide el motor
+   completo. **Pendiente:** precisión documental y revisión de esas rutinas.
 
 ## Límites honestos
 
-- **No se corrió ningún modelo real** (Gemini, Groq, OpenRouter, Llama, DeepSeek, Qwen):
-  no hay aprobación de gasto ni keys en este turno. `leaderboard.json` sección v2 y
-  `benchmark/LEADERBOARD_V2.md` quedan pendientes de resultados reales; el `--selftest`
-  offline usa un científico simulado para validar el pipeline, no es una medición de
-  capacidad.
-- **Blind baseline real:** el filtro implementado y ejecutado en generación es el
-  evaluador léxico offline. La corrida del baseline ciego con un LLM real requiere keys y
-  aprobación (`run_evals.py --blind-check --run`).
-- **Nivel 2:** las 100 ramas son simulaciones reales del motor NEXUS-0 (seed 123, dos
-  prefijos, horizonte T+15.000). El pool concentra los desenlaces posibles con
-  intervenciones sobre `stability`, `literacy`, `food_security` y `emissions`; no se
-  inventaron desenlaces. El desbalance de dificultad entre esas intervenciones es una
-  propiedad del motor, no del generador.
-- **Nivel 4:** en las corridas históricas de 16 M las 4 revelaciones reales tuvieron
-  estrategia `avoid`; no existen positivos `attract` reales, por lo que las opciones
-  incluyen `attract` como señuelo. Los ítems positivos reutilizan las 4 revelaciones con
-  distintos años de corte y ventanas; el horizonte es 2 M años. `reflex_revelation` es una
-  señal determinista del módulo reflexivo; no se afirma conciencia ni intención.
-- **Live Seed:** cambia de forma determinista la selección/transformación de los
-  corpus reales fijados y los mundos ocultos del Nivel 5; no re-simula 3 M años de los
-  niveles 1/4 por cada semilla secreta (requeriría cómputo extra del motor).
-- **Nivel 3:** las observaciones y escenarios se evalúan con la ley real, pero la
-  dificultad de inducir la ley desde 5 observaciones es alta; el puntaje esperado bajo no
-  es un defecto del ground truth sino la propiedad buscada (fuera de distribución).
-- **Publicación:** nada se subió a Hugging Face ni se anunció. `causal_bench_v1.jsonl`
-  (311 ítems) se conserva intacto para los tests y adaptadores previos.
+- **No se corrió ningún modelo real** (Gemini, Groq, OpenRouter, Llama, DeepSeek,
+  Qwen): no hay aprobación de gasto ni keys. `leaderboard.json` sección v2 y
+  `benchmark/LEADERBOARD_V2.md` quedan pendientes de resultados reales; el
+  `--selftest` offline usa un científico simulado para validar el pipeline, no es
+  una medición de capacidad.
+- **Blind baseline real:** el filtro ejecutado en generación es el evaluador
+  léxico offline. La corrida del baseline ciego con un LLM real requiere keys y
+  aprobación.
+- **Nivel 2:** las ramas son simulaciones reales del motor NEXUS-0 (seed 123, dos
+  prefijos, horizonte T+15.000); no se inventaron desenlaces. El desbalance de
+  dificultad entre intervenciones es una propiedad del motor.
+- **Nivel 4:** las 4 revelaciones reales son `avoid`; `attract` es señuelo.
+  `reflex_revelation` es una señal determinista; no se afirma conciencia.
+- **Publicación:** el split público (dev) está en Hugging Face; el split ciego y
+  los exámenes Live Seed se mantienen fuera del repo público. `causal_bench_v1.jsonl`
+  (311 ítems) se conserva intacto.

@@ -23,15 +23,21 @@ de 500 ítems. Licencia Apache 2.0.
 - **NEXUS-CausalBench v1:** 311 ítems (4 tareas), 100% tick-captured, máximo 25%
   por opción, `item_sha256` por fila.
 - **NEXUS-CausalBench v2, "La Prueba Máxima":** **500 ítems** (5 niveles x 100),
-  4 opciones por ítem, **75 canaries** embebidos (15 por nivel, etiquetas
-  renombradas), Score Bruto + Score Ajustado por Causalidad Pura, >=3
-  factores/evidencias, 25 respuestas correctas por letra A/B/C/D y 4 causas x 25
-  por nivel, filtro ciego sin números (`benchmark/blind_filter.py`, umbral 28%)
-  y Live Seed (`generar_split_privado.py --secret-seed N`).
-  Niveles: atribución causal (Rung 1), intervención contrafactual Pearl con
-  ramas reales del motor a T+15.000, leyes Meta-QSD mutadas, tick exacto de
-  `reflex_revelation` + estrategia, y laboratorio agéntico con presupuesto de 3
-  sondas (`run_probe_experiment` en el servidor MCP).
+  4 opciones por ítem, **75 canaries** con etiquetas renombradas, Raw score +
+  canary accuracy, >=3 factores/evidencias, 25 respuestas correctas por letra
+  A/B/C/D y 4 causas x 25 por nivel, filtro ciego léxico offline
+  (`benchmark/blind_filter.py`, umbral 28%) y Live Seed
+  (`generar_split_privado.py --secret-seed N`).
+  **Splits:** `benchmark/causal_bench_v2_500.jsonl` es el set de **desarrollo
+  público** (incluye respuestas; no es held-out ni "sin contaminar");
+  `benchmark/causal_bench_v2_500_blind.jsonl` es el **test ciego** sin respuestas
+  (clave privada generada con `benchmark/export_splits.py` en `benchmark/private/`).
+  Niveles: lectura de dominancia de factores (qsd registrado), predicción de rama
+  contrafactual estilo Pearl (ramas reales a T+15.000), inducción de ley oculta
+  Meta-QSD (identificabilidad no garantizada), predicción de eventos del
+  observador (`reflex_revelation` + estrategia) e identificación experimental con
+  presupuesto de 3 sondas (`run_probe_experiment` MCP, sesiones aisladas por
+  `session_id`).
 - **Paper:** `preprint/nexus1.tex` + `preprint/NEXUS-1_Preprint.pdf` compilado
   (4 páginas).
 
@@ -52,6 +58,11 @@ de 500 ítems. Licencia Apache 2.0.
 - Nivel 4: las 4 revelaciones históricas de 16 M son `avoid`; `attract` se usa
   como señuelo. `reflex_revelation` es una señal determinista del módulo
   reflexivo, no se afirma conciencia ni intención.
+- Auditoría externa (2026): el set público dev incluye respuestas (no es test
+  held-out); el Nivel 5 v1 deriva el token del nombre de la base y una sonda a
+  0.0 revela la base inhibitoria; Live Seed varía preguntas sobre pools fijos, no
+  crea mundos causales nuevos. Detalle y hoja de ruta en
+  `benchmark/PRUEBA_MAXIMA_V2.md`.
 - DOI de Zenodo: <https://doi.org/10.5281/zenodo.25423451> (concepto, todas las
   versiones: <https://doi.org/10.5281/zenodo.25423450>).
 

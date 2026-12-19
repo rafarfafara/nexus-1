@@ -8,7 +8,7 @@
 
 [English](README.md) · **Español**
 
-**Mundos contrafactuales deterministas bit a bit con procedencia causal auditable — y un benchmark de razonamiento causal de 500 ítems sin contaminar.**
+**Mundos contrafactuales deterministas bit a bit con procedencia causal auditable — y un benchmark de razonamiento causal de 500 ítems con set de desarrollo público, split ciego y exámenes privados Live Seed.**
 
 NEXUS-1 combina un simulador de sistemas complejos de 22 módulos (núcleo Rust + motor Python) con un validador de DAG causal, leyes sociales Meta-QSD mutables y NEXUS-CausalBench v2: 5 niveles × 100 ítems sobre atribución causal, contrafactuales de Pearl, inducción de leyes ocultas, evasión del observador y sondeo agéntico interactivo.
 
@@ -36,19 +36,19 @@ Evaluar un modelo frontera: `python benchmark/run_evals.py --run --provider gemi
 
 ## NEXUS-CausalBench v2 — "La Prueba Máxima" (5 niveles × 100 ítems)
 
-Archivo canónico: **`benchmark/causal_bench_v2_500.jsonl`** — 500 ítems, 4 opciones cada uno, `item_sha256` por fila.
-Dataset: [Hugging Face](https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2) · Card: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md) · Especificación y límites: [`benchmark/PRUEBA_MAXIMA_V2.md`](benchmark/PRUEBA_MAXIMA_V2.md).
+Archivos: **`benchmark/causal_bench_v2_500.jsonl`** es el **set de desarrollo público** (incluye respuestas y ground truth — no es un test held-out ni "sin contaminar"). **`benchmark/causal_bench_v2_500_blind.jsonl`** es el split ciego (sin respuestas; la clave se genera con `benchmark/export_splits.py` en `benchmark/private/`, ignorado por git) y los exámenes privados Live Seed se generan a demanda con semilla secreta. Cada fila tiene 4 opciones y un hash de contenido.
+Dataset: [Hugging Face](https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2) (configs `default` = dev, `blind_test` = ciego) · Card: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md) · Especificación, estado de auditoría y hoja de ruta: [`benchmark/PRUEBA_MAXIMA_V2.md`](benchmark/PRUEBA_MAXIMA_V2.md).
 
 | Nivel | Categoría | Qué mide | Clases de causa (25 ítems c/u) |
 |---:|---|---|---|
-| 1 | Correlación (Rung 1) | Factor con mayor peso `f_i` en `p = clamp(a_emp × ∏ f_i)`, con ventana de ruido de eventos y empates explícitos | `desajuste_termico`, `alfabetizacion`, `anomalia_termica`, `empate` |
-| 2 | Contrafactual (Rung 2, Pearl) | Desenlace de `do(variable += delta)` en `T+15.000` años frente a la rama sin intervención, con ramas reales del motor | `evita_colapso`, `colapsa_en_ambas`, `sobrevive_en_ambas`, `adelanta_colapso` |
-| 3 | Meta-QSD | Inducir una ley social mutada oculta desde observaciones reales y elegir el escenario de shock con `p` máximo | `punto`, `duplicacion`, `delecion`, `recombinacion` |
-| 4 | Evasión del observador (teoría de la mente) | Tick exacto (año) de la primera `reflex_revelation` más la estrategia posterior | `early`, `mid`, `late`, `negative` |
-| 5 | Agéntico interactivo | Descubrir la base inhibitoria de un universo oculto con presupuesto de 3 llamadas a `run_probe_experiment` (la 4.ª se rechaza) | `estabilidad`, `legitimidad`, `riesgo`, `innovacion` |
+| 1 | Lectura de dominancia de factores (proxy Rung 1) | Factor con mayor peso registrado en un evento `tick_capture` de qsd, con ventana de ruido y empates explícitos. Mide leer una ecuación registrada, **no** importancia causal interventional | `desajuste_termico`, `alfabetizacion`, `anomalia_termica`, `empate` |
+| 2 | Predicción de rama contrafactual (estilo Pearl) | Desenlace de `do(variable += delta)` en `T+15.000` años frente a la rama sin intervención, con ramas reales del motor de dos prefijos de seed 123 | `evita_colapso`, `colapsa_en_ambas`, `sobrevive_en_ambas`, `adelanta_colapso` |
+| 3 | Inducción de ley oculta (Meta-QSD) | Inducir una ley social mutada oculta desde observaciones reales y elegir el escenario de shock con `p` máximo. La identificabilidad **no** está garantizada por construcción | `punto`, `duplicacion`, `delecion`, `recombinacion` |
+| 4 | Predicción de eventos del observador (no teoría de la mente general) | Tick exacto de la primera `reflex_revelation` más estrategia; las 4 revelaciones históricas son `avoid`; señal determinista, no conciencia ni intención | `early`, `mid`, `late`, `negative` |
+| 5 | Identificación experimental (presupuesto de 3 sondas) | Descubrir la base inhibitoria de un universo oculto (3 `mul` + 1 `inhib`, peso 0.8, ancla 2.0) con hasta 3 llamadas a `run_probe_experiment` (la 4.ª se rechaza). El token se deriva del nombre de la base y una sonda a 0.0 la revela: identificación bajo restricciones, **no** razonamiento agéntico profundo | `estabilidad`, `legitimidad`, `riesgo`, `innovacion` |
 
-- **Protocolo anti-trampa:** 75 canaries embebidos (15 por nivel, etiquetas visibles renombradas con la matemática intacta), **Score Bruto** + **Score Ajustado por Causalidad Pura**, ≥3 factores/evidencias por ítem, 25 respuestas correctas por letra A/B/C/D y 4 causas × 25 ítems por nivel, filtro ciego sin números (`benchmark/blind_filter.py`, umbral 28%), examen privado fresco con Live Seed (`benchmark/generar_split_privado.py --secret-seed N`), trazas SHA-256, `leaderboard.json` (sección v2) y `benchmark/LEADERBOARD_V2.md`.
-- **Estado:** generado y verificado offline (`tests/verificar_bench_v2.py`). Todavía no se corrió ningún modelo frontera (requiere aprobación y keys); la sección v2 de `leaderboard.json` tiene `modelos: []` y el `--selftest` offline usa un científico simulado, no mide capacidad.
+- **Protocolo de integridad:** 75 canaries con etiquetas renombradas (15 por nivel), **Raw score** + **canary accuracy** (clave JSON `score_ajustado_causalidad_pura`: exactitud en canaries — chequeo de integridad, no una corrección de capacidad), ≥3 factores/evidencias por ítem, 25 respuestas correctas por letra A/B/C/D y 4 causas × 25 ítems por nivel, filtro ciego **léxico offline** (`benchmark/blind_filter.py`, umbral 28%; detecta pistas obvias, no certifica inmunidad), examen privado fresco con Live Seed (`benchmark/generar_split_privado.py --secret-seed N`), trazas SHA-256, `leaderboard.json` (sección v2) y `benchmark/LEADERBOARD_V2.md`.
+- **Estado:** generado, verificado offline (`tests/verificar_bench_v2.py`, `tests/verificar_splits.py`) y publicado como set de desarrollo. Todavía no se corrió ningún modelo frontera (requiere aprobación y keys); la sección v2 de `leaderboard.json` tiene `modelos: []` y el `--selftest` offline usa un científico simulado, no mide capacidad.
 
 ## Stage 2 — 7 saltos arquitectónicos espontáneos
 
@@ -70,13 +70,14 @@ Con los cinco flags activos, 4 semillas seleccionadas de un cribado Stage 1 de d
 
 Datos completos: [`benchmark/stage2_resultados.json`](benchmark/stage2_resultados.json). Tarjetas interactivas: [demo en GitHub Pages](https://rafarfafara.github.io/nexus-1/).
 
-## Límites honestos
+## Límites honestos (incluye hallazgos de auditoría externa)
 
-- **Sin resultados de modelos frontera todavía:** el leaderboard muestra solo el baseline determinista de mayoría; los modelos frontera requieren aprobación explícita y API keys (`run_evals.py --run`).
-- **Baseline ciego:** el filtro ejecutado al generar es un evaluador léxico offline determinista; correrlo con un LLM real requiere keys.
-- **Nivel 4:** las 4 revelaciones históricas de 16M son todas `avoid`; `attract` es señuelo. `reflex_revelation` es una señal determinista del módulo reflexivo; no se afirma conciencia ni intención.
-- **Base NEXUS-0:** muestra chica (14 semillas, 112 ventanas, 5–10 splits), motor sin optimizar (~5.000 años/s; una corrida de 40M agotó el disco), observador pasivo (hay evasión, nunca contacto establecido), sin validación externa.
-- **Live Seed** transforma la selección/orden de los corpus reales fijos y los mundos del Nivel 5; no re-simula las corridas de 3M años del motor por cada semilla secreta.
+- **El set de desarrollo público incluye respuestas.** `causal_bench_v2_500.jsonl` es un set de desarrollo, no un test held-out ni "sin contaminar". Para evaluación held-out usar `causal_bench_v2_500_blind.jsonl` + la clave privada (`benchmark/export_splits.py`, `benchmark/private/` ignorado por git) o un examen privado Live Seed; la clave es privada solo si `benchmark/private/` no se publica.
+- **Nivel 5 v1 no es una prueba agéntica profunda.** Los tokens del universo se derivan solo del nombre de la base oculta (4 tokens precomputables), una sonda a 0.0 revela la base inhibitoria y todos los universos usan la misma ley 3 `mul` + 1 `inhib`. El presupuesto MCP ahora está aislado por `session_id` (con lock). Leyes ocultas por universo, tokens opacos por sesión e hipótesis competidoras quedan como trabajo futuro.
+- **Live Seed varía preguntas, no mundos.** Cambia selección, ventanas, señuelos, orden de opciones y etiquetas sobre pools reales fijos; no re-simula el motor ni genera mundos causales nuevos por semilla secreta.
+- **Alcance de los niveles más acotado que los nombres grandilocuentes.** N1 mide leer una ecuación qsd registrada (no importancia interventional); N2 cubre ramas reales de dos prefijos de seed 123; N3 no garantiza identificabilidad; N4 tiene solo 4 revelaciones positivas históricas, todas `avoid` — es predicción de eventos del observador, no teoría de la mente general.
+- **Caveats generales:** sin resultados de modelos frontera todavía (`leaderboard.json` v2 `modelos: []`; requiere keys/aprobación); el filtro ciego es un evaluador **léxico** offline determinista (no LLM) que detecta pistas obvias; la base NEXUS-0 tiene muestra chica (14 semillas, 112 ventanas, 5–10 splits), motor sin optimizar (~5.000 años/s), observador pasivo y sin validación externa.
+- **Hoja de ruta:** leyes por universo y chequeos de identificabilidad en Nivel 5, generador de mundos causales genuinamente nuevos con familias de mecanismos separadas, y evaluación real con modelos frontera incluyendo calibración, abstención y análisis de errores. Detalle: [`benchmark/PRUEBA_MAXIMA_V2.md`](benchmark/PRUEBA_MAXIMA_V2.md).
 
 ## Arquitectura base — NEXUS-0
 

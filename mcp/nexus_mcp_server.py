@@ -5,6 +5,7 @@ Tools:
   - nexus_validate_causal_dag: valida aciclicidad/anterioridad y centralidad
   - nexus_mutate_social_law: mutación Meta-QSD sobre genoma TLV
   - nexus_query_realworld: consulta las 72 observaciones reales verificadas
+  - run_probe_experiment: sonda experimental del Nivel 5 (presupuesto de 3)
 """
 from __future__ import annotations
 
@@ -226,6 +227,27 @@ def tool_realworld(args):
             "procedencia": proc.get("fuentes")}
 
 
+_PROBE_SESSIONS = {}
+
+
+def tool_probe(args):
+    """Sonda del universo oculto del Nivel 5 con presupuesto estricto de 3 llamadas."""
+    bench_dir = str(ROOT / "benchmark")
+    if bench_dir not in sys.path:
+        sys.path.insert(0, bench_dir)
+    import probe_universe as pu
+    uid = str(args.get("universe_id", ""))
+    if pu.resolve_token(uid) is None:
+        return {"ok": False, "error": "universe_id invalido"}
+    sess = _PROBE_SESSIONS.get(uid)
+    if sess is None:
+        sess = pu.ProbeSession(uid, max_probes=pu.MAX_PROBES)
+        _PROBE_SESSIONS[uid] = sess
+    if "variable" not in args or "value" not in args:
+        return {"ok": False, "error": "faltan variable/value"}
+    return sess.run(args.get("variable"), args.get("value"))
+
+
 TOOLS = [
     {"name": "nexus_batch_simulate",
      "description": "Simula N semillas en paralelo con el motor Rust (nexus_batch_run).",
@@ -253,9 +275,17 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {
          "variable": {"type": "string"}, "year_from": {"type": "integer"}, "year_to": {"type": "integer"}},
          "required": [], "additionalProperties": False}},
+    {"name": "run_probe_experiment",
+     "description": "Nivel 5: sonda un universo oculto (hasta 3 llamadas por universe_id) y devuelve p.",
+     "inputSchema": {"type": "object", "properties": {
+         "universe_id": {"type": "string"},
+         "variable": {"type": "string"},
+         "value": {"type": "number", "minimum": 0.0, "maximum": 1.0}},
+         "required": ["universe_id", "variable", "value"], "additionalProperties": False}},
 ]
 HANDLERS = {"nexus_batch_simulate": tool_batch, "nexus_validate_causal_dag": tool_dag,
-            "nexus_mutate_social_law": tool_mutate, "nexus_query_realworld": tool_realworld}
+            "nexus_mutate_social_law": tool_mutate, "nexus_query_realworld": tool_realworld,
+            "run_probe_experiment": tool_probe}
 
 
 def handle(msg):

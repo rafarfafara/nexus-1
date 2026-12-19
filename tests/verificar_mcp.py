@@ -8,6 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SERVER = ROOT / "mcp" / "nexus_mcp_server.py"
 assert SERVER.exists()
+sys.path.insert(0, str(ROOT / "benchmark"))
+from probe_universe import universe_token  # noqa: E402
+TOKEN = universe_token("riesgo")
 p = subprocess.Popen([sys.executable, str(SERVER)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                      stderr=subprocess.PIPE, text=True, encoding="utf-8", cwd=str(ROOT),
                      env=dict(os.environ, PYTHONIOENCODING="utf-8"))
@@ -30,12 +33,24 @@ msgs = [
                 "arguments": {"operation": "punto", "params": [0, 100, 0, 0]}}},
     {"jsonrpc": "2.0", "id": 6, "method": "tools/call",
      "params": {"name": "nexus_query_realworld", "arguments": {}}},
+    {"jsonrpc": "2.0", "id": 7, "method": "tools/call",
+     "params": {"name": "run_probe_experiment",
+                "arguments": {"universe_id": TOKEN, "variable": "estabilidad", "value": 0.0}}},
+    {"jsonrpc": "2.0", "id": 8, "method": "tools/call",
+     "params": {"name": "run_probe_experiment",
+                "arguments": {"universe_id": TOKEN, "variable": "riesgo", "value": 0.0}}},
+    {"jsonrpc": "2.0", "id": 9, "method": "tools/call",
+     "params": {"name": "run_probe_experiment",
+                "arguments": {"universe_id": TOKEN, "variable": "innovacion", "value": 0.5}}},
+    {"jsonrpc": "2.0", "id": 10, "method": "tools/call",
+     "params": {"name": "run_probe_experiment",
+                "arguments": {"universe_id": TOKEN, "variable": "legitimidad", "value": 0.5}}},
 ]
 payload = "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in msgs)
 out, err = p.communicate(payload, timeout=120)
 assert p.returncode == 0, (p.returncode, err[:1000])
 lines = [l for l in out.splitlines() if l.strip()]
-assert len(lines) >= 6, (len(lines), out, err)
+assert len(lines) >= 10, (len(lines), out, err)
 resps = [json.loads(l) for l in lines]
 by_id = {}
 for r in resps:
@@ -47,7 +62,8 @@ assert by_id[1]["result"]["capabilities"]["tools"] == {}
 tools = by_id[2]["result"]["tools"]
 names = {t["name"] for t in tools}
 assert names == {"nexus_batch_simulate", "nexus_validate_causal_dag",
-                 "nexus_mutate_social_law", "nexus_query_realworld"}, names
+                 "nexus_mutate_social_law", "nexus_query_realworld",
+                 "run_probe_experiment"}, names
 for t in tools:
     assert t["inputSchema"]["type"] == "object"
     assert "properties" in t["inputSchema"]
@@ -67,6 +83,15 @@ assert mut["operation"] == "punto" and mut["equation"].startswith("p=clamp(")
 assert len(mut["tlv_hex"]) > 20 and len(mut["rules_hash"]) == 16
 rw = content(by_id[6])
 assert rw["total_observaciones"] == 72, rw["total_observaciones"]
+p1 = content(by_id[7])
+assert p1["ok"] and p1["observation"]["p"] == 0.0 and p1["probes_left"] == 2, p1
+p2 = content(by_id[8])
+assert p2["ok"] and p2["observation"]["p"] > 0.0 and p2["probes_left"] == 1, p2
+p3 = content(by_id[9])
+assert p3["ok"] and p3["probes_used"] == 3 and p3["probes_left"] == 0, p3
+rej = json.loads(by_id[10]["result"]["content"][0]["text"])
+assert by_id[10]["result"].get("isError") and rej.get("error") == "presupuesto_agotado", rej
 print("MCP PASS", {"tools": sorted(names), "batch_first": batch["results"][0]["final_hash"],
                    "dag_max_c": dag["max_centrality"], "mut_equation": mut["equation"],
-                   "realworld_obs": rw["total_observaciones"]})
+                   "realworld_obs": rw["total_observaciones"],
+                   "probe_p_riesgo": p2["observation"]["p"], "probe_budget": "3/3 + rechazo"})

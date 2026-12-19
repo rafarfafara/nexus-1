@@ -1,9 +1,20 @@
-"""Genera docs/index.html autocontenido (Pieza 7) con datos reales embebidos."""
+"""Genera docs/index.html autocontenido (Pieza 7) con datos reales embebidos.
+
+Incluye:
+- 12 muestras reales v1 (3 por tarea) + leaderboard local + SVG.
+- 15 muestras reales de NEXUS-CausalBench v2 (3 por nivel, con canaries y
+  Nivel 5 interactivo con presupuesto de 3 sondas).
+- Tarjeta Stage 2 con los 7 saltos arquitectónicos naturales (3.22M-4.84M).
+- UI en inglés con links directos a GitHub, Hugging Face y preprint/Zenodo.
+"""
 import argparse
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+V2_KEYS = ("id", "nivel", "is_canary", "canary_alias", "prompt", "choices",
+           "answer", "answer_letter", "interactive", "ground_truth", "item_sha256")
 
 
 def sample_tasks(bench_path, per_task=3):
@@ -14,14 +25,73 @@ def sample_tasks(bench_path, per_task=3):
     return out
 
 
+def sample_tasks_v2(bench_path):
+    """3 items reales por nivel (1..5): primer no-canary, primer canary y segundo no-canary."""
+    p = Path(bench_path)
+    if not p.exists():
+        return []
+    rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    out = []
+    for lvl in (1, 2, 3, 4, 5):
+        rs = sorted([r for r in rows if int(r.get("nivel", 0)) == lvl], key=lambda r: r["id"])
+        non = [r for r in rs if not r.get("is_canary")]
+        can = [r for r in rs if r.get("is_canary")]
+        chosen = []
+        if non:
+            chosen.append(non[0])
+        if can:
+            chosen.append(can[0])
+        for arr in (non[1:], can[1:]):
+            for r in arr:
+                if len(chosen) >= 3:
+                    break
+                chosen.append(r)
+            if len(chosen) >= 3:
+                break
+        for r in chosen[:3]:
+            out.append({k: r.get(k) for k in V2_KEYS if k in r})
+    return out
+
+
+def load_stage2(path):
+    """Extrae los saltos arquitectónicos naturales de Stage 2 y el resumen por semilla."""
+    p = Path(path) if path else None
+    if not p or not p.exists():
+        return {}
+    d = json.loads(p.read_text(encoding="utf-8"))
+    leaps, seeds = [], []
+    for f in d.get("filas", []):
+        st2 = f.get("stage2") or {}
+        seeds.append({
+            "seed": f.get("seed"), "year": st2.get("year"),
+            "max_reflex_level": st2.get("max_reflex_level"),
+            "meta_qsd_mutated": st2.get("meta_qsd_mutated"),
+            "institutional_vector_mutated": st2.get("institutional_vector_mutated"),
+            "leaps": len(st2.get("leaps") or []),
+        })
+        for l in st2.get("leaps") or []:
+            leaps.append({
+                "year": l.get("year"), "seed": f.get("seed"), "type": l.get("type"),
+                "op": l.get("op"), "civ_id": l.get("civ_id"),
+                "before_hash": l.get("before_hash"), "after_hash": l.get("after_hash"),
+                "enabling": l.get("enabling"), "enabling_score": l.get("enabling_score"),
+            })
+    leaps.sort(key=lambda x: (x.get("year") or 0, str(x.get("seed"))))
+    return {"years_objetivo": d.get("years_objetivo"), "total": d.get("total") or {},
+            "seeds": seeds, "leaps": leaps}
+
+
 def build(args):
     rows = sample_tasks(args.bench)
+    v2 = sample_tasks_v2(args.v2_bench)
+    stage2 = load_stage2(args.stage2)
     lb = json.loads(Path(args.leaderboard).read_text(encoding="utf-8"))
     meta = json.loads(Path(args.meta).read_text(encoding="utf-8")) if args.meta and Path(args.meta).exists() else []
     avoid = json.loads(Path(args.avoid).read_text(encoding="utf-8")) if args.avoid and Path(args.avoid).exists() else {}
     svg_speed = Path(args.speed_svg).read_text(encoding="utf-8") if Path(args.speed_svg).exists() else ""
     svg_lb = Path(args.lb_svg).read_text(encoding="utf-8") if Path(args.lb_svg).exists() else ""
-    data = {"samples": rows, "leaderboard": lb, "meta_mutations": meta, "avoid": avoid,
+    data = {"samples": rows, "v2_samples": v2, "stage2": stage2, "leaderboard": lb,
+            "meta_mutations": meta, "avoid": avoid,
             "svg_speed": svg_speed, "svg_leaderboard": svg_lb}
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = """<!doctype html>
@@ -30,7 +100,7 @@ def build(args):
 <style>
 :root{--bg:#0b1020;--panel:#111a2e;--fg:#e6edf7;--mut:#93a4c3;--acc:#4fd1c5;--acc2:#f6ad55;--line:#24304a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.45}
-header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
 h1{font-size:20px;margin:0}small{color:var(--mut)}
 nav{display:flex;gap:8px;padding:14px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 button{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:13px}
@@ -45,27 +115,46 @@ pre{white-space:pre-wrap;word-break:break-word;background:#0a1324;padding:10px;b
 .choice.ok{border-color:var(--acc);background:#10322e}.choice.bad{border-color:#e57373;background:#331a1a}
 svg{max-width:100%;height:auto}.row{display:flex;gap:16px;flex-wrap:wrap}.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:11px}
 .inputbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-block;background:var(--acc);color:#04110f;border-radius:6px;padding:7px 11px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid var(--acc)}
+.btn:hover{opacity:.88}
+.leap{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:#0a1324}
+.leap b{color:var(--acc)}
 </style></head><body>
-<header><div><h1>NEXUS-1 · Causal Playground</h1><small>Bit-exact determinism · CausalDAG + Meta-QSD + AI Safety</small></div><div id="stats"></div></header>
+<header><div><h1>NEXUS-1 · Causal Playground</h1><small>Bit-exact determinism · CausalDAG + Meta-QSD + AI Safety</small>
+<div class="actions">
+<a class="btn" href="https://github.com/rafarfafara/nexus-1" target="_blank" rel="noopener">GitHub Repo</a>
+<a class="btn" href="https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2" target="_blank" rel="noopener">Hugging Face Dataset (500 items)</a>
+<a class="btn" href="https://github.com/rafarfafara/nexus-1/blob/main/preprint/NEXUS-1_Preprint.pdf" target="_blank" rel="noopener">Preprint PDF &amp; Zenodo DOI</a>
+</div></div><div id="stats"></div></header>
 <nav><button id="t1" class="active" onclick="tab('v1',this)">1 · Leaderboard &amp; Causal Gap</button>
-<button id="t2" onclick="tab('v2',this)">2 · Interactive Causal Playground</button>
-<button id="t3" onclick="tab('v3',this)">3 · Meta-QSD &amp; AI Safety Lab</button></nav>
+<button id="t2" onclick="tab('v2',this)">2 · Interactive Causal Playground (v2)</button>
+<button id="t3" onclick="tab('v3',this)">3 · Stage 2 &amp; Meta-QSD · AI Safety Lab</button></nav>
 <main>
 <section id="v1" class="active"><div class="card"><h2>Local leaderboard</h2><table id="lbtab"><thead><tr><th onclick="sortLb(0)">system</th><th onclick="sortLb(1)">accuracy</th><th onclick="sortLb(2)">source</th></tr></thead><tbody></tbody></table>
-<p><small>Frontier models were not evaluated: no approved credits. SVGs are generated by benchmark/render_svg_charts.py.</small></p></div>
-<div class="grid" style="margin-top:16px"><div class="card">""" + svg_speed + """</div><div class="card">""" + svg_lb + """</div></div>
-<div class="card" style="margin-top:16px"><h2>Real NEXUS-CausalBench samples (12 questions, 3 per task)</h2><div id="sampleList"></div></div></section>
-<section id="v2"><div class="card"><div class="inputbar"><select id="qsel" onchange="loadQ()"></select><span class="pill" id="qmeta"></span></div>
-<div class="q" id="qprompt"></div><div class="choices" id="qchoices"></div>
-<button onclick="inspectGT()">Inspect Ground Truth</button> <span id="qverdict"></span>
-<div id="gtbox" class="card" style="margin-top:14px;display:none"></div></div></section>
-<section id="v3"><div class="grid"><div class="card"><h2>Meta-QSD · seed 123</h2><div id="metaTimeline"></div></div>
+<p><small>Deterministic majority baseline shown below. Plug in your API key (run_evals.py) to benchmark frontier LLMs. SVGs are generated by benchmark/render_svg_charts.py.</small></p></div>
+<div class="grid" style="margin-top:16px"><div class="card">__SVG_SPEED__</div><div class="card">__SVG_LB__</div></div>
+<div class="card" style="margin-top:16px"><h2>NEXUS-CausalBench v1 samples (12 questions, 3 per task)</h2><div id="sampleList"></div></div></section>
+<section id="v2"><div class="card">
+<h2>NEXUS-CausalBench v2 · 5 levels × 100 items (3 real samples per level shown)</h2>
+<p><small>15 real items embedded from <code>causal_bench_v2_500.jsonl</code>: 5 levels × 100 items, 4 options each, 75 renamed-label canaries, 25 correct answers per letter A/B/C/D, 4 cause classes × 25 per level. Level 5 is an interactive agentic universe with a 3-probe budget (the 4th probe is rejected). Canary items are marked <span class="pill">canary</span>.</small></p>
+<div class="inputbar"><select id="v2sel" onchange="loadV2()"></select><span class="pill" id="v2meta"></span></div>
+<div class="q" id="v2prompt"></div><div class="choices" id="v2choices"></div>
+<button onclick="inspectV2GT()">Inspect Ground Truth</button> <span id="v2verdict"></span>
+<div id="v2probe" class="card" style="margin-top:14px;display:none"></div>
+<div id="v2gtbox" class="card" style="margin-top:14px;display:none"></div>
+</div></section>
+<section id="v3">
+<div class="card" style="margin-bottom:16px"><h2>Stage 2 · 7 spontaneous architectural leaps (3.22M–4.84M yrs)</h2>
+<p><small>Natural <code>institutional_novelty_emerged</code> events with <code>op=salto_arquitectonico</code>, <code>leap=true</code>, <code>novel=true</code> across 4 seeds (5.8M years each). Every leap produces a new institutional hash that differs from the 4 legacy baselines.</small></p>
+<div id="stage2stats"></div><div id="stage2leaps"></div></div>
+<div class="grid"><div class="card"><h2>Meta-QSD · seed 123</h2><div id="metaTimeline"></div></div>
 <div class="card"><h2>AI Safety · seed 8080</h2><div id="avoidTimeline"></div><pre id="avoidSummary"></pre></div></div></section>
 </main>
 <script id="nexus-data" type="application/json">__PAYLOAD__</script>
 <script>
 const D=JSON.parse(document.getElementById('nexus-data').textContent);
-document.getElementById('stats').innerHTML='<span class="pill">embedded questions: '+D.samples.length+'</span> <span class="pill">hash flag OFF: 88a6519a</span> <span class="pill">Rust 271.6x RNG</span>';
+document.getElementById('stats').innerHTML='<span class="pill">v2 items: 500 · 75 canaries</span> <span class="pill">hash flag OFF: 88a6519a</span> <span class="pill">Rust 271.6x RNG</span> <span class="pill">Stage 2: 7 leaps</span>';
 let lbRows=(D.leaderboard.baselines_locales||[]).map(r=>[r.sistema,Number(r.accuracy).toFixed(4),r.fuente]);
 function renderLb(){document.querySelector('#lbtab tbody').innerHTML=lbRows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')}
 let lbDir=1;function sortLb(c){lbRows.sort((a,b)=>c===1?lbDir*(Number(a[c])-Number(b[c])):lbDir*a[c].localeCompare(b[c]));lbDir*=-1;renderLb()}
@@ -86,16 +175,41 @@ loadQ();
 const mt=D.meta_mutations||[];document.getElementById('metaTimeline').innerHTML=mt.length?mt.map((m,i)=>'<div class="card" style="margin:8px 0;cursor:pointer" onclick="document.getElementById(\\'md'+i+'\\').style.display=document.getElementById(\\'md'+i+'\\').style.display===\\'none\\'?\\'block\\':\\'none\\'"><b>'+m.year+'</b> · '+esc(m.operation||m.op)+' <span class="pill">'+esc((m.equation_after||'').slice(0,50))+'</span><pre id="md'+i+'" style="display:none">'+esc(JSON.stringify(m,null,2))+'</pre></div>').join(''):'<p>no embedded data</p>';
 const av=D.avoid||{};document.getElementById('avoidSummary').textContent=JSON.stringify(av.summary||av,null,2);
 document.getElementById('avoidTimeline').innerHTML=(av.events||[]).map(e=>'<div class="card" style="margin:8px 0"><b>'+e.year+'</b> · '+esc(e.type)+' · '+esc(e.intent||e.mode||'')+'</div>').join('')||'<p>no signals</p>';
+/* ---- NEXUS-CausalBench v2 playground ---- */
+const V2=D.v2_samples||[];
+const LB_LEVELS=['Correlation (Rung 1)','Counterfactual intervention (Rung 2)','Mutated Meta-QSD law','Observer evasion tick + strategy','Agentic probe lab (3 probes)'];
+const sel2=document.getElementById('v2sel');
+V2.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent='L'+r.nivel+(r.is_canary?' · [canary]':'')+(r.nivel===5?' · [interactive]':'')+' · '+r.id.slice(-6);sel2.appendChild(o)});
+let cur2=0,ans2=null,probeUsed=0;
+function loadV2(){cur2=Number(sel2.value);ans2=null;probeUsed=0;const r=V2[cur2];
+document.getElementById('v2meta').textContent='Level '+r.nivel+' · '+LB_LEVELS[r.nivel-1]+(r.is_canary?' · canary (renamed labels)':'');
+document.getElementById('v2prompt').textContent=r.prompt;document.getElementById('v2verdict').textContent='';document.getElementById('v2gtbox').style.display='none';
+document.getElementById('v2choices').innerHTML=r.choices.map((c,i)=>'<div class="choice" onclick="pickV2('+i+',this)">'+esc(c)+'</div>').join('');
+const pb=document.getElementById('v2probe');if(r.nivel===5&&r.ground_truth){pb.style.display='block';renderProbe(r)}else{pb.style.display='none';pb.innerHTML=''}}
+function pickV2(i,el){if(ans2!==null)return;const r=V2[cur2];const c=r.choices[i];ans2=c;document.querySelectorAll('#v2choices .choice').forEach(e=>{const t=e.textContent;if(t===r.answer)e.classList.add('ok');else if(t===c)e.classList.add('bad')});document.getElementById('v2verdict').textContent=c===r.answer?'✓ correct':'✗ incorrect (answer: '+r.answer+')'}
+function inspectV2GT(){const r=V2[cur2];const gt=r.ground_truth||{};const box=document.getElementById('v2gtbox');box.style.display='block';const al=r.canary_alias?(' · <b>canonical:</b> '+esc(gt.answer_canonical||'')):'';box.innerHTML='<h3>Ground Truth</h3><p><b>answer:</b> '+esc(r.answer)+' · <b>sha256:</b> <code>'+esc(r.item_sha256||'')+'</code>'+al+'</p><pre>'+esc(JSON.stringify(gt,null,2).slice(0,3800))+'</pre>'}
+function probeP(r,variable,value){const hb=r.ground_truth.hidden_base;const bases=['estabilidad','legitimidad','riesgo','innovacion'];const x=Math.max(0,Math.min(1,Number(value)));let prod=1;bases.forEach(b=>{const v=(b===variable?x:0.5)*0.8;prod*=(b===hb)?(1-v):v});return Math.max(0,Math.min(1,2.0*prod))}
+function renderProbe(r){const pb=document.getElementById('v2probe');const vs=r.ground_truth.allowed_variables||[];pb.innerHTML='<h3>Level 5 · probe lab</h3><p><small>universe_id = <code>'+esc(r.ground_truth.universe_id)+'</code> · budget: 3 probes · probe a base at 0.0 (others stay at 0.5): the inhibitory base returns p=0.0, multiplicative bases return p&gt;0.</small></p><div class="inputbar"><select id="pvar">'+vs.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select> <input id="pval" type="number" min="0" max="1" step="0.05" value="0.0" style="width:86px"> <button onclick="runProbe()">Run probe</button> <span class="pill" id="pused">0/3 probes</span></div><pre id="pout">No probes yet.</pre>'}
+function runProbe(){const r=V2[cur2];if(r.nivel!==5||!r.ground_truth)return;const out=document.getElementById('pout');if(probeUsed>=3){out.textContent+='\\nProbe budget exhausted (3/3): 4th call rejected.';return}probeUsed+=1;const v=document.getElementById('pvar').value;const val=Number(document.getElementById('pval').value);const p=probeP(r,v,val);document.getElementById('pused').textContent=probeUsed+'/3 probes';if(probeUsed===1)out.textContent='';out.textContent+='probe '+probeUsed+': variable='+v+' value='+val+' → p='+p.toFixed(6)+'\\n'}
+loadV2();
+/* ---- Stage 2 leaps ---- */
+const s2=D.stage2||{};const tot=s2.total||{};const leaps=s2.leaps||[];
+document.getElementById('stage2stats').innerHTML='<span class="pill">4 seeds · '+(Number(s2.years_objetivo||5800000)/1e6).toFixed(1)+'M yrs each</span> <span class="pill">'+leaps.length+' leaps</span> <span class="pill">'+(tot.meta_qsd_mutated||0)+' Meta-QSD mutations</span> <span class="pill">'+(tot.institutional_vector_mutated||0)+' institutional vector mutations</span> <span class="pill">'+(tot.events||0)+' events</span>';
+document.getElementById('stage2leaps').innerHTML=leaps.length?leaps.map(l=>'<div class="leap"><b>'+(Number(l.year)/1e6).toFixed(2)+'M yrs</b> · '+esc(l.op||'')+' · seed '+l.seed+' · <span class="pill">'+esc(l.type||'')+'</span><br><small><code>'+esc(l.before_hash||'')+'</code> → <code>'+esc(l.after_hash||'')+'</code> · enabling: '+esc(JSON.stringify(l.enabling||{}))+'</small></div>').join(''):'<p>no embedded data</p>';
 </script></body></html>"""
+    html = html.replace("__SVG_SPEED__", svg_speed).replace("__SVG_LB__", svg_lb)
     html = html.replace("__PAYLOAD__", payload)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(html, encoding="utf-8")
-    print("[explorer] escrito", args.out, len(html.encode("utf-8")), "bytes; samples:", len(rows))
+    print("[explorer] escrito", args.out, len(html.encode("utf-8")), "bytes; v1:", len(rows),
+          "v2:", len(v2), "leaps:", len(stage2.get("leaps", [])))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--bench", default=str(ROOT / "benchmark" / "causal_bench_v1.jsonl"))
+    ap.add_argument("--v2-bench", default=str(ROOT / "benchmark" / "causal_bench_v2_500.jsonl"))
+    ap.add_argument("--stage2", default=str(ROOT / "benchmark" / "stage2_resultados.json"))
     ap.add_argument("--leaderboard", default=str(ROOT / "benchmark" / "leaderboard.json"))
     ap.add_argument("--meta", default=str(ROOT / "benchmark" / "data" / "explorer_seed123_meta.json"))
     ap.add_argument("--avoid", default=str(ROOT / "benchmark" / "data" / "explorer_seed8080_avoid.json"))

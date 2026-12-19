@@ -70,6 +70,12 @@ Con los cinco flags activos, 4 semillas seleccionadas de un cribado Stage 1 de d
 
 Datos completos: [`benchmark/stage2_resultados.json`](benchmark/stage2_resultados.json). Tarjetas interactivas: [demo en GitHub Pages](https://rafarfafara.github.io/nexus-1/).
 
+## Experimental — NEXUS Generalization Challenge (prototipo v3)
+
+Primer paso hacia mundos causales genuinamente nuevos: `benchmark/causal_worlds.py` genera SCM binarios frescos desde una semilla con 4 plantillas estructurales (confusor observado, front-door, mediador, confusor latente) y 4 familias de mecanismos separadas en **dev** (`linear`, `threshold`) vs **held-out** (`inhibitory`, `interaction`). El ground truth es exacto por enumeración; el solver causal usa ajuste backdoor/front-door o **se abstiene** (`not_identifiable`) cuando el efecto no es identificable.
+
+Demo (`--demo --n 24`): **solver causal 100% dentro de tolerancia en familias dev y held-out (error máx ~1e-11), 100% de abstención en ítems no identificables; condicionamiento ingenuo 33%, MAE 0,17/0,09, 6/6 respuestas sobreconfiadas.** Es un prototipo aislado (variables binarias, DAG observado conocido; aún no conectado a evaluación con LLMs ni al dataset v2 publicado). Especificación, límites y hoja de ruta: [`benchmark/GENERALIZATION_V3.md`](benchmark/GENERALIZATION_V3.md) · issue [#2](https://github.com/rafarfafara/nexus-1/issues/2).
+
 ## Límites honestos (incluye hallazgos de auditoría externa)
 
 - **El set de desarrollo público incluye respuestas.** `causal_bench_v2_500.jsonl` es un set de desarrollo, no un test held-out ni "sin contaminar". Para evaluación held-out usar `causal_bench_v2_500_blind.jsonl` + la clave privada (`benchmark/export_splits.py`, `benchmark/private/` ignorado por git) o un examen privado Live Seed; la clave es privada solo si `benchmark/private/` no se publica.

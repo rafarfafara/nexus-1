@@ -105,7 +105,10 @@ Un revisor externo del repo público señaló, correctamente:
    explícitamente arriba y en README/dataset card. **Pendiente:** generador de
    mundos causales nuevos (grafos, ecuaciones, variables latentes, ruido,
    mecanismos independientes) con familias de mecanismos separadas entre
-   desarrollo y evaluación.
+   desarrollo y evaluación. **Primer prototipo (v3):** `benchmark/causal_worlds.py`
+   + `benchmark/GENERALIZATION_V3.md` (issue #2) — SCM binarios con plantillas
+   confounder/frontdoor/mediator/latent_confounder, familias dev vs held-out,
+   abstención y métricas de calibración; aún aislado del benchmark publicado.
 4. **Validez de los niveles:** N1 mide lectura de una ecuación registrada (no
    importancia interventional); N3 no garantiza identificabilidad; N4 tiene solo
    4 revelaciones positivas, todas `avoid`; los nombres de nivel se ajustaron en

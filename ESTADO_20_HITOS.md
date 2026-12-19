@@ -1,6 +1,6 @@
 # Estado consolidado de los 20 hitos, NEXUS 1
 
-**Fecha:** 18/12/2026 · **Repo aislado:** `<repo>` · **Commits:** 24
+**Fecha:** 19/12/2026 · **Repo aislado:** `<repo>` · **Commits:** 33
 
 Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión, credenciales o toolchain.
 
@@ -154,3 +154,33 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 - **Hito 9 (Parquet)**: falta `pyarrow`/espacio.
 - **Tarea 1 (split público de 250)**: necesita más corridas con colapsos o filtro
   `len(semantic) >= 3`; el piloto actual tiene 137 preguntas sesgadas.
+
+## Actualización 6, cierre NEXUS-1 (Piezas 1 a 10) y semillas nuevas
+
+- **Piezas 1 a 10 implementadas y commiteadas** (commits `34c588d`, `c2bce94`, `e0e4741`):
+  batch paralelo Rust, CausalDAG Rust, Tareas 2 a 4 y `causal_bench_v1.jsonl` con 311
+  preguntas (242 T1, 5 T2, 40 T3, 24 T4), adaptadores Inspect AI y lm-eval, servidor MCP
+  stdlib, evaluador con canaries y SVG, explorador `docs/index.html`, trazas SFT/DPO,
+  auditoria pre-release, preprint y launch kit. Evidencia completa en
+  `spec/PIEZAS_1_10_EVIDENCIA.md`.
+- **Limites honestos de las Piezas 1 y 2:** el batch mide 1,2 a 1,5x de speedup en esta
+  maquina de 2 CPUs logicas (techo fisico 2x), lejos del criterio 3 a 4x sobre 65,5 M
+  draws/s, que corresponde a la primitiva RNG pura y no al paso completo del motor.
+  En el DAG, la centralidad global maxima es `disease_outbreak_local` por las aristas de
+  fallback del DAG v1; los padres del colapso son solo maximos locales de su vecindad.
+  No se alteraron metricas ni fixtures para forzar el resultado.
+- **Stage 1 terminado** (10 semillas, 3 M anos, `NEXUS_CAUSAL_DAG=1`): 10/10 completas,
+  0 errores, 82.141 eventos totales. Semillas con colapso: 184729, 8391726405,
+  14725836921 y 92837461508 (1 cada una). Mayor `reflex_level_advanced`: 6.0 en
+  173829461057 y 194827365. Sin salto arquitectonico natural en Stage 1 (solo corria
+  el flag DAG).
+- **Ranking y Stage 2:** seleccionadas 173829461057 (17.6), 194827365 (10.5),
+  7391842 (9.2) y 14725836921 (6.65), archivado en `stage2/seleccion.json`. Stage 2
+  arranco solo el 19/12 a las 04:03:07 con 5,8 M anos y los 5 flags (DAG, power vector,
+  Meta-QSD y sus dos bridges Rust). Resultados de Stage 2 pendientes al cierre de esta
+  actualizacion.
+- **Compuerta pre-release:** auditoria estatica `--no-suite` PASS sobre 723 archivos
+  rastreados. La corrida completa `python scripts/pre_release_check.py` dio
+  **PASS | archivos rastreados: 723**: los 19 `verificar_*.py` ok y el bloque
+  `unittest` de `codigo/tests` (270 tests, incluida la integracion lenta de memoria)
+  con `rc=0` en 1381.8 s.

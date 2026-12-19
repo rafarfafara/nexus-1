@@ -121,3 +121,32 @@ semillas: 7 → 16, 123 → 134, 31415 → 80, 11 → 12
   57/242 (23,6 %), por debajo del tope de 30 % verificado.
 - Sigue siendo `split=public` local; no se publicó en HF ni se evaluó con modelos
   frontera.
+
+---
+
+## Corridas nuevas Stage 1, 10 semillas de 3 M años (19/12/2026)
+
+Configs generadas por `benchmark/correr_semillas.py --stage stage1` con
+`NEXUS_CAUSAL_DAG=1`, tramos de 600 s con checkpoint atomico. Estado final:
+`done`, 10/10 semillas, 0 errores, 82.141 eventos y 8.196 `tick_capture`.
+
+| Semilla | Eventos | `tick_capture` | Colapsos | Max `reflex_level` | Eventos AI | Puntaje Stage 2 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 184729 | 6544 | 690 | 1 | 0.0 | 3 | 2.65 |
+| 7391842 | 9878 | 881 | 0 | 5.4 | 26 | 9.20 |
+| 58273916 | 4652 | 599 | 0 | 0.0 | 0 | 0.20 |
+| 194827365 | 12659 | 1056 | 0 | 6.0 | 11 | 10.50 |
+| 2764918031 | 6487 | 686 | 0 | 1.0 | 1 | 2.70 |
+| 8391726405 | 8012 | 707 | 1 | 4.4 | 4 | 5.65 |
+| 14725836921 | 7417 | 679 | 1 | 5.4 | 2 | 6.65 |
+| 92837461508 | 5998 | 629 | 1 | 0.5 | 1 | 1.75 |
+| 173829461057 | 15654 | 1671 | 0 | 6.0 | 18 | 17.60 |
+| 284719365829 | 4840 | 598 | 0 | 0.0 | 0 | 0.20 |
+
+- Eventos AI = `ai_consciousness_emerged`, `ai_alignment_shift` y `ai_rogue`.
+- En Stage 1 solo corria el flag `NEXUS_CAUSAL_DAG`; no se esperaba salto
+  arquitectonico porque `NEXUS_POWER_VECTOR` y `NEXUS_META_QSD` estaban apagados.
+- Semillas elegidas para Stage 2 (5,8 M años, 5 flags): 173829461057, 194827365,
+  7391842 y 14725836921. Seleccion completa en `stage2/seleccion.json`.
+- Las 10 semillas nuevas aun no se incorporaron a `tarea1_balanceado.jsonl` ni a
+  `causal_bench_v1.jsonl`; sus eventos quedan como insumo local para un split posterior.

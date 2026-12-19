@@ -80,7 +80,11 @@ Fecha: 19/12/2026. Repo: copia aislada de trabajo. Originales sin tocar. Nada pu
 - Datos pesados y artefactos (`__pycache__`, `nexus-core/target`, archivos >5MB, pkl, log, dll) quedaron fuera de git via `.gitignore`; las copias de trabajo locales siguen en disco.
 - Los archivos rastreados con rutas personales fueron sanitizados (el escaneo estatico no encuentra hallazgos).
 - Compuerta estatica (`--no-suite`): PASS sobre 723 archivos rastreados.
-- Suite completa en ejecucion al escribir este archivo; el resultado final se registra en el commit de cierre y en la salida de `scripts/pre_release_check.py`.
+- Compuerta completa (`python scripts/pre_release_check.py`): **PASS | archivos rastreados: 723**.
+  Los 19 `tests/verificar_*.py` dieron `ok` (suite completa ~2 min) y el bloque
+  `unittest discover -s tests -q` desde `codigo/` dio `rc=0` en 1381.8 s (270 tests,
+  incluido `test_memory_integration`, que corre dos simulaciones de 1.6 M años y es el
+  tramo lento). Salida registrada en `pre_release_final.log` durante la ejecucion.
 
 ## Pieza 10, preprint y launch kit
 

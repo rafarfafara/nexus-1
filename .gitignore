@@ -10,3 +10,8 @@ benchmark/private/
 benchmark/traces/
 codigo/data/events.json
 documentacion/barrido_8m_v3_full/events_seed_*.json
+release/training/nexus_causal_50k/
+release/arxiv_submission/
+nexus-causal/dist/
+nexus-causal/build/
+nexus-causal/*.egg-info/

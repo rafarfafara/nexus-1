@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-assert len(html.encode("utf-8")) < 200_000
+assert len(html.encode("utf-8")) < 260_000
 m = re.search(r'<script id="nexus-data" type="application/json">(.*?)</script>', html, re.S)
 assert m, "falta nexus-data"
 data = json.loads(m.group(1).replace("<\\/", "</"))
@@ -41,6 +41,11 @@ for needle in ("GitHub Repo", "Hugging Face Dataset (500 items)", "Preprint PDF"
                "Stage 2 · 7 spontaneous architectural leaps"):
     assert needle in html, needle
 assert "sin créditos aprobados" not in html and "Leaderboard local" not in html
+assert "Canary integrity curve" in html and "canaryCurve" in html
+assert (data.get("svg_canary") or "").lstrip().startswith("<svg")
+assert 'id="v4"' in html and 'id="wCrisis"' in html and 'id="wSeed"' in html
+assert "nexus_core.wasm" in html and "Run bifurcation" in html
+assert "Live WASM World" in html and "No fabricated fallback data is shown" in html
 print("EXPLORER HTML: PASS", {"bytes": len(html.encode("utf-8")), "samples": len(samples),
                               "v2_samples": len(v2), "canaries_v2": sum(1 for r in v2 if r.get("is_canary")),
                               "stage2_leaps": len(leaps), "meta_mutations": len(data["meta_mutations"])})

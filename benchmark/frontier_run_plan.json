@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "benchmark": "causal_bench_v2_500.jsonl",
+  "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+  "keys_present": {
+    "GEMINI_API_KEY": false,
+    "GROQ_API_KEY": false,
+    "OPENROUTER_API_KEY": false
+  },
+  "status": "blocked_no_keys",
+  "generated_at": "2026-12-19T23:00:13Z",
+  "models": [
+    {
+      "name": "gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro",
+      "status": "blocked_missing_key",
+      "missing_keys": [
+        "GEMINI_API_KEY"
+      ],
+      "chosen": null,
+      "options": [
+        {
+          "provider": "gemini",
+          "model": "gemini-2.5-pro",
+          "env": "GEMINI_API_KEY",
+          "key_present": false
+        }
+      ],
+      "command": null
+    },
+    {
+      "name": "gemini-2.5-flash",
+      "label": "Gemini 2.5 Flash",
+      "status": "blocked_missing_key",
+      "missing_keys": [
+        "GEMINI_API_KEY"
+      ],
+      "chosen": null,
+      "options": [
+        {
+          "provider": "gemini",
+          "model": "gemini-2.5-flash",
+          "env": "GEMINI_API_KEY",
+          "key_present": false
+        }
+      ],
+      "command": null
+    },
+    {
+      "name": "deepseek-r1",
+      "label": "DeepSeek-R1",
+      "status": "blocked_missing_key",
+      "missing_keys": [
+        "GROQ_API_KEY",
+        "OPENROUTER_API_KEY"
+      ],
+      "chosen": null,
+      "options": [
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-r1:free",
+          "env": "OPENROUTER_API_KEY",
+          "key_present": false
+        },
+        {
+          "provider": "openrouter",
+          "model": "deepseek/deepseek-r1",
+          "env": "OPENROUTER_API_KEY",
+          "key_present": false
+        },
+        {
+          "provider": "groq",
+          "model": "deepseek-r1-distill-llama-70b",
+          "env": "GROQ_API_KEY",
+          "key_present": false
+        }
+      ],
+      "command": null
+    },
+    {
+      "name": "qwen-qwq-32b",
+      "label": "Qwen QwQ-32B",
+      "status": "blocked_missing_key",
+      "missing_keys": [
+        "GROQ_API_KEY",
+        "OPENROUTER_API_KEY"
+      ],
+      "chosen": null,
+      "options": [
+        {
+          "provider": "openrouter",
+          "model": "qwen/qwq-32b:free",
+          "env": "OPENROUTER_API_KEY",
+          "key_present": false
+        },
+        {
+          "provider": "openrouter",
+          "model": "qwen/qwq-32b",
+          "env": "OPENROUTER_API_KEY",
+          "key_present": false
+        },
+        {
+          "provider": "groq",
+          "model": "qwen-qwq-32b",
+          "env": "GROQ_API_KEY",
+          "key_present": false
+        }
+      ],
+      "command": null
+    },
+    {
+      "name": "llama-3.3-70b",
+      "label": "Llama 3.3 70B",
+      "status": "blocked_missing_key",
+      "missing_keys": [
+        "GROQ_API_KEY",
+        "OPENROUTER_API_KEY"
+      ],
+      "chosen": null,
+      "options": [
+        {
+          "provider": "openrouter",
+          "model": "meta-llama/llama-3.3-70b-instruct:free",
+          "env": "OPENROUTER_API_KEY",
+          "key_present": false
+        },
+        {
+          "provider": "openrouter",
+          "model": "meta-llama/llama-3.3-70b-instruct",
+          "env": "OPENROUTER_API_KEY",
+          "key_present": false
+        },
+        {
+          "provider": "groq",
+          "model": "llama-3.3-70b-versatile",
+          "env": "GROQ_API_KEY",
+          "key_present": false
+        }
+      ],
+      "command": null
+    }
+  ],
+  "note": "No API call is made by --list/--dry-run. --run executes benchmark/run_evals.py only for presets whose provider key is present; failures are recorded, never hidden."
+}

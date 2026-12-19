@@ -1,10 +1,11 @@
-"""nexus causal, interfaz tipo Gymnasium sobre NEXUS 0.
+"""nexus-causal: Gymnasium-like interface over NEXUS-0 plus exact causal worlds.
 
-Prototipo: envuelve el motor existente sin modificarlo. La distribución PyPI real
-necesita vendorizar `codigo/`; aquí se resuelve por `NEXUS_ENGINE_PATH` o el
-directorio hermano `../codigo` del repositorio de trabajo.
+The wheel vendors the minimal deterministic engine (`_engine/core`,
+`_engine/modules`), the exact binary SCM generator (`worlds.py`) and the public
+NEXUS-CausalBench v2 dev/blind JSONL files (`data/`) so `pip install
+nexus-causal` works without cloning this repository or compiling Rust.
 
-Uso en 5 líneas:
+Usage:
     from nexus_causal import make
     env = make("counterfactual 8m", seed=999)
     obs = env.reset()
@@ -17,11 +18,14 @@ import os
 import sys
 from typing import Any
 
-__all__ = ["make", "Env"]
+__version__ = "1.0.0"
+__all__ = ["make", "Env", "__version__", "generate_items", "solver_causal", "solver_naive", "evaluate"]
 
+_PKG_DIR = os.path.dirname(os.path.abspath(__file__))
+_PACKAGED_ENGINE = os.path.join(_PKG_DIR, "_engine")
 _DEFAULT_CONFIG = os.environ.get(
     "NEXUS_CONFIG",
-    os.path.join(os.path.dirname(__file__), "..", "..", "codigo", "tests", "config_smoke_v3_999.toml"),
+    os.path.join(_PACKAGED_ENGINE, "config_smoke_v3_999.toml"),
 )
 
 
@@ -32,7 +36,10 @@ class Env:
         self.config_path = config or _DEFAULT_CONFIG
         engine_path = os.environ.get("NEXUS_ENGINE_PATH")
         if not engine_path:
-            engine_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "codigo"))
+            if os.path.isdir(os.path.join(_PACKAGED_ENGINE, "core")):
+                engine_path = _PACKAGED_ENGINE
+            else:
+                engine_path = os.path.abspath(os.path.join(_PKG_DIR, "..", "..", "codigo"))
         if engine_path not in sys.path:
             sys.path.insert(0, engine_path)
         from core.config import Config
@@ -62,7 +69,7 @@ class Env:
 
     def step(self, intervention: dict[str, Any] | None = None):
         if intervention:
-            # Intervención mínima y documentada: se aplica al estado, no al código.
+            # Minimal, documented intervention: applied to state, never to code.
             for k, v in intervention.items():
                 if hasattr(self.engine.state, k):
                     setattr(self.engine.state, k, v)
@@ -77,7 +84,7 @@ class Env:
         return self._observe(), new_events, self.ground_truth()
 
     def ground_truth(self) -> list[dict[str, Any]]:
-        """DAG causal del paso: causa, ecuación, pesos, rama RNG."""
+        """Causal DAG of the step: cause, equation, weights, RNG branch."""
         return [
             {k: d[k] for k in ("event_id", "parent_event_ids", "equation", "weights",
                                "rng_branch", "factors", "emerged") if k in d}
@@ -87,3 +94,11 @@ class Env:
 
 def make(world_id: str = "counterfactual-8m", seed: int = 999, config: str | None = None) -> Env:
     return Env(world_id, seed, config)
+
+
+def __getattr__(name):
+    # Lazy re-exports so `make` works without importing the worlds module eagerly.
+    if name in ("generate_items", "solver_causal", "solver_naive", "evaluate"):
+        from . import worlds
+        return getattr(worlds, name)
+    raise AttributeError(name)

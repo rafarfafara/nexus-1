@@ -1,0 +1,795 @@
+{
+  "schema_version": 2,
+  "built_at_utc": "2026-12-19T23:05:05Z",
+  "disclaimer": "SIMULATION / STRESS TEST — NOT A FORECAST. Assumptions are explicit and auditable; not causal identification.",
+  "provenance": {
+    "schema_version": 2,
+    "built_at_utc": "2026-12-19T23:05:05Z",
+    "disclaimer": "SIMULATION / STRESS TEST — NOT A FORECAST. Assumptions are explicit and auditable; not causal identification.",
+    "sources": [
+      {
+        "source": "World Bank WDI",
+        "indicator": "NY.GDP.MKTP.CD",
+        "label": "GDP (current US$)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.MKTP.CD?format=json&per_page=60",
+        "file": "wb_NY.GDP.MKTP.CD.json",
+        "bytes": 12594,
+        "sha256": "f59815cc82684c18bf78969872e4628ac2f46b0ef10b0d96b14242c21fa6d911",
+        "cache_mtime_utc": "2026-12-19T23:04:08Z"
+      },
+      {
+        "source": "World Bank WDI",
+        "indicator": "FP.CPI.TOTL.ZG",
+        "label": "Inflation, consumer prices (annual %)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/FP.CPI.TOTL.ZG?format=json&per_page=60",
+        "file": "wb_FP.CPI.TOTL.ZG.json",
+        "bytes": 13194,
+        "sha256": "ddf566baa003bace3e6ff54eaa1ab24e208c8164e282b7e8a1766dc41ebbe25d",
+        "cache_mtime_utc": "2026-12-19T23:04:12Z"
+      },
+      {
+        "source": "World Bank WDI",
+        "indicator": "NY.GDP.PETR.RT.ZS",
+        "label": "Oil rents (% of GDP)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.PETR.RT.ZS?format=json&per_page=60",
+        "file": "wb_NY.GDP.PETR.RT.ZS.json",
+        "bytes": 12906,
+        "sha256": "1057b2032be16b7d4e73e3f034e18939cd4abcd003df5bc2be541c1c3a68f590",
+        "cache_mtime_utc": "2026-12-19T23:04:13Z"
+      },
+      {
+        "source": "World Bank WDI",
+        "indicator": "EG.IMP.CONS.ZS",
+        "label": "Energy imports, net (% of energy use)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/EG.IMP.CONS.ZS?format=json&per_page=60",
+        "file": "wb_EG.IMP.CONS.ZS.json",
+        "bytes": 13551,
+        "sha256": "95bcc850417a04a8fcb3060e0c963b95a0be2cbd5873e00474024862692555ed",
+        "cache_mtime_utc": "2026-12-19T23:04:14Z"
+      },
+      {
+        "source": "World Bank WDI",
+        "indicator": "EG.USE.PCAP.KG.OE",
+        "label": "Energy use (kg of oil equivalent per capita)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/EG.USE.PCAP.KG.OE?format=json&per_page=60",
+        "file": "wb_EG.USE.PCAP.KG.OE.json",
+        "bytes": 14128,
+        "sha256": "0fee80aac502b18953f0019b2db659138da4c59954c6ff7b7c7a34c0a7158be6",
+        "cache_mtime_utc": "2026-12-19T23:04:14Z"
+      },
+      {
+        "source": "World Bank WDI",
+        "indicator": "NE.EXP.GNFS.ZS",
+        "label": "Exports of goods and services (% of GDP)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NE.EXP.GNFS.ZS?format=json&per_page=60",
+        "file": "wb_NE.EXP.GNFS.ZS.json",
+        "bytes": 14003,
+        "sha256": "8144bd182a0e0d508ec8c9f89617e988f64983e3b95e719874a4458e9848a5aa",
+        "cache_mtime_utc": "2026-12-19T23:04:15Z"
+      },
+      {
+        "source": "World Bank WDI",
+        "indicator": "NV.IND.MANF.ZS",
+        "label": "Manufacturing, value added (% of GDP)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NV.IND.MANF.ZS?format=json&per_page=60",
+        "file": "wb_NV.IND.MANF.ZS.json",
+        "bytes": 13821,
+        "sha256": "d54db98369b06c8cb874fa94babed2916568c58decb06f8758dde46b9149fcc1",
+        "cache_mtime_utc": "2026-12-19T23:04:15Z"
+      },
+      {
+        "source": "NOAA NCEI Climate at a Glance",
+        "indicator": "globe/land_ocean/12/5",
+        "label": "Global Land and Ocean June-May Average Temperature Departures (deg C, base 1901-2000)",
+        "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/5.json",
+        "file": "noaa_temp_anomaly.json",
+        "bytes": 4811,
+        "sha256": "4c60ed23e650e1e84534d619013e962ff4ee5f01a331cf278546d8e59cc3efeb",
+        "cache_mtime_utc": "2026-12-19T23:03:50Z"
+      },
+      {
+        "source": "UK National Grid Carbon Intensity API",
+        "indicator": "intensity/date",
+        "label": "National grid carbon intensity, half-hourly series for the current day (gCO2/kWh)",
+        "url": "https://api.carbonintensity.org.uk/intensity/date",
+        "file": "uk_carbon_intensity_day.json",
+        "bytes": 6270,
+        "sha256": "f53a8fda4582e6e2816e55c2bef5d999605122960c28da0f8a9971beaf618ad8",
+        "cache_mtime_utc": "2026-12-19T23:03:51Z"
+      }
+    ]
+  },
+  "snapshot": {
+    "country": "ARG",
+    "provenance": {
+      "wb_NY.GDP.MKTP.CD.json": {
+        "source": "World Bank WDI",
+        "indicator": "NY.GDP.MKTP.CD",
+        "label": "GDP (current US$)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.MKTP.CD?format=json&per_page=60",
+        "file": "wb_NY.GDP.MKTP.CD.json",
+        "bytes": 12594,
+        "sha256": "f59815cc82684c18bf78969872e4628ac2f46b0ef10b0d96b14242c21fa6d911",
+        "cache_mtime_utc": "2026-12-19T23:04:08Z"
+      },
+      "wb_FP.CPI.TOTL.ZG.json": {
+        "source": "World Bank WDI",
+        "indicator": "FP.CPI.TOTL.ZG",
+        "label": "Inflation, consumer prices (annual %)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/FP.CPI.TOTL.ZG?format=json&per_page=60",
+        "file": "wb_FP.CPI.TOTL.ZG.json",
+        "bytes": 13194,
+        "sha256": "ddf566baa003bace3e6ff54eaa1ab24e208c8164e282b7e8a1766dc41ebbe25d",
+        "cache_mtime_utc": "2026-12-19T23:04:12Z"
+      },
+      "wb_NY.GDP.PETR.RT.ZS.json": {
+        "source": "World Bank WDI",
+        "indicator": "NY.GDP.PETR.RT.ZS",
+        "label": "Oil rents (% of GDP)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.PETR.RT.ZS?format=json&per_page=60",
+        "file": "wb_NY.GDP.PETR.RT.ZS.json",
+        "bytes": 12906,
+        "sha256": "1057b2032be16b7d4e73e3f034e18939cd4abcd003df5bc2be541c1c3a68f590",
+        "cache_mtime_utc": "2026-12-19T23:04:13Z"
+      },
+      "wb_EG.IMP.CONS.ZS.json": {
+        "source": "World Bank WDI",
+        "indicator": "EG.IMP.CONS.ZS",
+        "label": "Energy imports, net (% of energy use)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/EG.IMP.CONS.ZS?format=json&per_page=60",
+        "file": "wb_EG.IMP.CONS.ZS.json",
+        "bytes": 13551,
+        "sha256": "95bcc850417a04a8fcb3060e0c963b95a0be2cbd5873e00474024862692555ed",
+        "cache_mtime_utc": "2026-12-19T23:04:14Z"
+      },
+      "wb_EG.USE.PCAP.KG.OE.json": {
+        "source": "World Bank WDI",
+        "indicator": "EG.USE.PCAP.KG.OE",
+        "label": "Energy use (kg of oil equivalent per capita)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/EG.USE.PCAP.KG.OE?format=json&per_page=60",
+        "file": "wb_EG.USE.PCAP.KG.OE.json",
+        "bytes": 14128,
+        "sha256": "0fee80aac502b18953f0019b2db659138da4c59954c6ff7b7c7a34c0a7158be6",
+        "cache_mtime_utc": "2026-12-19T23:04:14Z"
+      },
+      "wb_NE.EXP.GNFS.ZS.json": {
+        "source": "World Bank WDI",
+        "indicator": "NE.EXP.GNFS.ZS",
+        "label": "Exports of goods and services (% of GDP)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NE.EXP.GNFS.ZS?format=json&per_page=60",
+        "file": "wb_NE.EXP.GNFS.ZS.json",
+        "bytes": 14003,
+        "sha256": "8144bd182a0e0d508ec8c9f89617e988f64983e3b95e719874a4458e9848a5aa",
+        "cache_mtime_utc": "2026-12-19T23:04:15Z"
+      },
+      "wb_NV.IND.MANF.ZS.json": {
+        "source": "World Bank WDI",
+        "indicator": "NV.IND.MANF.ZS",
+        "label": "Manufacturing, value added (% of GDP)",
+        "url": "https://api.worldbank.org/v2/country/ARG/indicator/NV.IND.MANF.ZS?format=json&per_page=60",
+        "file": "wb_NV.IND.MANF.ZS.json",
+        "bytes": 13821,
+        "sha256": "d54db98369b06c8cb874fa94babed2916568c58decb06f8758dde46b9149fcc1",
+        "cache_mtime_utc": "2026-12-19T23:04:15Z"
+      },
+      "noaa_temp_anomaly.json": {
+        "source": "NOAA NCEI Climate at a Glance",
+        "indicator": "globe/land_ocean/12/5",
+        "label": "Global Land and Ocean June-May Average Temperature Departures (deg C, base 1901-2000)",
+        "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/5.json",
+        "file": "noaa_temp_anomaly.json",
+        "bytes": 4811,
+        "sha256": "4c60ed23e650e1e84534d619013e962ff4ee5f01a331cf278546d8e59cc3efeb",
+        "cache_mtime_utc": "2026-12-19T23:03:50Z"
+      },
+      "uk_carbon_intensity_day.json": {
+        "source": "UK National Grid Carbon Intensity API",
+        "indicator": "intensity/date",
+        "label": "National grid carbon intensity, half-hourly series for the current day (gCO2/kWh)",
+        "url": "https://api.carbonintensity.org.uk/intensity/date",
+        "file": "uk_carbon_intensity_day.json",
+        "bytes": 6270,
+        "sha256": "f53a8fda4582e6e2816e55c2bef5d999605122960c28da0f8a9971beaf618ad8",
+        "cache_mtime_utc": "2026-12-19T23:03:51Z"
+      }
+    },
+    "ny_gdp_mktp_cd": {
+      "indicator": "NY.GDP.MKTP.CD",
+      "label": "GDP (current US$)",
+      "latest": {
+        "year": 2025,
+        "value": 685206867644.208
+      },
+      "history": [
+        {
+          "year": 2025,
+          "value": 685206867644.208
+        },
+        {
+          "year": 2024,
+          "value": 638876440535.089
+        },
+        {
+          "year": 2023,
+          "value": 654652873914.221
+        },
+        {
+          "year": 2022,
+          "value": 633993756301.08
+        },
+        {
+          "year": 2021,
+          "value": 486564085480.036
+        },
+        {
+          "year": 2020,
+          "value": 385740508436.965
+        }
+      ],
+      "n_observations": 60,
+      "last_updated": "2026-12-16"
+    },
+    "fp_cpi_totl_zg": {
+      "indicator": "FP.CPI.TOTL.ZG",
+      "label": "Inflation, consumer prices (annual %)",
+      "latest": {
+        "year": 2024,
+        "value": 219.883929014578
+      },
+      "history": [
+        {
+          "year": 2024,
+          "value": 219.883929014578
+        },
+        {
+          "year": 2023,
+          "value": 133.488935594175
+        },
+        {
+          "year": 2022,
+          "value": 72.430757531824
+        },
+        {
+          "year": 2021,
+          "value": 48.4093786255199
+        },
+        {
+          "year": 2020,
+          "value": 42.0150947376509
+        },
+        {
+          "year": 2019,
+          "value": 53.5483043492339
+        }
+      ],
+      "n_observations": 7,
+      "last_updated": "2026-12-16"
+    },
+    "ny_gdp_petr_rt_zs": {
+      "indicator": "NY.GDP.PETR.RT.ZS",
+      "label": "Oil rents (% of GDP)",
+      "latest": {
+        "year": 2021,
+        "value": 1.54438228879011
+      },
+      "history": [
+        {
+          "year": 2021,
+          "value": 1.54438228879011
+        },
+        {
+          "year": 2020,
+          "value": 0.677055565819106
+        },
+        {
+          "year": 2019,
+          "value": 1.29099565501431
+        },
+        {
+          "year": 2018,
+          "value": 1.31095340723836
+        },
+        {
+          "year": 2017,
+          "value": 0.663565866238942
+        },
+        {
+          "year": 2016,
+          "value": 0.549552011638029
+        }
+      ],
+      "n_observations": 52,
+      "last_updated": "2026-12-16"
+    },
+    "eg_imp_cons_zs": {
+      "indicator": "EG.IMP.CONS.ZS",
+      "label": "Energy imports, net (% of energy use)",
+      "latest": {
+        "year": 2024,
+        "value": -13.9151002311093
+      },
+      "history": [
+        {
+          "year": 2024,
+          "value": -13.9151002311093
+        },
+        {
+          "year": 2023,
+          "value": -3.18242612442814
+        },
+        {
+          "year": 2022,
+          "value": 1.95855821220972
+        },
+        {
+          "year": 2021,
+          "value": 5.96636808897159
+        },
+        {
+          "year": 2020,
+          "value": 1.22800616932178
+        },
+        {
+          "year": 2019,
+          "value": 2.49167707965442
+        }
+      ],
+      "n_observations": 35,
+      "last_updated": "2026-12-16"
+    },
+    "eg_use_pcap_kg_oe": {
+      "indicator": "EG.USE.PCAP.KG.OE",
+      "label": "Energy use (kg of oil equivalent per capita)",
+      "latest": {
+        "year": 2024,
+        "value": 1736.70249657787
+      },
+      "history": [
+        {
+          "year": 2024,
+          "value": 1736.70249657787
+        },
+        {
+          "year": 2023,
+          "value": 1763.50879742948
+        },
+        {
+          "year": 2022,
+          "value": 1808.76021335553
+        },
+        {
+          "year": 2021,
+          "value": 1741.51377200597
+        },
+        {
+          "year": 2020,
+          "value": 1623.92450833523
+        },
+        {
+          "year": 2019,
+          "value": 1777.41507710553
+        }
+      ],
+      "n_observations": 35,
+      "last_updated": "2026-12-16"
+    },
+    "ne_exp_gnfs_zs": {
+      "indicator": "NE.EXP.GNFS.ZS",
+      "label": "Exports of goods and services (% of GDP)",
+      "latest": {
+        "year": 2025,
+        "value": 15.5316584156849
+      },
+      "history": [
+        {
+          "year": 2025,
+          "value": 15.5316584156849
+        },
+        {
+          "year": 2024,
+          "value": 15.2163019747601
+        },
+        {
+          "year": 2023,
+          "value": 12.6659079856378
+        },
+        {
+          "year": 2022,
+          "value": 16.2816677253254
+        },
+        {
+          "year": 2021,
+          "value": 18.0667091690365
+        },
+        {
+          "year": 2020,
+          "value": 16.6054144372484
+        }
+      ],
+      "n_observations": 60,
+      "last_updated": "2026-12-16"
+    },
+    "nv_ind_manf_zs": {
+      "indicator": "NV.IND.MANF.ZS",
+      "label": "Manufacturing, value added (% of GDP)",
+      "latest": {
+        "year": 2025,
+        "value": 13.4261904204
+      },
+      "history": [
+        {
+          "year": 2025,
+          "value": 13.4261904204
+        },
+        {
+          "year": 2024,
+          "value": 15.103884861526
+        },
+        {
+          "year": 2023,
+          "value": 16.4290818045814
+        },
+        {
+          "year": 2022,
+          "value": 16.4165686180445
+        },
+        {
+          "year": 2021,
+          "value": 15.558416982668
+        },
+        {
+          "year": 2020,
+          "value": 14.5905295089183
+        }
+      ],
+      "n_observations": 60,
+      "last_updated": "2026-12-16"
+    },
+    "noaa_temperature": {
+      "description": {
+        "title": "Global Land and Ocean June - May Average Temperature Departures",
+        "units": "Degrees Celsius",
+        "base_period": "1901-2000"
+      },
+      "latest": {
+        "year": 2026,
+        "departure_c": 1.08
+      },
+      "history_last10": [
+        {
+          "year": 2017,
+          "departure_c": 0.94
+        },
+        {
+          "year": 2018,
+          "departure_c": 0.87
+        },
+        {
+          "year": 2019,
+          "departure_c": 0.92
+        },
+        {
+          "year": 2020,
+          "departure_c": 1.05
+        },
+        {
+          "year": 2021,
+          "departure_c": 0.88
+        },
+        {
+          "year": 2022,
+          "departure_c": 0.91
+        },
+        {
+          "year": 2023,
+          "departure_c": 0.94
+        },
+        {
+          "year": 2024,
+          "departure_c": 1.28
+        },
+        {
+          "year": 2025,
+          "departure_c": 1.23
+        },
+        {
+          "year": 2026,
+          "departure_c": 1.08
+        }
+      ],
+      "mean_last10_c": 1.01,
+      "threshold_distances_c": {
+        "to_1_5": 0.42,
+        "to_2_0": 0.92
+      }
+    },
+    "uk_grid": {
+      "latest": {
+        "from": "2026-12-19T17:30Z",
+        "to": "2026-12-19T18:00Z",
+        "intensity_gco2_kwh": 189,
+        "index": "high",
+        "kind": "actual"
+      },
+      "n_slots": 36,
+      "day_mean_gco2_kwh": 96.64,
+      "day_min_gco2_kwh": 37,
+      "day_max_gco2_kwh": 192,
+      "first_slot": "2026-12-19T00:00Z"
+    }
+  },
+  "stress_tests": {
+    "scenario_1_energy": {
+      "name": "hormuz_energy_shock",
+      "label": "Strait of Hormuz closure / energy price shock",
+      "inputs": {
+        "exports_pct_gdp": {
+          "year": 2025,
+          "value": 15.5316584156849
+        },
+        "inflation_annual_pct": {
+          "year": 2024,
+          "value": 219.883929014578
+        },
+        "energy_imports_net_pct_energy_use": {
+          "year": 2024,
+          "value": -13.9151002311093
+        }
+      },
+      "assumptions": {
+        "price_shock_pct_grid": [
+          50,
+          100,
+          150
+        ],
+        "pass_through_grid": [
+          0.05,
+          0.1,
+          0.2
+        ],
+        "exposure_proxy": "max(0, exports % GDP)/100 (trade openness; direct net-energy-import exposure = -13.92% in 2024, i.e. net exporter)",
+        "formula": "delta_inflation_pp = pass_through * price_shock_pct * max(0, exports_pct_gdp)/100"
+      },
+      "cells": [
+        {
+          "price_shock_pct": 50,
+          "pass_through": 0.05,
+          "delta_inflation_pp": 0.3883
+        },
+        {
+          "price_shock_pct": 50,
+          "pass_through": 0.1,
+          "delta_inflation_pp": 0.7766
+        },
+        {
+          "price_shock_pct": 50,
+          "pass_through": 0.2,
+          "delta_inflation_pp": 1.5532
+        },
+        {
+          "price_shock_pct": 100,
+          "pass_through": 0.05,
+          "delta_inflation_pp": 0.7766
+        },
+        {
+          "price_shock_pct": 100,
+          "pass_through": 0.1,
+          "delta_inflation_pp": 1.5532
+        },
+        {
+          "price_shock_pct": 100,
+          "pass_through": 0.2,
+          "delta_inflation_pp": 3.1063
+        },
+        {
+          "price_shock_pct": 150,
+          "pass_through": 0.05,
+          "delta_inflation_pp": 1.1649
+        },
+        {
+          "price_shock_pct": 150,
+          "pass_through": 0.1,
+          "delta_inflation_pp": 2.3297
+        },
+        {
+          "price_shock_pct": 150,
+          "pass_through": 0.2,
+          "delta_inflation_pp": 4.6595
+        }
+      ],
+      "band_delta_inflation_pp": [
+        0.3883,
+        4.6595
+      ],
+      "note": "Additive sensitivity band, NOT a forecast; compounding on a 219.9% baseline is not modelled."
+    },
+    "scenario_2_semiconductors": {
+      "name": "taiwan_semiconductor_shock",
+      "label": "Taiwan semiconductor supply disruption",
+      "inputs": {
+        "gdp_usd": {
+          "year": 2025,
+          "value": 685206867644.208
+        },
+        "manufacturing_va_pct_gdp": {
+          "year": 2025,
+          "value": 13.4261904204
+        }
+      },
+      "assumptions": {
+        "input_shortfall_pct_grid": [
+          10,
+          25,
+          50
+        ],
+        "pass_through_grid": [
+          0.1,
+          0.2,
+          0.4
+        ],
+        "manufacturing_share": 0.134261904204,
+        "formula": "delta_gdp_pct = -(shortfall_pct/100) * pass_through * manufacturing_share"
+      },
+      "cells": [
+        {
+          "input_shortfall_pct": 10,
+          "pass_through": 0.1,
+          "delta_gdp_pct": -0.0013,
+          "gdp_at_risk_usd": 919971788.24
+        },
+        {
+          "input_shortfall_pct": 10,
+          "pass_through": 0.2,
+          "delta_gdp_pct": -0.0027,
+          "gdp_at_risk_usd": 1839943576.47
+        },
+        {
+          "input_shortfall_pct": 10,
+          "pass_through": 0.4,
+          "delta_gdp_pct": -0.0054,
+          "gdp_at_risk_usd": 3679887152.94
+        },
+        {
+          "input_shortfall_pct": 25,
+          "pass_through": 0.1,
+          "delta_gdp_pct": -0.0034,
+          "gdp_at_risk_usd": 2299929470.59
+        },
+        {
+          "input_shortfall_pct": 25,
+          "pass_through": 0.2,
+          "delta_gdp_pct": -0.0067,
+          "gdp_at_risk_usd": 4599858941.18
+        },
+        {
+          "input_shortfall_pct": 25,
+          "pass_through": 0.4,
+          "delta_gdp_pct": -0.0134,
+          "gdp_at_risk_usd": 9199717882.36
+        },
+        {
+          "input_shortfall_pct": 50,
+          "pass_through": 0.1,
+          "delta_gdp_pct": -0.0067,
+          "gdp_at_risk_usd": 4599858941.18
+        },
+        {
+          "input_shortfall_pct": 50,
+          "pass_through": 0.2,
+          "delta_gdp_pct": -0.0134,
+          "gdp_at_risk_usd": 9199717882.36
+        },
+        {
+          "input_shortfall_pct": 50,
+          "pass_through": 0.4,
+          "delta_gdp_pct": -0.0269,
+          "gdp_at_risk_usd": 18399435764.71
+        }
+      ],
+      "band_delta_gdp_pct": [
+        -0.0269,
+        -0.0013
+      ],
+      "band_gdp_at_risk_usd": [
+        919971788.24,
+        18399435764.71
+      ],
+      "note": "Illustrative exposure arithmetic; no input-output model or causal estimate is claimed."
+    },
+    "scenario_3_grid": {
+      "name": "grid_carbon_stress",
+      "label": "Grid demand and carbon-intensity stress",
+      "inputs": {
+        "latest_intensity_gco2_kwh": 189,
+        "latest_index": "high",
+        "day_mean_gco2_kwh": 96.64,
+        "latest_slot_from": "2026-12-19T17:30Z"
+      },
+      "assumptions": {
+        "intensity_multiplier_grid": [
+          0.8,
+          1.0,
+          1.25
+        ],
+        "demand_multiplier_grid": [
+          1.0,
+          1.1,
+          1.25
+        ],
+        "formula": "carbon_load_index = (intensity_multiplier * demand_multiplier); effective_intensity_gco2_kwh = latest_intensity * intensity_multiplier"
+      },
+      "cells": [
+        {
+          "intensity_multiplier": 0.8,
+          "demand_multiplier": 1.0,
+          "carbon_load_multiplier": 0.8,
+          "effective_intensity_gco2_kwh": 151.2
+        },
+        {
+          "intensity_multiplier": 0.8,
+          "demand_multiplier": 1.1,
+          "carbon_load_multiplier": 0.88,
+          "effective_intensity_gco2_kwh": 151.2
+        },
+        {
+          "intensity_multiplier": 0.8,
+          "demand_multiplier": 1.25,
+          "carbon_load_multiplier": 1.0,
+          "effective_intensity_gco2_kwh": 151.2
+        },
+        {
+          "intensity_multiplier": 1.0,
+          "demand_multiplier": 1.0,
+          "carbon_load_multiplier": 1.0,
+          "effective_intensity_gco2_kwh": 189.0
+        },
+        {
+          "intensity_multiplier": 1.0,
+          "demand_multiplier": 1.1,
+          "carbon_load_multiplier": 1.1,
+          "effective_intensity_gco2_kwh": 189.0
+        },
+        {
+          "intensity_multiplier": 1.0,
+          "demand_multiplier": 1.25,
+          "carbon_load_multiplier": 1.25,
+          "effective_intensity_gco2_kwh": 189.0
+        },
+        {
+          "intensity_multiplier": 1.25,
+          "demand_multiplier": 1.0,
+          "carbon_load_multiplier": 1.25,
+          "effective_intensity_gco2_kwh": 236.25
+        },
+        {
+          "intensity_multiplier": 1.25,
+          "demand_multiplier": 1.1,
+          "carbon_load_multiplier": 1.375,
+          "effective_intensity_gco2_kwh": 236.25
+        },
+        {
+          "intensity_multiplier": 1.25,
+          "demand_multiplier": 1.25,
+          "carbon_load_multiplier": 1.5625,
+          "effective_intensity_gco2_kwh": 236.25
+        }
+      ],
+      "note": "Arithmetic what-if on the latest half-hourly UK grid intensity; not a grid dispatch model."
+    },
+    "climate_guardrail": {
+      "latest_year": 2026,
+      "latest_departure_c": 1.08,
+      "mean_last10_c": 1.01,
+      "threshold_distances_c": {
+        "to_1_5": 0.42,
+        "to_2_0": 0.92
+      },
+      "description": {
+        "title": "Global Land and Ocean June - May Average Temperature Departures",
+        "units": "Degrees Celsius",
+        "base_period": "1901-2000"
+      },
+      "note": "Observed NOAA anomaly and arithmetic distance to thresholds; no climate projection."
+    }
+  }
+}

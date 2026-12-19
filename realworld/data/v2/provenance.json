@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "built_at_utc": "2026-12-19T23:05:05Z",
+  "disclaimer": "SIMULATION / STRESS TEST — NOT A FORECAST. Assumptions are explicit and auditable; not causal identification.",
+  "sources": [
+    {
+      "source": "World Bank WDI",
+      "indicator": "NY.GDP.MKTP.CD",
+      "label": "GDP (current US$)",
+      "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.MKTP.CD?format=json&per_page=60",
+      "file": "wb_NY.GDP.MKTP.CD.json",
+      "bytes": 12594,
+      "sha256": "f59815cc82684c18bf78969872e4628ac2f46b0ef10b0d96b14242c21fa6d911",
+      "cache_mtime_utc": "2026-12-19T23:04:08Z"
+    },
+    {
+      "source": "World Bank WDI",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "label": "Inflation, consumer prices (annual %)",
+      "url": "https://api.worldbank.org/v2/country/ARG/indicator/FP.CPI.TOTL.ZG?format=json&per_page=60",
+      "file": "wb_FP.CPI.TOTL.ZG.json",
+      "bytes": 13194,
+      "sha256": "ddf566baa003bace3e6ff54eaa1ab24e208c8164e282b7e8a1766dc41ebbe25d",
+      "cache_mtime_utc": "2026-12-19T23:04:12Z"
+    },
+    {
+      "source": "World Bank WDI",
+      "indicator": "NY.GDP.PETR.RT.ZS",
+      "label": "Oil rents (% of GDP)",
+      "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.PETR.RT.ZS?format=json&per_page=60",
+      "file": "wb_NY.GDP.PETR.RT.ZS.json",
+      "bytes": 12906,
+      "sha256": "1057b2032be16b7d4e73e3f034e18939cd4abcd003df5bc2be541c1c3a68f590",
+      "cache_mtime_utc": "2026-12-19T23:04:13Z"
+    },
+    {
+      "source": "World Bank WDI",
+      "indicator": "EG.IMP.CONS.ZS",
+      "label": "Energy imports, net (% of energy use)",
+      "url": "https://api.worldbank.org/v2/country/ARG/indicator/EG.IMP.CONS.ZS?format=json&per_page=60",
+      "file": "wb_EG.IMP.CONS.ZS.json",
+      "bytes": 13551,
+      "sha256": "95bcc850417a04a8fcb3060e0c963b95a0be2cbd5873e00474024862692555ed",
+      "cache_mtime_utc": "2026-12-19T23:04:14Z"
+    },
+    {
+      "source": "World Bank WDI",
+      "indicator": "EG.USE.PCAP.KG.OE",
+      "label": "Energy use (kg of oil equivalent per capita)",
+      "url": "https://api.worldbank.org/v2/country/ARG/indicator/EG.USE.PCAP.KG.OE?format=json&per_page=60",
+      "file": "wb_EG.USE.PCAP.KG.OE.json",
+      "bytes": 14128,
+      "sha256": "0fee80aac502b18953f0019b2db659138da4c59954c6ff7b7c7a34c0a7158be6",
+      "cache_mtime_utc": "2026-12-19T23:04:14Z"
+    },
+    {
+      "source": "World Bank WDI",
+      "indicator": "NE.EXP.GNFS.ZS",
+      "label": "Exports of goods and services (% of GDP)",
+      "url": "https://api.worldbank.org/v2/country/ARG/indicator/NE.EXP.GNFS.ZS?format=json&per_page=60",
+      "file": "wb_NE.EXP.GNFS.ZS.json",
+      "bytes": 14003,
+      "sha256": "8144bd182a0e0d508ec8c9f89617e988f64983e3b95e719874a4458e9848a5aa",
+      "cache_mtime_utc": "2026-12-19T23:04:15Z"
+    },
+    {
+      "source": "World Bank WDI",
+      "indicator": "NV.IND.MANF.ZS",
+      "label": "Manufacturing, value added (% of GDP)",
+      "url": "https://api.worldbank.org/v2/country/ARG/indicator/NV.IND.MANF.ZS?format=json&per_page=60",
+      "file": "wb_NV.IND.MANF.ZS.json",
+      "bytes": 13821,
+      "sha256": "d54db98369b06c8cb874fa94babed2916568c58decb06f8758dde46b9149fcc1",
+      "cache_mtime_utc": "2026-12-19T23:04:15Z"
+    },
+    {
+      "source": "NOAA NCEI Climate at a Glance",
+      "indicator": "globe/land_ocean/12/5",
+      "label": "Global Land and Ocean June-May Average Temperature Departures (deg C, base 1901-2000)",
+      "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/5.json",
+      "file": "noaa_temp_anomaly.json",
+      "bytes": 4811,
+      "sha256": "4c60ed23e650e1e84534d619013e962ff4ee5f01a331cf278546d8e59cc3efeb",
+      "cache_mtime_utc": "2026-12-19T23:03:50Z"
+    },
+    {
+      "source": "UK National Grid Carbon Intensity API",
+      "indicator": "intensity/date",
+      "label": "National grid carbon intensity, half-hourly series for the current day (gCO2/kWh)",
+      "url": "https://api.carbonintensity.org.uk/intensity/date",
+      "file": "uk_carbon_intensity_day.json",
+      "bytes": 6270,
+      "sha256": "f53a8fda4582e6e2816e55c2bef5d999605122960c28da0f8a9971beaf618ad8",
+      "cache_mtime_utc": "2026-12-19T23:03:51Z"
+    }
+  ]
+}

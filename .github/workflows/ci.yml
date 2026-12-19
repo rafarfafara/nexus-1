@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifiers:
+    name: Static audit + verifier suite
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip setuptools wheel numpy
+      - name: Build nexus-core native DLL
+        run: cargo build --release --manifest-path nexus-core/Cargo.toml
+      - name: Pre-release static audit
+        run: python scripts/pre_release_check.py --no-suite
+      - name: Run all verifier scripts
+        shell: pwsh
+        run: |
+          $env:PYTHONIOENCODING = "utf-8"
+          $env:PYTHONHASHSEED = "0"
+          $failed = @()
+          Get-ChildItem tests/verificar_*.py | Sort-Object Name | ForEach-Object {
+            Write-Host "== $($_.Name)"
+            python $_.FullName
+            if ($LASTEXITCODE -ne 0) { $failed += $_.Name }
+          }
+          if ($failed.Count -gt 0) {
+            Write-Error ("Verifier failures: " + ($failed -join ", "))
+            exit 1
+          }
+      - name: Check committed WASM asset matches manifest
+        run: python scripts/build_wasm.py --check
+
+  unittest-core:
+    name: Historical unittest suite
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install numpy
+      - name: Run unittest suite (flags OFF)
+        shell: pwsh
+        run: |
+          $env:PYTHONIOENCODING = "utf-8"
+          $env:PYTHONHASHSEED = "0"
+          foreach ($k in @("NEXUS_CAUSAL_DAG","NEXUS_POWER_VECTOR","NEXUS_META_QSD","NEXUS_POWER_RUST","NEXUS_META_QSD_RUST")) {
+            Remove-Item "Env:$k" -ErrorAction SilentlyContinue
+          }
+          python -m unittest discover -s tests -q
+        working-directory: codigo

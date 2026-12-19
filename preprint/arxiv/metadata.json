@@ -1,0 +1,19 @@
+{
+  "title": "NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Causal Benchmark, and a Living Evaluation Protocol",
+  "authors": ["Rafael Argentino Romera Cordo"],
+  "primary_category": "cs.AI",
+  "cross_list_categories": ["cs.MA"],
+  "comments": "Preprint v1.1 (6 pages). Artifact paper + protocol; no frontier model results yet (API keys pending). Code, data and WASM demo linked in PDF.",
+  "journal_reference": "",
+  "doi": "10.5281/zenodo.25423451",
+  "license": "Apache-2.0 (code/data); arXiv license to be selected by author (recommended: arXiv.org perpetual, non-exclusive license)",
+  "abstract_file": "abstract.txt",
+  "pdf_file": "NEXUS-1_Preprint.pdf",
+  "source_tex": "nexus1.tex",
+  "endorsement": {
+    "needed_for": "cs.AI (and cs.MA cross-list) if the author has no prior arXiv submission in the category",
+    "requested_from": "Diego Fernandez Slezak (invited endorser; endorsement not yet obtained)",
+    "draft": "release/outreach/ENDORSEMENT_DIEGO_FERNANDEZ_SLEZAK.md"
+  },
+  "status": "READY_LOCAL_NOT_SUBMITTED: arXiv account login, endorsement and final submission require the author; nothing was submitted or emailed."
+}

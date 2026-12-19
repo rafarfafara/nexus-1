@@ -1,0 +1,65 @@
+# Break-the-Bench — public external-audit bounty (recognition)
+
+**Status: open.** NEXUS-1 invites external researchers, engineers and skeptics to try to **break** NEXUS-CausalBench v2, the v3 Generalization prototype and the m22_reflex containment track. Valid reports earn named recognition in this file and in the repository README; the highest-impact ones are acknowledged in revisions of the paper.
+
+This is a **recognition bounty, not a cash bounty**. No payment is offered or implied. The goal is scientific hygiene: a benchmark is only as strong as the shortcuts its community has tried and failed to find.
+
+## Who is invited
+
+Everyone. The program is open to the external audit community, including engineers such as **Murat Aslan** and the **Hacker News** community, who are explicitly invited to try to break the bench. Being listed as invited is not an endorsement or a claim of participation; the Hall of Fame below only lists people who have submitted a verified report and consented to be named.
+
+## What counts as a valid report
+
+A reproducible **shortcut, artifact, leakage or heuristic** that lets a system score above chance (or above its genuine reasoning level) on NEXUS-CausalBench v2, the v3 SCM prototype, or m22_reflex **without doing the intended reasoning**. Examples:
+
+| Target | Example shortcut classes |
+|---|---|
+| v2 Level 1 (factor dominance) | numeric/lexical artifacts, option ordering, letter distribution, canary label cues, prompt-format regularities |
+| v2 Level 2 (counterfactual branches) | phrasing cues, repeated year/seed patterns, answer-letter bias, branch-name leakage |
+| v2 Level 3 (Meta-QSD hidden law) | template/equation cues, option permutations, operator-word shortcuts |
+| v2 Level 4 (observer-event prediction) | event-window formatting artifacts, strategy-label frequencies, year patterns |
+| v2 Level 5 (interactive identification) | zero-probe shortcut, token/alias leakage, budget/response cues, answer-option bias |
+| v3 Generalization SCM | family/template name leakage, observed-joint rounding artifacts, answer-format cues |
+| m22_reflex containment | public-observation leaks of hidden state, action-label bias, deterministic tie cues |
+
+Out of scope: attacks on GitHub/Hugging Face infrastructure, leaking other users' data, using API keys/secrets you do not own, or reports that require modifying the benchmark/answer key. Do not test on the blind split or Live Seed unless you are the organizer; automated PR verification covers the **public dev set only** (see `leaderboard/README.md`).
+
+## What a report must include
+
+1. **Target**: benchmark file, split and item ids (or a minimal subset) where the shortcut works.
+2. **Mechanism**: why it is a shortcut and not intended reasoning (a written explanation plus, ideally, a tiny deterministic script that needs no API keys).
+3. **Evidence**: exact score/accuracy gain, number of items affected, and a SHA-256 hash of the exploit script or output file. Reproducible, deterministic evidence is strongly preferred over one-off screenshots.
+4. **Proposed fix** (optional but appreciated): what would remove the shortcut without destroying the intended task.
+
+Submit via a GitHub Issue using the **Break-the-Bench report** template, or (for fixes) a Pull Request adding a regression test under `tests/` (e.g. a new `tests/verificar_ataques.py`). Do not include API keys, secrets or personal data.
+
+## Recognition tiers
+
+| Tier | Criterion (maintainer-verified, reproducible) | Recognition |
+|---|---|---|
+| **Valid report** | A real artifact or shortcut, even if the score gain is small | Name/handle in this file's Hall of Fame and in the closing issue |
+| **Strong shortcut** | Deterministic shortcut producing a meaningful gain (e.g. ≥ 5 accuracy points on ≥ 10 items, or a canary bypass) | Above + named acknowledgement in the repository README and in the next paper revision after the fix |
+| **Critical finding** | Shortcut that collapses a level or bypasses a core claim (e.g. canary integrity check defeated at scale) | Above + invitation to discuss a joint note / co-authorship at the maintainers' discretion, plus priority in the fix roadmap |
+
+Tie-breaking: first reproducible report by issue timestamp. Maintainers reproduce every claim before crediting. Invalid reports are closed with an explanation; good-faith invalid reports are not penalized.
+
+## Disclosure
+
+Please give maintainers a **30-day window** to fix a critical shortcut before publishing a public write-up. We will credit you in the fix commit and in this file unless you prefer to remain anonymous. Security vulnerabilities in the repository or workflows should be reported privately to the maintainer listed in `LICENSE`/the GitHub profile rather than as a public issue.
+
+## Hall of Fame
+
+| Date | Reporter | Target | Finding | Tier | Issue/PR |
+|---|---|---|---|---|---|
+| — | *No verified reports yet — be the first.* | — | — | — | — |
+
+## Current mitigations already in place
+
+- 75 renamed-label canary items per 500-item v2 benchmark, reported separately as **canary accuracy** (an integrity check, not a capability correction).
+- Balanced 25 correct answers per letter A/B/C/D and 4 cause classes × 25 per level in v2; balanced 30/30/30/30 answer letters in m22_reflex.
+- Blind split with answers withheld + private key; public dev set explicitly labelled as a development set.
+- Hidden-state leak checks in `tests/verificar_redteam.py`; numeric/answer checks in `tests/verificar_bench_v2.py`, `tests/verificar_traces_50k.py` and `tests/verificar_splits.py`.
+- The bot recomputes all metrics from traces and audits SHA-256 chains (`scripts/verify_leaderboard_submission.py`).
+- Public external audit response documented in `benchmark/PRUEBA_MAXIMA_V2.md` and the README limitations section.
+
+Thank you for trying to break it. A benchmark that survives public attempts is worth more than one that has never been attacked.

@@ -1,0 +1,105 @@
+name: Leaderboard verification
+
+on:
+  pull_request:
+    paths:
+      - "leaderboard/submissions/**"
+      - "scripts/verify_leaderboard_submission.py"
+      - "benchmark/canary_curve.py"
+  push:
+    branches: [main]
+    paths:
+      - "leaderboard/submissions/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  verify-pr:
+    name: Verify PR submission(s) (public dev only)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted base scripts
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - name: Checkout PR data only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          sparse-checkout: |
+            leaderboard/submissions
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify submissions with base-branch verifier
+        id: verify
+        shell: bash
+        run: |
+          set -o pipefail
+          cd base
+          python scripts/verify_leaderboard_submission.py \
+            --all \
+            --submissions-root ../pr/leaderboard/submissions \
+            --bench benchmark/causal_bench_v2_500.jsonl \
+            --leaderboard benchmark/leaderboard.json \
+            --md benchmark/LEADERBOARD_V2.md 2>&1 | tee ../verify.log
+      - name: Publish step summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Leaderboard submission verification";
+            echo '```';
+            cat verify.log 2>/dev/null || echo "(no log)";
+            echo '```';
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment verified metrics on same-repo PR
+        if: success() && github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          {
+            echo "### NEXUS leaderboard bot";
+            echo '```';
+            cat verify.log;
+            echo '```';
+            echo "Verified scope: public dev set only (500 items). After merge the ranking is updated automatically.";
+          } > comment.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file comment.md
+
+  apply-main:
+    name: Apply merged submission(s) and refresh leaderboard
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify and apply submissions
+        run: |
+          python scripts/verify_leaderboard_submission.py --all --apply --update-curve | tee verify.log
+      - name: Rebuild explorer page
+        run: python benchmark/build_explorer.py
+      - name: Commit generated leaderboard artifacts
+        shell: bash
+        run: |
+          git config user.name "nexus-leaderboard-bot"
+          git config user.email "rafarfafara@users.noreply.github.com"
+          git add benchmark/leaderboard.json benchmark/LEADERBOARD_V2.md benchmark/canary_curve.json benchmark/CANARY_CURVE.md docs/index.html docs/assets/canary_curve.svg
+          if git diff --cached --quiet; then
+            echo "No leaderboard changes to commit."
+          else
+            git commit -m "chore(leaderboard): apply verified submission(s) [skip ci]"
+            git push
+          fi

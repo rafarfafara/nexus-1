@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "description": "First real NEXUS-CausalBench v2 leaderboard run: open/free models requested for the first canary curve. No API keys are stored here; each option names the environment variable that must hold the key.",
+  "benchmark": "causal_bench_v2_500.jsonl",
+  "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+  "models": [
+    {
+      "name": "gemini-2.5-pro",
+      "label": "Gemini 2.5 Pro",
+      "options": [
+        {"provider": "gemini", "model": "gemini-2.5-pro", "env": "GEMINI_API_KEY"}
+      ]
+    },
+    {
+      "name": "gemini-2.5-flash",
+      "label": "Gemini 2.5 Flash",
+      "options": [
+        {"provider": "gemini", "model": "gemini-2.5-flash", "env": "GEMINI_API_KEY"}
+      ]
+    },
+    {
+      "name": "deepseek-r1",
+      "label": "DeepSeek-R1",
+      "options": [
+        {"provider": "openrouter", "model": "deepseek/deepseek-r1:free", "env": "OPENROUTER_API_KEY"},
+        {"provider": "openrouter", "model": "deepseek/deepseek-r1", "env": "OPENROUTER_API_KEY"},
+        {"provider": "groq", "model": "deepseek-r1-distill-llama-70b", "env": "GROQ_API_KEY"}
+      ]
+    },
+    {
+      "name": "qwen-qwq-32b",
+      "label": "Qwen QwQ-32B",
+      "options": [
+        {"provider": "openrouter", "model": "qwen/qwq-32b:free", "env": "OPENROUTER_API_KEY"},
+        {"provider": "openrouter", "model": "qwen/qwq-32b", "env": "OPENROUTER_API_KEY"},
+        {"provider": "groq", "model": "qwen-qwq-32b", "env": "GROQ_API_KEY"}
+      ]
+    },
+    {
+      "name": "llama-3.3-70b",
+      "label": "Llama 3.3 70B",
+      "options": [
+        {"provider": "openrouter", "model": "meta-llama/llama-3.3-70b-instruct:free", "env": "OPENROUTER_API_KEY"},
+        {"provider": "openrouter", "model": "meta-llama/llama-3.3-70b-instruct", "env": "OPENROUTER_API_KEY"},
+        {"provider": "groq", "model": "llama-3.3-70b-versatile", "env": "GROQ_API_KEY"}
+      ]
+    }
+  ]
+}

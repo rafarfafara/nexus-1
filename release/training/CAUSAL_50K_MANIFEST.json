@@ -1,0 +1,76 @@
+{
+  "dataset": "nexus-causal-traces-50k",
+  "version": "1.0.0",
+  "total": 50000,
+  "requested_total": 50000,
+  "sources": {
+    "causal_dag_event": 35025,
+    "scm_v3_exact": 14975
+  },
+  "real_event_provenance": [
+    {
+      "file": "seed7_3m_events.json",
+      "sha256": "4e416719667c4485a9713b835b4c802bec781229aad7512fb43d95bdd72639bb",
+      "usable_events": 4761
+    },
+    {
+      "file": "seed11_events.json",
+      "sha256": "b1d68136e8bc06ad9e701fc6a717fe854d031029225c4ff2b8f7b4e7fd9377ec",
+      "usable_events": 2643
+    },
+    {
+      "file": "seed123_events.json",
+      "sha256": "b44e38c1fce5cff156700bfcb257eecef1f3bd73db55c82480da1e9a843a70f1",
+      "usable_events": 1454
+    },
+    {
+      "file": "seed31415_events.json",
+      "sha256": "0dad1d3389ca3429bce21fcb994db39d15ccd211b1d8cad43cc9f64f68c7b0bf",
+      "usable_events": 1994
+    }
+  ],
+  "variants_causal_dag_event": {
+    "compare": 21129,
+    "dominant": 7220,
+    "rank": 6676
+  },
+  "templates_scm": {
+    "confounder": 3744,
+    "frontdoor": 3744,
+    "latent_confounder": 3743,
+    "mediator": 3744
+  },
+  "families_scm": {
+    "inhibitory": 3744,
+    "interaction": 3743,
+    "linear": 3744,
+    "threshold": 3744
+  },
+  "identifiable_scm": {
+    "False": 3743,
+    "True": 11232
+  },
+  "scm_train_seed": 880123,
+  "scm_split": "train",
+  "files": {
+    "sft": {
+      "file": "sft.jsonl",
+      "bytes": 56111241,
+      "sha256": "7bd8441fd6514f9d8bfd14b2b0842940379dc4d0677ff447c76539b50a100888",
+      "lines": 50000
+    },
+    "dpo": {
+      "file": "dpo.jsonl",
+      "bytes": 78515140,
+      "sha256": "04d7106191b2470ee95ce440f7fb28f0d984415e423679cf84144189d71f10e3",
+      "lines": 50000
+    },
+    "manifest_sha256": "eac1341a912c0393cf7ab50ee6f783db67010c3d73e94ebbdf9428ac4377cdfb"
+  },
+  "license": "Apache-2.0",
+  "note": "Exact answers verified before writing: recorded numeric factor comparisons for causal_dag_event; exact enumeration / correct abstention for scm_v3_exact. No benchmark dev/blind items are included.",
+  "counts_plan": {
+    "real": 35025,
+    "scm": 14975
+  }
+}

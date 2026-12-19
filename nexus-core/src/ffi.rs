@@ -15,7 +15,7 @@ use std::slice;
 #[no_mangle]
 pub extern "C" fn nexus_version() -> *const c_char {
     // Puntero estático: seguro mientras el proceso viva.
-    b"nexus-core 0.1.0\0".as_ptr() as *const c_char
+    b"nexus1-core 1.0.0\0".as_ptr() as *const c_char
 }
 
 #[no_mangle]

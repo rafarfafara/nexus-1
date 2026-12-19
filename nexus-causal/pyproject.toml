@@ -1,14 +1,35 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=61", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexus-causal"
-version = "0.1.0"
-description = "Gymnasium-like interface for NEXUS-0 counterfactual causal reasoning"
+version = "1.0.0"
+description = "NEXUS-1: deterministic causal worlds, exact SCM evaluation and Gymnasium-like engine interface"
+readme = "README_PYPI.md"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}
+authors = [{name = "Rafael Argentino Romera Cordo"}]
+keywords = ["causal-reasoning", "causal-inference", "benchmark", "deterministic", "scm", "nexus"]
 dependencies = ["numpy>=1.24"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 
-[tool.setuptools]
-packages = ["nexus_causal"]
+[project.urls]
+Homepage = "https://github.com/rafarfafara/nexus-1"
+Repository = "https://github.com/rafarfafara/nexus-1"
+Paper = "https://github.com/rafarfafara/nexus-1/blob/main/preprint/NEXUS-1_Preprint.pdf"
+
+[project.scripts]
+nexus-causal = "nexus_causal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nexus_causal*"]
+
+[tool.setuptools.package-data]
+nexus_causal = ["_engine/*.toml", "data/*.jsonl", "data/*.json"]

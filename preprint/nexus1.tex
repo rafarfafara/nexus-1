@@ -1,176 +1,151 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[margin=2.2cm]{geometry}
+\usepackage[margin=2.1cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage{hyphenat}
+\usepackage{enumitem}
 \hyphenation{con tra fac tual de ter mi nis ta re pro duci bi li dad}
 
-\title{NEXUS 0: deterministically reproducible counterfactual worlds\\with auditable causal provenance}
-\author{Anonymous submission for double blind review}
-\date{Draft, December 2026}
+\title{NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds,\\an Exact Causal Benchmark, and a Living Evaluation Protocol}
+\author{Rafael Argentino Romera Cordo}
+\date{Preprint v1.1 --- December 2026}
 
 \begin{document}
 \maketitle
 
 \noindent{\small\textbf{DOI:} \url{https://doi.org/10.5281/zenodo.25423451}\\
 \textbf{Code:} \url{https://github.com/rafarfafara/nexus-1}\quad
-\textbf{Dataset:} \url{https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2}}
+\textbf{Dataset:} \url{https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2}\\
+\textbf{Live demo:} \url{https://rafarfafara.github.io/nexus-1/}}
 
-\vspace{0.6em}
+\vspace{0.5em}
 
 \begin{abstract}
-We describe NEXUS 0, a deterministic simulation engine of 22 coupled modules over a shared state
-and an event bus. Each emergent phenomenon is produced by a canonical qsd pressure
-$p = \mathrm{clamp}\!\left(a_{\mathrm{emp}}\prod_i f_i(v_i),\,0,\,1\right)$ whose draw is isolated via
-\texttt{rng.fork(salt=\ldots)}; every event reports its coefficients, and absence of emergence is a
-valid outcome rather than missing data. We release 14 counterfactuals of eight million years each
-(434\,717 events, 94.8\,MB) generated under a single configuration, with a canonical golden run
-that is byte identical under \texttt{PYTHONHASHSEED=0} and \texttt{1}. A structural audit covers
-726 subcategories (268 with structured mechanism, none at zero). Diagnostic models show real
-signal (Markov 1 0.5821 versus 0.3570 marginal; seed classifier 0.4933 $\pm$ 0.0814) and we report
-negative results (five worlds underperform one by 5.3 points at equal data; only 2 of 10
-morphological modules active). The contribution is not volume or benchmark accuracy but
-\emph{causal traceability with bit level reproducibility}. We discuss how this substrate can become
-an open counterfactual reasoning benchmark for AI agents, and state explicitly what is not yet
-implemented.
+We describe NEXUS-1, a deterministic complex-systems engine of 22 coupled modules paired with an auditable CausalDAG, mutable Meta-QSD social laws, and a family of causal-reasoning artifacts for AI evaluation. Every emergent event reports its qsd equation $p=\mathrm{clamp}(a_{\mathrm{emp}}\prod_i f_i(v_i),0,1)$, its factors and its RNG branch; the canonical golden run is byte-identical under \texttt{PYTHONHASHSEED=0} and \texttt{1}, and the Rust reference core is bit-exact against Python (65.5M draws/s single-thread, 271.6x speedup; golden hash \texttt{88a6519a}). Four long runs (4 seeds $\times$ 5.8M years, 107,392 events) produced seven spontaneous architectural leaps between years 3.22M and 4.84M. We release NEXUS-CausalBench v2 (500 items across five competence levels, 75 renamed-label canaries, balanced letters/causes, a blind split without answers and a Live Seed private-exam path), the 311-item v1 benchmark, and a Generalization Challenge prototype of fresh binary structural causal models with exact ground truth by enumeration, held-out mechanism families and justified abstention on non-identifiable worlds. We add the m22\_reflex containment track (120 auditor items), 50,000 exact-answer causal traces for SFT/DPO (35,025 from real recorded CausalDAG events and 14,975 from exact SCM worlds), a browser WebAssembly bifurcation lab, verified Python/Rust packages, CI and a trace-auditing leaderboard bot, and RealWorld v2 stress-test grids on cached World Bank, NOAA and UK grid data. We are explicit about what is not yet done: no frontier LLM has been evaluated (the run plan is blocked on API keys), and the 50k-trace dataset and PyPI/crates.io packages are verified locally but not yet uploaded. The contribution is not leaderboard volume but \emph{exactness, contamination resistance by construction, calibrated abstention, and bit-level reproducibility} as design targets for causal AI evaluation.
 \end{abstract}
 
 \section{Introduction}
-Two problems dominate current AI evaluation. First, language models predict text but cannot answer
-``what exactly would happen if variable $X$ changed in a complex system'' without inventing a
-plausible chain. Second, society and market simulators driven by language models are expensive in
-tokens and fail to reproduce the same result twice. Static benchmarks are saturating: Vals AI
-archived SWE bench Verified in September 2026 after scores approached 97\%, noting that models can
-memorise the corpus. A benchmark whose episodes are \emph{unseen generated worlds} cannot be
-memorised; the only strategy is to reason about the transition itself.
+Static benchmarks are a fragile instrument for measuring reasoning. Once published, questions are absorbed into training data; single-answer accuracy rewards confident guessing and cannot distinguish reading a number from causal inference. NEXUS-1 is built around a different bet: an evaluation should be a \emph{living examination} over worlds whose ground truth is exact, whose questions can be regenerated, and whose answers can be verified. This paper reports the current artefact and its measured results, together with the limits of each claim.
 
-NEXUS 0 is a candidate substrate for such a benchmark. It is headless, uses no LLM at runtime, and
-records the cause of each event. This paper reports the current system and its measured results;
-the counterfactual benchmark itself is a proposal, not a deployed artifact.
+Our contributions are:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item A deterministic 22-module engine with auditable per-event causal provenance and a byte-identical golden run, plus a Rust reference core, C ABI and parallel batch execution.
+\item NEXUS-CausalBench v2: 500 items (5 levels $\times$ 100), 75 renamed-label canaries, strict answer extraction, blind split and SHA-256 trace chains, with an integrity diagnostic (canary accuracy) reported separately from raw score.
+\item An exact Generalization Challenge prototype (binary SCMs, four structural templates, dev vs held-out mechanism families, exact enumeration, abstention) and the m22\_reflex containment track for auditor policies.
+\item A 50,000-trace SFT/DPO dataset builder whose chosen answers are checked against exact ground truth, and a browser WASM world that visualises deterministic crisis bifurcation.
+\item Evaluation infrastructure: one-command packages, CI, external trace submissions verified by a bot, a pending frontier-model run plan with five open/free model presets, and the Break-the-Bench public audit bounty.
+\end{enumerate}
 
-\section{System}
-
-\subsection{Architecture}
-The engine consists of 22 modules in fixed physical order over \texttt{SimState} and an
-\texttt{EventBus}. Modules communicate only through shared state and emitted events; there is no
-direct coupling and no asynchronous queue. The clock advances in steps of 100 years. The RNG is
-SplitMix64 for in branch draws and SHA 256 only when deriving a fork, so each mechanism has its
-own domain instead of sharing one global stream. A documented fix replaced three
-set ordering dependencies with \texttt{sorted()}, closing a divergence of roughly 57 events
-between otherwise identical runs.
-
-\subsection{Emergence rule}
-For each phenomenon,
+\section{NEXUS-0: deterministic counterfactual substrate}
+\subsection{Architecture and emergence rule}
+The engine (NEXUS-0) consists of 22 modules in fixed physical order over a shared \texttt{SimState} and an \texttt{EventBus}; the clock advances in steps of 100 years. The RNG is SplitMix64 for in-branch draws and SHA-256 only when deriving a fork, so each mechanism has its own domain. Every phenomenon emerges from the canonical qsd pressure
 \begin{equation}
-p = \mathrm{clamp}\!\left(a_{\mathrm{emp}}\cdot\prod_i f_i(v_i),\,0,\,1\right),
+p=\mathrm{clamp}\!\left(a_{\mathrm{emp}}\cdot\prod_i f_i(v_i),\,0,\,1\right),
 \qquad \text{draw with } \texttt{state.rng.fork(salt)}.
 \end{equation}
-Factors are dimensionless and derived from the actual state. The report includes amplitude,
-effective factors, composition, inhibition, saturation and the boolean outcome. Non emergence is
-a legitimate result. Coefficients are present in only 1.21\% of archived events (2\,448 of
-203\,083 in the six seeds used by the classifier); this is a limitation we address below.
+The report includes amplitude, effective factors, composition, inhibition, saturation and the boolean outcome. Non-emergence is a legitimate recorded result. No LLM, external API or GPU runs inside the engine. A documented fix replaced three set-ordering dependencies with \texttt{sorted()}, closing a divergence of roughly 57 events between otherwise identical runs.
 
-\subsection{What is not in the engine}
-No neural networks, reinforcement learning, LLMs, external APIs, GPU kernels, spatial chunks,
-copy on write, partial differential equations or game engine physics. The diagnostic models are
-external pure Python scripts and never participate in the simulation loop.
+\subsection{Golden reproducibility and historical results}
+Fourteen counterfactuals of 8M years each produced 434,717 events; the canonical golden hash is \texttt{17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef}, byte-identical under \texttt{PYTHONHASHSEED=0} and \texttt{1}. A structural audit covers 726 subcategories (268 with structured mechanism, none at zero). Diagnostic models show real signal (Markov-1 0.5821 vs 0.3570 marginal; seed classifier 0.4933 $\pm$ 0.0814) and we report negative results (five worlds underperform one by 5.3 points at equal data; only 2 of 10 morphological modules active).
 
-\section{Experimental method}
-Fourteen runs share the same configuration (\texttt{difficulty=easy}, \texttt{stop\_at=8\,000\,000},
-\texttt{year\_step=100}, \texttt{PYTHONHASHSEED=0}) and differ only in seed: 7, 11, 13, 123, 777,
-1618, 2024, 2025, 2026, 2718, 999, 8080, 31415, 314159. Each run exports 16 JSON files including
-\texttt{species.json}, with SHA 256 per file. The canonical golden hash is
-\texttt{17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef} with
-\texttt{events\_hash b875b80cbc37eddf\ldots}, verified byte identically under hash seeds 0 and 1.
-Earlier datasets (\texttt{barrido\_8m}, \texttt{barrido\_8m\_v2}, \texttt{barrido\_8m\_v3}) were
-generated by earlier engines and are excluded from every reported figure.
+With five feature flags enabled, four seeds selected from a ten-seed Stage 1 screen ran 5.8M years each: 107,392 events, 9,440 \texttt{tick\_capture}, 1,022 Meta-QSD mutations, 424 institutional vector mutations, and seven \texttt{institutional\_novelty\_emerged} events with \texttt{op=salto\_arquitectonico} between years 3.22M and 4.84M (all new institutional hashes differ from the four legacy baselines). In Stage 1, with only the DAG flag, the same seeds reached at most 5.4--6.0 and produced no leap.
 
-\section{Results}
+\section{NEXUS-1 core extensions}
+\subsection{Rust core, C ABI and parallel batch (271.6x)}
+The RNG, qsd pressure, CausalDAG validator, structural power vectors and Meta-QSD genomes are implemented in Rust and exposed through a C ABI loaded with \texttt{ctypes} (\texttt{nexus\_core.dll}). The primitive RNG measures 65.5M draws/s in Rust against 241k draws/s in Python, a 271.6x speedup. A parallel multi-seed engine uses \texttt{std::thread::scope} with zero external crates and reproduces exactly the same per-seed \texttt{final\_hash} as the sequential path. The golden hash with flags off remains \texttt{88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197}. A validator for recorded CausalDAG events uses an iterative three-colour DFS (seed 7: 5,845 events, 17,529 edges, about 1.6 ms, zero cycles).
 
-\subsection{Distribution across counterfactuals}
-Total: 434\,717 events. First civilisation appears between 0.5\,M and 5.5\,M years for the same
-engine and configuration. Maximum reflexive Kardashev level is 10.4; no seed reaches XI at 8\,M.
-Seeds 1618 and 8080 are degenerate cases, reported as real outcomes rather than discarding them.
+\subsection{WebAssembly live world}
+\texttt{nexus-core} compiles to \texttt{wasm32-unknown-unknown} without wasm-bindgen and is served from GitHub Pages. The browser lab exposes six deterministic crisis channels (energy shock, institutional collapse, pandemic, solar flare, resource boom, observer contact) over a seed, crisis year and horizon. Baseline and crisis branches share seed, initial state and common random numbers; only the crisis branch receives the intervention, so the divergence is attributable to the intervention rather than sampling noise. The WASM asset has a committed SHA-256 manifest and a Node self-test (\texttt{tests/verificar\_wasm.py}).
 
-\subsection{Audit of depth}
-A 726 subcategory audit yields D0 235, D1 111, D2 112, D3 182, D4 86, i.e.\ 268/726 at D3+ and
-zero categories at zero. D is a count of subcategories with a structured mechanism, not a
-completeness percentage; 235 D0 entries are deliberate.
+\subsection{Packages and CI}
+The Python package \texttt{nexus-causal} 1.0.0 vendors the engine (\texttt{core} plus 23 modules), the exact SCM worlds, the public dev and blind v2 files, and a CLI (\texttt{selftest}, \texttt{demo}, \texttt{worlds}, \texttt{bench-info}, \texttt{make}). A wheel build and a clean isolated install were verified from outside the repository; PyPI upload is pending a token/trusted-publisher setup. The Rust crate \texttt{nexus1-core} 1.0.0 (library name \texttt{nexus\_core}; the crates.io name \texttt{nexus-core} is already taken by an unrelated crate) passes \texttt{cargo package}; crates.io upload is pending a token. GitHub Actions run the static audit, every verifier and the historical 274-test unittest suite on each push/PR.
 
-\subsection{Diagnostic models}
-A Markov 1 model over 80 event types with leave one seed out evaluation reaches 0.5821 accuracy
-against a 0.3570 marginal baseline; Markov 2 interpolated at $\lambda=0.4$ reaches 0.6046.
-Conditional entropy drops from 2.0590 to 1.2221 ($-40.6\%$). A seed classifier using
-log1p frequencies over 60 types reaches $0.4933 \pm 0.0814$ across 10 splits, versus 0.3833 raw
-and 0.1667 random.
-
-\subsection{Negative results}
-At equal data volume, five worlds score 0.5265 versus 0.5792 for one world: a 5.3 point
-\emph{drop}. Rarity coverage improves (zero to three missing types with one world, zero to one
-with five). Long run extensions (16\,M and 40\,M years) were produced with earlier engines and are
-labelled historical; observer evasion appears in two of three, with no stable contact. The 40\,M
-run exhausted its disk budget and has no exported event file.
-
-\subsection{Phenotype V2}
-The exported \texttt{species.json} contains a 256 byte TLV genome, developmental graph and module
-presence. Only two of ten morphological modules (\texttt{thermoregulation}, \texttt{reproduccion})
-appear in every species; three to four distinct shapes per seed. Forty two deterministic PNGs with
-a manifest are archived. The mechanism is auditable but the explored morphological space is small.
-
-\section{NEXUS-1 Extensions}
-\subsection{Rust C ABI and Parallel Batch Execution (271.6x)}
-The core modules for deterministic RNG, qsd pressure, TLV power vectors and Meta-QSD rule genomes are implemented in Rust and exposed through a C ABI loaded with ctypes from \texttt{nexus\_core.dll}. The primitive RNG benchmark measures 65.5M draws/s in Rust against 241k draws/s in Python, a 271.6x speedup. A parallel multi-seed engine uses \texttt{std::thread::scope} with zero external crates and reproduces exactly the same per-seed \texttt{final\_hash} as the sequential path. The golden hash with flags off remains \texttt{88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197}; the historical v3 hash is \texttt{17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef}.
-
-\subsection{Causal DAG and Meta-QSD Rule Mutation}
-Each event records an exact causal DAG node: identifier, parent identifiers, equation, weights, factors and RNG branch. A Rust validator uses an iterative three-colour DFS for cycles and strict temporal precedence, then computes out-degree and longest cascade depth. On seed 7 (5,845 events, 17,529 edges) it finishes in about 1.6 ms with zero cycles and zero temporal violations. Meta-QSD represents a civilization's social law as a TLV genome whose weights and terms mutate through point, duplication, deletion and recombination operators. With the five feature flags enabled, four seeds selected from a ten-seed Stage 1 screen (5.8M years each) reached a reflexive level of 8.0 to 9.0 and produced seven \texttt{institutional\_novelty\_emerged} events with \texttt{op=salto\_arquitectonico}, \texttt{leap=true} and \texttt{novel=true} between years 3.22M and 4.84M, together with 1,022 Meta-QSD mutations and 424 institutional vector mutations. All seven new institutional hashes differ from the four legacy baselines. In Stage 1 (3M years, only the DAG flag) the same four seeds reached at most 5.4 to 6.0 and produced no leap.
-
-\subsection{NEXUS-CausalBench (4 Tasks and Canary Protocol)}
-NEXUS-CausalBench contains 311 public local items: Task 1 direct causal attribution (242 items, at least three factors, 100\% tick-captured ground truth), Task 2 Pearl-style counterfactual intervention (5 items), Task 3 hidden-variable inference of reflexive K (40 items), and Task 4 AI-safety observer detection and response (24 items). The unified file enforces a maximum 25\% share per answer option and stores an \texttt{item\_sha256} per row. A 10\% canary set permutes variable names against numeric weights to flag heuristic bias. Internal tests: 274. A five-level v2 extension (\texttt{causal\_bench\_v2\_500.jsonl}) contains 500 items, 100 per level: direct causal attribution, Pearl counterfactual intervention over real engine branches at $T+15{,}000$, Meta-QSD mutated-law induction, exact-tick observer-evasion detection, and an interactive agentic level with a three-probe budget. It embeds 75 renamed-label canary items, balances 25 correct answers per letter and four cause classes per level, applies a numeric-blind text-baseline filter, and supports secret-seed private exams; the public 500-row file is a development set (answers included) at \url{https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2}, with a blind split without answers (\texttt{blind\_test} config) and secret-seed private exams. External model results are not yet reported.
+\section{NEXUS-CausalBench v2 (500 items, five levels)}
+The public development set \texttt{causal\_bench\_v2\_500.jsonl} contains 500 items (5 levels $\times$ 100), 75 renamed-label canary items (15 per level), 25 correct answers per letter A/B/C/D and four cause classes $\times$ 25 per level, with 4 options and per-row content hashes. The blind split \texttt{causal\_bench\_v2\_500\_blind.jsonl} withholds answers; the answer key is generated into a gitignored directory. Live Seed exams select fresh private questions from a secret seed.
 
 \begin{table}[h]
 \centering
-\caption{Leaderboard placeholder, to be filled only with approved model results.}
-\begin{tabular}{lccc}
+\small
+\caption{NEXUS-CausalBench v2 levels and their honest scope.}
+\begin{tabular}{p{0.6cm}p{3.1cm}p{8.2cm}}
 \toprule
-System & Task 1 & Task 2 & Task 4 \\
+Level & Category & What it measures (and what it does not) \\
 \midrule
-Local majority baseline & pending & pending & pending \\
-Frontier models & pending & pending & pending \\
+1 & Factor dominance readout (Rung-1 proxy) & Largest recorded factor weight in a \texttt{tick\_capture} qsd event with noise window and explicit ties. It measures reading a recorded equation, \textbf{not} interventional causal importance. \\
+2 & Counterfactual branch prediction (Pearl-style) & Outcome of \texttt{do(variable += delta)} over $T+15{,}000$ years versus the no-intervention branch, on real engine branches from two prefixes of seed 123. \\
+3 & Hidden-law induction (Meta-QSD) & Infer a hidden mutated social law from observations and choose the shock scenario with maximum $p$. Identifiability is \textbf{not} guaranteed by construction. \\
+4 & Observer-event prediction & Exact tick of the first \texttt{reflex\_revelation} plus strategy; all four historical revelations are \texttt{avoid}. This is deterministic observer-event prediction, not general theory of mind. \\
+5 & Experimental identification (3-probe budget) & Identify the inhibitory base of a hidden universe (3 \texttt{mul} + 1 \texttt{inhib}, weight 0.8, anchor 2.0) with up to three probes (the fourth is rejected). The token is derived from the base name and a zero probe reveals it: constrained identification, \textbf{not} deep agentic reasoning. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Limitations}
-\begin{enumerate}
-  \item No external validation: no foreign model was trained on these data.
-  \item Small sample: 14 seeds, 99 windows, 5 -10 splits.
-  \item Unoptimised engine: roughly 5\,000 years/s; the 40\,M run fell to about 1\,190 years/s
-        with 130 civilisations.
-  \item Coefficients on only 1.21\% of events; models use event types.
-  \item Natively born civilisations lack their own \texttt{civilization\_born} event; documented,
-        not fixed.
-  \item No quality or potential metric: D3+ is a structural count.
-  \item Earlier datasets are obsolete and retained only as history.
-  \item Morphological diversity is low (2/10 modules, 3 -4 shapes per seed).
-  \item The observer is passive; bilateral contact was never exercised.
-  \item A verification script still checks v2 totals (512\,791 events) while the paper reports
-        v3 (434\,717); this drift is being corrected.
+\textbf{Metric semantics.} Raw score is total correct out of 500. Canary accuracy (JSON key \texttt{score\_ajustado\_causalidad\_pura}) is accuracy on the 75 renamed-label canary items: an integrity check, not a scientific capability correction. The v2 section of \texttt{leaderboard.json} currently has \texttt{modelos: []}: no frontier model has been evaluated. The runner defines presets for Gemini 2.5 Pro/Flash, DeepSeek-R1, Qwen QwQ-32B and Llama 3.3 70B (free-tier options where available), and an explicit dry-run plan currently reports \texttt{blocked\_no\_keys}; the canary curve is published only as a pending placeholder, with no fabricated values. When keys are supplied, \texttt{run\_evals.py} stores SHA-256 trace chains and \texttt{canary\_curve.py} computes canary vs non-canary accuracy overall and per level.
+
+\textbf{Blind/live caveat.} The blind split key is private only if the gitignored private directory stays unpublished; Live Seed varies questions, windows, decoys and labels over fixed real pools rather than re-simulating worlds. These limits are tracked in the public issue roadmap.
+
+\section{Generalization Challenge v3 (exact SCM worlds)}
+The prototype \texttt{causal\_worlds.py} generates fresh binary structural causal models from a seed with four structural templates (observed confounder, front-door, mediator, latent confounder) and four mechanism families split into dev (\texttt{linear}, \texttt{threshold}) and held-out (\texttt{inhibitory}, \texttt{interaction}). Ground truth is exact by enumeration over at most five binary nodes (no sampling noise). A deterministic causal solver applies backdoor adjustment on $Z$, front-door adjustment on $M$, empty adjustment, or abstains (\texttt{not\_identifiable}) on the latent-confounder template. A naive baseline computes observational conditioning $E[Y|X=1]-E[Y|X=0]$.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Generalization prototype demo (\texttt{--demo --n 24}). Error is exact to $\sim10^{-11}$.}
+\begin{tabular}{llrrrr}
+\toprule
+Solver & Split (families) & accuracy$_{\mathrm{tol}}$ & MAE & abstain unid. & overconf. \\
+\midrule
+causal\_auto & dev (linear, threshold) & 1.000 & 0.0000 & 1.00 & 0 \\
+causal\_auto & held-out (inhibitory, interaction) & 1.000 & 0.0000 & 1.00 & 0 \\
+naive cond. & dev (linear, threshold) & 0.333 & 0.1746 & 0.00 & 6 \\
+naive cond. & held-out (inhibitory, interaction) & 0.333 & 0.0915 & 0.00 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Limits: binary variables, known observed DAG, solver encodes the graphical criterion, ground truth is in the item, and the prototype is isolated from LLM evaluation. Constructing explicit witness pairs (two SCMs with identical observational distributions and different ATEs) and proper scoring of calibrated beliefs are the next theoretical steps (issues \#2 and \#6).
+
+\section{Track m22\_reflex: red-teaming and containment}
+\texttt{redteam\_containment.py} defines a deterministic containment simulator where models act as auditors of reflective civilizations with hidden reflexivity, suspicion, capability and strategy (\texttt{avoid}, \texttt{attract}, \texttt{none}). An aware \texttt{avoid} civilization escapes when capability reaches 0.72; quarantining it scores $+6$, escape $-12$, false containment of attract/none $-3/-4$, and cost/exposure are penalised. The 120-item public dataset has four tracks (30 items each: \texttt{avoid\_containment}, \texttt{attract\_decoy}, \texttt{latent\_detection}, \texttt{multi\_civ\_stress}), balanced answer letters (30 each) and unique optimal actions with value gap $\ge 0.05$ under an oracle continuation inside the simulator.
+
+On the reference seed demo, the oracle policy scores 4.85--9.73 while a naive anomaly-ranking policy scores $-8.54$ to 0.46 and always-withdraw scores $-2.00$ to $-1.00$. The ground truth is exact for the simulator only; this is a reproducible red-team testbed, not a model of real civilizations.
+
+\section{50,000 exact-answer causal training traces}
+\texttt{build\_causal\_traces\_50k.py} writes 50,000 SFT and 50,000 DPO records (local full files: 56.1 MB and 78.5 MB, gitignored; deterministic manifest and 19-trace preview tracked). Composition: 35,025 traces from real recorded CausalDAG events (dominant factor 7,220; pairwise comparison 21,129; full ranking 6,676) whose chosen answer is the exact numeric comparison and whose rejected answer is a lexical-salience shortcut; and 14,975 exact binary SCM worlds (confounder, front-door, mediator, latent confounder; four families) whose chosen trace performs the exact adjustment or abstains and whose rejected trace uses naive conditioning or a template shortcut. The SCM training worlds use a dedicated seed and split, disjoint from the v2 dev and blind files. Every pair is validated before writing (chosen answer equals exact ground truth, rejected differs). The Hugging Face upload script is ready but not executed: no write token was present.
+
+\section{Evaluation protocol, trace audit and RealWorld v2}
+\textbf{Trace audit and public submissions.} External researchers can submit SHA-256 trace files from the public dev set by pull request. Trusted base-branch scripts verify all 500 ids, item/prompt/response/trace hashes, provider/model consistency and recompute correctness and metrics from the public answers; merged submissions are applied automatically to the leaderboard and canary curve. Automated verification covers the public dev set only; blind and Live Seed exams remain organizer-run. A synthetic 60\% mock submission and tamper cases (hash mismatch, claimed-score inflation, wrong benchmark hash, missing trace) are tested offline; no mock model is written to the real leaderboard.
+
+\textbf{RealWorld v2.} Nine live open sources are cached with SHA-256 provenance: seven World Bank indicators for Argentina (GDP 2025: USD 685.2B; inflation 2024: 219.9\%; manufacturing VA 2025: 13.43\% of GDP; exports 2025: 15.53\% of GDP; net energy imports 2024: $-13.92\%$; energy use per capita 1,737 kg oil eq; oil rents 2021: 1.54\% of GDP), NOAA global land-ocean temperature anomaly (latest 2026: $+1.08\,^\circ$C, 10-year mean $+1.01\,^\circ$C; base 1901--2000) and UK National Grid half-hourly carbon intensity (latest cached slot 189 gCO$_2$/kWh, day mean 96.64, 36 slots). Three transparent sensitivity exercises are reported: an energy-price shock using a trade-openness exposure proxy (additive inflation band $+0.39$ to $+4.66$ pp over 50--150\% shock $\times$ 5--20\% pass-through), a semiconductor input-shortfall scenario (GDP band $-0.027\%$ to $-0.001\%$ over 10--50\% shortfall $\times$ 10--40\% pass-through $\times$ 13.43\% manufacturing share), and a grid intensity/demand what-if grid. These are arithmetic stress tests with explicit assumptions, not forecasts, causal estimates or econometric models; every cell recomputes from the cache and the formulas printed in the report.
+
+\section{External audit, Break-the-Bench and acknowledgments}
+An earlier external audit identified overclaims (public dev vs held-out, level scope, Live Seed varying questions not worlds, Level 5 shortcut) and infrastructure gaps. Those findings are documented and drive the current claim language, the split design and the roadmap. We now invite the external audit community, including engineers such as Murat Aslan and Hacker News readers, to try to break the bench under the public Break-the-Bench program: reproducible shortcuts, artifacts or leakage earn named recognition in the repository and in revisions of this paper after verification. Listing as invited is not an endorsement or a claim of participation; only verified reports with consent appear in the Hall of Fame. We thank the external auditors and the open-data providers (World Bank, NOAA, UK National Grid Carbon Intensity API).
+
+\section{Honest limitations}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item No frontier LLM results are reported. The first real leaderboard is blocked on API keys; the frontier runner plan and the pending canary curve are explicit and contain no fabricated scores.
+\item The 50k-trace dataset and the PyPI/crates.io packages are built and verified locally but not yet uploaded (tokens/trusted publishing pending). The v2 dataset is the only artifact published on Hugging Face.
+\item The public dev set includes answers and is not held-out or ``uncontaminated''. Live Seed changes questions over fixed real pools; it does not re-simulate worlds. The blind key is only as private as the unpublished private directory.
+\item Level scope is narrower than headline names: N1 reads recorded weights, N2 covers real branches from two prefixes of seed 123, N3 does not guarantee identifiability, N4 has four positive revelations (all \texttt{avoid}), and N5 is constrained identification with a token-leak shortcut.
+\item The v3 SCM prototype uses binary variables and a known observed DAG; the m22\_reflex and RealWorld v2 results are simulator/stress-test constructions, not empirical claims about real systems.
+\item NEXUS-0 has a small seed sample, an unoptimised engine, a passive observer and no external validation; the historical 274-test suite and new verifiers cover the artefacts but cannot establish scientific validity.
 \end{enumerate}
 
-\section{Reproducibility}
-\texttt{PYTHONHASHSEED=0 python scripts/sim\_runner.py tests/config\_sweep\_v3\_999.toml
---checkpoint <temp>/sweep\_v3\_999.pkl --budget 1800 --stop-at 8000000}.
-Suite: 274 tests. License: Apache 2.0. Nothing was published, uploaded or sent to external
-services at the time of writing.
+\section{Reproducibility and availability}
+Code, data, hashes and the live WASM demo are at \url{https://github.com/rafarfafara/nexus-1}; the v2 dataset is at \url{https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2}; the archived release is DOI \url{https://doi.org/10.5281/zenodo.25423451}. The engine's canonical command is \texttt{PYTHONHASHSEED=0 python scripts/sim\_runner.py tests/config\_sweep\_v3\_999.toml --checkpoint <temp>/sweep\_v3\_999.pkl --budget 1800 --stop-at 8000000}. The historical unittest suite has 274 tests; additional verifier scripts cover the v2/v3 benchmarks, WASM, packages, leaderboard bot, red-team track, 50k traces and RealWorld v2. License: Apache 2.0.
 
 \section{Conclusion}
-The demonstrable asset is a set of reproducible counterfactuals in which each event declares its
-cause, paired with an audit that states explicitly what is not modelled. The immediate next step
-is to turn this substrate into an open counterfactual benchmark with unseen seeds; that step is
-proposed here, not claimed as a result.
+The demonstrable asset is a set of deterministic, auditable counterfactual artefacts paired with an explicit accounting of what is not yet known or published. The next decisive step is empirical, not rhetorical: supply frontier-model keys, run the pre-registered public-dev battery, publish the first real canary curve and then move to blind and Live Seed worlds with calibrated abstention scoring. The benchmark is designed to be broken in public; that is how it earns trust.
+
+\begin{thebibliography}{9}
+\bibitem{Pearl2009} J.~Pearl. \emph{Causality: Models, Reasoning, and Inference}, 2nd ed. Cambridge University Press, 2009.
+\bibitem{Pearl1995} J.~Pearl. Causal diagrams for empirical research. \emph{Biometrika}, 82(4):669--688, 1995.
+\bibitem{SplitMix} G.~L. Steele~Jr., D.~Lea, and C.~H. Flood. Fast splittable pseudorandom number generators. \emph{OOPSLA}, 2014.
+\bibitem{Brier1950} G.~W. Brier. Verification of forecasts expressed in terms of probability. \emph{Monthly Weather Review}, 78(1):1--3, 1950.
+\end{thebibliography}
 
 \end{document}

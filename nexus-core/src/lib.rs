@@ -12,6 +12,7 @@ pub mod qsd;
 pub mod rng;
 pub mod sha256;
 pub mod tlv;
+pub mod wasm_demo;
 
 pub use rng::Rng as NexusRng;
 

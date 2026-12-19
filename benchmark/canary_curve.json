@@ -1,0 +1,8 @@
+{
+  "benchmark": "causal_bench_v2_500.jsonl",
+  "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+  "note": "Canary = integrity check on 75 renamed-label items; drop = canary accuracy minus non-canary accuracy on the 500-item public dev set. Not a scientific capability correction.",
+  "status": "pending_api_keys",
+  "n_models": 0,
+  "models": []
+}

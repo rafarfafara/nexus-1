@@ -1,0 +1,40 @@
+# arXiv submission checklist — NEXUS-1 v1.1
+
+**Status: READY_LOCAL_NOT_SUBMITTED.** No arXiv account login, endorsement request or email was sent; these steps require the author. The PDF currently has **no real frontier-model leaderboard** because no API keys were available; the paper says so explicitly. If the first real leaderboard (item 7) is run before submission, update the PDF/tex and abstract first (see below).
+
+## Target
+
+- Primary category: **cs.AI**
+- Cross-list: **cs.MA**
+- Title: *NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Causal Benchmark, and a Living Evaluation Protocol*
+- Author: Rafael Argentino Romera Cordo
+- License recommendation: arXiv perpetual, non-exclusive license (author's choice)
+- Files: `nexus1.tex` (source), `NEXUS-1_Preprint.pdf` (compiled, 6 pages), `abstract.txt`, `metadata.json`
+
+## Steps (author)
+
+1. **Endorsement.** If arXiv asks for an endorsement for cs.AI, send the draft in [`release/outreach/ENDORSEMENT_DIEGO_FERNANDEZ_SLEZAK.md`](../../release/outreach/ENDORSEMENT_DIEGO_FERNANDEZ_SLEZAK.md) from your own email to Diego Fernandez Slezak (confirm his current address from his institutional page; no address was guessed or scraped here). Endorsement is at his discretion and is not guaranteed.
+2. **arXiv account / submit page.** Log in at <https://arxiv.org/submit>, choose cs.AI, cross-list cs.MA, paste the title/abstract from `abstract.txt`, add the comment from `metadata.json`, upload the tar.gz produced by `python scripts/build_arxiv_bundle.py`.
+3. **Order of versions (important).** If you prefer to submit with the first real frontier leaderboard:
+   - supply `GEMINI_API_KEY` / `GROQ_API_KEY` / `OPENROUTER_API_KEY` (approval + budget),
+   - run `python benchmark/run_leaderboard.py --run && python benchmark/canary_curve.py --write`,
+   - update the leaderboard/canary paragraph in `preprint/nexus1.tex`, rebuild `NEXUS-1_Preprint.pdf` with Tectonic, re-run `python tests/verificar_arxiv_bundle.py`,
+   - then upload. **Never fill the leaderboard with simulated/mock values.**
+4. **Workshop submission.** Prepare the cover letter from [`release/outreach/WORKSHOP_COVER_LETTER.md`](../../release/outreach/WORKSHOP_COVER_LETTER.md); check the current CFP of an ICML/NeurIPS workshop on causality or multi-agent systems (deadlines and tracks change every cycle). Submitting is an external action and requires the author's explicit go-ahead.
+
+## Pre-submission local verification
+
+```bash
+python tests/verificar_arxiv_bundle.py
+python scripts/pre_release_check.py --no-suite
+```
+
+The verifier checks: metadata fields, abstract length, PDF first page contains DOI/code/dataset, all required repository numbers (`274`, `88a6519a`, `17c2d030`, `271.6`, `65.5`, `311`), no unresolved placeholders, and an arXiv-style tar.gz source bundle that compiles from a clean temporary directory.
+
+## Honest content checks (already reflected in the PDF)
+
+- Public dev benchmark is labelled a development set; blind/Live Seed limits are stated.
+- No frontier model results are claimed; the leaderboard is explicitly pending API keys.
+- 50k traces, PyPI/crates.io packages are marked built/verified locally but **not uploaded**.
+- m22_reflex and RealWorld v2 are labelled simulator/stress-test artifacts, not empirical claims.
+- Break-the-Bench invitation names Murat Aslan and Hacker News readers only as invited, not as participants or endorsers.

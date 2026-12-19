@@ -1,0 +1,98 @@
+{
+  "estado": "plantilla_local_no_publicada",
+  "metric": "counterfactual_intervention_accuracy",
+  "baselines_locales": [
+    {
+      "sistema": "marginal",
+      "accuracy": 0.357,
+      "fuente": "PAPER_NEXUS0.md:118"
+    },
+    {
+      "sistema": "Markov-1",
+      "accuracy": 0.5821,
+      "fuente": "PAPER_NEXUS0.md:119"
+    },
+    {
+      "sistema": "Markov-2 (lambda=0.4)",
+      "accuracy": 0.6046,
+      "fuente": "PAPER_NEXUS0.md:120"
+    },
+    {
+      "sistema": "random",
+      "accuracy": 0.1667,
+      "fuente": "PAPER_NEXUS0.md:136"
+    }
+  ],
+  "modelos_frontera": [],
+  "conteos_por_tarea": {
+    "1": 242,
+    "2": 5,
+    "3": 40,
+    "4": 24
+  },
+  "total_preguntas": 311,
+  "golden_hash_flag_off": "88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197",
+  "golden_hash_v3": "17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef",
+  "speedup_rust_vs_python": 271.6,
+  "nota": "No se evaluaron GPT/Claude/Gemini/Llama/DeepSeek. Requiere aprobación y créditos.",
+  "v2": {
+    "benchmark": "causal_bench_v2_500.jsonl",
+    "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+    "meta": {
+      "total": 500,
+      "niveles": {
+        "1": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "alfabetizacion",
+            "anomalia_termica",
+            "desajuste_termico",
+            "empate"
+          ]
+        },
+        "2": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "adelanta_colapso",
+            "colapsa_en_ambas",
+            "evita_colapso",
+            "sobrevive_en_ambas"
+          ]
+        },
+        "3": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "delecion",
+            "duplicacion",
+            "punto",
+            "recombinacion"
+          ]
+        },
+        "4": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "early",
+            "late",
+            "mid",
+            "negative"
+          ]
+        },
+        "5": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "estabilidad",
+            "innovacion",
+            "legitimidad",
+            "riesgo"
+          ]
+        }
+      }
+    },
+    "modelos": []
+  }
+}

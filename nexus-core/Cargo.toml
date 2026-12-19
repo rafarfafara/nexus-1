@@ -1,15 +1,24 @@
 [package]
-name = "nexus-core"
-version = "0.1.0"
+name = "nexus1-core"
+version = "1.0.0"
 edition = "2021"
-description = "NEXUS-1 core: deterministic RNG, qsd pressure and event bus (Rust reference port)"
+authors = ["Rafael Argentino Romera Cordo"]
+description = "NEXUS-1 core: deterministic RNG, qsd pressure, CausalDAG, meta-QSD and browser WASM world primitives"
 license = "Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/rafarfafara/nexus-1"
+homepage = "https://rafarfafara.github.io/nexus-1/"
+documentation = "https://github.com/rafarfafara/nexus-1/tree/main/nexus-core"
+keywords = ["causal", "simulation", "deterministic", "rng", "wasm"]
+categories = ["simulation", "science"]
+exclude = ["target"]
 
 [lib]
+name = "nexus_core"
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
-# Ninguna: SHA-256 implementado en std puro para evitar dependencias de red.
+# None: SHA-256 is implemented in pure std to avoid network dependencies.
 
 [profile.release]
 opt-level = 3

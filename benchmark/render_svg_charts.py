@@ -31,8 +31,8 @@ def _text(x, y, s, size=12, fill=FG, anchor="start", weight="400"):
 def speedup_svg(rows):
     # rows: [{"name","draws_s","color"}]
     log_max = math.log10(max(r["draws_s"] for r in rows) * 1.4)
-    parts = _svg_open("Rust vs Python, RNG draws/s (escala log)",
-                      "Medido con nexus_core.dll y benchmark/bench_rng_rust_vs_py.py")
+    parts = _svg_open("Rust vs Python, RNG draws/s (log scale)",
+                      "Measured with nexus_core.dll and benchmark/bench_rng_rust_vs_py.py")
     x0, y0, max_w = 190, 110, 560
     bar_h = 54
     for i, r in enumerate(rows):
@@ -48,15 +48,15 @@ def speedup_svg(rows):
         parts.append('<line x1="%d" y1="88" x2="%d" y2="360" stroke="%s" stroke-width="1"/>' % (x, x, GRID))
         parts.append(_text(x, 382, "10^%d" % e, 11, fill="#93a4c3", anchor="middle"))
     ratio = rows[0]["draws_s"] / max(rows[-1]["draws_s"], 1e-9)
-    parts.append(_text(28, 398, "Aceleración Rust/Python: %.1fx (primitiva RNG, no motor completo)" % ratio, 12, fill=ACCENT))
+    parts.append(_text(28, 398, "Rust/Python speedup: %.1fx (RNG primitive, not the full engine)" % ratio, 12, fill=ACCENT))
     parts.append("</svg>")
     return "\n".join(parts)
 
 
 def leaderboard_svg(data):
     # data: [{"label":"Tarea 1", "system":..., "value":0..1}, ...]
-    parts = _svg_open("NEXUS-CausalBench: baseline local por tarea",
-                      "Exactitud de mayoría local; los modelos frontera quedan pendientes de créditos")
+    parts = _svg_open("NEXUS-CausalBench: local baseline by task",
+                      "Local majority accuracy; frontier models remain pending credits")
     x0, y0 = 170, 110
     bw, gap = 190, 36
     max_h = 230
@@ -73,7 +73,7 @@ def leaderboard_svg(data):
             parts.append(_text(int(bx + w / 2) + 4, by - 6, "%.2f" % row["value"], 11, fill=color, anchor="middle"))
             parts.append(_text(int(bx + w / 2) + 4, y0 + max_h + 18, row["name"], 11, fill="#93a4c3", anchor="middle"))
     parts.append('<line x1="60" y1="%d" x2="820" y2="%d" stroke="%s"/>' % (y0 + max_h, y0 + max_h, GRID))
-    parts.append(_text(28, 400, "Datos locales verificables; sin resultados inventados de GPT/Claude/Gemini/Llama/DeepSeek", 11, fill="#93a4c3"))
+    parts.append(_text(28, 400, "Verifiable local data; no fabricated results for GPT/Claude/Gemini/Llama/DeepSeek", 11, fill="#93a4c3"))
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -86,22 +86,22 @@ def compute_task_baselines():
     from collections import Counter
     rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     out = []
-    for t, label in ((1, "Tarea 1 Correlación"), (2, "Tarea 2 Intervención Pearl"), (4, "Tarea 4 AI Safety")):
+    for t, label in ((1, "Task 1 Correlation"), (2, "Task 2 Pearl Intervention"), (4, "Task 4 AI Safety")):
         sub = [r for r in rows if int(r.get("tarea", 0)) == t]
         if not sub:
-            out.append({"label": label, "bars": [{"name": "mayoría", "value": 0.0}]})
+            out.append({"label": label, "bars": [{"name": "majority", "value": 0.0}]})
             continue
         c = Counter(r["answer"] for r in sub).most_common(1)[0]
         out.append({"label": label,
-                    "bars": [{"name": "mayoría (n=%d)" % len(sub), "value": round(c[1] / len(sub), 3)}]})
+                    "bars": [{"name": "majority (n=%d)" % len(sub), "value": round(c[1] / len(sub), 3)}]})
     return out
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     speed_rows = [
-        {"name": "Rust (DLL, 1 hilo)", "draws_s": 65544759.0, "color": ACCENT},
-        {"name": "Python (oráculo)", "draws_s": 241319.0, "color": ACCENT2},
+        {"name": "Rust (DLL, 1 thread)", "draws_s": 65544759.0, "color": ACCENT},
+        {"name": "Python (oracle)", "draws_s": 241319.0, "color": ACCENT2},
     ]
     (OUT / "speedup_rust_vs_python.svg").write_text(speedup_svg(speed_rows), encoding="utf-8")
     (OUT / "causal_leaderboard.svg").write_text(leaderboard_svg(compute_task_baselines()), encoding="utf-8")

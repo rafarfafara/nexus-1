@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" role="img">
 <rect width="860" height="420" fill="#0b1020"/>
-<text x="28" y="38" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Rust vs Python, RNG draws/s (escala log)</text>
-<text x="28" y="60" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="12">Medido con nexus_core.dll y benchmark/bench_rng_rust_vs_py.py</text>
-<text x="178" y="145.1" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="end" font-weight="600">Rust (DLL, 1 hilo)</text>
+<text x="28" y="38" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">Rust vs Python, RNG draws/s (log scale)</text>
+<text x="28" y="60" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="12">Measured with nexus_core.dll and benchmark/bench_rng_rust_vs_py.py</text>
+<text x="178" y="145.1" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="end" font-weight="600">Rust (DLL, 1 thread)</text>
 <rect x="190" y="110" width="549" height="54" rx="5" fill="#4fd1c5"/>
 <text x="747" y="145.1" fill="#4fd1c5" font-family="ui-monospace,monospace" font-size="13" text-anchor="start" font-weight="700">65,544,759 draws/s</text>
-<text x="178" y="233.1" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="end" font-weight="600">Python (oráculo)</text>
+<text x="178" y="233.1" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="end" font-weight="600">Python (oracle)</text>
 <rect x="190" y="198" width="378" height="54" rx="5" fill="#f6ad55"/>
 <text x="576" y="233.1" fill="#f6ad55" font-family="ui-monospace,monospace" font-size="13" text-anchor="start" font-weight="700">241,319 draws/s</text>
 <line x1="190" y1="88" x2="190" y2="360" stroke="#24304a" stroke-width="1"/>
@@ -24,5 +24,5 @@
 <text x="611" y="382" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">10^6</text>
 <line x1="682" y1="88" x2="682" y2="360" stroke="#24304a" stroke-width="1"/>
 <text x="682" y="382" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">10^7</text>
-<text x="28" y="398" fill="#4fd1c5" font-family="ui-monospace,monospace" font-size="12" text-anchor="start" font-weight="400">Aceleración Rust/Python: 271.6x (primitiva RNG, no motor completo)</text>
+<text x="28" y="398" fill="#4fd1c5" font-family="ui-monospace,monospace" font-size="12" text-anchor="start" font-weight="400">Rust/Python speedup: 271.6x (RNG primitive, not the full engine)</text>
 </svg>

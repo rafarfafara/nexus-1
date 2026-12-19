@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" role="img">
 <rect width="860" height="420" fill="#0b1020"/>
-<text x="28" y="38" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">NEXUS-CausalBench: baseline local por tarea</text>
-<text x="28" y="60" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="12">Exactitud de mayoría local; los modelos frontera quedan pendientes de créditos</text>
-<text x="265.0" y="92" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle" font-weight="700">Tarea 1 Correlación</text>
+<text x="28" y="38" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="20" font-weight="700">NEXUS-CausalBench: local baseline by task</text>
+<text x="28" y="60" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="12">Local majority accuracy; frontier models remain pending credits</text>
+<text x="265.0" y="92" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle" font-weight="700">Task 1 Correlation</text>
 <rect x="174" y="293" width="182" height="47" rx="4" fill="#4fd1c5"/>
 <text x="265" y="287" fill="#4fd1c5" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">0.21</text>
-<text x="265" y="358" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">mayoría (n=242)</text>
-<text x="491.0" y="92" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle" font-weight="700">Tarea 2 Intervención Pearl</text>
+<text x="265" y="358" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">majority (n=242)</text>
+<text x="491.0" y="92" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle" font-weight="700">Task 2 Pearl Intervention</text>
 <rect x="400" y="156" width="182" height="184" rx="4" fill="#4fd1c5"/>
 <text x="491" y="150" fill="#4fd1c5" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">0.80</text>
-<text x="491" y="358" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">mayoría (n=5)</text>
-<text x="717.0" y="92" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle" font-weight="700">Tarea 4 AI Safety</text>
+<text x="491" y="358" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">majority (n=5)</text>
+<text x="717.0" y="92" fill="#e6edf7" font-family="ui-monospace,monospace" font-size="13" text-anchor="middle" font-weight="700">Task 4 AI Safety</text>
 <rect x="626" y="149" width="182" height="191" rx="4" fill="#4fd1c5"/>
 <text x="717" y="143" fill="#4fd1c5" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">0.83</text>
-<text x="717" y="358" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">mayoría (n=24)</text>
+<text x="717" y="358" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="middle" font-weight="400">majority (n=24)</text>
 <line x1="60" y1="340" x2="820" y2="340" stroke="#24304a"/>
-<text x="28" y="400" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="start" font-weight="400">Datos locales verificables; sin resultados inventados de GPT/Claude/Gemini/Llama/DeepSeek</text>
+<text x="28" y="400" fill="#93a4c3" font-family="ui-monospace,monospace" font-size="11" text-anchor="start" font-weight="400">Verifiable local data; no fabricated results for GPT/Claude/Gemini/Llama/DeepSeek</text>
 </svg>

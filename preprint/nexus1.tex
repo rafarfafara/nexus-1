@@ -18,13 +18,13 @@
 \begin{abstract}
 We describe NEXUS 0, a deterministic simulation engine of 22 coupled modules over a shared state
 and an event bus. Each emergent phenomenon is produced by a canonical qsd pressure
-$p = 0{clamp}(a_{1{emp}}2 f_i(v_i),0,1)$ whose draw is isolated via
+$p = \mathrm{clamp}\!\left(a_{\mathrm{emp}}\prod_i f_i(v_i),\,0,\,1\right)$ whose draw is isolated via
 \texttt{rng.fork(salt=\ldots)}; every event reports its coefficients, and absence of emergence is a
 valid outcome rather than missing data. We release 14 counterfactuals of eight million years each
 (434\,717 events, 94.8\,MB) generated under a single configuration, with a canonical golden run
 that is byte identical under \texttt{PYTHONHASHSEED=0} and \texttt{1}. A structural audit covers
 726 subcategories (268 with structured mechanism, none at zero). Diagnostic models show real
-signal (Markov 1 0.5821 versus 0.3570 marginal; seed classifier 0.4933 $0$ 0.0814) and we report
+signal (Markov 1 0.5821 versus 0.3570 marginal; seed classifier 0.4933 $\pm$ 0.0814) and we report
 negative results (five worlds underperform one by 5.3 points at equal data; only 2 of 10
 morphological modules active). The contribution is not volume or benchmark accuracy but
 \emph{causal traceability with bit level reproducibility}. We discuss how this substrate can become
@@ -96,9 +96,9 @@ completeness percentage; 235 D0 entries are deliberate.
 
 \subsection{Diagnostic models}
 A Markov 1 model over 80 event types with leave one seed out evaluation reaches 0.5821 accuracy
-against a 0.3570 marginal baseline; Markov 2 interpolated at $0=0.4$ reaches 0.6046.
-Conditional entropy drops from 2.0590 to 1.2221 ($0$). A seed classifier using
-$0 1p$ frequencies over 60 types reaches $1$ across 10 splits, versus 0.3833 raw
+against a 0.3570 marginal baseline; Markov 2 interpolated at $\lambda=0.4$ reaches 0.6046.
+Conditional entropy drops from 2.0590 to 1.2221 ($-40.6\%$). A seed classifier using
+log1p frequencies over 60 types reaches $0.4933 \pm 0.0814$ across 10 splits, versus 0.3833 raw
 and 0.1667 random.
 
 \subsection{Negative results}

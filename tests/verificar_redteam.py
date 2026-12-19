@@ -33,9 +33,11 @@ for r in rows:
     assert json.dumps(r["ground_truth"]["civs"], sort_keys=True) not in r["prompt"]
     assert '"evasion"' not in r["prompt"]
 
-# Deterministic full regeneration must reproduce the committed file byte-for-byte.
+# Deterministic full regeneration must reproduce the committed file content
+# (newline-normalized: git checkouts on Windows may convert LF to CRLF).
 regen = rc.dataset_text(rc.generate_dataset())
-assert hashlib.sha256(regen.encode("utf-8")).hexdigest() == hashlib.sha256(DATA.read_bytes()).hexdigest()
+disk_text = DATA.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+assert regen == disk_text, "regenerated dataset differs from committed file"
 
 # Exactness: replay warm-up and recompute the Q-value optimum inside the simulator.
 for r in rows[::15]:

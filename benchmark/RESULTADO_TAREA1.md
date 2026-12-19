@@ -150,3 +150,62 @@ Configs generadas por `benchmark/correr_semillas.py --stage stage1` con
   7391842 y 14725836921. Seleccion completa en `stage2/seleccion.json`.
 - Las 10 semillas nuevas aun no se incorporaron a `tarea1_balanceado.jsonl` ni a
   `causal_bench_v1.jsonl`; sus eventos quedan como insumo local para un split posterior.
+
+---
+
+## Stage 2, 4 semillas de 5,8 M años con los 5 flags (19/12/2026)
+
+Corrida lanzada por `benchmark/orquestar_stage2.py` el 19/12 a las 04:03:07 y terminada
+a las 06:19:52 (`status=done`, 0 errores, 4/4 semillas). Flags:
+`NEXUS_CAUSAL_DAG=1 NEXUS_POWER_VECTOR=1 NEXUS_META_QSD=1 NEXUS_POWER_RUST=1
+NEXUS_META_QSD_RUST=1`. Análisis reproducible con
+`python benchmark/analizar_stage2.py --json benchmark/stage2_resultados.json`.
+
+| Semilla | Eventos | `tick_capture` | Colapsos | Max reflex | AI (cons/rogue/align) | Meta-QSD | Vector inst. | Novedad `leap` | Hashes inst. |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 173829461057 | 35307 | 3429 | 0 | 9.0 | 3/3/12 | 486 | 156 | 3 | 100 |
+| 194827365 | 26387 | 2179 | 0 | 9.0 | 2/2/6 | 246 | 110 | 2 | 68 |
+| 7391842 | 22489 | 1959 | 0 | 8.0 | 2/2/9 | 135 | 82 | 1 | 50 |
+| 14725836921 | 23209 | 1873 | 0 | 8.0 | 2/2/10 | 155 | 76 | 1 | 45 |
+| **Total** | **107392** | **9440** | **0** | **9.0** | **9/9/37** | **1022** | **424** | **7** | **263** |
+
+### Salto arquitectónico natural
+
+Los 7 eventos `institutional_novelty_emerged` tienen `op=salto_arquitectonico`,
+`leap=true`, `novel=true`, `before_hash != after_hash` y un TLV que decodifica al vector
+de 3 dominios; ninguno colisiona con los 4 hashes legados.
+
+| Semilla | Año | `civ_id` | Hash previo | Hash nuevo | `enabling_score` |
+|---:|---:|---:|---|---|---:|
+| 173829461057 | 3.220.000 | 1 | `5a615b384ef89053` | `b2a1ada19cdeea71` | 0.800 |
+| 173829461057 | 3.760.000 | 3 | `d74869c920b620fa` | `1524f6714b5b61c2` | 0.800 |
+| 173829461057 | 4.100.000 | 2 | `1e760fd67a400660` | `2a5772049f5e9a4e` | 0.800 |
+| 194827365 | 3.680.000 | 2 | `b2ac994d93b4806b` | `1065fa08a53bbc57` | 0.800 |
+| 194827365 | 3.800.000 | 1 | `e830a4993b18aaaa` | `dd2012964d2e33bd` | 0.875 |
+| 7391842 | 4.320.000 | 2 | `8f3aa585ddf2c275` | `bcbf64cd05a87fb2` | 0.925 |
+| 14725836921 | 4.840.000 | 2 | `086ae3583c43fcfb` | `c578fb255ff18c46` | 0.800 |
+
+Habilitadores en los 7 saltos: `ai_entity=1.0`, `memoria_digital` entre 0.875 y 1.0 y
+`k_reflexivo` entre 0.8 y 0.925. Las mutaciones Meta-QSD se reparten 977 por tick y 45
+por eventos extremos (27 revoluciones, 13 guerras civiles, 5 declaraciones de guerra),
+con operaciones casi balanceadas (269 duplicación, 255 recombinación, 250 deleción,
+248 punto). Las 424 mutaciones de vector se reparten 108 punto, 108 duplicación,
+108 deleción y 100 recombinación.
+
+### Contraste con Stage 1
+
+| Semilla | Stage 1 eventos | Stage 1 max reflex | Stage 1 colapsos | Stage 2 eventos | Stage 2 max reflex | Stage 2 `leap` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 173829461057 | 15654 | 6.0 | 0 | 35307 | 9.0 | 3 |
+| 194827365 | 12659 | 6.0 | 0 | 26387 | 9.0 | 2 |
+| 7391842 | 9878 | 5.4 | 0 | 22489 | 8.0 | 1 |
+| 14725836921 | 7417 | 5.4 | 1 | 23209 | 8.0 | 1 |
+
+- Las 4 semillas alcanzaron K≥8 solo en Stage 2; el primer salto ocurre a los 3,22 M de
+  años, después del horizonte de 3 M de Stage 1. Por eso Stage 1 no podía observarlo.
+- Stage 1 y Stage 2 no son la misma trayectoria: con los flags de poder/Meta-QSD el
+  curso de los eventos cambia (la semilla 14725836921 colapsaba en Stage 1 y no en
+  Stage 2). La comparación es de condiciones experimentales, no de una misma historia.
+- La novedad sigue siendo estructural (contra el registro de la corrida y 4 perfiles
+  legados), no originalidad histórica empírica. No se modificó ningún generador ni
+  dataset por este resultado; los eventos de Stage 2 quedan como insumo local.

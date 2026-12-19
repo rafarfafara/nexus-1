@@ -79,7 +79,8 @@ Fecha: 19/12/2026. Repo: copia aislada de trabajo. Originales sin tocar. Nada pu
 - `scripts/pre_release_check.py`: escaneo de secretos y rutas personales sobre `git ls-files`, control de 5MB y binarios/cache/target, verificacion cruzada de cifras y ejecucion de toda la suite.
 - Datos pesados y artefactos (`__pycache__`, `nexus-core/target`, archivos >5MB, pkl, log, dll) quedaron fuera de git via `.gitignore`; las copias de trabajo locales siguen en disco.
 - Los archivos rastreados con rutas personales fueron sanitizados (el escaneo estatico no encuentra hallazgos).
-- Compuerta estatica (`--no-suite`): PASS sobre 723 archivos rastreados.
+- Compuerta estatica (`--no-suite`): PASS sobre 723 archivos rastreados (725 al cierre
+  final con el analizador y los resultados de Stage 2; auditoria estatica repetida PASS).
 - Compuerta completa (`python scripts/pre_release_check.py`): **PASS | archivos rastreados: 723**.
   Los 19 `tests/verificar_*.py` dieron `ok` (suite completa ~2 min) y el bloque
   `unittest discover -s tests -q` desde `codigo/` dio `rc=0` en 1381.8 s (270 tests,
@@ -90,3 +91,15 @@ Fecha: 19/12/2026. Repo: copia aislada de trabajo. Originales sin tocar. Nada pu
 
 - `preprint/nexus1.tex`: nuevas subsecciones de Rust C ABI y batch (271.6x), Causal DAG y Meta-QSD, NEXUS-CausalBench (4 tareas, 311 items, canary) y tabla placeholder de leaderboard.
 - `release/LAUNCH_KIT.md`: post Show HN, primer comentario tecnico, hilo de 6 tweets con rutas de SVG, correo de endorsement arXiv y texto de postulacion a Vals AI.
+
+## Actualizacion posterior, resultados de Stage 2 (19/12/2026)
+
+- Stage 2 completo (4 semillas x 5,8 M anios, 5 flags incluidos los dos bridges Rust):
+  107.392 eventos, 9.440 `tick_capture`, 1.022 mutaciones Meta-QSD, 424 mutaciones de
+  vector institucional, 263 hashes institucionales distintos y 7 eventos
+  `institutional_novelty_emerged` con `op=salto_arquitectonico`, `leap=true` y
+  `novel=true` (1 a 3 por semilla, anios 3,22 M a 4,84 M). En Stage 1 las mismas 4
+  semillas con solo el flag DAG llegaron a K maximo 5,4 a 6,0 y no produjeron `leap`.
+- Analisis reproducible: `benchmark/analizar_stage2.py`; datos:
+  `benchmark/stage2_resultados.json`; detalle en `benchmark/RESULTADO_TAREA1.md`.
+- Archivos rastreados al cierre final: 725.

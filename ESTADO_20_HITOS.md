@@ -1,6 +1,6 @@
 # Estado consolidado de los 20 hitos, NEXUS 1
 
-**Fecha:** 19/12/2026 · **Repo aislado:** `<repo>` · **Commits:** 33
+**Fecha:** 19/12/2026 · **Repo aislado:** `<repo>` · **Commits:** 36
 
 Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión, credenciales o toolchain.
 
@@ -176,11 +176,37 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   el flag DAG).
 - **Ranking y Stage 2:** seleccionadas 173829461057 (17.6), 194827365 (10.5),
   7391842 (9.2) y 14725836921 (6.65), archivado en `stage2/seleccion.json`. Stage 2
-  arranco solo el 19/12 a las 04:03:07 con 5,8 M anos y los 5 flags (DAG, power vector,
-  Meta-QSD y sus dos bridges Rust). Resultados de Stage 2 pendientes al cierre de esta
-  actualizacion.
+  corrio del 19/12 04:03:07 al 06:19:52 con 5,8 M anos y los 5 flags (DAG, power vector,
+  Meta-QSD y sus dos bridges Rust).
+- **Stage 2 terminado:** 4/4 semillas, 0 errores, **107.392 eventos**, 9.440
+  `tick_capture`, 0 colapsos. Nivel reflexivo maximo 9.0, 9.0, 8.0 y 8.0; eventos AI:
+  9 `ai_consciousness_emerged`, 9 `ai_rogue` y 37 `ai_alignment_shift`. **1.022
+  mutaciones Meta-QSD** (269 duplicacion, 255 recombinacion, 250 delecion, 248 punto;
+  977 por tick y 45 por eventos extremos: 27 revoluciones, 13 guerras civiles y 5
+  declaraciones de guerra) y **424 mutaciones de vector institucional** (108 punto,
+  108 duplicacion, 108 delecion, 100 recombinacion), con 263 hashes institucionales
+  distintos en total.
+- **Salto arquitectonico natural observado:** 7 eventos `institutional_novelty_emerged`
+  con `op=salto_arquitectonico`, `leap=true` y `novel=true`, al menos uno por semilla:
+  - 173829461057: 3 (anios 3.22 M, 3.76 M y 4.10 M; hashes `b2a1ada19cdeea71`,
+    `1524f6714b5b61c2`, `2a5772049f5e9a4e`).
+  - 194827365: 2 (3.68 M y 3.80 M; `1065fa08a53bbc57`, `dd2012964d2e33bd`).
+  - 7391842: 1 (4.32 M; `bcbf64cd05a87fb2`).
+  - 14725836921: 1 (4.84 M; `c578fb255ff18c46`).
+  En los 7 habilitadores: `ai_entity=1.0`, `memoria_digital` 0.875 a 1.0 y
+  `k_reflexivo` 0.8 a 0.925; todos los TLV decodifican al vector de 3 dominios y los
+  hashes nuevos no colisionan con los 4 baselines legados.
+- **Contraste con Stage 1:** las mismas 4 semillas sin los flags de poder/Meta-QSD
+  (3 M anos) sumaron 45.608 eventos y K maximo de 5.4 a 6.0, sin novedad `leap`.
+  Stage 2 es la primera emergencia natural observada del salto arquitectonico en una
+  corrida larga; sigue siendo novedad estructural contra el registro de la corrida y
+  4 perfiles legados, no originalidad historica empirica.
+- **Evidencia de Stage 2:** `benchmark/analizar_stage2.py` (reejecutable) y
+  `benchmark/stage2_resultados.json`; tablas y detalle en
+  `benchmark/RESULTADO_TAREA1.md`.
 - **Compuerta pre-release:** auditoria estatica `--no-suite` PASS sobre 723 archivos
-  rastreados. La corrida completa `python scripts/pre_release_check.py` dio
-  **PASS | archivos rastreados: 723**: los 19 `verificar_*.py` ok y el bloque
-  `unittest` de `codigo/tests` (270 tests, incluida la integracion lenta de memoria)
-  con `rc=0` en 1381.8 s.
+  rastreados al cierre de Piezas 1 a 10 (724 con el analizador y 725 con los resultados
+  de Stage 2; la auditoria estatica se repitio PASS). La corrida completa
+  `python scripts/pre_release_check.py` dio **PASS | archivos rastreados: 723**: los 19
+  `verificar_*.py` ok y el bloque `unittest` de `codigo/tests` (270 tests, incluida la
+  integracion lenta de memoria) con `rc=0` en 1381.8 s.

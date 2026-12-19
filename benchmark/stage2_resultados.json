@@ -1,0 +1,569 @@
+{
+  "stage2_status": "done",
+  "years_objetivo": 5800000,
+  "seleccionadas": [
+    173829461057,
+    194827365,
+    7391842,
+    14725836921
+  ],
+  "filas": [
+    {
+      "seed": 173829461057,
+      "stage1": {
+        "year": 2999000,
+        "events": 15654,
+        "tick_capture": 1671,
+        "distinct_profiles": 91,
+        "collapses": 0,
+        "max_reflex_level": 6.0,
+        "reflex_events": 36,
+        "ai_consciousness_emerged": 3,
+        "ai_rogue": 3,
+        "ai_alignment_shift": 12,
+        "meta_qsd_mutated": 0,
+        "meta_ops": {},
+        "meta_triggers": {},
+        "institutional_vector_mutated": 0,
+        "vector_ops": {},
+        "institutional_novelty_emerged": 0,
+        "leap_events": 0,
+        "natural_architectural_leap": false,
+        "distinct_institution_hashes": 0,
+        "leaps": [],
+        "kardashev_milestone": 30,
+        "civilizations_born": 1,
+        "top_types": {
+          "tech_discovered": 6340,
+          "agent_learned": 2850,
+          "kardashev_advanced": 1580,
+          "disability_emerged": 1022,
+          "belief_diffused": 706,
+          "genome_mutation": 529,
+          "agent_memory": 457,
+          "secularization_advanced": 361,
+          "agent_life_stage_changed": 331,
+          "figure_emerged": 249,
+          "espionage_success": 168,
+          "planet_terraformed": 144
+        }
+      },
+      "stage2": {
+        "year": 5799000,
+        "events": 35307,
+        "tick_capture": 3429,
+        "distinct_profiles": 179,
+        "collapses": 0,
+        "max_reflex_level": 9.0,
+        "reflex_events": 55,
+        "ai_consciousness_emerged": 3,
+        "ai_rogue": 3,
+        "ai_alignment_shift": 12,
+        "meta_qsd_mutated": 486,
+        "meta_ops": {
+          "duplicacion": 128,
+          "recombinacion": 125,
+          "delecion": 118,
+          "punto": 115
+        },
+        "meta_triggers": {
+          "tick": 458,
+          "revolution": 19,
+          "civil_war": 8,
+          "war_declared": 1
+        },
+        "institutional_vector_mutated": 156,
+        "vector_ops": {
+          "punto": 42,
+          "duplicacion": 41,
+          "delecion": 39,
+          "recombinacion": 34
+        },
+        "institutional_novelty_emerged": 3,
+        "leap_events": 3,
+        "natural_architectural_leap": true,
+        "distinct_institution_hashes": 100,
+        "leaps": [
+          {
+            "year": 3220000,
+            "type": "institutional_novelty_emerged",
+            "civ_id": 1,
+            "op": "salto_arquitectonico",
+            "leap": true,
+            "novel": true,
+            "before_hash": "5a615b384ef89053",
+            "after_hash": "b2a1ada19cdeea71",
+            "enabling": {
+              "ai_entity": 1.0,
+              "k_reflexivo": 0.8,
+              "memoria_digital": 1.0
+            },
+            "enabling_score": 0.8
+          },
+          {
+            "year": 3760000,
+            "type": "institutional_novelty_emerged",
+            "civ_id": 3,
+            "op": "salto_arquitectonico",
+            "leap": true,
+            "novel": true,
+            "before_hash": "d74869c920b620fa",
+            "after_hash": "1524f6714b5b61c2",
+            "enabling": {
+              "ai_entity": 1.0,
+              "k_reflexivo": 0.8,
+              "memoria_digital": 1.0
+            },
+            "enabling_score": 0.8
+          },
+          {
+            "year": 4100000,
+            "type": "institutional_novelty_emerged",
+            "civ_id": 2,
+            "op": "salto_arquitectonico",
+            "leap": true,
+            "novel": true,
+            "before_hash": "1e760fd67a400660",
+            "after_hash": "2a5772049f5e9a4e",
+            "enabling": {
+              "ai_entity": 1.0,
+              "k_reflexivo": 0.8,
+              "memoria_digital": 1.0
+            },
+            "enabling_score": 0.8
+          }
+        ],
+        "kardashev_milestone": 30,
+        "civilizations_born": 1,
+        "top_types": {
+          "tech_discovered": 15712,
+          "agent_learned": 5565,
+          "kardashev_advanced": 3511,
+          "disability_emerged": 1905,
+          "belief_diffused": 1544,
+          "genome_mutation": 996,
+          "agent_memory": 944,
+          "secularization_advanced": 717,
+          "agent_life_stage_changed": 712,
+          "figure_emerged": 543,
+          "espionage_success": 526,
+          "meta_qsd_mutated": 486
+        }
+      },
+      "fuente_stage2": "events.json",
+      "year_stage2": null,
+      "estado_run": {
+        "seed": 173829461057,
+        "status": "done",
+        "chunks": 4,
+        "started": "2026-12-19 04:03:07",
+        "updated": "2026-12-19 04:44:05",
+        "last_exit": 0,
+        "last_chunk_s": 610.2,
+        "progress_year": 5800000,
+        "checkpoint_bytes": 0,
+        "events_bytes": 23970847
+      }
+    },
+    {
+      "seed": 194827365,
+      "stage1": {
+        "year": 2999000,
+        "events": 12659,
+        "tick_capture": 1056,
+        "distinct_profiles": 25,
+        "collapses": 0,
+        "max_reflex_level": 6.0,
+        "reflex_events": 25,
+        "ai_consciousness_emerged": 2,
+        "ai_rogue": 2,
+        "ai_alignment_shift": 7,
+        "meta_qsd_mutated": 0,
+        "meta_ops": {},
+        "meta_triggers": {},
+        "institutional_vector_mutated": 0,
+        "vector_ops": {},
+        "institutional_novelty_emerged": 0,
+        "leap_events": 0,
+        "natural_architectural_leap": false,
+        "distinct_institution_hashes": 0,
+        "leaps": [],
+        "kardashev_milestone": 20,
+        "civilizations_born": 1,
+        "top_types": {
+          "tech_discovered": 4543,
+          "agent_learned": 2875,
+          "kardashev_advanced": 1867,
+          "disability_emerged": 1028,
+          "genome_mutation": 482,
+          "agent_life_stage_changed": 388,
+          "agent_memory": 225,
+          "belief_diffused": 212,
+          "secularization_advanced": 195,
+          "figure_emerged": 157,
+          "planet_terraformed": 94,
+          "espionage_success": 82
+        }
+      },
+      "stage2": {
+        "year": 5799000,
+        "events": 26387,
+        "tick_capture": 2179,
+        "distinct_profiles": 60,
+        "collapses": 0,
+        "max_reflex_level": 9.0,
+        "reflex_events": 38,
+        "ai_consciousness_emerged": 2,
+        "ai_rogue": 2,
+        "ai_alignment_shift": 6,
+        "meta_qsd_mutated": 246,
+        "meta_ops": {
+          "duplicacion": 57,
+          "delecion": 62,
+          "recombinacion": 68,
+          "punto": 59
+        },
+        "meta_triggers": {
+          "tick": 235,
+          "civil_war": 5,
+          "revolution": 4,
+          "war_declared": 2
+        },
+        "institutional_vector_mutated": 110,
+        "vector_ops": {
+          "duplicacion": 28,
+          "delecion": 29,
+          "punto": 26,
+          "recombinacion": 27
+        },
+        "institutional_novelty_emerged": 2,
+        "leap_events": 2,
+        "natural_architectural_leap": true,
+        "distinct_institution_hashes": 68,
+        "leaps": [
+          {
+            "year": 3680000,
+            "type": "institutional_novelty_emerged",
+            "civ_id": 2,
+            "op": "salto_arquitectonico",
+            "leap": true,
+            "novel": true,
+            "before_hash": "b2ac994d93b4806b",
+            "after_hash": "1065fa08a53bbc57",
+            "enabling": {
+              "ai_entity": 1.0,
+              "k_reflexivo": 0.8,
+              "memoria_digital": 1.0
+            },
+            "enabling_score": 0.8
+          },
+          {
+            "year": 3800000,
+            "type": "institutional_novelty_emerged",
+            "civ_id": 1,
+            "op": "salto_arquitectonico",
+            "leap": true,
+            "novel": true,
+            "before_hash": "e830a4993b18aaaa",
+            "after_hash": "dd2012964d2e33bd",
+            "enabling": {
+              "ai_entity": 1.0,
+              "k_reflexivo": 0.875,
+              "memoria_digital": 0.875
+            },
+            "enabling_score": 0.875
+          }
+        ],
+        "kardashev_milestone": 20,
+        "civilizations_born": 1,
+        "top_types": {
+          "tech_discovered": 10161,
+          "agent_learned": 5344,
+          "kardashev_advanced": 3642,
+          "disability_emerged": 1977,
+          "genome_mutation": 971,
+          "agent_life_stage_changed": 674,
+          "agent_memory": 496,
+          "belief_diffused": 489,
+          "secularization_advanced": 481,
+          "figure_emerged": 351,
+          "meta_qsd_mutated": 246,
+          "espionage_success": 237
+        }
+      },
+      "fuente_stage2": "events.json",
+      "year_stage2": null,
+      "estado_run": {
+        "seed": 194827365,
+        "status": "done",
+        "chunks": 4,
+        "started": "2026-12-19 04:44:06",
+        "updated": "2026-12-19 05:15:27",
+        "last_exit": 0,
+        "last_chunk_s": 49.2,
+        "progress_year": 5800000,
+        "checkpoint_bytes": 0,
+        "events_bytes": 17439110
+      }
+    },
+    {
+      "seed": 7391842,
+      "stage1": {
+        "year": 2999000,
+        "events": 9878,
+        "tick_capture": 881,
+        "distinct_profiles": 28,
+        "collapses": 0,
+        "max_reflex_level": 5.4,
+        "reflex_events": 22,
+        "ai_consciousness_emerged": 2,
+        "ai_rogue": 0,
+        "ai_alignment_shift": 24,
+        "meta_qsd_mutated": 0,
+        "meta_ops": {},
+        "meta_triggers": {},
+        "institutional_vector_mutated": 0,
+        "vector_ops": {},
+        "institutional_novelty_emerged": 0,
+        "leap_events": 0,
+        "natural_architectural_leap": false,
+        "distinct_institution_hashes": 0,
+        "leaps": [],
+        "kardashev_milestone": 20,
+        "civilizations_born": 1,
+        "top_types": {
+          "tech_discovered": 2884,
+          "agent_learned": 2783,
+          "kardashev_advanced": 1325,
+          "disability_emerged": 1015,
+          "genome_mutation": 520,
+          "agent_life_stage_changed": 341,
+          "agent_memory": 147,
+          "belief_diffused": 138,
+          "secularization_advanced": 132,
+          "figure_emerged": 99,
+          "espionage_success": 52,
+          "planet_terraformed": 46
+        }
+      },
+      "stage2": {
+        "year": 5799000,
+        "events": 22489,
+        "tick_capture": 1959,
+        "distinct_profiles": 63,
+        "collapses": 0,
+        "max_reflex_level": 8.0,
+        "reflex_events": 31,
+        "ai_consciousness_emerged": 2,
+        "ai_rogue": 2,
+        "ai_alignment_shift": 9,
+        "meta_qsd_mutated": 135,
+        "meta_ops": {
+          "duplicacion": 32,
+          "recombinacion": 32,
+          "delecion": 34,
+          "punto": 37
+        },
+        "meta_triggers": {
+          "tick": 132,
+          "revolution": 2,
+          "war_declared": 1
+        },
+        "institutional_vector_mutated": 82,
+        "vector_ops": {
+          "duplicacion": 21,
+          "delecion": 23,
+          "punto": 19,
+          "recombinacion": 19
+        },
+        "institutional_novelty_emerged": 1,
+        "leap_events": 1,
+        "natural_architectural_leap": true,
+        "distinct_institution_hashes": 50,
+        "leaps": [
+          {
+            "year": 4320000,
+            "type": "institutional_novelty_emerged",
+            "civ_id": 2,
+            "op": "salto_arquitectonico",
+            "leap": true,
+            "novel": true,
+            "before_hash": "8f3aa585ddf2c275",
+            "after_hash": "bcbf64cd05a87fb2",
+            "enabling": {
+              "ai_entity": 1.0,
+              "k_reflexivo": 0.925,
+              "memoria_digital": 1.0
+            },
+            "enabling_score": 0.925
+          }
+        ],
+        "kardashev_milestone": 20,
+        "civilizations_born": 1,
+        "top_types": {
+          "tech_discovered": 7715,
+          "agent_learned": 5229,
+          "kardashev_advanced": 3286,
+          "disability_emerged": 1883,
+          "genome_mutation": 1045,
+          "agent_life_stage_changed": 652,
+          "agent_memory": 359,
+          "belief_diffused": 324,
+          "secularization_advanced": 312,
+          "figure_emerged": 277,
+          "planet_terraformed": 169,
+          "espionage_success": 161
+        }
+      },
+      "fuente_stage2": "events.json",
+      "year_stage2": null,
+      "estado_run": {
+        "seed": 7391842,
+        "status": "done",
+        "chunks": 4,
+        "started": "2026-12-19 05:15:27",
+        "updated": "2026-12-19 05:48:07",
+        "last_exit": 0,
+        "last_chunk_s": 113.8,
+        "progress_year": 5800000,
+        "checkpoint_bytes": 0,
+        "events_bytes": 15778012
+      }
+    },
+    {
+      "seed": 14725836921,
+      "stage1": {
+        "year": 2999000,
+        "events": 7417,
+        "tick_capture": 679,
+        "distinct_profiles": 5,
+        "collapses": 1,
+        "max_reflex_level": 5.4,
+        "reflex_events": 12,
+        "ai_consciousness_emerged": 1,
+        "ai_rogue": 0,
+        "ai_alignment_shift": 1,
+        "meta_qsd_mutated": 0,
+        "meta_ops": {},
+        "meta_triggers": {},
+        "institutional_vector_mutated": 0,
+        "vector_ops": {},
+        "institutional_novelty_emerged": 0,
+        "leap_events": 0,
+        "natural_architectural_leap": false,
+        "distinct_institution_hashes": 0,
+        "leaps": [],
+        "kardashev_milestone": 10,
+        "civilizations_born": 1,
+        "top_types": {
+          "agent_learned": 2718,
+          "tech_discovered": 1354,
+          "kardashev_advanced": 1186,
+          "disability_emerged": 1011,
+          "genome_mutation": 468,
+          "agent_life_stage_changed": 344,
+          "agent_memory": 86,
+          "figure_emerged": 47,
+          "planet_terraformed": 21,
+          "battle": 17,
+          "art_movement_emerged": 15,
+          "reflex_level_advanced": 12
+        }
+      },
+      "stage2": {
+        "year": 5799000,
+        "events": 23209,
+        "tick_capture": 1873,
+        "distinct_profiles": 41,
+        "collapses": 0,
+        "max_reflex_level": 8.0,
+        "reflex_events": 33,
+        "ai_consciousness_emerged": 2,
+        "ai_rogue": 2,
+        "ai_alignment_shift": 10,
+        "meta_qsd_mutated": 155,
+        "meta_ops": {
+          "duplicacion": 52,
+          "recombinacion": 30,
+          "punto": 37,
+          "delecion": 36
+        },
+        "meta_triggers": {
+          "tick": 152,
+          "revolution": 2,
+          "war_declared": 1
+        },
+        "institutional_vector_mutated": 76,
+        "vector_ops": {
+          "punto": 21,
+          "delecion": 17,
+          "duplicacion": 18,
+          "recombinacion": 20
+        },
+        "institutional_novelty_emerged": 1,
+        "leap_events": 1,
+        "natural_architectural_leap": true,
+        "distinct_institution_hashes": 45,
+        "leaps": [
+          {
+            "year": 4840000,
+            "type": "institutional_novelty_emerged",
+            "civ_id": 2,
+            "op": "salto_arquitectonico",
+            "leap": true,
+            "novel": true,
+            "before_hash": "086ae3583c43fcfb",
+            "after_hash": "c578fb255ff18c46",
+            "enabling": {
+              "ai_entity": 1.0,
+              "k_reflexivo": 0.8,
+              "memoria_digital": 1.0
+            },
+            "enabling_score": 0.8
+          }
+        ],
+        "kardashev_milestone": 20,
+        "civilizations_born": 1,
+        "top_types": {
+          "tech_discovered": 8483,
+          "agent_learned": 5279,
+          "kardashev_advanced": 3243,
+          "disability_emerged": 1946,
+          "genome_mutation": 1011,
+          "agent_life_stage_changed": 669,
+          "agent_memory": 361,
+          "secularization_advanced": 307,
+          "belief_diffused": 299,
+          "figure_emerged": 276,
+          "espionage_success": 183,
+          "meta_qsd_mutated": 155
+        }
+      },
+      "fuente_stage2": "events.json",
+      "year_stage2": null,
+      "estado_run": {
+        "seed": 14725836921,
+        "status": "done",
+        "chunks": 4,
+        "started": "2026-12-19 05:48:07",
+        "updated": "2026-12-19 06:19:52",
+        "last_exit": 0,
+        "last_chunk_s": 69.4,
+        "progress_year": 5800000,
+        "checkpoint_bytes": 0,
+        "events_bytes": 15177783
+      }
+    }
+  ],
+  "total": {
+    "events": 107392,
+    "tick_capture": 9440,
+    "collapses": 0,
+    "meta_qsd_mutated": 1022,
+    "institutional_vector_mutated": 424,
+    "institutional_novelty_emerged": 7,
+    "leap_events": 7,
+    "natural_architectural_leap": true,
+    "analizadas": 4
+  }
+}

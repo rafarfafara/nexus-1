@@ -119,11 +119,16 @@ puente Python `codigo/core/rust_bridge.py`.
 
 ## Límites honestos
 
-- El salto arquitectónico se verificó de forma determinista con un estado de alta
-  reflexividad/AI/memoria (test unitario + integración con Engine). En corridas
-  naturales largas (3M años seed 7) todavía no se observó `kardashev_reflexive >= 8`;
-  el mecanismo está implementado y probado, no se afirma que ya haya emergido en una
-  corrida larga.
+- El salto arquitectónico se verificó primero de forma determinista con un estado de alta
+  reflexividad/AI/memoria (test unitario + integración con Engine). En las corridas
+  naturales iniciales (3M años seed 7, o Stage 1 con solo el flag DAG) no se observó
+  `kardashev_reflexive >= 8`.
+- **Actualización 19/12/2026 (Stage 2):** con los 5 flags y 5,8 M años, 4 de 4 semillas
+  alcanzaron K=8 a 9 y produjeron 7 eventos `institutional_novelty_emerged` con
+  `salto_arquitectonico`, `leap=true` y `novel=true`, entre los años 3,22 M y 4,84 M
+  (detalle en `benchmark/stage2_resultados.json`). Sigue siendo novedad estructural
+  contra el registro de la corrida y 4 perfiles legados, no originalidad histórica
+  empírica.
 - La novedad es estructural contra el registro de la corrida + 4 perfiles legados;
   no es una prueba de originalidad histórica empírica.
 - El traductor LLM externo no se ejecutó contra ningún proveedor (sin gasto ni claves);

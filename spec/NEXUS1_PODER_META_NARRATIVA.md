@@ -1,7 +1,7 @@
-# NEXUS-1 — Primitivas de poder, Meta-QSD y traductor narrativo externo
+# NEXUS 1, Primitivas de poder, Meta QSD y traductor narrativo externo
 
 **Fecha:** 18/12/2026 · **Flags:** `NEXUS_POWER_VECTOR=1`, `NEXUS_META_QSD=1` (apagados por defecto).
-**Garantía:** con ambos flags OFF el motor es byte-idéntico a v3; compuerta
+**Garantía:** con ambos flags OFF el motor es byte idéntico a v3; compuerta
 `tests/verificar_dag_v2.py` sigue en PASS (hash `88a6519a…`).
 
 ## A. De etiquetas humanas a vectores + grafo TLV (política, economía, IA)
@@ -19,10 +19,10 @@ Archivo: `codigo/core/power_vector.py`.
   `ejecucion:*`, `memoria:*`, `coercion:*`, `asignacion:*`, `objetivo:*`, `supervision:*`)
   como matriz de adyacencia de 16×16 bits.
 - **TLV:** los tres vectores (40 bytes cada uno) + el grafo (32 bytes) se empaquetan con
-  `core.genome_tlv.encode_genome` (bloques 10, 11, 12 y 13). Round-trip verificado.
+  `core.genome_tlv.encode_genome` (bloques 10, 11, 12 y 13). Round trip verificado.
 - **Hash estructural** `sha256` de vector cuantizado a 0,25 + aristas. **No incluye**
   nombres de civilización, `government` ni textos: renombrar no cambia el hash.
-- **Novedad:** registro en `SimState.institutional_registry` pre-cargado con 4 perfiles
+- **Novedad:** registro en `SimState.institutional_registry` pre cargado con 4 perfiles
   estructurales legados (sólo nodos `:humano`). Una configuración con hash no visto es
   `novel=True`.
 - **Habilitación del salto arquitectónico:** `enabling_components()` exige las tres
@@ -47,7 +47,7 @@ Archivo: `codigo/core/power_vector.py`.
   estructurales) en lugar de elegir otro gobierno de la lista fija. Con flag OFF ambas
   rutas conservan el código original (verificado por la compuerta de hash).
 
-## B. Meta-QSD: reglas que modifican reglas
+## B. Meta QSD: reglas que modifican reglas
 
 Archivo: `codigo/core/meta_qsd.py`.
 
@@ -101,15 +101,15 @@ puente Python `codigo/core/rust_bridge.py`.
 
 - **Power vector:** `nexus_power_structural_hash`, `nexus_power_tlv_encode`,
   `nexus_power_tlv_decode`, `nexus_power_architectural_leap`, `nexus_power_legacy_graph`.
-  Grafo 16×16 bits, TLV bloques 10–13, hash cuantizado con redondeo half-even Python.
-- **Meta-QSD:** `nexus_metaqsd_default_tlv`, `nexus_metaqsd_mutate` (ops 0 punto,
+  Grafo 16×16 bits, TLV bloques 10 a 13, hash cuantizado con redondeo half even Python.
+- **Meta QSD:** `nexus_metaqsd_default_tlv`, `nexus_metaqsd_mutate` (ops 0 punto,
   1 duplicación, 2 deleción, 3 recombinación con parámetros deterministas),
   `nexus_metaqsd_evaluate`, `nexus_metaqsd_equation`, `nexus_metaqsd_rules_hash`.
 - **Backend opcional en el motor:** `NEXUS_POWER_RUST=1` (hash/TLV/salto vía DLL) y
   `NEXUS_META_QSD_RUST=1` (mutaciones de reglas vía DLL). Sin esos flags, todo sigue
   en Python y con flags base OFF el hash del baseline no cambia.
-- **Paridad (`tests/verificar_rust_power_meta.py`): PASS** — 3 muestras de vector+grafo,
-  `hash`, TLV y decodificación idénticos; salto `457b166bd9916566` idéntico; Meta-QSD
+- **Paridad (`tests/verificar_rust_power_meta.py`): PASS**, 3 muestras de vector+grafo,
+  `hash`, TLV y decodificación idénticos; salto `457b166bd9916566` idéntico; Meta QSD
   default TLV 310 B idéntico, ecuación/`p` idénticos en 3 juegos de factores y en las
   4 operaciones + cadena de 3 mutaciones (`hash_final=82954641f39087cb`).
 - **Corrida del salto por camino Rust:** `NEXUS_POWER_VECTOR=1 NEXUS_META_QSD=1

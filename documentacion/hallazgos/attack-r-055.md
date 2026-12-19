@@ -1,4 +1,4 @@
-# Ataque — R-055 (52 DEPORTE)
+# Ataque, R 055 (52 DEPORTE)
 
 A1 · **test verificado contra mutación**.
 

@@ -1,4 +1,4 @@
-# Hallazgo R-053 — 50 ARQUITECTURA
+# Hallazgo R 053, 50 ARQUITECTURA
 
 Fase 3 lote 6 · sin test propio.
 

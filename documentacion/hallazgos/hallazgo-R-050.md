@@ -1,4 +1,4 @@
-# Hallazgo R-050 — 44 ESPACIO
+# Hallazgo R 050, 44 ESPACIO
 
 Fase 3 lote 5 · sin test propio.
 

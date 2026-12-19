@@ -1,4 +1,4 @@
-# Hito 10 — Benchmark de velocidad (medición real)
+# Hito 10, Benchmark de velocidad (medición real)
 
 **Modelo responsable:** `volume` (Hy4 flash) · **Fecha:** 18/12/2026
 
@@ -10,7 +10,7 @@ Comando equivalente: ver el script. Resultado guardado en `%TEMP%\opencode\bench
 | Magnitud | Valor medido |
 |---|---:|
 | Horizonte | 100.000 años |
-| Tiempo wall-clock | 39,65 s |
+| Tiempo wall clock | 39,65 s |
 | **Años/s** | **2.522,1** |
 | Eventos emitidos | 165 |
 | Exit code | 0 |

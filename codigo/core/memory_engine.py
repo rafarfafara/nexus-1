@@ -1,27 +1,27 @@
 """
-NEXUS-0: Motor de memoria (categoría 31 del documento de preguntas).
+NEXUS 0: Motor de memoria (categoría 31 del documento de preguntas).
 
 Tres capas de memoria por civilización, todo derivado del contexto (qsd,
 nada fijado a mano):
 
-  POPULAR  (civ.collective_memory, ya existente): viva, se retransmite,
+  POPULAR (civ.collective_memory, ya existente): viva, se retransmite,
            se distorsiona, decae. "Lo que la gente recuerda."
-  OFICIAL  (MemoryArchive.official): memorias de alta saliencia + alguna
+  OFICIAL (MemoryArchive.official): memorias de alta saliencia + alguna
            infraestructura (instituciones/escritura/archivo). Decay
            congelado, distorsión mínima. "Lo que el Estado recuerda."
-  MITO     (MemoryArchive.myths): trauma colectivo × retransmisiones ×
+  MITO (MemoryArchive.myths): trauma colectivo × retransmisiones ×
            sacredness que cruza umbral. Se sacraliza y alimenta cultura
            (cismas en m11) y diplomacia (agravios en m8).
 
-Distorsión por retransmisión — hermana de core/culture.py:drift_vocabulary:
+Distorsión por retransmisión, hermana de core/culture.py:drift_vocabulary:
 la huella de una memoria es un vector de bytes (metadata["fingerprint"]),
-cada recuento aplica la MISMA mutación Bernoulli-por-byte de
+cada recuento aplica la MISMA mutación Bernoulli por byte de
 core/genome.py:mutate, y la divergencia se mide con la MISMA
 hamming_distance_bits que mide especiación e idiomas. Una métrica, tres
 fenómenos.
 
 Decaimiento NO lineal (types.py:Memory.is_fresh era lineal): curva
-x^2/(1+x^2) — casi nada los primeros años, aceleración media, cola larga.
+x^2/(1+x^2), casi nada los primeros años, aceleración media, cola larga.
 Las de carga emocional (TRAUMA/TRIUMPH) tienen vida media mayor; la vida
 media en sí deriva de literacy + culture_value + population de la civ.
 
@@ -41,7 +41,7 @@ MEMORY_FINGERPRINT_BYTES = 32  # misma escala que el vocabulario de un idioma
 # Tipos con carga emocional: decaen más lento (vida media mayor).
 EMOTIONAL_TYPES = (MemoryType.TRAUMA, MemoryType.TRIUMPH)
 
-# Vocabulario abierto de lo que puede materializar una institución —
+# Vocabulario abierto de lo que puede materializar una institución,
 # el kind concreto lo elige la simulación, no el operador.
 MONUMENT_KINDS = (
     "monumento", "templo", "escuela", "archivo", "santuario",
@@ -96,7 +96,7 @@ def nonlinear_decay(age_years: float, halflife_years: float) -> float:
 
 
 def popular_halflife(civ, memory: Memory) -> float:
-    """Vida media de una memoria POPULAR en años — TODO derivado del
+    """Vida media de una memoria POPULAR en años, TODO derivado del
     contexto de la civ: literacy (archivos vivos alargan), culture_value
     (arte/rito refuerzan), population (más gente contando = más refuerzo)."""
     base = 20_000.0
@@ -143,7 +143,7 @@ def ensure_fingerprint(memory: Memory, rng) -> None:
 
 
 def retell(memory: Memory, rng, drift_rate_pct: float) -> int:
-    """Un recuento más. La huella deriva (mutación Bernoulli-por-byte,
+    """Un recuento más. La huella deriva (mutación Bernoulli por byte,
     MISMO mecanismo que drift_vocabulary de los idiomas) salvo que la
     memoria esté preservada en digital (huella estable: copiar no altera
     bits). Devuelve bits distorsionados respecto de la huella original."""
@@ -214,7 +214,7 @@ def sacralize(memory: Memory, civ, beliefs: dict, year: int) -> str:
 # ==================== INSTITUCIONALIZACIÓN ====================
 
 def institutional_threshold(civ) -> float:
-    """Umbral de saliencia para institucionalizar — DERIVADO: sociedades
+    """Umbral de saliencia para institucionalizar, DERIVADO: sociedades
     más alfabetizadas y con más derechos documentan antes (más gente
     puede leer el registro); las autoritarias documentan para controlar
     (umbral más bajo también)."""
@@ -223,7 +223,7 @@ def institutional_threshold(civ) -> float:
 
 
 def infrastructure_present(civ) -> bool:
-    """¿Hay dónde fijar la memoria? Instituciones fundadas (m14) o una
+    """¿Hay dónde fijar la memoria, Instituciones fundadas (m14) o una
     elite que ya sabe leer (literacy elite alta)."""
     literacy = sum(civ.literacy.values()) / max(1, len(civ.literacy))
     return len(civ.institutions) > 0 or literacy > 0.25
@@ -252,7 +252,7 @@ def institutionalize(memory: Memory, civ, archive: MemoryArchive, year: int, rng
 # ==================== TRANSMISIÓN GENERACIONAL ====================
 
 def generation_length(civ) -> float:
-    """Años por generación — deriva de tech (más tecnología, más vida)."""
+    """Años por generación, deriva de tech (más tecnología, más vida)."""
     return 20.0 + civ.tech_level * 10.0
 
 
@@ -285,7 +285,7 @@ def apply_generational_transfer(memory: Memory, civ, current_year: int) -> bool:
 # ==================== DIGITAL (subcategoría del doc) ====================
 
 def digital_preservation_factor(civ) -> float:
-    """0..1: fracción del corpus popular preservada en digital — deriva de
+    """0..1: fracción del corpus popular preservada en digital, deriva de
     media_reach + ai_level + automation_rate de la civ (todo ya existe)."""
     return max(0.0, min(1.0, civ.media_reach * 0.6 + civ.ai_level * 0.6
                          + civ.automation_rate * 0.3))
@@ -329,7 +329,7 @@ def archive_recovery(civ, archive: MemoryArchive, current_year: int) -> int:
 
 def recall_half_life_years(memory: Memory, civ) -> float:
     """Años hasta que recall_strength (intensity × recencia) cae bajo 0.5.
-    Resolución numérica sobre la curva de decaimiento contextual — depende
+    Resolución numérica sobre la curva de decaimiento contextual, depende
     de la vida media de la memoria en ESTA civ (literacy/cultura/población).
     Memorias institucionalizadas: infinita (el registro no se degrada)."""
     if memory.metadata.get("institutionalized"):
@@ -358,7 +358,7 @@ def grievance_from_memory(civ, target_civ_id: int, current_year: int) -> float:
     """Cuanto peso de venganza aporta la MEMORIA DISTORSIONADA contra una
     civ objetivo (la consume m8: evaluate_war_option): suma del recuerdo
     de memorias traumaticas marcadas contra ella. Se recuerda lo que se
-    recuerda, no lo que paso — la distorsion (bits perdidos) agria el
+    recuerda, no lo que paso, la distorsion (bits perdidos) agria el
     recuerdo: un agravio deformado pesa mas que uno exacto."""
     total = 0.0
     for memory in civ.collective_memory:
@@ -409,7 +409,7 @@ def official_popular_divergence(archive: MemoryArchive, civ, current_year: int) 
 # ==================== ARQUEOLOGÍA (ruinas y mitos ajenos) ====================
 # Una civ muerta no se lleva sus monumentos: quedan en el planeta. Una viva
 # con capacidad (letrada, con instituciones, tecnificada) puede excavarlas y
-# traducir el pasado ajeno a su propia memoria — con distorsión, como todo
+# traducir el pasado ajeno a su propia memoria, con distorsión, como todo
 # recuento. Si lo que encuentra era SAGRADO para la muerta y la viva es
 # religiosa, el relato ajeno entra como mito adoptado. Nada de esto está
 # fijado: la presión es continua y deriva del contexto de ambas civs.
@@ -419,9 +419,9 @@ def official_popular_divergence(archive: MemoryArchive, civ, current_year: int) 
 # el tiempo: las ruinas importantees siguen hablando después.
 RUIN_LEGIBILITY_HALFLIFE = 200_000.0
 
-# Deriva de la traducción cultural: más alta que la oral (0.20 en m20) —
+# Deriva de la traducción cultural: más alta que la oral (0.20 en m20),
 # excavar un relato ajeno e insertarlo en otra cultura distorsiona más que
-# contar el propio. Mismo mecanismo Bernoulli-por-byte que todo el motor.
+# contar el propio. Mismo mecanismo Bernoulli por byte que todo el motor.
 EXCAVATION_DRIFT_PCT = 0.35
 
 
@@ -435,7 +435,7 @@ def ruin_legibility(monument: Monument, current_year: int) -> float:
 
 
 def excavation_capacity(civ) -> float:
-    """0..1 — qué tan preparada está la civ viva para LEER el pasado:
+    """0..1, qué tan preparada está la civ viva para LEER el pasado:
     literacy media (descifrar inscripciones), tech_level (métodos de
     excavación/cronología), culture_value (interés por el pasado),
     instituciones (academias, museos, archivos públicos). Todo deriva del
@@ -472,7 +472,7 @@ def excavate(dead_memory: Memory, excavator, dead_civ, current_year: int, rng,
     registra) y sufre un paso de deriva cultural: teléfono robo a través
     del tiempo y de la frontera cultural. La intensidad llega atenuada
     (×0.6: la vivencia no fue de esta gente), pero conserva los retellings
-    acumulados — un trauma que el muerto contó mil veces llega con toda la
+    acumulados, un trauma que el muerto contó mil veces llega con toda la
     presión mitológica puesta. Si era sagrado para la muerta y la viva es
     religiosa, se adopta como mito ajeno (kind="myth_adopted"): la viva no
     mitifica todavía nada (eso decide el ciclo normal de mitos), pero el
@@ -503,7 +503,7 @@ def excavate(dead_memory: Memory, excavator, dead_civ, current_year: int, rng,
 # ==================== DESTRUCCIÓN (guerra contra la memoria) ====================
 # Los monumentos hoy eran indestructibles: se podían excavar milenios
 # después intactos. Pero la guerra tambien se hace contra la memoria del
-# otro: el templo se quema porque duele. El contra-mecanismo cierra el
+# otro: el templo se quema porque duele. El contra mecanismo cierra el
 # circuito de la arqueologia: lo destruido no se excava. Nada fijo: la
 # presion de destruir deriva del odio acumulado y de lo sagrado del blanco.
 
@@ -513,7 +513,7 @@ SACRED_MONUMENT_KINDS = ("templo", "santuario", "oraculo", "mausoleo")
 
 
 def monument_sacredness(monument: Monument) -> float:
-    """Qué tan sagrado es el monumento — del vocabulario emergente del
+    """Qué tan sagrado es el monumento, del vocabulario emergente del
     kind que eligio la simulacion al fundarlo."""
     return 1.0 if monument.kind in SACRED_MONUMENT_KINDS else 0.3
 
@@ -523,7 +523,7 @@ def destruction_pressure(attacker, defender_archive: MemoryArchive, beliefs: dic
     """Probabilidad por batalla de que el atacante destruya un monumento
     del defensor. Derivada del contexto: el odio acumulado (grievance
     desde memoria distorsionada, m8) y la sacredness del atacante (la
-    gente muy religiosa entiende el valor de la profanacion — y la paga).
+    gente muy religiosa entiende el valor de la profanacion, y la paga).
     Sin monumentos no hay que destruir: presion 0. [0,1]."""
     if not defender_archive.monuments:
         return 0.0
@@ -533,7 +533,7 @@ def destruction_pressure(attacker, defender_archive: MemoryArchive, beliefs: dic
 
 def destroy_monument(monument: Monument, archive: MemoryArchive, civ, year: int) -> bool:
     """El monumento cae: sale del registro material. La memoria oficial
-    que sostenia pierde la congelacion — sin soporte material, la copia
+    que sostenia pierde la congelacion, sin soporte material, la copia
     estatal vuelve a degradarse como cualquier recuerdo. EXCEPCION: si la
     memoria ya fue absorbida por el canon digital, nada cambia (los bits
     no arden). Los mitos sobreviven sin piedra: la fe no necesita templo,

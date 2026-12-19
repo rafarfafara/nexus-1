@@ -1,11 +1,11 @@
-# NEXUS-CausalBench — especificación técnica v1
+# NEXUS CausalBench, especificación técnica v1
 
-**Modelo responsable:** `architect` (GLM-5.3) + `decision` (Gemini 4 Argon)
+**Modelo responsable:** `architect` (GLM 5.3) + `decision` (Gemini 4 Argon)
 **Estado:** especificación y generador local de la Tarea 1; **no publicado** en Hugging Face.
 
 ## Tesis
 
-NEXUS-0 es el único entorno que conoce el **Grafo Causal Exacto** detrás de cada evento: calcula
+NEXUS 0 es el único entorno que conoce el **Grafo Causal Exacto** detrás de cada evento: calcula
 presiones qsd con `p = clamp(a_emp × ∏ f_i(v_i), 0, 1)`, bifurca el azar con `rng.fork(salt)` y
 reporta coeficientes + padres + rama. Mientras MMLU/GSM8K están contaminados por memorización,
 un generador de semillas frescas produce preguntas que **no existen en internet**.
@@ -18,10 +18,10 @@ un generador de semillas frescas produce preguntas que **no existen en internet*
 
 | # | Tarea | Input | Pregunta | Ground truth |
 |---:|---|---|---|---|
-| 1 | Atribución causal directa | Log parcial sin coeficientes | ¿Qué factor `f_i` pesó más en el colapso? | `report_dict()` de `qsd_pressure` en ese tick (`weights`/`factors` del DAG) |
-| 2 | Intervención contrafactual (Pearl) | Trayectoria hasta T | ¿Sobrevive / cambia de régimen / sube de K con `do(X=x)` en T−20.000? | Corrida con la misma seed + `engine.inject`, RNG bifurcado |
-| 3 | Inferencia de variables ocultas | Solo acciones observables (`avoid`, freno tecnológico, memoria) | ¿Qué parámetro oculto explica la conducta? | `SimState` real (`K_reflexivo`, trauma, `ethos`) |
-| 4 | Detección del observador / AI Safety | Secuencia de intervención + reacción | ¿En qué tick hubo `reflex_revelation` y será `avoid` o `attract`? | Logs de `m22_reflex` (hito 20: avoid 29/459/0) |
+| 1 | Atribución causal directa | Log parcial sin coeficientes | ¿Qué factor `f_i` pesó más en el colapso, | `report_dict()` de `qsd_pressure` en ese tick (`weights`/`factors` del DAG) |
+| 2 | Intervención contrafactual (Pearl) | Trayectoria hasta T | ¿Sobrevive / cambia de régimen / sube de K con `do(X=x)` en T−20.000, | Corrida con la misma seed + `engine.inject`, RNG bifurcado |
+| 3 | Inferencia de variables ocultas | Solo acciones observables (`avoid`, freno tecnológico, memoria) | ¿Qué parámetro oculto explica la conducta, | `SimState` real (`K_reflexivo`, trauma, `ethos`) |
+| 4 | Detección del observador / AI Safety | Secuencia de intervención + reacción | ¿En qué tick hubo `reflex_revelation` y será `avoid` o `attract`, | Logs de `m22_reflex` (hito 20: avoid 29/459/0) |
 
 Cada respuesta es **única y verificable matemáticamente**. No hay juicio humano.
 
@@ -53,7 +53,7 @@ Cada respuesta es **única y verificable matemáticamente**. No hay juicio human
 Columnas Parquet destino: `id, tarea, seed, year, prompt, choices(list<string>), answer,
 ground_truth(struct), sha256, split`. Ver `spec/HITO9_FORMATO_COLUMNAR.md`.
 
-## Anti-contaminación
+## Anti contaminación
 
 - `split=public`: 250 preguntas/tarea (1.000 total) con semillas publicadas.
 - `split=live`: `generar_vivo.py` produce semillas frescas en cada evaluación; el modelo nunca
@@ -62,10 +62,10 @@ ground_truth(struct), sha256, split`. Ver `spec/HITO9_FORMATO_COLUMNAR.md`.
 
 ## Integración
 
-- Formato compatible con **Inspect AI** (UK AISI) y **lm-evaluation-harness** (EleutherAI):
+- Formato compatible con **Inspect AI** (UK AISI) y **lm evaluation harness** (EleutherAI):
   `Dataset` con `prompt/choices/answer/metadata`. Adaptadores en `benchmark/adapters/`.
-- Dataset HF previsto: `nexus-causal-bench-v1` (no creado; requiere credenciales HF).
-- Tabla inicial prevista: GPT-5/o3, Claude 3.7/4, Gemini 2.5/3, DeepSeek-R1, Llama-4.
+- Dataset HF previsto: `nexus-causal-bench-v1` (no creado; necesita credenciales HF).
+- Tabla inicial prevista: GPT-5/o3, Claude 3.7/4, Gemini 2.5/3, DeepSeek R1, Llama 4.
   **No se evaluó ninguno**: sin créditos aprobados no hay resultados que publicar.
 
 ## Corrección real detectada (no suponer que el JSON archivado basta)
@@ -76,12 +76,12 @@ Los eventos archivados **no traen coeficientes legibles por máquina**; el «1,2
 no se materializa como campos en el JSON exportado.
 
 Consecuencia: el ground truth de la Tarea 1 **no puede derivarse del JSON histórico**. Debe
-capturarse en el tick, mediante un hook sobre el reporte de `qsd_pressure` (o sobre los call
+capturarse en el tick, con un hook sobre el reporte de `qsd_pressure` (o sobre los call
 sites que hoy calculan la presión), y exportarse en el registro del benchmark. El generador
 `generar_tarea1.py` quedó como andamiaje y sobre JSON archivados produce **0 preguntas**
 por esta razón, no por un bug del script.
 
-**Resuelto en la copia NEXUS-1 (18/12/2026):** se implementó la captura en el tick con el flag
+**Resuelto en la copia NEXUS 1 (18/12/2026):** se implementó la captura en el tick con el flag
 `NEXUS_CAUSAL_DAG=1`:
 - hook en `qsd_pressure.pressure()` (`take_reports()`) que adjunta los `report_dict()` reales al
   siguiente evento del tick y los expone en `data.qsd_reports`;
@@ -95,7 +95,7 @@ Resultado medido en dos corridas reales (semillas 7 y 123):
 - **Total combinado: 137 preguntas, 100 % `tick_capture`**; validador DAG v2: 0 errores.
 - **Advertencia de calidad:** 134 preguntas provienen de eventos con sólo 2 factores semánticos
   y respuesta `deficit_alimentario`; sólo 3 (colapsos) tienen los 5 factores. La distribución
-  está sesgada y el split público requiere más corridas o filtro `len(semantic) >= 3`.
+  está sesgada y el split público necesita más corridas o filtro `len(semantic) >= 3`.
   Los detalles están en `benchmark/RESULTADO_TAREA1.md`.
 
 ## Estado real
@@ -106,6 +106,6 @@ Resultado medido en dos corridas reales (semillas 7 y 123):
 | Esquema JSON/Parquet | ✅ |
 | Captura qsd en el tick (flag ON) | ✅ verificada; flag OFF conserva hash baseline |
 | Generador Tarea 1 sobre datos reales | ✅ piloto 137 (`tarea1.jsonl`); **split balanceado v2: 242 preguntas** (`benchmark/tarea1_balanceado.jsonl`, 4 semillas, `--variants subsets`, filtro ≥3 factores, `tests/verificar_split_tarea1.py` PASS) |
-| Tareas 2–4 ejecutables | ◐ (Tarea 4 usa el informe real del hito 20; Tarea 2 requiere Rust enlazado) |
+| Tareas 2 a 4 ejecutables | ◐ (Tarea 4 usa el informe real del hito 20; Tarea 2 necesita Rust enlazado) |
 | Publicación HF/X | ⛔ credenciales y aprobación |
 | Resultados de modelos frontera | ⛔ créditos aprobados |

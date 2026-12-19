@@ -1,5 +1,5 @@
 """
-Render determinista del fenotipo — Fase 5 (fuera del motor).
+Render determinista del fenotipo, Fase 5 (fuera del motor).
 
 Dibuja el grafo que el motor produjo. No elige forma: solo proyecta nodos y
 aristas a píxeles. Cada color viene de un campo real del fenotipo. Sin PIL.

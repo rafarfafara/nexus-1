@@ -1,4 +1,4 @@
-# Ataque — R-031 (36 FAMILIA)
+# Ataque, R 031 (36 FAMILIA)
 
 A1 · **test verificado contra mutación**.
 

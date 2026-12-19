@@ -1,4 +1,4 @@
-# Hallazgo R-051 — 45 ENERGÍA
+# Hallazgo R 051, 45 ENERGÍA
 
 Fase 3 lote 5 · sin test propio.
 

@@ -1,16 +1,16 @@
-# Mini modelo sobre los contrafactuales — 24/11/2026
+# Mini modelo sobre los contrafactuales, 24/11/2026
 
 > **Documento histórico (dataset v1).** Todas las cifras de abajo se generaron antes
 > del fix de determinismo (`DETERMINISMO_FIX.md`) y quedaron invalidadas. Los números
-> vigentes, recalculados sobre `barrido_8m_v2/`, están en `PAPER_NEXUS0.md` §§3.3–3.5:
-> Markov-1 0,6317, Markov-2 interpolado λ=0,4 0,6558, entropía 2,0449→1,0398,
+> vigentes, recalculados sobre `barrido_8m_v2/`, están en `PAPER_NEXUS0.md` §§3.3 a 3.5:
+> Markov 1 0,6317, Markov 2 interpolado λ=0,4 0,6558, entropía 2,0449→1,0398,
 > clasificador 0,6265 ± 0,0921 (crudo 0,4265), 112 ventanas. Este archivo se conserva
 > como registro del proceso, no como evidencia.
 
 Experimento diagnóstico: entrenar un modelo chico sobre los `events.json` del barrido
 para ver si la secuencia de eventos tiene estructura aprendible o es ruido.
 
-**No es un producto ni un LLM.** Es un modelo de lenguaje n-gram sobre el alfabeto de
+**No es un producto ni un LLM.** Es un modelo de lenguaje n gram sobre el alfabeto de
 79 tipos de evento, escrito en Python puro (no hay numpy/torch en el entorno).
 
 ## Datos y split
@@ -23,15 +23,15 @@ para ver si la secuencia de eventos tiene estructura aprendible o es ruido.
 
 **Train 4 semillas → test 2 (7 y 999), 52.344 eventos:**
 
-| modelo | acc top-1 | acc top-3 | logloss |
+| modelo | acc top 1 | acc top 3 | logloss |
 |---|---:|---:|---:|
 | marginal (baseline) | 0.3183 | 0.7201 | 2.1415 |
-| Markov-1 | **0.5810** | **0.8860** | **1.2519** |
-| Markov-2 + backoff | 0.5791 | 0.8770 | 1.2985 |
+| Markov 1 | **0.5810** | **0.8860** | **1.2519** |
+| Markov 2 + backoff | 0.5791 | 0.8770 | 1.2985 |
 
-**Leave-one-seed-out (6 pliegues):**
+**Leave one seed out (6 pliegues):**
 
-| semilla test | acc Markov-1 | acc marginal | logloss |
+| semilla test | acc Markov 1 | acc marginal | logloss |
 |---:|---:|---:|---:|
 | 123 | 0.6740 | 0.4660 | 1.0436 |
 | 2024 | 0.6082 | 0.4134 | 1.1691 |
@@ -63,16 +63,16 @@ reconstruyó solo a partir de las secuencias.
 
 ## Hallazgos
 
-1. **La secuencia tiene estructura, no es ruido.** 63 % vs 40 % en leave-one-seed-out
+1. **La secuencia tiene estructura, no es ruido.** 63 % vs 40 % en leave one seed out
    y una reducción del 49 % en entropía es una señal fuerte. Los contrafactuales no son
    texto aleatorio.
 2. **Cada semilla tiene firma propia.** Seed 999 (degenerada: 1 civ, 2 colapsos,
    K_reflex 6.0) es la más difícil de predecir (55 %, logloss 1,34); 31415 la más
    típica (70 %). Esto es lo que "trillones de combinaciones" debería significar en
    la conversación de producto: no son reetiquetados de la misma historia.
-3. **El contexto de un evento basta.** Markov-2 sobreajusta y las variantes con eras
+3. **El contexto de un evento basta.** Markov 2 sobreajusta y las variantes con eras
    o clases latentes no superan al Markov global (64,6 %). Solo la interpolación
-   débil con Markov-2 aporta +0,4 puntos.
+   débil con Markov 2 aporta +0,4 puntos.
 
 ## Segundo modelo: detector de mundos
 
@@ -108,9 +108,9 @@ medida confiable. Con solo 35 ventanas de test, un solo split no sirve.
   el log equlibra los tipos raros que justamente discriminan entre mundos.
 - **No:** bigramas de transición + posición temporal (62,5 %, sin ganancia).
 - **No:** kNN (68,6 % con 5 splits, peor que logreg con 10).
-- **No:** Naive Bayes (35–43 %, muy mal con features continuos).
-- **No:** condicionar el predictor n-gram por era (63,9 % vs 64,6 % global).
-- **Marginal:** Markov-2 interpolado 65,0 % vs 64,6 % global (+0,4 pts).
+- **No:** Naive Bayes (35 a 43 %, muy mal con features continuos).
+- **No:** condicionar el predictor n gram por era (63,9 % vs 64,6 % global).
+- **Marginal:** Markov 2 interpolado 65,0 % vs 64,6 % global (+0,4 pts).
 - **Bug de fuga corregido:** un primer v2 daba 91,7 % porque guardaba la posición
   temporal en la ranura de la clase verdadera. Detectado, corregido y reportado.
 

@@ -1,1 +1,1 @@
-"""NEXUS-0 modules."""
+"""NEXUS 0 modules."""

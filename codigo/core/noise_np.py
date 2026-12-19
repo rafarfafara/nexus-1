@@ -1,25 +1,25 @@
 """
-NEXUS-0: Ruido de gradiente 3D vectorizado con numpy.
+NEXUS 0: Ruido de gradiente 3D vectorizado con numpy.
 
 Contraparte OPCIONAL de core/noise.py (Perlin3D, stdlib puro). Este modulo
-importa numpy sin guardas — a proposito: solo se importa desde
+importa numpy sin guardas, a proposito: solo se importa desde
 modules/m1_planet.py dentro de un `if numpy esta disponible`, asi que si
-numpy no esta instalado, este archivo simplemente nunca se carga y el
+numpy no esta instalado, este archivo solo nunca se carga y el
 resto del proyecto sigue corriendo con la ruta pura Python sin cambios.
 
 Bug de rendimiento real detectado (no hipotetico): perfilando el setup
 completo, el ruido de Perlin escalar (core/noise.py) explicaba 9.8 de 11.7
-segundos totales (84%) generando un heightmap de 512x256 — el verdadero
+segundos totales (84%) generando un heightmap de 512x256, el verdadero
 cuello de botella del Modulo 1, no la busqueda de placa mas cercana como
 se sospechaba originalmente en el TODO(perf).
 
 Nota de reproducibilidad: esta ruta construye su PROPIA tabla de
-permutacion (mismo algoritmo Fisher-Yates que Perlin3D, pero corriendo
+permutacion (mismo algoritmo Fisher Yates que Perlin3D, pero corriendo
 sobre el Rng que se le pase). Con la MISMA semilla y el MISMO entorno
 (numpy disponible o no), el resultado es reproducible. Entre entornos
 distintos (uno con numpy, otro sin) el mundo generado para una misma
-semilla puede diferir — es un compromiso aceptado, documentado, no un bug:
-forzar bit-a-bit identidad entre ambas rutas anularia la ganancia de
+semilla puede diferir, es un compromiso aceptado, documentado, no un bug:
+forzar bit a bit identidad entre ambas rutas anularia la ganancia de
 usar numpy.
 """
 

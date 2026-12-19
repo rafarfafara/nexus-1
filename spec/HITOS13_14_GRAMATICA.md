@@ -1,7 +1,7 @@
-# Hitos 13–14 — Gramática abierta y métrica de novedad
+# Hitos 13 a 14, Gramática abierta y métrica de novedad
 
 **Modelo responsable:** `decision` (Gemini 4 Argon, decisión única) + `implementer` (DeepSeek V4.1 Flash).
-**Estado:** prototipo con flag, verificado; **no** demuestra open-endedness.
+**Estado:** prototipo con flag, verificado; **no** demuestra open endedness.
 
 ## Implementación
 
@@ -26,6 +26,6 @@
 
 La métrica es operativa y detecta estructuras nuevas, pero la tasa **cae** a 0,387 cuando el
 espacio de 7 primitivas se agota. Eso es exactamente lo contrario de lo que se necesita para
-afirmar open-endedness. Para el hito 14 no basta con la métrica: hay que ampliar el espacio
+afirmar open endedness. Para el hito 14 no basta con la métrica: hay que ampliar el espacio
 de reglas o introducir composición recursiva con nuevas primitivas derivadas, y volver a medir.
 **No se reclama el santo grial de la vida artificial.** Queda como trabajo abierto.

@@ -1,4 +1,4 @@
-# Fenotipo V2 — pensar qué puede ser (26/11/2026)
+# Fenotipo V2, pensar qué puede ser (26/11/2026)
 
 ## El problema actual
 
@@ -64,9 +64,9 @@ y **todos los datasets han de correrse otra vez**: 14×8 M, tres 16 M, 40 M y la
 
 Dos caminos posibles:
 
-- **A — Integración total:** activar el fenotipo en la config canónica, regenerar
+- **A, Integración total:** activar el fenotipo en la config canónica, regenerar
   golden, datasets, modelos, demo y paper. Rigor máximo, entrega final unificada.
-- **B — Modo rico opcional:** dejar el golden/canonical actual intacto y añadir un
+- **B, Modo rico opcional:** dejar el golden/canonical actual intacto y añadir un
   flag de config que active el fenotipo V2; correr contrafactuales "ricos"
   separados para imágenes y muestra. Mucho más rápido, pero el paper tendría
   dos modos de motor y habría que explicarlos.
@@ -100,7 +100,7 @@ perder continuidad con los contrafactuales v1/v2, y añadir bloques después.
 ## 2. Desarrollo, no lookup: el cuerpo como programa
 
 En vez de `decode_traits()` → diccionario, un **programa de desarrollo
-determinista**: una gramática tipo L-system sobre una celda inicial, con reglas
+determinista**: una gramática tipo L system sobre una celda inicial, con reglas
 leídas del genoma y un presupuesto energético.
 
 - Reglas: dividir, alargar, girar, diferenciar, podar.
@@ -195,7 +195,7 @@ genoma segmentado debe usar `int.from_bytes`/`bit_count` como ya se hace.
 | 4 | Apareamiento no aleatorio + etapas de vida + microbioma | regenerar |
 | 5 | Render determinista desde el fenotipo estructurado | sin cambio (fuera del motor) |
 
-Cada fase con test de mutación propio y doble corrida byte-idéntica antes de
+Cada fase con test de mutación propio y doble corrida byte idéntica antes de
 mover el golden. Al final, regeneración completa de datasets y modelos.
 
 ## 11. Cómo se verá el resultado (después de la fase 5)
@@ -251,7 +251,7 @@ BLOQUE k (variable): tag(8) | longitud(8) | payload(8·L)
 | 8 | `manipulacion` | 96 bits | presión tecnológica |
 | 9 | `neurologia` | 128 bits | siempre (heredado del core) |
 | 10 | `simbiosis` | 64 bits | presión de patógenos |
-| 11+ | reservado | — | módulos futuros |
+| 11+ | reservado |  | módulos futuros |
 
 ### A.3 Operadores de mutación
 
@@ -424,7 +424,7 @@ dominantes distintos.
 - Adquisición: vertical (padres) + horizontal (bioma/dieta), ambos con fork.
 - `resistencia` modula `disease_outbreak_local` en `m13`/`m18`.
 - Efecto medible: composición de especies después de un brote; el microbioma
-  se hereda y evolve, así que la resistencia es path-dependent.
+  se hereda y evolve, así que la resistencia es path dependent.
 
 ## J. Render determinista (fase 5, fuera del motor)
 
@@ -457,7 +457,7 @@ dominantes distintos.
 - **Tests**: 11 mutations (§E) + 1 por fase + determinismo doble corrida +
   invariantes (ausencia explícita, checksum, rango de campos).
 - **Golden**: cada fase que cambia decisiones regenera golden con doble
-  corrida byte-idéntica e historial viejo→nuevo. La fase 5 no lo toca.
+  corrida byte idéntica e historial viejo→nuevo. La fase 5 no lo toca.
 
 ## L. Riesgos y mitigaciones
 

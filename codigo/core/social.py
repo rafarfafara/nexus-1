@@ -1,5 +1,5 @@
 """
-NEXUS-0: Sistema de Interacciones Sociales.
+NEXUS 0: Sistema de Interacciones Sociales.
 
 Gestiona memoria, relaciones, aprendizaje, familia y comportamiento social
 de los agentes. Este módulo convierte a los agentes de simples consumidores
@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
 # ==================== ESTRATO 1: CUERPO Y CURSO DE VIDA ====================
 # Agent.age cuenta PASOS de evolucion (modules/m4_evolution.py,
-# EVOLUTION_STEP_YEARS cada uno), no años directamente -- los umbrales de
+# EVOLUTION_STEP_YEARS cada uno), no años directamente, los umbrales de
 # abajo estan en esa misma unidad.
 LIFE_STAGE_THRESHOLDS = (
     (5, "infancia"),
@@ -55,7 +55,7 @@ def life_stage_for_age(age: int) -> str:
 
 
 def derive_morphology(traits: dict) -> dict:
-    """Fenotipo visible derivado del genoma -- correlacionado con rasgos
+    """Fenotipo visible derivado del genoma, correlacionado con rasgos
     ya existentes (no independiente): un cuerpo mas eficiente tiende a
     cierta talla, un optimo termico extremo se asocia a mas pigmentacion,
     igual que en biologia real (proxy simplificado, no un sistema
@@ -69,7 +69,7 @@ def derive_morphology(traits: dict) -> dict:
 
 
 def determine_orientation_affinity(orientation_genetic: float, learned_bias: float) -> float:
-    """Afinidad continua (0-1), NUNCA una etiqueta discreta cerrada --
+    """Afinidad continua (0 a 1), NUNCA una etiqueta discreta cerrada,
     pedido explicito del operador: 'ambas' fuentes, genoma + aprendido,
     ponderadas. 0.5 = sin sesgo hacia ningun polo."""
     return max(0.0, min(1.0, orientation_genetic * 0.6 + learned_bias * 0.4))
@@ -77,7 +77,7 @@ def determine_orientation_affinity(orientation_genetic: float, learned_bias: flo
 
 def maybe_assign_disability(rng) -> tuple[str, float, float]:
     """Con baja probabilidad, el agente nace con una variante que trae
-    trade-offs reales -- ni puramente positiva ni negativa: penaliza
+    trade offs reales, ni puramente positiva ni negativa: penaliza
     fitness levemente pero compensa con un aprendizaje mas rapido
     (percepcion distinta del entorno), coherente con la pregunta del
     documento sobre ventaja de nicho en discapacidad/neurodivergencia."""
@@ -165,7 +165,7 @@ class SocialSystem:
         """El agente aprende una habilidad.
 
         La variante neurodivergente acelera la ganancia: `maybe_assign_disability`
-        ya calculó el trade-off y guardó el multiplicador en el agente, pero
+        ya calculó el trade off y guardó el multiplicador en el agente, pero
         hasta ahora nadie lo aplicaba (categoría 38 · Tipos).
         """
         gain = proficiency * disability_learning_modifier(
@@ -180,7 +180,7 @@ class SocialSystem:
                 1.0, agent.learning.learned_skills[skill] + gain * 0.1
             )
         # MemoryType.SKILL (definido desde el inicio, jamas instanciado):
-        # aprender deja memoria propia -- get_memory_influence la lee
+        # aprender deja memoria propia, get_memory_influence la lee
         # para dar un pequeño bonus de curiosidad (aprender genera mas
         # curiosidad por aprender).
         SocialSystem.add_memory(agent, Memory(
@@ -221,7 +221,7 @@ class SocialSystem:
 
     @staticmethod
     def set_family_bond(parent: Agent, child: Agent, siblings: Optional[list] = None) -> None:
-        """Registra la relación padre-hijo -- ASIMETRICA de verdad: el
+        """Registra la relación padre hijo, ASIMETRICA de verdad: el
         padre ve PARENT, el hijo ve CHILD (antes ambos veian el mismo
         tipo via form_bond simetrico, dejando CHILD sin usar jamas).
         Si se pasan hermanos vivos (otros hijos del mismo padre), se
@@ -257,7 +257,7 @@ class SocialSystem:
         compatibility *= (agent1.learning.sociability * agent2.learning.sociability) ** 0.5
 
         # Estrato 1: morfologia y afinidad ("ambas" fuentes, pedido
-        # explicito del operador) finalmente influyen en algo -- antes se
+        # explicito del operador) al final influyen en algo, antes se
         # calculaban al nacer y nadie los leia jamas. Proxy de assortative
         # mating (similitud de talla) + cercania de afinidad.
         if agent1.morphology and agent2.morphology:
@@ -322,7 +322,7 @@ class SocialSystem:
             )
             agent2.deaths_caused += 1
 
-        # RIVAL (roce menor) vs ENEMY (conflicto serio) -- antes todo
+        # RIVAL (roce menor) vs ENEMY (conflicto serio), antes todo
         # conflicto marcaba ENEMY sin importar la severidad, dejando
         # RIVAL definido pero nunca asignado.
         existing = agent1.relationships.get(agent2.id)
@@ -335,7 +335,7 @@ class SocialSystem:
 
     @staticmethod
     def maybe_deepen_friendship(agent1: Agent, agent2: Agent) -> None:
-        """Un FRIEND que se reencuentra varias veces profundiza a ALLY --
+        """Un FRIEND que se reencuentra varias veces profundiza a ALLY,
         historia compartida real (Relationship.shared_memories, ya
         existente pero nunca incrementado), no un evento puntual."""
         rel1 = agent1.relationships.get(agent2.id)
@@ -353,7 +353,7 @@ class SocialSystem:
     @staticmethod
     def record_hunger(agent: Agent, current_year: int) -> None:
         """MemoryType.HUNGER (definido desde el inicio, jamas
-        instanciado): el agente recuerda haber pasado hambre real -- pesa
+        instanciado): el agente recuerda haber pasado hambre real, pesa
         en get_memory_influence igual que TRAUMA pero con peso propio."""
         memory = Memory(
             type=MemoryType.HUNGER,
@@ -369,7 +369,7 @@ class SocialSystem:
         """Ensenanza intergeneracional real (cierra MENTOR/STUDENT,
         definidos desde el inicio, jamas asignados): un agente joven con
         pocas skills puede aprender una de un agente con mas experiencia
-        cercano -- antes el aprendizaje era 100% individual."""
+        cercano, antes el aprendizaje era 100% individual."""
         if len(student.learning.learned_skills) > STUDENT_MAX_SKILLS:
             return False
         if len(mentor.learning.learned_skills) < MENTOR_MIN_SKILLS:

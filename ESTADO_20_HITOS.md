@@ -1,4 +1,4 @@
-# Estado consolidado de los 20 hitos — NEXUS-1
+# Estado consolidado de los 20 hitos, NEXUS 1
 
 **Fecha:** 18/12/2026 · **Repo aislado:** `C:\Users\29647\Projects\nexus1` · **Commits:** 24
 
@@ -10,21 +10,21 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 | 2 | Git + commit baseline | ✅ | `2774f99`, `git status` limpio; 24 commits acumulados | `volume` |
 | 3 | Preprint arXiv | ◐ | `preprint/nexus1.tex` balanceado; sin pdflatex, no enviado | `architect` |
 | 4 | Dataset con DOI | ◐ | 71 hashes en `MANIFEST_SHA256.csv`; `PUBLISH.sh` no ejecutado | `volume` |
-| 5 | Instalación reproducible | ◐ | smoke EXIT=0; determinismo byte-idéntico verificado | `implementer` |
-| 6 | Esquema Causal DAG | ✅ | 434.717 eventos validados, 0 errores; v2 falla correctamente | `architect` |
+| 5 | Instalación reproducible | ◐ | smoke EXIT=0; determinismo byte idéntico verificado | `implementer` |
+| 6 | Esquema Causal DAG | ✅ | 434.717 eventos validados, 0 errores; v2 falla bien | `architect` |
 | 7 | Core Rust | ◐ | compila con GNU; `nexus_core.dll` cargada y ejecutada vía `ctypes`; `.exe` de tests bloqueado por política | `architect` |
 | 8 | Bindings PyO3 | ◐ | **C ABI + `ctypes` funcional y verificado** (diferencial PASS); PyO3 pendiente por linker/disco | `architect` |
-| 9 | Arrow/Parquet | ⛔ | no hay `pyarrow`; spec escrita, sin round-trip | `implementer` |
+| 9 | Arrow/Parquet | ⛔ | no hay `pyarrow`; spec escrita, sin round trip | `implementer` |
 | 10 | Benchmark de velocidad | ◐ | **2.522,1 años/s** motor Python; primitiva RNG Rust **65,5 M draws/s vs 241.319 Python → 271,6×** | `volume` |
 | 11 | Coeficientes 100 % | ✅ | flag ON: 0 eventos sin campos; flag OFF conserva hash | `implementer` |
 | 12 | `parent_event_ids` | ✅ | validador v2 PASS, padres anteriores y acíclicos | `implementer` |
 | 13 | Gramática abierta | ◐ | prototipo con flag; no reemplaza listas del motor | `decision`+`implementer` |
-| 14 | Métrica de novedad | ✅/⚠ | operativa; tasa cae a 0,387 → **no prueba open-endedness** | `decision` |
+| 14 | Métrica de novedad | ✅/⚠ | operativa; tasa cae a 0,387 → **no prueba open endedness** | `decision` |
 | 15 | `pip install nexus-causal` | ◐ | ejemplo 5 líneas ejecutado; no publicado en PyPI | `architect` |
 | 16 | Datasets públicos | ◐ | release local preparado; sin subida externa | `volume` |
 | 17 | Leaderboard HF | ◐ | **137 preguntas reales Tarea 1, 100 % `tick_capture`** (3 con 5 factores, 134 sesgadas); leaderboard HF sin publicar | `architect`+`decision` |
 | 18 | Evaluar modelos frontera | ⛔ | arnés escrito; **no ejecutado** (créditos/aprobación) | `architect` |
-| 19 | Modo Mundo Real | ◐ | **piloto real: 72 obs, 11 variables, 4 fuentes CC BY 4.0 con SHA-256**; sin calibrar | `decision`+`implementer` |
+| 19 | Modo Mundo Real | ◐ | **piloto real: 72 obs, 11 variables, 4 fuentes CC BY 4.0 con SHA 256**; sin calibrar | `decision`+`implementer` |
 | 20 | AI Safety `m22_reflex` | ✅ | 16 M: avoid 29/459/0, 0 contactos, 0 falsos contactos | `decision`+`auditor` |
 
 ## Verificación global
@@ -38,10 +38,10 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 
 1. **DOI / Zenodo** (hito 4): aprobación de subida y token.
 2. **PyPI** (hito 15): aprobación de publicación y vendorizado del motor.
-3. **Hugging Face + X** (hitos 16–17): credenciales y aprobación.
+3. **Hugging Face + X** (hitos 16 a 17): credenciales y aprobación.
 4. **Créditos para modelos frontera** (hito 18): aprobación explícita de gasto.
 5. **Fuentes de datos macro con licencia** (hito 19): provisión o aprobación de descarga.
-6. **Linker MSVC / más disco** (hitos 7–9): para compilar Rust y instalar `pyarrow`.
+6. **Linker MSVC / más disco** (hitos 7 a 9): para compilar Rust y instalar `pyarrow`.
 
 ## Correcciones honestas durante la ejecución
 
@@ -60,14 +60,14 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   Política del sistema, no del código. Los tests unitarios SIGUEN sin ejecutarse.
 - **Hito 8:** C ABI (`src/ffi.rs`) + wrapper `ctypes` (`nexus_causal/ffi.py`);
   `cargo check --all-targets` EXIT=0.
-- **Hito 9:** prototipo columnar CSV con round-trip exacto verificado sobre 3 eventos DAG
+- **Hito 9:** prototipo columnar CSV con round trip exacto verificado sobre 3 eventos DAG
   y 19.153 eventos reales (`verificar_columnar.py` EXIT=0). **No es Parquet**: sin pyarrow.
   Corregí un bug real: los eventos legacy no tienen campos DAG y el reconstructor los agregaba
   vacíos; añadí columna `has_dag`.
 - **Suite 274 tests:** relanzada con flag OFF; `SUITE_EXIT=0`. No quedó el recuento impreso
   en el archivo de salida (solo el tail), pero el exit code es 0.
-- **Hito 17:** spec completa de NEXUS-CausalBench (4 tareas, esquema JSON/Parquet,
-  anti-contaminación, Inspect AI / lm-eval-harness). Generador de Tarea 1 ejecutado:
+- **Hito 17:** spec completa de NEXUS CausalBench (4 tareas, esquema JSON/Parquet,
+  anti contaminación, Inspect AI / lm eval harness). Generador de Tarea 1 ejecutado:
   **0 preguntas** porque los JSON exportados no contienen coeficientes legibles por máquina
   (verificado: 0 coincidencias de `a_emp`/`qsd`/`factors` en dos archivos reales).
   El ground truth debe capturarse en el tick, no derivarse del JSON archivado.
@@ -82,16 +82,16 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   El exe sigue bloqueado, pero se compiló `nexus_core.dll` (1.275.227 bytes) con
   `crate-type = ["rlib","cdylib"]` y se cargó con `ctypes`. `tests/verificar_dll.py`:
   draws[0] 0,19725698408945957 idéntico al oráculo, error máximo 0,0;
-  `qsd_and` 0,504 idéntico, error 0,0 → **DIFERENCIAL RUST-PYTHON: PASS**.
+  `qsd_and` 0,504 idéntico, error 0,0 → **DIFERENCIAL RUST PYTHON: PASS**.
 - **Bloqueo C (fuentes macro):** descargados OWID inflación (288.189 B) y CO₂ (823.234 B).
   `realworld/cargar_piloto.py` construyó un `WorldState` real con 14 observaciones
-  (7 inflación + 7 CO₂, Argentina 2018–2024), cada una con fecha, fuente, licencia CC BY 4.0
-  y SHA-256 en `realworld/data/procedencia.json`. FRED devolvió 403/502 y GDELT 429:
+  (7 inflación + 7 CO₂, Argentina 2018 a 2024), cada una con fecha, fuente, licencia CC BY 4.0
+  y SHA 256 en `realworld/data/procedencia.json`. FRED devolvió 403/502 y GDELT 429:
   quedan como fuentes pendientes, no se inventaron datos.
 - **Bloqueo B:** instrumentado el colapso en `m5_civilization.py` con `report_dict()` real
   derivado del `SimState`; **verificado** en la corrida de 3 M años (ver Actualización 4).
 
-## Actualización 4 — cierre del bloqueo B (Tarea 1)
+## Actualización 4, cierre del bloqueo B (Tarea 1)
 
 - **Corrida seed 7 (3 M años, DAG ON):** 5.845 eventos, 1 colapso en el año 2.652.000 con
   coeficientes reales del `SimState` (`a=0,8`, `p=0,7956`, 5 factores semánticos).
@@ -106,10 +106,10 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   respuesta `alfabetizacion`; 134 tienen 2 factores semánticos y respuesta
   `deficit_alimentario`. El split está sesgado; ver `benchmark/RESULTADO_TAREA1.md`.
 - **`tests/verificar_captura_qsd.py`: PASS** (captura en `pressure()` + etiqueta `tick_capture`).
-- **Espejos GitHub de OWID:** `owid/co2-data` y `owid/owid-datasets` descargados sin rate-limit;
+- **Espejos GitHub de OWID:** `owid/co2-data` y `owid/owid-datasets` descargados sin rate limit;
   FRED sigue inaccesible (`curl 56`).
 
-## Actualización 5 — A/B/C: primitivas de poder, Meta-QSD y traductor externo
+## Actualización 5, A/B/C: primitivas de poder, Meta QSD y traductor externo
 
 - **A.** `codigo/core/power_vector.py`: vectores continuos de política/economía/IA +
   grafo de roles en TLV (16 nodos, matriz 16×16), hash estructural sin etiquetas,
@@ -130,15 +130,15 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 - **Reemplazo real de etiquetas con flag ON:** `m5_civilization._update_government`
   no cambia etiqueta por población; `m9_politics._maybe_revolution` reconfigura el
   vector/grafo (probado: `from/to` = hashes, `government` no cambia). La evaluación `p`
-  de la ley Meta-QSD sesga `evolution_step(extra_p=p)` (acoplamiento A↔B).
+  de la ley Meta QSD sesga `evolution_step(extra_p=p)` (acoplamiento A↔B).
 - **Compuerta flag OFF:** `tests/verificar_dag_v2.py` PASS, hash `88a6519a…` idéntico.
 - **Port Rust (`nexus-core`):** `tlv.rs`, `power.rs`, `meta.rs` + C ABI en `ffi.rs`;
   puente `codigo/core/rust_bridge.py`. `tests/verificar_rust_power_meta.py` **PASS**:
-  paridad exacta hash/TLV/decodificación, salto `457b166bd9916566`, Meta-QSD default
+  paridad exacta hash/TLV/decodificación, salto `457b166bd9916566`, Meta QSD default
   TLV/ecuación/p en 3 juegos de factores y 4 operaciones + cadena de 3 mutaciones
   (`hash_final=82954641f39087cb`). DLL recompilada con `cargo build --release --lib`.
 - **Salto por camino Rust en Engine:** con `NEXUS_POWER_VECTOR=1 NEXUS_META_QSD=1
-  NEXUS_POWER_RUST=1 NEXUS_META_QSD_RUST=1`, `tests/verificar_integracion_poder_meta.py`
+  NEXUS_POWER_RUST=1 NEXUS_META_QSD_RUST=101`
   **PASS**: `institutional_novelty_emerged` hash `457b166bd9916566`, contadores
   `rust_calls={'hash':7,'tlv':2,'leap':1,'meta':2}`.
 - **Detalle honesto:** el salto arquitectónico está probado de forma determinista con
@@ -146,11 +146,11 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
   novedad `leap` espontánea (sí mutaciones de vector y de reglas). Ver
   `spec/NEXUS1_PODER_META_NARRATIVA.md`.
 
-## Pendientes que requieren usuario o más cómputo
+## Pendientes que necesitan usuario o más cómputo
 
-- **Publicaciones externas** (DOI/Zenodo, PyPI, HF, X): requieren aprobación explícita.
-- **Evaluación de modelos frontera** (hito 18): requiere créditos aprobados.
+- **Publicaciones externas** (DOI/Zenodo, PyPI, HF, X): necesitan aprobación explícita.
+- **Evaluación de modelos frontera** (hito 18): necesita créditos aprobados.
 - **`.exe` de tests Rust**: bloqueado por política local; la DLL + `ctypes` ya valida la C ABI.
 - **Hito 9 (Parquet)**: falta `pyarrow`/espacio.
-- **Tarea 1 (split público de 250)**: requiere más corridas con colapsos o filtro
+- **Tarea 1 (split público de 250)**: necesita más corridas con colapsos o filtro
   `len(semantic) >= 3`; el piloto actual tiene 137 preguntas sesgadas.

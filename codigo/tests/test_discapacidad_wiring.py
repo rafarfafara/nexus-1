@@ -1,4 +1,4 @@
-"""Categoría 38 · Tipos: el trade-off de la variante por fin se aplica.
+"""Categoría 38 · Tipos: el trade off de la variante por fin se aplica.
 
 `maybe_assign_disability` (core/social.py:77-88) guarda
 `disability_learning_mult` en el agente, pero nadie lo leía. Test de mutación:

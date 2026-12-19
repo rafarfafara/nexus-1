@@ -1,4 +1,4 @@
-# BACKLOG de profundidad — de la auditoría al cableado
+# BACKLOG de profundidad, de la auditoría al cableado
 
 Este documento convierte `PROFUNDIDAD.md` en trabajo concreto. **No es un plan prometido**: es un inventario priorizado con el precio y el efecto esperado de cada cambio.
 
@@ -8,7 +8,7 @@ Regla de oro derivada de la campaña de corridas: **correr más años no sube un
 
 Verificado con `python verificar_profundidad.py`: 102 encabezados, 726 filas, cero inconsistencias de distribución por categoría.
 
-| | Subcategorías |
+|    | Subcategorías |
 |---|---:|
 | D0 Ausente | 243 |
 | D1 Etiqueta | 122 |
@@ -32,7 +32,7 @@ La auditoría inicial era D0 249 · D1 161 · D2 133 · D3 99 · D4 84 → D3+ 1
 
 ---
 
-## T0 — Cablear lo que ya existe (costo bajo, impacto alto)
+## T0, Cablear lo que ya existe (costo bajo, impacto alto)
 
 ### T0.1 · `core/game_theory.py` → decisiones reales (**CERRADO**)
 
@@ -78,7 +78,7 @@ La auditoría inicial era D0 249 · D1 161 · D2 133 · D3 99 · D4 84 → D3+ 1
 
 ### T0.3bis · Categoría 38 · Tipos (**CERRADO**)
 
-`maybe_assign_disability` (`core/social.py:77-88`) calculaba fitness 0.85–0.97 **y** aprendizaje 1.05–1.25, pero solo el primero se aplicaba (`m4:187`). `disability_learning_mult` se guardaba y nadie lo leía: bug de cableado, no feature nueva. `disability_learning_modifier` lo conecta en `SocialSystem.learn_skill` (+1 D3+, 11 → 10 categorías en cero). Golden regenerado (`fb59f355…`).
+`maybe_assign_disability` (`core/social.py:77-88`) calculaba fitness 0.85 a 0.97 **y** aprendizaje 1.05 a 1.25, pero solo el primero se aplicaba (`m4:187`). `disability_learning_mult` se guardaba y nadie lo leía: bug de cableado, no feature nueva. `disability_learning_modifier` lo conecta en `SocialSystem.learn_skill` (+1 D3+, 11 → 10 categorías en cero). Golden regenerado (`fb59f355…`).
 
 **Lección para las 10 restantes:** la mayoría (55, 69, 71, 73, 75, 80, 95) **ya tiene lectores**; lo que falta es estructura interna para pasar de D2 (un escalar) a D3 (registro con dimensiones, regla de actualización y efecto). No basta con añadir otro consumidor. Las que sí tienen un campo escrito sin usar son 56, 81 y 96 (sin campo de género / información / experiencia). Priorizar estas tres antes que intentar "engordar" escalares existentes.
 
@@ -93,12 +93,12 @@ La auditoría inicial era D0 249 · D1 161 · D2 133 · D3 99 · D4 84 → D3+ 1
 
 ---
 
-## T1 — Acoplamientos nuevos (costo medio)
+## T1, Acoplamientos nuevos (costo medio)
 
 | Ítem | Afecta | Qué habría que hacer | Por qué no va antes |
 |---|---|---|---|
 | Vulcanismo / erosión / sismicidad | GEOLOGÍA 1/10 | `m1.tick()` dejó de ser `pass`; deriva de placas + clima de `m2` | módulo nuevo con acoplamiento circular m1↔m2; alto riesgo de orden de ejecución |
-| Ríos / lagos / glaciares / agua subterránea | HIDROGRAFÍA 1/8 | acumulación por celda sobre `elevation` + `precipitation_map` (hoy muerto) | requiere reactivar mapas muertos y definir escala temporal |
+| Ríos / lagos / glaciares / agua subterránea | HIDROGRAFÍA 1/8 | acumulación por celda sobre `elevation` + `precipitation_map` (hoy muerto) | necesita reactivar mapas muertos y definir escala temporal |
 | Cadenas tróficas / depredación / simbiosis | ECOLOGÍA 1/11 | grafo de especies con biomas de `m2` y energía de `m4` | cambia el fitness de todas las especies → golden completo |
 | Jerarquía taxonómica | TAXONOMÍA 2/9 | dominio→reino→filo→… derivado de Hamming | es etiqueta derivada; sin efecto mecánico salvo que algo la lea |
 | Sistemas corporales / percepción / locomoción | ANATOMÍA 4/10 | nuevos rasgos del genoma + costo energético | expande el genoma de 8 a N rasgos → rebuild de golden |
@@ -108,7 +108,7 @@ La auditoría inicial era D0 249 · D1 161 · D2 133 · D3 99 · D4 84 → D3+ 1
 
 ---
 
-## T2 — Cerrados / fuera de alcance
+## T2, Cerrados / fuera de alcance
 
 | Ítem | Decisión | Razón |
 |---|---|---|
@@ -147,7 +147,7 @@ Tras el fix de determinismo y la regeneración v2 quedan cuatro frentes:
 
 | Escenario | D3+ | Delta | Naturaleza |
 |---|---:|---:|---|
-| Auditoría inicial | 183/726 | — | medido |
+| Auditoría inicial | 183/726 |  | medido |
 | + T0.1 + T0.2 + 7 lectores | 219/726 | +36 | medido |
 | + T0.3/1 epistemología + T0.3/2 `future_imaginaries` + T0.3/3 `play_practices` | 222/726 | +3 | medido |
 | + cat. 38 `disability_learning_mult` (**estado actual**) | **223/726** | +1 | **medido** |

@@ -1,5 +1,5 @@
 """
-Modulo 5: Civilizaciones — emergencia, poblacion, gobierno, investigacion.
+Modulo 5: Civilizaciones, emergencia, poblacion, gobierno, investigacion.
 
 v2 (reescritura completa sobre el esqueleto v1). Cambios centrales:
 
@@ -7,7 +7,7 @@ v2 (reescritura completa sobre el esqueleto v1). Cambios centrales:
     entre TODAS las especies del planeta, una sola especie dominante
     acaparaba casi todo el presupuesto de agentes y nunca habia una
     segunda especie con poblacion suficiente para "despertar" en
-    simultaneo — no era que el codigo prohibiera multiples civilizaciones
+    simultaneo, no era que el codigo prohibiera multiples civilizaciones
     (una civ colapsada libera su especie automaticamente, el chequeo solo
     excluye especies con civ VIVA), sino que la competencia por un cupo
     de agentes muy chico dejaba a casi todas las demas especies sin
@@ -19,7 +19,7 @@ v2 (reescritura completa sobre el esqueleto v1). Cambios centrales:
 
   - POBLACION REAL: nacimientos y muertes por tasas (por mil habitantes
     por año) que dependen de tecnologia, gobierno, creencia, estabilidad
-    y comida disponible — no una curva logistica ciega con tope fijo.
+    y comida disponible, no una curva logistica ciega con tope fijo.
     Incluye hambruna (produccion de comida insuficiente) y epidemias
     (chance ligada a densidad poblacional, mitigada por medicina).
 
@@ -98,7 +98,7 @@ def _government_for_population(population: int) -> str:
 MULT_EFFECT_CAP = 1e6
 PER_KEY_MULT_CAP = {
     # 10,000x el soft cap base (2M) = 20.000 millones de habitantes tope:
-    # generoso para una civilizacion Kardashev alto (multi-planetaria),
+    # generoso para una civilizacion Kardashev alto (multi planetaria),
     # pero no las 10^12+ personas que salian sin este tope especifico.
     "population_capacity_mult": 1e4,
 }
@@ -109,7 +109,7 @@ PER_KEY_MULT_CAP = {
 # COMBINA MULTIPLICANDO contra el acumulado anterior. Con cientos de nodos
 # procedurales investigados (posible en corridas largas: la investigacion
 # se acelera con la poblacion, y la poblacion crece con population_capacity
-# _mult — retroalimentacion positiva sin freno), el acumulado escala como
+# _mult, retroalimentacion positiva sin freno), el acumulado escala como
 # ~5^N y en unos pocos cientos de tecnologias da numeros sin sentido fisico
 # (poblacion, CO2 y PBI se fueron a ~10^77 en la prueba). Mismo patron que
 # el bug de "2**tier" de v1 (ver TECH_POWER_GROWTH_PER_TIER mas abajo),
@@ -126,9 +126,9 @@ def accumulate_mult_effect(civ: Civilization, key: str, value: float, cap: float
 def apply_tech_effects(state: SimState, civ: Civilization, effects: dict, bus=None) -> None:
     """Aplica los efectos de una tecnologia sobre el estado acumulado de la
     civilizacion. Claves '*_mult' se combinan multiplicando (bonus
-    compuestos, con tope — ver MULT_EFFECT_CAP), el resto sumando.
+    compuestos, con tope, ver MULT_EFFECT_CAP), el resto sumando.
     'unlocks_planet' dispara colonizacion real (core/geography.py) la
-    PRIMERA vez que la civ alcanza ese planeta — varias tecnologias de
+    PRIMERA vez que la civ alcanza ese planeta, varias tecnologias de
     transporte apuntan al mismo planeta a distintos tiers (llegar,
     asentarse, colonia plena), asi que solo la primera cuenta como
     "nuevo"."""
@@ -159,7 +159,7 @@ def _colonize_planet(state: SimState, civ: Civilization, planet_key: str, bus=No
         civ.tech_effects_accum.get("population_capacity_mult", 1.0) * (1.0 + capacity_bonus)
     )
 
-    # Fase 7: poblacion real por planeta -- colonizar dejaba de ser solo
+    # Fase 7: poblacion real por planeta, colonizar dejaba de ser solo
     # "existe un planeta con clima generado" (colonizado pero deshabitado
     # en la practica, toda la produccion seguia leyendo el planeta natal
     # via civ.population/civ.treasury unicos). Ahora una fraccion real de
@@ -180,7 +180,7 @@ def _colonize_planet(state: SimState, civ: Civilization, planet_key: str, bus=No
         r: max(20.0, seed_population * COLONY_SEED_TREASURY_PER_CAPITA) for r in RESOURCES
     })
 
-    # Fase C (VIII): una civ con fusion mente-codigo no solo lleva gente:
+    # Fase C (VIII): una civ con fusion mente codigo no solo lleva gente:
     # lleva su archivo y su worldview. La colonia hereda el linaje.
     legacy = seed_legacy(civ, state, planet_key, state.year)
     if legacy is not None and bus is not None:
@@ -202,7 +202,7 @@ def _colonize_planet(state: SimState, civ: Civilization, planet_key: str, bus=No
         ))
 
     # Fase 10: el planeta puede tener vida nativa preexistente (rifada al
-    # generarlo, core/geography.py:_maybe_seed_native_life) -- el primer
+    # generarlo, core/geography.py:_maybe_seed_native_life), el primer
     # contacto real ocurre aca, al colonizar, no en el chequeo periodico
     # de modules/m8_diplomacy.py:_discover_contacts (que asume ambas
     # civs ya se "unlockearon" mutuamente).
@@ -212,8 +212,8 @@ def _colonize_planet(state: SimState, civ: Civilization, planet_key: str, bus=No
 
 
 def _spawn_native_civilization(state: SimState, contactor: Civilization, planet, planet_key: str, bus=None) -> None:
-    """Vida nativa que ya estaba ahi -- nace ya organizada (sin agentes
-    de Estrato 1 detras: reevolucionar un segundo planeta agente-por-
+    """Vida nativa que ya estaba ahi, nace ya organizada (sin agentes
+    de Estrato 1 detras: reevolucionar un segundo planeta agente por
     agente multiplicaria el costo computacional sin cambiar la narrativa
     real, que es el contacto). El primer contacto dispara diplomacia
     REAL (core/diplomacy.py, core/contact.py), no solo un evento de
@@ -259,7 +259,7 @@ def _spawn_native_civilization(state: SimState, contactor: Civilization, planet,
     native_civ.treasury = {r: max(100.0, population * 300.0 * (yields.get(r, 0.5) / 2.0)) for r in RESOURCES}
     native_civ.treasury_by_planet = {planet_key: dict(native_civ.treasury)}
 
-    # Nace ya inteligente y organizada (no evoluciona por Estrato 1) --
+    # Nace ya inteligente y organizada (no evoluciona por Estrato 1),
     # mismo piso tecnologico minimo que cualquier civilizacion fundada
     # via _found_civilization (fuego + herramientas de piedra), no
     # arranca en cero absoluto.
@@ -324,7 +324,7 @@ class CivilizationModule(Module):
         if state.year > 0 and state.year % CIV_EVENT_STEP_YEARS == 0:
             self._update_civilizations(state)
 
-    # -- emergencia (multiple, independiente por especie) --------------------
+    # emergencia (multiple, independiente por especie),
 
     def _maybe_emerge_intelligence(self, state: SimState) -> None:
         already_civilized = {
@@ -385,7 +385,7 @@ class CivilizationModule(Module):
         attach_mods_to_civ(state, civ)
 
         # Fase C (IX): una civ nacida donde murio otra hereda parte de su
-        # archivo y de sus capacidades reflexivas (path-dependency real).
+        # archivo y de sus capacidades reflexivas (path dependency real).
         inherited = inherit_eternal(state, civ)
         if inherited is not None:
             self.bus.emit(Event(
@@ -426,18 +426,18 @@ class CivilizationModule(Module):
 
         # biome_map es numpy ndarray en esta version (types.py lo declara
         # list pero m2_climate lo construye como array): `if arr` rompe con
-        # "truth value of an array is ambiguous" — bug real disparado al
+        # "truth value of an array is ambiguous", bug real disparado al
         # fundar la primera civilizacion. Se prueba contra None.
         biome = state.climate.biome_at(col, row, state.world.grid_w) \
             if state.climate.biome_map is not None else None
         yields = resource_yield_for_biome(biome)
         # Tesoro inicial ESCALADO CON LA POBLACION (no un monto fijo): bug
-        # real detectado probando 30M años — un monto fijo de ~50-150 daba
+        # real detectado probando 30M años, un monto fijo de ~50 a 150 daba
         # <0.1 comida/capita a una civilizacion de miles de habitantes,
         # condenandola a hambruna instantanea y colapso en ~10.000 años sin
         # importar bioma ni tasas demograficas (85 civilizaciones nacieron
         # y las 85 colapsaron identicamente). 300/capita en un bioma
-        # promedio (yield~2) da un colchon inicial razonable — el
+        # promedio (yield~2) da un colchon inicial razonable, el
         # ciclo de produccion/consumo (ver _produce_and_consume_resources)
         # sigue siendo lo que determina la sostenibilidad a largo plazo.
         civ.treasury = {
@@ -474,7 +474,7 @@ class CivilizationModule(Module):
         weights = [30, 30, 25, 10, 5]
         return state.rng.weighted_choice(kinds, weights)
 
-    # -- ciclo economico-demografico-tecnologico por civilizacion ------------
+    # ciclo economico demografico tecnologico por civilizacion,
 
     def _update_civilizations(self, state: SimState) -> None:
         dt_years = CIV_EVENT_STEP_YEARS
@@ -498,7 +498,7 @@ class CivilizationModule(Module):
         civ.military_strength = (1.0 + tech_bonus) * math.log10(max(civ.population, 10))
 
     def _planet_world_climate(self, state: SimState, planet_key: str):
-        """(world, climate, resource_mult) para planet_key -- "earth" es
+        """(world, climate, resource_mult) para planet_key, "earth" es
         el planeta natal (state.world/state.climate); cualquier otro
         busca state.planets (Estrato 9: clima completo generado por
         planeta). Fallback al natal si el planeta no tiene clima
@@ -515,10 +515,10 @@ class CivilizationModule(Module):
         """Fase 7: cerrar el circulo de population_by_planet/
         treasury_by_planet sin tocar los DOCENAS de sitios en otros
         modulos que mutan civ.population/civ.treasury directo (guerra,
-        corrupcion, comercio, epidemia, IA rogue, crimen, etc.) -- en vez
+        corrupcion, comercio, epidemia, IA rogue, crimen, etc.), en vez
         de perseguir cada uno, se reabsorbe la diferencia
         proporcionalmente antes de producir/crecer este tick. Para una
-        civ de un solo planeta esto es un no-op exacto (un unico share
+        civ de un solo planeta esto es un no op exacto (un unico share
         que ya suma el 100%)."""
         if not civ.population_by_planet:
             civ.population_by_planet = {civ.planet: civ.population}
@@ -540,7 +540,7 @@ class CivilizationModule(Module):
 
     def _produce_and_consume_resources(self, state: SimState, civ: Civilization, dt_years: int) -> None:
         # Fase 7: cada planeta colonizado produce/consume segun SU PROPIO
-        # clima y SU PROPIA poblacion local -- antes toda la produccion
+        # clima y SU PROPIA poblacion local, antes toda la produccion
         # leia unicamente civ.population contra un solo planeta (Fase 3
         # ya arreglo CUAL planeta se lee para civ.planet, pero seguia
         # siendo uno solo).
@@ -574,13 +574,13 @@ class CivilizationModule(Module):
                 total_food_flow_weight += local_pop
 
         # civ.food_flow_ratio (produccion/consumo de ESTE tick, promedio
-        # ponderado por poblacion entre planetas) -- bug real detectado
+        # ponderado por poblacion entre planetas), bug real detectado
         # probando 25M años: food_ratio en _update_population se calculaba
         # SOLO del stock acumulado (treasury), que decae geometricamente
         # por RESOURCE_CARRYOVER incluso en equilibrio exacto (produccion
         # == consumo): una civ perfectamente autosuficiente igual
         # convergia a stock=0 y "hambruna" segun ese calculo (14/14 civs
-        # colapsadas en 5.000-12.000 años en biomas de yield<=demanda,
+        # colapsadas en 5.000 a 12.000 años en biomas de yield<=demanda,
         # identico con o sin cambios de Fase 2). El stock sigue
         # importando como colchon ante malas rachas, pero ya no es la
         # UNICA señal de seguridad alimentaria.
@@ -608,12 +608,12 @@ class CivilizationModule(Module):
         belief_birth_bonus = BELIEF_BIRTH_BONUS.get(belief_kind, 1.0)
         # bug real detectado probando 25M años: stability_mod penalizaba
         # birth_rate multiplicativamente incluso con estabilidad SANA
-        # (0.7-0.8), sin una reduccion equivalente de death_rate (que solo
+        # (0.7 a 0.8), sin una reduccion equivalente de death_rate (que solo
         # tiene war_penalty por estabilidad BAJA, umbral 0.6). Una tasa neta
         # apenas negativa (nacimientos ligeramente por debajo de muertes)
         # se composicionaba via (1+r)**dt_years sobre 1000 años y colapsaba
         # la poblacion a la mitad cada tick (clamp de -50%), sin importar
-        # comida ni bioma: 14/14 civs colapsadas en 5.000-12.000 años en
+        # comida ni bioma: 14/14 civs colapsadas en 5.000 a 12.000 años en
         # una corrida, identico con civs recien nacidas en biomas con
         # superavit de recursos. Simetrico con war_penalty: sin penalizacion
         # de estabilidad sobre el umbral de 0.6.
@@ -648,24 +648,24 @@ class CivilizationModule(Module):
         # componer (1+r)**dt_years y clampear el RESULTADO a un +/-X% fijo
         # por tick (probado con 50% y con 8%) convertia esa constante
         # arbitraria en la tasa de crecimiento real de facto en cuanto
-        # nacimiento != muerte (la composicion sobre dt_years=1000 satura
-        # cualquier clamp fijo con una brecha minima) -- 50% daba
+        # nacimiento!= muerte (la composicion sobre dt_years=1000 satura
+        # cualquier clamp fijo con una brecha minima), 50% daba
         # explosion a miles de millones en 100.000 años, 8% daba una
-        # civilizacion que tarda 5x mas que el pueblo cazador-recolector
+        # civilizacion que tarda 5x mas que el pueblo cazador recolector
         # mas lento documentado en duplicarse. Ninguna constante fija es
         # correcta para TODOS los contextos (una civ en guerra/hambruna
         # cronica y una en paz con medicina moderna no deberian crecer a
-        # la misma tasa tope) -- el contexto (tech/gobierno/creencia/
+        # la misma tasa tope), el contexto (tech/gobierno/creencia/
         # estabilidad/comida) ya determina birth_rate y death_rate
-        # arriba; lo que hacia falta era intergrar ESA tasa correctamente
+        # arriba; lo que hacia falta era intergrar ESA tasa bien
         # sobre dt_years, no volver a clampear el resultado.
         #
         # Solucion cerrada de la ecuacion logistica (dP/dt = r*P*(1-P/K)),
         # que YA modela nacimiento/muerte + capacidad de carga en una sola
         # formula continua: crece ~exponencial cuando la poblacion esta
         # lejos de la capacidad K, se autolimita suave cerca de K (sin
-        # necesidad de un factor de amortiguacion posterior ad-hoc), y
-        # decae hacia 0 (no hacia K) cuando la muerte domina -- sin clamp
+        # necesidad de un factor de amortiguacion posterior ad hoc), y
+        # decae hacia 0 (no hacia K) cuando la muerte domina, sin clamp
         # arbitrario en ningun caso, el techo real es K (capacidad de
         # carga: soft_cap, que a su vez es contextual via
         # population_capacity_mult acumulado de tecnologia).
@@ -688,7 +688,7 @@ class CivilizationModule(Module):
                 if denom <= 1e-9:
                     # Asintota matematica del modelo (poblacion YA sobre
                     # capacidad y con muerte dominante: ambas presiones
-                    # apuntan para el mismo lado) -- se resuelve como
+                    # apuntan para el mismo lado), se resuelve como
                     # decaimiento exponencial simple en vez de dividir
                     # por un denominador que cruza cero.
                     new_population = p0 * math.exp(r * dt_years)
@@ -700,7 +700,7 @@ class CivilizationModule(Module):
         # Fase 7: el crecimiento/decaimiento se calcula agregado (misma
         # formula logistica ya validada, sin duplicarla N veces con el
         # riesgo de reintroducir el bug de colapso/explosion) y se
-        # redistribuye proporcionalmente entre planetas -- cada colonia
+        # redistribuye proporcionalmente entre planetas, cada colonia
         # crece/decae al mismo ritmo relativo que el conjunto, en vez de
         # perder su distribucion. _reconcile_by_planet ya dejo
         # population_by_planet sincronizado con el civ.population DE
@@ -774,8 +774,8 @@ class CivilizationModule(Module):
         civ.collapse_reason = reason
         state.alive_civilization_ids.discard(civ.id)
         collapse_data = {"civ_id": civ.id, "reason": reason}
-        # NEXUS-CausalBench: coeficientes qsd reales del tick, derivados del SimState.
-        # Con el flag apagado el evento es byte-idéntico al de NEXUS-0 v3.
+        # NEXUS CausalBench: coeficientes qsd reales del tick, derivados del SimState.
+        # Con el flag apagado el evento es byte idéntico al de NEXUS 0 v3.
         if os.environ.get("NEXUS_CAUSAL_DAG") == "1":
             factors = {
                 "anomalia_termica": clamp(1.0 - getattr(civ, "stability", 0.7)),
@@ -796,7 +796,7 @@ class CivilizationModule(Module):
         ))
 
     def _update_government(self, state: SimState, civ: Civilization) -> None:
-        # NEXUS-1 (A): con el flag ON el sistema político es el vector continuo;
+        # NEXUS 1 (A): con el flag ON el sistema político es el vector continuo;
         # no se elige una etiqueta de gobierno por umbral de población.
         if os.environ.get("NEXUS_POWER_VECTOR") == "1":
             return
@@ -809,11 +809,11 @@ class CivilizationModule(Module):
         # poblacion que oscila alrededor de un umbral (GOVERNMENT_THRESHOLDS)
         # cambia de gobierno CASI CADA TICK, y cada cambio dispara una
         # Figura (tirano/legislador, modules/m6_figures.py) que empuja
-        # stability +/- -- eso realimenta birth/death_rate (via los
+        # stability +/-, eso realimenta birth/death_rate (via los
         # umbrales de stability_mod/war_penalty en _update_population) y
         # amplifica la oscilacion en vez de dejarla asentarse: una civ
-        # chica y fragil puede quedar en un ciclo caotico de crecer-
-        # colapsar-crecer hasta morir. Cooldown minimo entre cambios de
+        # chica y fragil puede quedar en un ciclo caotico de crecer
+        # colapsar crecer hasta morir. Cooldown minimo entre cambios de
         # gobierno (independiente de cuantos ticks pasen entremedio).
         if civ.government_changed_year is not None and state.year - civ.government_changed_year < GOVERNMENT_CHANGE_COOLDOWN_YEARS:
             return
@@ -828,7 +828,7 @@ class CivilizationModule(Module):
             data={"civ_id": civ.id, "from": old_gov, "to": new_gov},
         ))
 
-    # -- investigacion --------------------------------------------------------
+    # investigacion,
 
     def _advance_research(self, state: SimState, civ: Civilization, dt_years: int) -> None:
         if not civ.researching_tech_key:

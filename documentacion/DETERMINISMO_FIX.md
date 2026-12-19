@@ -21,11 +21,11 @@ El orden de iteración de un `set` de strings depende de `PYTHONHASHSEED`, que
 Python aleatoriza por proceso. Dos puntos del motor consumen RNG dentro de ese
 orden:
 
-- `modules/m18_planet_ecology.py:138` — `for planet_key in civ.unlocked_planets:`
+- `modules/m18_planet_ecology.py:138`, `for planet_key in civ.unlocked_planets:`
   (un `set`), con `state.rng.chance(...)` dentro. Aquí empezaba la divergencia:
   mientras solo existe `"earth"` no hay diferencia; al desbloquearse varios
   planetas, el orden cambia y el sorteo recae sobre otro planeta.
-- `modules/m8_diplomacy.py:450-453` — `missing` se construye desde
+- `modules/m8_diplomacy.py:450-453`, `missing` se construye desde
   `b.known_tech_keys` (otro `set`) y se elige con `state.rng.choice(missing)`.
 
 Además, `core/engine.py:469` exportaba `list(c.unlocked_planets)`, haciendo que
@@ -66,13 +66,13 @@ El golden no se regeneró: no había ninguna diferencia que registrar.
 
 Los 14 contrafactuales de `barrido_8m/` se generaron con el motor anterior al
 fix y **no son exactamente reproducibles** con el código actual (difieren en
-~0,3–0,4 % de los eventos). Se regeneran como `barrido_8m_v2/`, con semillas y
+~0,3 a 0,4 % de los eventos). Se regeneran como `barrido_8m_v2/`, con semillas y
 configuración idénticas y `PYTHONHASHSEED=0` fijo. El v1 se conserva como
 dataset histórico, no se mezcla con el v2 en ninguna métrica.
 
 **Prueba cerrada.** La corrida de seed 999 a 16 M con `PYTHONHASHSEED=1` terminó
 (163.685 eventos). Sus primeros 18.660 eventos con `year < 8_000_000` son
-byte-idénticos a `barrido_8m_v2/events_seed_999.json` (generado con
+byte idénticos a `barrido_8m_v2/events_seed_999.json` (generado con
 `PYTHONHASHSEED=0`). Esto demuestra a la vez independencia del hash seed e
 independencia del horizonte. Nota de método: el filtro debe ser estricto
 (`< 8_000_000`), porque la corrida de 8 M emite su último evento en 7.999.900

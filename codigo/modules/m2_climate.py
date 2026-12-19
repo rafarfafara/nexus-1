@@ -30,7 +30,7 @@ from modules.base import Module
 
 
 def generate_climate(world: World, co2_ppm: float) -> Climate:
-    """Genera el clima completo para un World dado -- EXACTAMENTE el mismo
+    """Genera el clima completo para un World dado, EXACTAMENTE el mismo
     pipeline que usa ClimateModule.setup() para el planeta natal, extraido
     como funcion reusable. core/geography.py lo reusa tal cual para
     planetas colonizados (Estrato 9), a una escala de grilla mas chica."""
@@ -97,7 +97,7 @@ def _neighbor_avg_elevation(heightmap: list, gw: int, gh: int, col: int, row: in
 def _area_weighted_avg(values: list, gw: int, gh: int) -> float:
     """Promedio ponderado por area real de celda (cos(lat)): una celda
     cerca del polo representa mucha menos superficie que una en el
-    ecuador, y un promedio simple la sobre-pesa."""
+    ecuador, y un promedio simple la sobre pesa."""
     total, weight_sum = 0.0, 0.0
     for row in range(gh):
         lat = 90.0 - (row + 0.5) / gh * 180.0

@@ -1,4 +1,4 @@
-# Ataque — R-021 (life_expectancy_years)
+# Ataque, R 021 (life_expectancy_years)
 
 **Atacante:** A1 Red Team · **Resultado:** ❌ NO EXPLOITABLE
 

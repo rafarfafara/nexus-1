@@ -1,4 +1,4 @@
-"""Meta-QSD: las reglas sociales pueden reescribir las reglas (NEXUS-1).
+"""Meta QSD: las reglas sociales pueden reescribir las reglas (NEXUS 1).
 
 Cada civilización posee su propia «ley social» codificada como genoma TLV:
 bloques de términos (peso + operación) y un ancla. Eventos extremos o un

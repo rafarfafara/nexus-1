@@ -1,4 +1,4 @@
-# CONTRATOS — grafo módulo → estado → evento → consumidor
+# CONTRATOS, grafo módulo → estado → evento → consumidor
 
 *Generado por `herramientas/grafo_contratos.py` (A8). Análisis estático, solo lectura: no ejecuta la simulación ni modifica el motor.*
 
@@ -12,27 +12,27 @@
 
 | Módulo | Escribe estado | Lee estado | Emite | Consume |
 |---|---|---|---|---|
-| `m10_climate_feedback.py` | `climate`, `co2_ppm`, `global_temperature_anomaly` | `climate`, `co2_ppm`, `global_temperature_anomaly`, `rng`, `year` | `CLIMATE_SHIFT`, `NATURAL_DISASTER` | — |
-| `m11_culture.py` | `belief_archives`, `beliefs` | `belief_archives`, `beliefs`, `languages`, `memory_archives`, `rng`, `year` | `ART_MOVEMENT_EMERGED`, `BELIEF_DIFFUSED`, `CIVIL_RELIGION`, `FUNDAMENTALISM_ROSE`, `LANGUAGE_CONVERGED`, `LANGUAGE_DIVERGED`, `NEW_RELIGION_EMERGED`, `SCHISM_RELIGIOUS`, `SECULARIZATION_ADVANCED`, `SYNCRETISM_FORMED` | — |
-| `m12_society.py` | — | `civilizations`, `rng`, `species`, `territory`, `year` | `IDENTITY_TENSION`, `RIGHTS_EXPANDED`, `RIGHTS_RESTRICTED`, `SOCIAL_MOVEMENT_EMERGED`, `SOCIAL_MOVEMENT_RESOLVED` | — |
-| `m13_law.py` | — | `beliefs`, `civilizations`, `conflicts`, `figures`, `rng`, `year` | `ANTICORRUPTION_REFORM`, `CORRUPTION_SCANDAL`, `CRIME_WAVE`, `LEGAL_SYSTEM_ESTABLISHED`, `WAR_CRIME_TRIBUNAL` | — |
-| `m14_knowledge.py` | — | `rng`, `year` | `INSTITUTION_FOUNDED`, `IP_REGIME_CHANGED`, `LITERACY_MILESTONE` | — |
-| `m15_economy2.py` | — | `rng`, `year` | `CIRCULAR_ECONOMY_ADOPTED`, `HOUSING_CRISIS`, `SECTOR_SHIFT` | — |
-| `m16_technosociety.py` | `ai_entities` | `ai_entities`, `civilizations`, `relationships`, `rng`, `year` | `AI_ALIGNMENT_SHIFT`, `AI_CONSCIOUSNESS_EMERGED`, `AI_ROGUE`, `AUTOMATION_UNREST`, `PROPAGANDA_CAMPAIGN` | — |
+| `m10_climate_feedback.py` | `climate`, `co2_ppm`, `global_temperature_anomaly` | `climate`, `co2_ppm`, `global_temperature_anomaly`, `rng`, `year` | `CLIMATE_SHIFT`, `NATURAL_DISASTER` |  |
+| `m11_culture.py` | `belief_archives`, `beliefs` | `belief_archives`, `beliefs`, `languages`, `memory_archives`, `rng`, `year` | `ART_MOVEMENT_EMERGED`, `BELIEF_DIFFUSED`, `CIVIL_RELIGION`, `FUNDAMENTALISM_ROSE`, `LANGUAGE_CONVERGED`, `LANGUAGE_DIVERGED`, `NEW_RELIGION_EMERGED`, `SCHISM_RELIGIOUS`, `SECULARIZATION_ADVANCED`, `SYNCRETISM_FORMED` |  |
+| `m12_society.py` |  | `civilizations`, `rng`, `species`, `territory`, `year` | `IDENTITY_TENSION`, `RIGHTS_EXPANDED`, `RIGHTS_RESTRICTED`, `SOCIAL_MOVEMENT_EMERGED`, `SOCIAL_MOVEMENT_RESOLVED` |  |
+| `m13_law.py` |  | `beliefs`, `civilizations`, `conflicts`, `figures`, `rng`, `year` | `ANTICORRUPTION_REFORM`, `CORRUPTION_SCANDAL`, `CRIME_WAVE`, `LEGAL_SYSTEM_ESTABLISHED`, `WAR_CRIME_TRIBUNAL` |  |
+| `m14_knowledge.py` |  | `rng`, `year` | `INSTITUTION_FOUNDED`, `IP_REGIME_CHANGED`, `LITERACY_MILESTONE` |  |
+| `m15_economy2.py` |  | `rng`, `year` | `CIRCULAR_ECONOMY_ADOPTED`, `HOUSING_CRISIS`, `SECTOR_SHIFT` |  |
+| `m16_technosociety.py` | `ai_entities` | `ai_entities`, `civilizations`, `relationships`, `rng`, `year` | `AI_ALIGNMENT_SHIFT`, `AI_CONSCIOUSNESS_EMERGED`, `AI_ROGUE`, `AUTOMATION_UNREST`, `PROPAGANDA_CAMPAIGN` |  |
 | `m17_history.py` | `era_log` | `era_log`, `rng`, `total_civilizations`, `year` | `ANTIFRAGILITY_GAIN`, `ERA_CLASSIFIED`, `SIMULATION_HYPOTHESIS_DISCOVERED` | `CIVIL_WAR`, `ECONOMIC_CRISIS`, `KARDASHEV_MILESTONE`, `PEACE_TREATY`, `REVOLUTION` |
-| `m18_planet_ecology.py` | — | `climate`, `global_temperature_anomaly`, `planets`, `rng`, `year` | `CLIMATE_MIGRATION`, `FOOD_SECURITY_CRISIS`, `PLANET_TERRAFORMED`, `WATER_CRISIS` | — |
+| `m18_planet_ecology.py` |  | `climate`, `global_temperature_anomaly`, `planets`, `rng`, `year` | `CLIMATE_MIGRATION`, `FOOD_SECURITY_CRISIS`, `PLANET_TERRAFORMED`, `WATER_CRISIS` |  |
 | `m19_security.py` | `cyber_conflicts` | `civilizations`, `cyber_conflicts`, `rng`, `year` | `CYBER_ATTACK`, `DISARMAMENT`, `PEACE_CULTURE_MILESTONE` | `PEACE_TREATY`, `WAR_DECLARED` |
-| `m1_planet.py` | `atmosphere`, `world` | `rng`, `year` | `WORLD_GENERATED` | — |
+| `m1_planet.py` | `atmosphere`, `world` | `rng`, `year` | `WORLD_GENERATED` |  |
 | `m20_memory.py` | `memory_archives` | `beliefs`, `civilizations`, `memory_archives`, `rng`, `year` | `AGENT_LEARNED`, `AGENT_MEMORY`, `AGENT_RELATIONSHIP`, `MEMORY_DIVERGENCE` | `BATTLE`, `CIVILIZATION_BORN`, `CIVILIZATION_COLLAPSED`, `EPIDEMIC`, `FAMINE`, `FIGURE_EMERGED`, `MASS_EXTINCTION`, `NATURAL_DISASTER`, `WAR_DECLARED` |
-| `m21_emergence.py` | `ledger_archives`, `shared_worlds`, `sustainability_archives` | `beliefs`, `ledger_archives`, `relationships`, `rng`, `shared_worlds`, `sustainability_archives`, `year` | `BEHAVIORAL_BIAS_ACTED`, `CITIZEN_SCIENCE_EMERGED`, `ETHOS_CODIFIED`, `FUTURE_IMAGINARY_FORMED`, `GAME_PRACTICE_EMERGED`, `OPEN_COMMONS_FORMED`, `WORLDVIEW_ARTICULATED` | — |
-| `m2_climate.py` | `atmosphere`, `climate`, `co2_ppm` | `atmosphere`, `world`, `year` | `CLIMATE_SETTLED` | — |
-| `m3_life.py` | `agents`, `alive_species_ids`, `species`, `total_species` | `agents`, `alive_species_ids`, `climate`, `rng`, `species`, `world`, `year` | `LIFE_SEEDED` | — |
-| `m4_evolution.py` | `agents`, `alive_species_ids`, `radiative_adaptation_mutation_mult`, `radiative_adaptation_until`, `species`, `total_extinctions`, `total_species` | `agents`, `alive_species_ids`, `climate`, `radiative_adaptation_mutation_mult`, `radiative_adaptation_until`, `rng`, `species`, `world`, `year` | `AGENT_LEARNED`, `AGENT_LIFE_STAGE_CHANGED`, `DISABILITY_EMERGED`, `DISEASE_OUTBREAK_LOCAL`, `MASS_EXTINCTION`, `RADIATIVE_ADAPTATION_END`, `RADIATIVE_ADAPTATION_START`, `SPECIES_EMERGED`, `SPECIES_EXTINCT` | — |
-| `m5_civilization.py` | `alive_civilization_ids`, `beliefs`, `civilizations`, `languages`, `rulers`, `species`, `technologies`, `total_civilizations`, `total_species` | `alive_civilization_ids`, `beliefs`, `civilizations`, `climate`, `languages`, `market`, `planets`, `rng`, `rulers`, `species`, `technologies`, `territory`, `world`, `year` | `CIVILIZATION_BORN`, `CIVILIZATION_COLLAPSED`, `EPIDEMIC`, `FAMINE`, `FIRST_CONTACT_NATIVE`, `GOVERNMENT_CHANGED`, `INTELLIGENCE_EMERGED`, `PLANET_COLONIZED`, `TECH_DISCOVERED` | — |
+| `m21_emergence.py` | `ledger_archives`, `shared_worlds`, `sustainability_archives` | `beliefs`, `ledger_archives`, `relationships`, `rng`, `shared_worlds`, `sustainability_archives`, `year` | `BEHAVIORAL_BIAS_ACTED`, `CITIZEN_SCIENCE_EMERGED`, `ETHOS_CODIFIED`, `FUTURE_IMAGINARY_FORMED`, `GAME_PRACTICE_EMERGED`, `OPEN_COMMONS_FORMED`, `WORLDVIEW_ARTICULATED` |  |
+| `m2_climate.py` | `atmosphere`, `climate`, `co2_ppm` | `atmosphere`, `world`, `year` | `CLIMATE_SETTLED` |  |
+| `m3_life.py` | `agents`, `alive_species_ids`, `species`, `total_species` | `agents`, `alive_species_ids`, `climate`, `rng`, `species`, `world`, `year` | `LIFE_SEEDED` |  |
+| `m4_evolution.py` | `agents`, `alive_species_ids`, `radiative_adaptation_mutation_mult`, `radiative_adaptation_until`, `species`, `total_extinctions`, `total_species` | `agents`, `alive_species_ids`, `climate`, `radiative_adaptation_mutation_mult`, `radiative_adaptation_until`, `rng`, `species`, `world`, `year` | `AGENT_LEARNED`, `AGENT_LIFE_STAGE_CHANGED`, `DISABILITY_EMERGED`, `DISEASE_OUTBREAK_LOCAL`, `MASS_EXTINCTION`, `RADIATIVE_ADAPTATION_END`, `RADIATIVE_ADAPTATION_START`, `SPECIES_EMERGED`, `SPECIES_EXTINCT` |  |
+| `m5_civilization.py` | `alive_civilization_ids`, `beliefs`, `civilizations`, `languages`, `rulers`, `species`, `technologies`, `total_civilizations`, `total_species` | `alive_civilization_ids`, `beliefs`, `civilizations`, `climate`, `languages`, `market`, `planets`, `rng`, `rulers`, `species`, `technologies`, `territory`, `world`, `year` | `CIVILIZATION_BORN`, `CIVILIZATION_COLLAPSED`, `EPIDEMIC`, `FAMINE`, `FIRST_CONTACT_NATIVE`, `GOVERNMENT_CHANGED`, `INTELLIGENCE_EMERGED`, `PLANET_COLONIZED`, `TECH_DISCOVERED` |  |
 | `m6_figures.py` | `figures`, `kardashev` | `civilizations`, `figures`, `kardashev`, `rng`, `technologies`, `year` | `FIGURE_EMERGED`, `KARDASHEV_ADVANCED`, `KARDASHEV_MILESTONE` | `AI_ALIGNMENT_SHIFT`, `CIVILIZATION_BORN`, `GOVERNMENT_CHANGED`, `RIGHTS_EXPANDED`, `SCHISM_RELIGIOUS`, `SIMULATION_HYPOTHESIS_DISCOVERED`, `TECH_DISCOVERED` |
-| `m7_economy.py` | `currencies`, `market`, `trade_agreements` | `beliefs`, `civilizations`, `currencies`, `market`, `relationships`, `rng`, `trade_agreements`, `year` | `CURRENCY_COLLAPSED`, `CURRENCY_CREATED`, `ECONOMIC_CRISIS`, `RELIGIOUS_CONVERSION`, `TRADE_AGREEMENT_BROKEN`, `TRADE_AGREEMENT_SIGNED` | — |
-| `m8_diplomacy.py` | `active_conflict_ids`, `conflicts` | `active_conflict_ids`, `beliefs`, `civilizations`, `conflicts`, `memory_archives`, `relationships`, `rng`, `territory`, `world`, `year` | `ALLIANCE_BROKEN`, `ALLIANCE_FORMED`, `BATTLE`, `ESPIONAGE_CAUGHT`, `ESPIONAGE_SUCCESS`, `PEACE_TREATY`, `TECHNOLOGY_TRANSFER`, `TERRITORY_CLAIMED`, `WAR_DECLARED` | — |
-| `m9_politics.py` | `factions`, `rulers` | `factions`, `rng`, `rulers`, `year` | `CIVIL_WAR`, `REVOLUTION`, `RULER_DIED`, `SUCCESSION_CRISIS` | — |
+| `m7_economy.py` | `currencies`, `market`, `trade_agreements` | `beliefs`, `civilizations`, `currencies`, `market`, `relationships`, `rng`, `trade_agreements`, `year` | `CURRENCY_COLLAPSED`, `CURRENCY_CREATED`, `ECONOMIC_CRISIS`, `RELIGIOUS_CONVERSION`, `TRADE_AGREEMENT_BROKEN`, `TRADE_AGREEMENT_SIGNED` |  |
+| `m8_diplomacy.py` | `active_conflict_ids`, `conflicts` | `active_conflict_ids`, `beliefs`, `civilizations`, `conflicts`, `memory_archives`, `relationships`, `rng`, `territory`, `world`, `year` | `ALLIANCE_BROKEN`, `ALLIANCE_FORMED`, `BATTLE`, `ESPIONAGE_CAUGHT`, `ESPIONAGE_SUCCESS`, `PEACE_TREATY`, `TECHNOLOGY_TRANSFER`, `TERRITORY_CLAIMED`, `WAR_DECLARED` |  |
+| `m9_politics.py` | `factions`, `rulers` | `factions`, `rng`, `rulers`, `year` | `CIVIL_WAR`, `REVOLUTION`, `RULER_DIED`, `SUCCESSION_CRISIS` |  |
 
 ## 2. Campos escritos sin lectura estática
 
@@ -44,7 +44,7 @@ Ninguno.
 
 ## 3. Campos sin asignación directa
 
-Se inicializan por constructor/default y solo se mutan mediante métodos (`state.territory.claim(...)`): el análisis no los cuenta como escritura directa, pero están vivos.
+Se inicializan por constructor/default y solo se mutan con métodos (`state.territory.claim(...)`): el análisis no los cuenta como escritura directa, pero están vivos.
 
 | Campo | Mutado desde |
 |---|---|

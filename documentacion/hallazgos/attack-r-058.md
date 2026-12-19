@@ -1,4 +1,4 @@
-# Ataque — R-058 (57 RAZA Y ETNICIDAD)
+# Ataque, R 058 (57 RAZA Y ETNICIDAD)
 
 A1 · **test verificado contra mutación**.
 

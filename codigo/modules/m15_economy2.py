@@ -1,15 +1,15 @@
 """
-Modulo 15: Economia profunda -- sectores, empleo, vivienda, economia circular.
+Modulo 15: Economia profunda, sectores, empleo, vivienda, economia circular.
 
 Estrato 6 de "Modo Genesis". Extiende lo que ya vive en
 modules/m5_civilization.py (produccion/consumo/GDP) sin tocarlo: los
 sectores (primario/secundario/terciario/cuaternario) se mueven
 GRADUALMENTE hacia el equilibrio que su tech_level "deberia" dar
-(core/economy.py:target_sectors) -- nunca saltan de golpe, asi que una
+(core/economy.py:target_sectors), nunca saltan de golpe, asi que una
 civilizacion puede quedar rezagada en su propia transicion economica
-(path-dependency real, pedido explicito del operador). La economia
-circular es un toggle con trade-off autentico: menos emisiones, pero
-investigacion mas lenta -- reusa accumulate_mult_effect de
+(path dependency real, pedido explicito del operador). La economia
+circular es un toggle con trade off autentico: menos emisiones, pero
+investigacion mas lenta, reusa accumulate_mult_effect de
 modules/m5_civilization.py (mismo mecanismo de efectos acumulados que ya
 usa el arbol tecnologico, no un campo nuevo por efecto).
 """
@@ -58,7 +58,7 @@ class Economy2Module(Module):
         if state.year > 0 and state.year % CIRCULAR_CHECK_YEARS == 0:
             self._maybe_adopt_circular_economy(state)
 
-    # -- sectores (path-dependency real) ---------------------------------------
+    # sectores (path dependency real),
 
     def _update_sectors(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -83,7 +83,7 @@ class Economy2Module(Module):
                     data={"civ_id": civ.id, "from": dominant_before, "to": dominant_after},
                 ))
 
-    # -- vivienda y empleo -----------------------------------------------------
+    # vivienda y empleo,
 
     def _update_housing_and_employment(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -113,7 +113,7 @@ class Economy2Module(Module):
                     data={"civ_id": civ.id, "housing_stress": civ.housing_stress},
                 ))
 
-    # -- economia circular (trade-off real) -------------------------------------
+    # economia circular (trade off real),
 
     def _maybe_adopt_circular_economy(self, state: SimState) -> None:
         for civ in state.living_civilizations():

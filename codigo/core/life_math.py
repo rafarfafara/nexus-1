@@ -1,14 +1,14 @@
 """
-NEXUS-0: Funciones puras para el origen y siembra de la vida.
+NEXUS 0: Funciones puras para el origen y siembra de la vida.
 
 Tres hipotesis de origen (config `life.origin`), todas en agua profunda sin
 luz solar (coherente con que el metabolismo inicial sea quimiosintetico,
 sin necesitar fotosintesis):
 
-  - "ocean_deep":  cualquier celda oceanica de gran profundidad.
+  - "ocean_deep": cualquier celda oceanica de gran profundidad.
   - "hydrothermal": celda oceanica ademas junto a un borde de placas (los
     respiraderos hidrotermales reales se forman en dorsales oceanicas,
-    bordes divergentes/convergentes bajo el agua) — hipotesis cientifica
+    bordes divergentes/convergentes bajo el agua), hipotesis cientifica
     real de origen de la vida (Martin & Russell, 2007).
   - "mantle": variante especulativa, no ligada a geografia de superficie
     (el manto esta bajo la corteza, no lo modelamos); se implementa como

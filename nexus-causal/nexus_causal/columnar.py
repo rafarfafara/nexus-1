@@ -1,7 +1,7 @@
 """Prototipo columnar (CSV) para el hito 9. NO es Parquet.
 
-Parquet requiere pyarrow, no instalado y sin espacio seguro en disco. Este módulo
-demuestra la proyección del Causal DAG v1 a columnas y su round-trip exacto.
+Parquet necesita pyarrow, no instalado y sin espacio seguro en disco. Este módulo
+demuestra la proyección del Causal DAG v1 a columnas y su round trip exacto.
 Esquema destino documentado en `spec/HITO9_FORMATO_COLUMNAR.md`.
 """
 from __future__ import annotations

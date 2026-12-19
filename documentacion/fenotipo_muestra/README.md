@@ -17,7 +17,7 @@ de un hash del tipo de nodo. El fondo es el bioma `nicho_construido`.
 - módulos presentes y ausentes.
 
 Formas observadas en la muestra: filamento (4 nodos), red (16), colonia (8),
-cristal de un solo nodo (no-emergencia válida), simbionte (12) y enjambre (6).
+cristal de un solo nodo (no emergencia válida), simbionte (12) y enjambre (6).
 
 Cuando el fenotipo V2 se integre al motor y las corridas se regeneren, se
 generará una muestra equivalente con **genomas reales extraídos de las corridas**

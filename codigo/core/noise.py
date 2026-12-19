@@ -1,5 +1,5 @@
 """
-NEXUS-0: Ruido de gradiente (Perlin clasico) en 3D, puro stdlib.
+NEXUS 0: Ruido de gradiente (Perlin clasico) en 3D, puro stdlib.
 
 Se usa para generar el heightmap sobre una esfera: cada celda del grid se
 proyecta a un punto 3D unitario (lat/lon -> xyz) y se evalua el ruido ahi.
@@ -35,7 +35,7 @@ class Perlin3D:
 
     def __init__(self, rng: Rng):
         perm = list(range(256))
-        # Fisher-Yates determinista usando el rng del proyecto.
+        # Fisher Yates determinista usando el rng del proyecto.
         for i in range(255, 0, -1):
             j = rng.randint(0, i)
             perm[i], perm[j] = perm[j], perm[i]
@@ -70,7 +70,7 @@ class Perlin3D:
 
     def fractal(self, x: float, y: float, z: float, octaves: int = 6,
                 persistence: float = 0.5, lacunarity: float = 2.0) -> float:
-        """Suma fractal de octavas. Normalizado aproximadamente a [-1, 1]."""
+        """Suma fractal de octavas. Normalizado más o menos a [-1, 1]."""
         total = 0.0
         amplitude = 1.0
         frequency = 1.0

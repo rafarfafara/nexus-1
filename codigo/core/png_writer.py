@@ -1,7 +1,7 @@
 """
-NEXUS-0: Escritor de PNG minimo, stdlib puro (sin Pillow/numpy).
+NEXUS 0: Escritor de PNG minimo, stdlib puro (sin Pillow/numpy).
 
-Solo lo necesario para volcar un buffer RGB a un archivo .png: un chunk
+Solo lo necesario para volcar un buffer RGB a un archivo.png: un chunk
 IHDR, un IDAT (filtro "none" por scanline + zlib) y el IEND. Suficiente
 para visualizar mapas de debug (heightmap, placas, biomas).
 """

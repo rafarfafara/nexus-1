@@ -1,5 +1,5 @@
 """
-NEXUS-0: Dinastias, gobernantes y facciones internas.
+NEXUS 0: Dinastias, gobernantes y facciones internas.
 
 Arbol genealogico real: cada Ruler conoce a sus padres e hijos (ids),
 lo que permite reconstruir la dinastia completa. La sucesion sigue el

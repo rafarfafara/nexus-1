@@ -2,9 +2,9 @@
 
 Generado: 2026-11-21 10:35:36
 
-Archivos encontrados: 16 | documentos Ãºnicos (por SHA-256): 9
+Archivos encontrados: 16 | documentos Ãºnicos (por SHA 256): 9
 
-| # | Documento | TamaÃ±o | SHA-256 (corto) | Ubicaciones de origen |
+| # | Documento | TamaÃ±o | SHA 256 (corto) | Ubicaciones de origen |
 |---|-----------|--------|-----------------|------------------------|
 | 1 | MEGADOC_B_nexus0.md | 178.2 KB | 5C0CEAD62BDD2918 | MEGADOC_B_nexus0.md |
 | 2 | README.md | 23.6 KB | 2CD68B2B0BA23889 | nexus0_memoria\README.md<br>extracted\nexus0\README.md<br>extracted\RCNEOCONSOLIDADOV2.0\nexus0\README.md |
@@ -18,6 +18,6 @@ Archivos encontrados: 16 | documentos Ãºnicos (por SHA-256): 9
 
 ## Notas
 
-- Los archivos duplicados (mismo SHA-256) se copiaron una sola vez; el Ã­ndice lista todas sus ubicaciones originales.
+- Los archivos duplicados (mismo SHA 256) se copiaron una sola vez; el Ã­ndice lista todas sus ubicaciones originales.
 - `NEXUS0_CATEGORIAS_Y_PREGUNTAS.md` tiene dos versiones distintas (1,537,382 y 1,522,774 bytes): ambas se conservan.
-- Los 4 archivos `nexus0.zip` son idÃ©nticos (SHA-256 `52231300B3D8EEBAF7CF8D5097E0A0F2528ED68E9DC06DFB657F101F6218A522`).
+- Los 4 archivos `nexus0.zip` son idÃ©nticos (SHA 256 `52231300B3D8EEBAF7CF8D5097E0A0F2528ED68E9DC06DFB657F101F6218A522`).

@@ -1,10 +1,10 @@
-# Ataque — R-009 (sostenibilidad)
+# Ataque, R 009 (sostenibilidad)
 
 **Atacante:** A1 Red Team · **Objetivo:** romper el fix de `R-009` · **Resultado:** ✅ EXPLOIT ENCONTRADO
 
 ## Exploit
 
-`core/engine.py::Engine.inject` (líneas ~167-198) aplica cualquier `civ_param` con:
+`core/engine.py::Engine.inject` (líneas ~167 a 198) aplica cualquier `civ_param` con:
 
 ```python
 if civ is None or field_name is None or not hasattr(civ, field_name):

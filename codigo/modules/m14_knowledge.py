@@ -2,7 +2,7 @@
 Modulo 14: Saber e instruccion.
 
 Estrato 5 de "Modo Genesis". La alfabetizacion se trackea por estrato
-social (core/knowledge.py:target_literacy), no como un solo float --
+social (core/knowledge.py:target_literacy), no como un solo float,
 ligada a la desigualdad ya existente (Estrato 3). Las instituciones dan
 bonus no lineal a investigacion (reusan accumulate_mult_effect, mismo
 mecanismo que el arbol tecnologico); el regimen de propiedad intelectual
@@ -33,7 +33,7 @@ LITERACY_CHECK_YEARS = 10_000
 INSTITUTION_CHECK_YEARS = 20_000
 
 # Amortiguacion del bonus/penalizacion de progreso de investigacion por
-# alfabetizacion -- evita que una sola actualizacion mueva demasiado el
+# alfabetizacion, evita que una sola actualizacion mueva demasiado el
 # progreso acumulado de una tecnologia en curso.
 LITERACY_RESEARCH_DAMPING = 0.3
 
@@ -57,7 +57,7 @@ class KnowledgeModule(Module):
             self._maybe_information_regime(state)
             self._maybe_found_institutions(state)
 
-    # -- alfabetizacion (distribucion, no un solo float) ------------------------
+    # alfabetizacion (distribucion, no un solo float),
 
     def _maybe_education_system(self, state: SimState) -> None:
         """Cat. 22: sistema educativo con presión qsd y fork propio."""
@@ -109,7 +109,7 @@ class KnowledgeModule(Module):
                 mult = literacy_research_multiplier(civ.literacy, getattr(civ, "citizen_science", {}))
                 civ.research_progress_years += LITERACY_CHECK_YEARS * (mult - 1.0) * LITERACY_RESEARCH_DAMPING
 
-    # -- regimen de propiedad intelectual ---------------------------------------
+    # regimen de propiedad intelectual,
 
     def _ensure_ip_regime(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -125,7 +125,7 @@ class KnowledgeModule(Module):
                 ))
                 continue
 
-            # ip_regime se fijaba una vez y nunca cambiaba -- si el
+            # ip_regime se fijaba una vez y nunca cambiaba, si el
             # contexto (rights_index) se movio mucho desde entonces, cabe
             # una reforma (baja probabilidad, no automatica).
             baseline = self._ip_regime_context.get(civ.id, civ.rights_index)
@@ -143,7 +143,7 @@ class KnowledgeModule(Module):
                         data={"civ_id": civ.id, "ip_regime": new_regime, "from": old_regime},
                     ))
 
-    # -- instituciones (bonus no lineal, no un campo por efecto) ----------------
+    # instituciones (bonus no lineal, no un campo por efecto),
 
     def _maybe_information_regime(self, state: SimState) -> None:
         """Cat. 81: régimen de información con presión qsd y fork propio."""

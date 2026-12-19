@@ -83,7 +83,7 @@ def generate(events, limit: int, *, min_factors: int = 3, choice_mode: str = "se
         usable = {k: float(v) for k, v in factors.items() if isinstance(v, (int, float))}
         semantic = semanticize(usable)
         if variants == "subsets":
-            # Variante subset-choice: cada pregunta usa un subconjunto (>= min_factors)
+            # Variante subset choice: cada pregunta usa un subconjunto (>= min_factors)
             # de los factores REALES del reporte; el máximo dentro del subconjunto es único.
             if len(usable) < min_factors:
                 continue

@@ -1,4 +1,4 @@
-# Hallazgo R-046 — 37 EDAD Y GENERACIONES
+# Hallazgo R 046, 37 EDAD Y GENERACIONES
 
 Fase 3 lote 4 · sin test propio.
 

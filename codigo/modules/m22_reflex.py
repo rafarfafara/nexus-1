@@ -1,7 +1,7 @@
 """Modulo 22: escala reflexiva (Fases B, C y D del rediseno de Kardashev).
 
 B: cinco capacidades con inercia + novelty.
-C: efecto mecanico de VII-X.
+C: efecto mecanico de VII X.
 D: dos vias rivales al XI (intervencion del Observador / teoria de la
 invariancia) y contacto XII bilateral: la civ senala, el operador decide.
 
@@ -73,7 +73,7 @@ class ReflexModule(Module):
 
         state.kardashev_reflexive = max_reflexive
 
-    # -- escalones normales ---------------------------------------------------
+    # escalones normales,
 
     def _advance(self, state, civ, gate, caps) -> bool:
         anchor, p, factors = reflex_pressure(caps, gate)
@@ -98,7 +98,7 @@ class ReflexModule(Module):
         ))
         return True
 
-    # -- XI: dos vias que compiten --------------------------------------------
+    # XI: dos vias que compiten,
 
     def _try_revelation(self, state, civ, caps) -> None:
         a_a, p_a, f_a = intervention_pressure(civ, state)
@@ -161,7 +161,7 @@ class ReflexModule(Module):
         if mode in ("theory", "both"):
             civ.stability = max(0.0, float(civ.stability) - 0.02)
 
-    # -- XII: senales y propuestas, siempre bilaterales -----------------------
+    # XII: senales y propuestas, siempre bilaterales,
 
     def _post_contact(self, state, civ) -> None:
         if civ.kardashev_reflexive < REFLEX_XI:

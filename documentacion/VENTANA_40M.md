@@ -61,7 +61,7 @@ Misma corrida `qsd` seed 42, reanudada desde checkpoint. Comparación del export
 
 **Mi conclusión anterior ("con 8,3 M alcanza; no hace falta seguir") era incorrecta.** En 31,7 M años adicionales aparecen **11 tipos de evento que no existían en el export a 8,3 M**, cuatro de ellos con mecanismos que la auditoría había calificado solo por código:
 
-- `disarmament` (D4 en PAZ) recién a 12,82 M — en 8,3 M nunca había disparado.
+- `disarmament` (D4 en PAZ) recién a 12,82 M, en 8,3 M nunca había disparado.
 - `war_crime_tribunal` (D3 en DIH) recién a 27,14 M.
 - `open_commons_formed` (D1 en OPEN SOURCE) recién a 8,62 M.
 - `language_diverged` (D3 en LINGÜÍSTICA) recién a 13,64 M.

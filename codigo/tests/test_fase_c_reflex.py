@@ -1,4 +1,4 @@
-"""Fase C: efectos mecanicos de VII-X (tests de mutacion)."""
+"""Fase C: efectos mecanicos de VII X (tests de mutacion)."""
 from __future__ import annotations
 
 import os

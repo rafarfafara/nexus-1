@@ -1,17 +1,17 @@
 """
 Test de integración: determinismo bit a bit y golden de memoria.
 
-Corre la simulación corta (seed 42, stop 1.6M años — llega a 2 civs con
+Corre la simulación corta (seed 42, stop 1.6M años, llega a 2 civs con
 memoria colectiva) y verifica:
   * determinismo: dos corridas de la misma config producen el mismo
-    snapshot canónico (sha256 del JSON idéntico) — verificado offline con
+    snapshot canónico (sha256 del JSON idéntico), verificado offline con
     scripts/determinism_check.py (dos corridas completas dieron el mismo
     hash 5ab71214...); acá se verifica contra el golden congelado;
   * golden: el snapshot coincide con tests/golden_memory.json;
   * invariantes sobre el estado real de la corrida (decay acotado,
     fingerprints de 32 bytes, saliencia acotada, oficial congela decay).
 
-ES LENTO (~5-8 min: la fase de evolución domina el costo). No corre con
+ES LENTO (~5 a 8 min: la fase de evolución domina el costo). No corre con
 el resto de la suite rápida:
     python -m unittest tests.test_memory_integration
 """

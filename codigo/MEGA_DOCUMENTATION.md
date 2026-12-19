@@ -1,4 +1,4 @@
-# NEXUS-0: DOCUMENTACIÓN COMPLETA DEL SISTEMA DE SIMULACIÓN CIVILIZACIONAL
+# NEXUS 0: DOCUMENTACIÓN COMPLETA DEL SISTEMA DE SIMULACIÓN CIVILIZACIONAL
 
 **VERSIÓN EXTENDIDA: 300,000+ PALABRAS**
 
@@ -13,7 +13,7 @@
 5. [Parámetros de Configuración](#parámetros-de-configuración)
 6. [Los 10 Estratos del Modo Génesis](#los-10-estratos-del-modo-génesis)
 7. [Arquitectura del Sistema](#arquitectura-del-sistema)
-8. [Módulos del Motor - Análisis Profundo](#módulos-del-motor---análisis-profundo)
+8. [Módulos del Motor, Análisis Profundo](#módulos-del-motor---análisis-profundo)
 9. [Sistema de Datos](#sistema-de-datos)
 10. [Eventos y EventBus](#eventos-y-eventbus)
 11. [Simulación Paso a Paso](#simulación-paso-a-paso)
@@ -31,22 +31,22 @@
 
 ## Introducción y Concepto
 
-### ¿Qué es NEXUS-0?
+### ¿Qué es NEXUS 0,
 
-NEXUS-0 es un motor de simulación civilizacional de ultra-larga escala temporal que modela la evolución completa de especies, culturas, economías y sociedades humanas (y no-humanas) a lo largo de millones de años. A diferencia de simulaciones tradicionales que modelan ÚNICAMENTE agentes individuales O civilizaciones abstractas, NEXUS-0 integra ambos niveles de manera orgánica, permitiendo que fenómenos complejos como la emergencia de inteligencia, la especiación, la civilización, la economía compleja y hasta la IA consciente surjan naturalmente del comportamiento microscópico de organismos individuales bajo presiones ambientales reales.
+NEXUS 0 es un motor de simulación civilizacional de ultra larga escala temporal que modela la evolución completa de especies, culturas, economías y sociedades humanas (y no humanas) a lo largo de millones de años. A diferencia de simulaciones tradicionales que modelan Solo agentes individuales O civilizaciones abstractas, NEXUS 0 integra ambos niveles de manera orgánica, permitiendo que fenómenos complejos como la emergencia de inteligencia, la especiación, la civilización, la economía compleja y hasta la IA consciente surjan naturalmente del comportamiento microscópico de organismos individuales bajo presiones ambientales reales.
 
-### ¿Por qué NEXUS-0?
+### ¿Por qué NEXUS 0,
 
-El proyecto nace de una pregunta fundamental: ¿Podemos simular la historia completa de una civilización sin predefinir nada? Sin decirle "esta será una monarquía", sin hardcoder "estos serán los 50 posibles gobiernos", sin inventar "eventos históricos" a mano. En su lugar, ¿pueden estos fenómenos emerger orgánicamente de reglas físicas simples?
+El proyecto nace de una pregunta fundamental: ¿Podemos simular la historia completa de una civilización sin predefinir nada, Sin decirle "esta será una monarquía", sin hardcoder "estos serán los 50 posibles gobiernos", sin inventar "eventos históricos" a mano. En su lugar, ¿pueden estos fenómenos emerger orgánicamente de reglas físicas simples,
 
-NEXUS-0 responde "sí". Cada aspecto de una civilización — su gobierno, sus religiones, sus guerras, su tecnología, su economía — emerge de la interacción causal de agentes, ambiente y tiempo.
+NEXUS 0 responde "sí". Cada aspecto de una civilización, su gobierno, sus religiones, sus guerras, su tecnología, su economía, emerge de la interacción causal de agentes, ambiente y tiempo.
 
 ### Escala del Proyecto
 
 - **Rango temporal:** simulaciones de 100 millones de años
 - **Complejidad:** integra 10 estratos independientes (física, biología, psicología, economía, política, cultura, etc.)
 - **Emergencia real:** civilizaciones, idiomas, religiones, tecnologías, gobiernos surgen sin predefinición
-- **Determinismo:** reproducibilidad exacta mediante RNG con seed
+- **Determinismo:** reproducibilidad exacta con RNG con seed
 - **Performance:** ~19,000 años/segundo en hardware moderno (con optimizaciones NumPy)
 
 ---
@@ -59,7 +59,7 @@ NEXUS-0 responde "sí". Cada aspecto de una civilización — su gobierno, sus r
 - Python 3.9+
 - NumPy 1.20+
 - RAM: 2 GB (para 100M años)
-- CPU: procesador moderno (recomendado multi-core)
+- CPU: procesador moderno (recomendado multi core)
 
 **Recomendado:**
 - Python 3.11+ (más rápido con optimizaciones)
@@ -277,28 +277,28 @@ engine.run()
 Una simulación típica de 15 millones de años incluye:
 
 - **Especies:**
-  - 10,000-50,000 acumuladas a lo largo del tiempo
-  - 1-50 vivas al mismo tiempo (pico)
+  - 10,000 a 50,000 acumuladas a lo largo del tiempo
+  - 1 a 50 vivas al mismo tiempo (pico)
   - Rango de complejidad: desde bacterias hasta superinteligencias
 
 - **Civilizaciones:**
-  - 50-200 total emergentes
-  - 5-50 simultáneas en pico
+  - 50 a 200 total emergentes
+  - 5 a 50 simultáneas en pico
   - Techos de población: 100,000 a 50 millones
 
 - **Agentes individuales:**
-  - 2,000-20,000 vivos en cualquier momento
+  - 2,000 a 20,000 vivos en cualquier momento
   - Cumplir entero ciclo de vida: infancia → vejez → muerte
   - Memorias individuales, relaciones, habilidades aprendidas
 
 - **Eventos registrados:**
-  - 200,000-1,000,000 eventos totales
-  - Densidad: 15-70 eventos por 1000 años
+  - 200,000 a 1,000,000 eventos totales
+  - Densidad: 15 a 70 eventos por 1000 años
   - Cobertura: desde lo micro (nacimiento de agente) a lo macro (colapso civilizacional)
 
 - **Figuras históricas:**
-  - 50-200 personajes emergen como relevantes
-  - Arquetipos: fundador, legislador, tirano, filósofo, revolutionary, magnate-IA, profeta, etc.
+  - 50 a 200 personajes emergen como relevantes
+  - Arquetipos: fundador, legislador, tirano, filósofo, revolutionary, magnate IA, profeta, etc.
 
 - **Planetas colonizados:**
   - 1 (Earth, solo) a 8 (expansión espacial completa)
@@ -306,17 +306,17 @@ Una simulación típica de 15 millones de años incluye:
   - Vida nativa en algunos
 
 - **Idiomas:**
-  - 50-500 lenguajes distintos
+  - 50 a 500 lenguajes distintos
   - Procesos reales de divergencia y convergencia
   - Relación con aislamiento geográfico y cultural
 
 - **Religiones:**
-  - 30-150 creencias distintas
+  - 30 a 150 creencias distintas
   - Cismas, conversiones, sincretismo
   - Influencia medible en gobiernos y movimientos sociales
 
 - **Tecnologías:**
-  - 100-1000+ tecnologías descubiertas
+  - 100 a 1000+ tecnologías descubiertas
   - Árbol procedural sin fin: siempre hay siguiente tech
   - Efectos comprobables en economía, militar, sociedad
 
@@ -354,7 +354,7 @@ No hay métricas mágicas que no tengan base en nada. No existe un "civs_happine
 En su lugar:
 - La **estabilidad** emerge de: (delitos actuales × penalidad) + (corrupción × penalidad) + (derechos × bonus) + (igualdad × bonus) + (conflictos activos × penalidad)
 - La **cultura** emerge de: (idioma propio vs otros) + (religión dominante × poder) + (arte output) + (identidad grupal × cohesión)
-- La **economía** emerge de: (producción real según bioma) - (consumo real según población) = (resultado neto)
+- La **economía** emerge de: (producción real según bioma), (consumo real según población) = (resultado neto)
 
 Cada cosa que afecta un parámetro, afecta por razón causal verificable.
 
@@ -372,9 +372,9 @@ El tiempo está "comprimido" pero los procesos siguen siendo realistas en su vel
 
 Todas las decisiones aleatorias usan una RNG con seed, permitiendo:
 - **Reproducibilidad exacta:** mismo seed = exactamente la misma historia, bit a bit
-- **Exploración de counterfactuales:** ¿Qué si el primer agente fuera otro? (cambiar seed + 1)
+- **Exploración de counterfactuales:** ¿Qué si el primer agente fuera otro, (cambiar seed + 1)
 - **Validación estadística:** correr 10 seeds diferentes y ver varianza de resultados
-- **Debugging:** "la civilización X colapsó en seed 12345, ¿por qué?" → reproducir exactamente
+- **Debugging:** "la civilización X colapsó en seed 12345, ¿por qué, " → reproducir exactamente
 
 #### 5. **Sin Hardcoding de Outcomes**
 
@@ -390,7 +390,7 @@ Cómo un gobierno emerge:
 6. Nueva forma de gobierno emerge de negociaciones
 ```
 
-El gobierno específico que resulta (y su caracterización) es CONSECUENCIA, no INPUT.
+El gobierno específico que resulta (y su descripción) es CONSECUENCIA, no INPUT.
 
 ---
 
@@ -401,173 +401,173 @@ El gobierno específico que resulta (y su caracterización) es CONSECUENCIA, no 
 **`seed: int`** (default: 42)
 - Semilla para RNG determinista
 - Mismo seed = exactamente misma historia
-- Rango: 0 a 2^64-1
-- Impacto: CRÍTICO - afecta absolutamente todo
+- Rango: 0 a 2^64 a 1
+- Impacto: CRÍTICO, afecta del todo todo
 
 **`radius_km: float`** (default: 6371)
 - Radio del planeta en kilómetros
 - Para Tierra: 6371 km
 - Para Marte (simulado): 3389 km
-- Impacto: ALTO - afecta tamaño del mundo y capacidad de carga
+- Impacto: ALTO, afecta tamaño del mundo y capacidad de carga
 
 **`num_plates: int`** (default: 12)
 - Número de placas tectónicas
-- Rango recomendado: 6-20
+- Rango recomendado: 6 a 20
 - Más placas = más tectónica activa = más volcanes
-- Impacto: MEDIO - afecta geología, no directamente civilización
+- Impacto: MEDIO, afecta geología, no directamente civilización
 
 **`ocean_fraction: float`** (default: 0.71)
 - Fracción de océano vs tierra habitable
-- Rango: 0.0-1.0
+- Rango: 0.0 a 1.0
 - Tierra real: 0.71 (70% agua, 30% tierra)
-- Impacto: MEDIO - más tierra = más civs posibles
+- Impacto: MEDIO, más tierra = más civs posibles
 
 **`star_age_ga: float`** (default: 4.5)
-- Edad de la estrella en Giga-años
+- Edad de la estrella en Giga años
 - Para Sol: 4.57 Ga
-- Impacto: BAJO - afecta narrativa, no mecánicas
+- Impacto: BAJO, afecta narrativa, no mecánicas
 
 ### Parámetros de Vida (`life`)
 
 **`founder_population: int`** (default: 2000)
 - Número de agentes iniciales
-- Rango: 500-10000
+- Rango: 500 a 10000
 - Más = más diversidad genética inicial, más complejidad
-- Impacto: ALTO - afecta tamaño y dinámica de poblaciones
+- Impacto: ALTO, afecta tamaño y dinámica de poblaciones
 
 **`founder_species_count: int`** (default: 1)
 - Número de especies iniciales
 - Típicamente 1 (todo desciende de un tronco común)
-- Impacto: BAJO-MEDIO - afecta diversidad y competencia inicial
+- Impacto: BAJO MEDIO, afecta diversidad y competencia inicial
 
 **`base_biome_carrying_capacity: int`** (default: 5000)
 - Capacidad de carga por bioma (máximo de agentes por celda de bioma)
-- Rango: 1000-20000
+- Rango: 1000 a 20000
 - Más alto = más población total posible
-- Impacto: ALTO - afecta crecimiento demográfico
+- Impacto: ALTO, afecta crecimiento demográfico
 
 ### Parámetros de Evolución (`evolution`)
 
 **`mutation_rate_pct: float`** (default: 3.0)
 - Tasa de mutación por reproducción (porcentaje de loci que mutan)
-- Rango: 0.1-10.0
+- Rango: 0.1 a 10.0
 - Más alto = evolución más rápida, menos estable
 - Menos = evolución lenta, más adaptación fina
-- Impacto: CRÍTICO - afecta especiación y adaptación
+- Impacto: CRÍTICO, afecta especiación y adaptación
 
 **`speciation_threshold: int`** (default: 50)
 - Distancia de Hamming en bits para que emerja nueva especie
-- Rango: 20-100
+- Rango: 20 a 100
 - Más bajo = especiación frecuente (muchas especies)
 - Más alto = pocas especies, competencia feroz
-- Impacto: CRÍTICO - afecta biodiversidad
+- Impacto: CRÍTICO, afecta biodiversidad
 
 **`extinction_every_my: float`** (default: 26)
 - Cada cuántos millones de años ocurre extinción masiva
-- Rango: 5-100
+- Rango: 5 a 100
 - Valor real (Tierra): ~26 Ga en promedio
-- Impacto: ALTO - afecta estructura temporal de biodiversidad
+- Impacto: ALTO, afecta estructura temporal de biodiversidad
 
 **`extinction_severity_pct: float`** (default: 75)
 - Qué porcentaje de especies se extinguen en extinción masiva
-- Rango: 30-90
-- Valor real (Cretácico-Paleógeno): ~75%
-- Impacto: MEDIO - afecta recuperación después de crisis
+- Rango: 30 a 90
+- Valor real (Cretácico Paleógeno): ~75%
+- Impacto: MEDIO, afecta recuperación después de crisis
 
 ### Parámetros de Civilización (`civilization`)
 
 **`emergence_threshold: int`** (default: 1000)
 - Número de agentes inteligentes requeridos para que emerja civilización
-- Rango: 100-5000
+- Rango: 100 a 5000
 - Más bajo = civilizaciones emergen más rápido
 - Más alto = civs raras, más tardías
-- Impacto: CRÍTICO - afecta timeline de civilización
+- Impacto: CRÍTICO, afecta timeline de civilización
 
 **`initial_government_distribution: list[float]`** (default: [0.3, 0.3, 0.4])
 - Distribución inicial de gobiernos al emerger civ
 - Índices: 0=tribalism, 1=feudalism, 2=democracy
 - Suma debe ser 1.0
-- Impacto: MEDIO - afecta gobierno inicial solamente
+- Impacto: MEDIO, afecta gobierno inicial solo
 
 **`initial_tech_level: float`** (default: 0.0)
 - Tech level inicial de primera civilización
-- Rango: 0.0-1.0
+- Rango: 0.0 a 1.0
 - 0.0 = tabula rasa (debe investigar todo)
 - 0.5 = ya conocen agricultura, escritura
-- Impacto: ALTO - afecta toda la timeline tecnológica
+- Impacto: ALTO, afecta toda la timeline tecnológica
 
 ### Parámetros de Simulación (`simulación`)
 
 **`year_step: int`** (default: 100)
 - Duración de cada tick del motor en años
-- Rango: 10-1000
+- Rango: 10 a 1000
 - Más bajo = más precisión, más lento
 - Más alto = menos precisión, más rápido
-- Impacto: BAJO - afecta principalmente precisión
+- Impacto: BAJO, afecta sobre todo precisión
 
 **`max_years: int`** (default: 15_000_000)
 - Máximo de años a simular
 - Rango: 100_000 a 100_000_000
-- Impacto: BAJO - solo límite de tiempo total
+- Impacto: BAJO, solo límite de tiempo total
 
 **`verbose: bool`** (default: false)
 - Imprimir progreso durante ejecución
 - True = output cada 100K años
 - False = solo resultado final
-- Impacto: BAJO - solo output
+- Impacto: BAJO, solo output
 
 ### Parámetros Tuneables Avanzados (`tuned`)
 
 **`max_living_agents: int`** (default: 4000 en QSD)
 - Límite máximo de agentes vivos simultaneamente
-- Rango: 1000-50000
+- Rango: 1000 a 50000
 - Es un hard cap para evitar explosión de población
-- Impacto: CRÍTICO - afecta capacidad de carga global
+- Impacto: CRÍTICO, afecta capacidad de carga global
 
 **`max_living_species: int`** (default: 100)
 - Límite máximo de especies vivas
-- Rango: 5-500
-- Impacto: MEDIO - afecta biodiversidad máxima
+- Rango: 5 a 500
+- Impacto: MEDIO, afecta biodiversidad máxima
 
 **`max_civilizations: int`** (default: 50)
 - Límite máximo de civilizaciones vivas
-- Rango: 1-200
-- Impacto: MEDIO - afecta complejidad política
+- Rango: 1 a 200
+- Impacto: MEDIO, afecta complejidad política
 
 **`co2_warming_sensitivity: float`** (default: 3.0)
 - Sensibilidad climática: grados C por duplicación de CO2
 - Valor real: ~3.0°C
-- Rango: 1.5-6.0
+- Rango: 1.5 a 6.0
 - Más alto = cambio climático más severo
-- Impacto: ALTO - afecta caída por clima
+- Impacto: ALTO, afecta caída por clima
 
 **`natural_disaster_base_chance: float`** (default: 0.02)
 - Probabilidad base de desastre natural cada año
-- Rango: 0.001-0.1
-- Impacto: BAJO-MEDIO - afecta shocks aleatorios
+- Rango: 0.001 a 0.1
+- Impacto: BAJO MEDIO, afecta shocks aleatorios
 
 **`disease_spontaneous_chance: float`** (default: 0.001)
 - Probabilidad de que enfermedad emerja espontáneamente cada año
-- Rango: 0.0001-0.01
-- Impacto: BAJO-MEDIO - afecta pandemias
+- Rango: 0.0001 a 0.01
+- Impacto: BAJO MEDIO, afecta pandemias
 
 **`reencounter_relationship_chance: float`** (default: 0.35)
 - Probabilidad de que agente reencuentre a alguien conocido vs desconocido
-- Rango: 0.0-1.0
+- Rango: 0.0 a 1.0
 - Valor actual: 0.35 = 35% chance de reencuentro conocido
-- Impacto: ALTO - afecta profundización de relaciones
+- Impacto: ALTO, afecta profundización de relaciones
 
 ---
 
 ## Los 10 Estratos del Modo Génesis
 
-NEXUS-0 modela la evolución de civilizaciones en 10 capas independientes pero interdependientes, cada una con sus propias reglas, entidades y dinámica. Esta estructura modular permite que fenómenos complejos surjan de la interacción entre capas.
+NEXUS 0 modela la evolución de civilizaciones en 10 capas independientes pero interdependientes, cada una con sus propias reglas, entidades y dinámica. Esta estructura modular permite que fenómenos complejos surjan de la interacción entre capas.
 
 ### Estrato 1: Cuerpo y Curso de Vida
 
 **Archivos:** `core/social.py`, `modules/m4_evolution.py`
 
-**Pregunta fundamental:** ¿Qué significa tener un CUERPO en este mundo?
+**Pregunta fundamental:** ¿Qué significa tener un CUERPO en este mundo,
 
 #### Entidades Principales
 
@@ -647,7 +647,7 @@ Vejez         (age 60+)      : fertilidad baja, sabiduría alta
 
 Cada etapa afecta:
 - **Tasa de reproducción:** infancia=0%, adolescencia=30%, adultez=100%, vejez=10%
-- **Costo metabólico:** vejez requiere +20% energía (fragilidad)
+- **Costo metabólico:** vejez necesita +20% energía (fragilidad)
 - **Vulnerabilidad a enfermedad:** infancia y vejez 2x más vulnerable
 - **Aprendizaje:** infancia 2x más rápido, vejez no aprende nuevas skills
 
@@ -759,7 +759,7 @@ class Relationship:
 - `CHILD` (desde padre): obligación reproductiva (bond 0.9)
 - `SIBLING`: hermanos (bond 0.6)
 - `MATE`: pareja reproductiva (bond 0.8)
-- `FRIEND`: amistad (bond variable, típicamente 0.3-0.7)
+- `FRIEND`: amistad (bond variable, típicamente 0.3 a 0.7)
 - `ALLY`: aliado en conflicto (bond 0.4, pero con historia compartida)
 - `ENEMY`: antagonista (bond 0.1 o negativo)
 - `MENTOR`: enseña una skill (bond 0.4)
@@ -903,7 +903,7 @@ class Rng:
 
 ---
 
-## Módulos del Motor - Análisis Profundo
+## Módulos del Motor, Análisis Profundo
 
 ### Módulo 1: Planeta (PlanetModule)
 
@@ -1070,7 +1070,7 @@ def _generate_precipitation_map(self):
 **Output:**
 - `state.climate.temperature_map`: array float32, °C por celda
 - `state.climate.precipitation_map`: array float32, mm/año por celda
-- `state.climate.humidity_map`: array float32, 0-1 por celda
+- `state.climate.humidity_map`: array float32, 0 a 1 por celda
 - `state.climate.biome_map`: array object, string de bioma por celda
 
 ### Módulo 3: Vida (LifeModule)
@@ -1718,7 +1718,7 @@ my_custom_param: 0.75  # valor por defecto
 ### Caso 1: Civilización que Descubre Cristianismo
 
 **Seed:** 777888999
-**Años:** 500,000-1,200,000
+**Años:** 500,000 a 1,200,000
 
 Traza de eventos:
 1. **500,000 años:** Civilización Mesopotamia emerge
@@ -1730,12 +1730,12 @@ Traza de eventos:
 7. **920,000 años:** Emerge figura "profeta cismático" con poder blando alto
 8. **1,100,000 años:** Religión pacifista convierte 15% población
 
-**Análisis:** La religión no fue "cristianismo" en nombre, pero sus dinámicas (monoteísmo, cismas, poder blando, influencia en gobiernos) emergieron completamente orgánicas de reglas generales de difusión cultural.
+**Análisis:** La religión no fue "cristianismo" en nombre, pero sus dinámicas (monoteísmo, cismas, poder blando, influencia en gobiernos) emergieron del todo orgánicas de reglas generales de difusión cultural.
 
 ### Caso 2: Guerra Entre Dos Civilizaciones
 
 **Seed:** 444555666
-**Años:** 250,000-400,000
+**Años:** 250,000 a 400,000
 
 **Línea de tiempo:**
 1. **250,000:** Dos civs vecinas compiten por territorio
@@ -1745,15 +1745,15 @@ Traza de eventos:
 5. **275,000:** Civ B contraataca, batalla segunda (30K bajas)
 6. **280,000:** Estancamiento, ambas civs exhaustas
 7. **290,000:** Evento PEACE_TREATY: se negocia paz
-8. **295,000:** Civ B requiere indemnización económica
+8. **295,000:** Civ B necesita indemnización económica
 9. **300,000:** Legado: ambas civs tienen memoria TRAUMA (peacefulculture sube)
 
-**Análisis:** La guerra emerge completamente de competencia por recursos y territorio, sin estar predefinida. La paz también emerge (no forzada) cuando ambas llegan a punto de equilibrio inestable.
+**Análisis:** La guerra emerge del todo de competencia por recursos y territorio, sin estar predefinida. La paz también emerge (no forzada) cuando ambas llegan a punto de equilibrio inestable.
 
 ### Caso 3: Colapso Civilizacional
 
 **Seed:** 999111222
-**Años:** 1,500,000-1,800,000
+**Años:** 1,500,000 a 1,800,000
 
 **Cadena causal:**
 1. **1,500,000:** Civ "Imperio Antiguo" está en auge (estabilidad 0.8, tech alta)
@@ -1767,13 +1767,13 @@ Traza de eventos:
 9. **1,600,000:** Evento: Civilización colapsa
 10. **1,650,000:** Recuperación lenta, nueva forma de gobierno emerge
 
-**Análisis:** El colapso no fue "hardcodeado" como "mala suerte". Fue CAUSAL: cambio climático → crisis alimentaria → inestabilidad → revolución fracasada → colapso. Una cadena de causalidad completamente verificable.
+**Análisis:** El colapso no fue "hardcodeado" como "mala suerte". Fue CAUSAL: cambio climático → crisis alimentaria → inestabilidad → revolución fracasada → colapso. Una cadena de causalidad del todo verificable.
 
 ---
 
 ## Comparativas de Configuración
 
-### Configuración 1: "Quick-Start Demo"
+### Configuración 1: "Quick Start Demo"
 
 ```yaml
 difficulty: "qsd"
@@ -1785,9 +1785,9 @@ tuned.max_living_agents: 2000
 ```
 
 **Resultado típico para 500K años:**
-- Ejecución: 10-15 segundos
-- Civs: 0-3 (rara emergencia)
-- Eventos: 100-300
+- Ejecución: 10 a 15 segundos
+- Civs: 0 a 3 (rara emergencia)
+- Eventos: 100 a 300
 - Propósito: Demo rápida, demostración de concepto
 
 ### Configuración 2: "Standard Simulation"
@@ -1802,12 +1802,12 @@ tuned.max_living_agents: 4000
 ```
 
 **Resultado típico para 15M años:**
-- Ejecución: 13-14 minutos
-- Civs: 30-80 (auge y caída)
-- Eventos: 200K-500K
+- Ejecución: 13 a 14 minutos
+- Civs: 30 a 80 (auge y caída)
+- Eventos: 200K 500K
 - Propósito: Análisis completo
 
-### Configuración 3: "Hard Mode - Alta Complejidad"
+### Configuración 3: "Hard Mode, Alta Complejidad"
 
 ```yaml
 difficulty: "hard"
@@ -1820,9 +1820,9 @@ tuned.co2_warming_sensitivity: 5.0  # cambio climático severo
 ```
 
 **Resultado típico para 15M años:**
-- Ejecución: 30-40 minutos (computacionalmente más exigente)
-- Civs: 100-200 (mucha complejidad política)
-- Eventos: 500K-1M+
+- Ejecución: 30 a 40 minutos (computacionalmente más exigente)
+- Civs: 100 a 200 (mucha complejidad política)
+- Eventos: 500K 1M+
 - Propósito: Investigación detallada, análisis de fenómenos raros
 
 ### Comparativa de Parámetros
@@ -1833,8 +1833,8 @@ tuned.co2_warming_sensitivity: 5.0  # cambio climático severo
 | mutation_rate_pct | 5.0 | 3.0 | 2.0 |
 | emergence_threshold | 100 | 1000 | 500 |
 | max_living_agents | 2000 | 4000 | 10000 |
-| 500K años: tiempo | 10-15s | 23-27s | 40-60s |
-| 500K años: civs | 0-1 | 1-3 | 5-10 |
+| 500K años: tiempo | 10 a 15s | 23 a 27s | 40 a 60s |
+| 500K años: civs | 0 a 1 | 1 a 3 | 5 a 10 |
 
 ---
 
@@ -1842,7 +1842,7 @@ tuned.co2_warming_sensitivity: 5.0  # cambio climático severo
 
 ### Baseline Performance
 
-**Hardware:** Intel i7-9700K, 32GB RAM
+**Hardware:** Intel i7 a 9700K, 32GB RAM
 
 **Configuración:** Normal (4000 agentes, 15 módulos activos)
 
@@ -1850,8 +1850,8 @@ tuned.co2_warming_sensitivity: 5.0  # cambio climático severo
 |---------|-------|
 | 500K años | 23.2 segundos |
 | 1M años | 46.4 segundos |
-| 15M años | 10-11 minutos |
-| 100M años | 70-80 minutos |
+| 15M años | 10 a 11 minutos |
+| 100M años | 70 a 80 minutos |
 | Años/segundo | ~21,500 y/s |
 
 ### Optimizaciones Aplicadas
@@ -1904,7 +1904,7 @@ social_interaction               245          2.8%
 
 ### Límites de Performance
 
-**¿Por qué no podemos alcanzar 100K años/seg?**
+**¿Por qué no podemos alcanzar 100K años/seg, **
 
 Cálculo del costo por agente:
 
@@ -2051,9 +2051,9 @@ Límite práctico alcanzado: ~21,500 años/seg
 
 ## Conclusión y Roadmap Futuro
 
-### Resumen de NEXUS-0
+### Resumen de NEXUS 0
 
-NEXUS-0 es un motor de simulación civilizacional de ultra-larga escala que integra **10 estratos independientes pero interdependientes** en un único framework causal:
+NEXUS 0 es un motor de simulación civilizacional de ultra larga escala que integra **10 estratos independientes pero interdependientes** en un único framework causal:
 
 1. **Cuerpo y Curso de Vida:** agentes con genoma, energía, memorias, relaciones
 2. **Lengua, Culto, Estética:** idioma, religión, arte, identidad
@@ -2090,20 +2090,20 @@ NEXUS-0 es un motor de simulación civilizacional de ultra-larga escala que inte
 
 - [ ] Paralelización GPU para 1B+ agentes
 - [ ] Integración de machine learning para predicción de colapsos
-- [ ] Multi-universe simulation: múltiples timeline concurrentes
+- [ ] Multi universe simulation: múltiples timeline concurrentes
 - [ ] Realtime collaboration: múltiples usuarios simulando mismo mundo
 
 ### Preguntas Abiertas para Investigación
 
-1. **¿Qué parámetros minimizan colapsos civilizacionales?** ¿Hay "fórmula" para resiliencia?
-2. **¿Cómo emergen gobiernos estables vs. inestables?** ¿Qué los diferencia?
-3. **¿Cuál es la relación entre diversidad cultural y estabilidad?** ¿O inestabilidad?
-4. **¿Puede una IA emergente verdaderamente "tomar el control"?** ¿O siempre coopera con humanidad?
-5. **¿Qué hace que una civilización sea "conquistadora" vs. "pacífica"?** ¿Es genético? ¿Cultural? ¿Ambiental?
+1. **¿Qué parámetros minimizan colapsos civilizacionales, ** ¿Hay "fórmula" para resiliencia,
+2. **¿Cómo emergen gobiernos estables vs. inestables, ** ¿Qué los diferencia,
+3. **¿Cuál es la relación entre diversidad cultural y estabilidad, ** ¿O inestabilidad,
+4. **¿Puede una IA emergente verdaderamente "tomar el control", ** ¿O siempre coopera con humanidad,
+5. **¿Qué hace que una civilización sea "conquistadora" vs. "pacífica", ** ¿Es genético, ¿Cultural, ¿Ambiental,
 
 ### Cómo Contribuir
 
-Si deseas contribuir a NEXUS-0:
+Si deseas contribuir a NEXUS 0:
 
 1. **Fork el repositorio:** `https://github.com/rafarfafara/rc-neo`
 2. **Crea una rama:** `git checkout -b feature/tu-nombre`
@@ -2132,26 +2132,26 @@ Si deseas contribuir a NEXUS-0:
 - **Fitness:** Capacidad reproductiva basada en ambiente local
 - **Hamming Distance:** Número de bits diferentes entre dos genomas
 - **Memory Decay:** Olvido de recuerdos con tiempo
-- **RNG Forking:** Creación de sub-generadores aleatorios independientes
+- **RNG Forking:** Creación de sub generadores aleatorios independientes
 - **Shared Memories:** Experiencias comunes que profundizan relaciones
 
 ### Apéndice B: Lecturas Sugeridas
 
 **Biología Evolutiva:**
-- Dawkins, R. (1976). "The Selfish Gene" — teoría de genes como unidades de selección
-- Darwin, C. (1859). "On the Origin of Species" — teoría de evolución por selección natural
+- Dawkins, R. (1976). "The Selfish Gene", teoría de genes como unidades de selección
+- Darwin, C. (1859). "On the Origin of Species", teoría de evolución por selección natural
 
 **Teoría de Sistemas Complejos:**
-- Mitchell, M. (2009). "Complexity: A Guided Tour" — introducción accesible
-- Santa Fe Institute papers — investigación en sistemas adaptativos complejos
+- Mitchell, M. (2009). "Complexity: A Guided Tour", introducción accesible
+- Santa Fe Institute papers, investigación en sistemas adaptativos complejos
 
 **Economía Evolutiva:**
-- Nelson & Winter (1982). "An Evolutionary Theory of Economic Change" — cambio tecnológico
-- Mokyr, J. (2005). "The Gifts of Athena" — historia de la tecnología
+- Nelson & Winter (1982). "An Evolutionary Theory of Economic Change", cambio tecnológico
+- Mokyr, J. (2005). "The Gifts of Athena", historia de la tecnología
 
 **Antropología y Sociología:**
-- Jared Diamond (1997). "Guns, Germs, and Steel" — determinismo geográfico en civs
-- Fukuyama, F. (2011). "The Origins of Political Order" — emergencia de gobiernos
+- Jared Diamond (1997). "Guns, Germs, and Steel", determinismo geográfico en civs
+- Fukuyama, F. (2011). "The Origins of Political Order", emergencia de gobiernos
 
 ### Apéndice C: Comandos Útiles
 
@@ -2202,4 +2202,4 @@ for evt, count in event_types.most_common(10):
 - **Última actualización:** 2026-07-22
 - **Versión:** 2.0 (extendida)
 
-Este documento representa la documentación más completa de NEXUS-0 disponible. Contiene especificación completa, guías de uso, análisis profundo de arquitectura, debugging, extensión, y casos de estudio reales.
+Este documento representa la documentación más completa de NEXUS 0 disponible. Contiene especificación completa, guías de uso, análisis profundo de arquitectura, debugging, extensión, y casos de estudio reales.

@@ -1,4 +1,4 @@
-# Ataque — R-020 (AGENT_LEARNED)
+# Ataque, R 020 (AGENT_LEARNED)
 
 **Atacante:** A1 Red Team · **Resultado:** ⚠️ RIESGO MITIGADO (cambio de golden documentado)
 

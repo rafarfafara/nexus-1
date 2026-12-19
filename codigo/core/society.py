@@ -1,18 +1,18 @@
 """
-NEXUS-0: Estrato 3 -- Estratos sociales.
+NEXUS 0: Estrato 3, Estratos sociales.
 
 Antes: una civilizacion era un blob homogeneo (population: int,
 government: str) sin estructura interna. Ahora cada civilizacion tiene
 desigualdad (gini), movimientos sociales emergentes, y grupos identitarios
-heredados de conquista -- nada se fija a mano por civilizacion, se deriva
+heredados de conquista, nada se fija a mano por civilizacion, se deriva
 de tech/gobierno/cultura/guerra ya existentes (mismo dato, nueva lectura),
 igual que kardashev_culture ya lee de tech_effects_accum sin campos nuevos
 por efecto.
 
 Desigualdad: pedido explicito del operador que dependa de las CUATRO
 fuentes simultaneamente (tech + gobierno + cohesion social/cultura +
-guerra), no una sola causa -- ver target_gini() abajo. gini nunca salta a
-ese valor de un tick a otro (path-dependency real): se mueve gradualmente
+guerra), no una sola causa, ver target_gini() abajo. gini nunca salta a
+ese valor de un tick a otro (path dependency real): se mueve gradualmente
 hacia el target, mismo patron que se usa en core/law.py para crime_rate y
 corruption.
 """
@@ -41,12 +41,12 @@ def target_gini(tech_level: float, government: str, culture_value: float, wars: 
     gov_component = GOVERNMENT_GINI_BIAS.get(government, 0.40)
 
     # Industrializacion temprana concentra capital; tech muy alta
-    # (automatizacion post-escasez) lo alivia de nuevo -- forma de joroba,
+    # (automatizacion post escasez) lo alivia de nuevo, forma de joroba,
     # no monotonica.
     tech_component = min(0.22, tech_level * 0.045) - min(0.18, max(0.0, tech_level - 8.0) * 0.03)
 
     # Alta cohesion cultural (culture_value) redistribuye via norma social
-    # antes que via ley -- mismo mecanismo informal de cualquier sociedad
+    # antes que via ley, mismo mecanismo informal de cualquier sociedad
     # pequeña/tribal real.
     social_component = -min(0.15, culture_value * 0.6)
 
@@ -67,7 +67,7 @@ def target_class_shares(gini: float, education: float, rights_index: float) -> d
     civ.sectors). La movilidad (educacion + derechos) ensancha la clase
     media a costa de la masa; la desigualdad la aprieta de nuevo (la
     elite en si es siempre numericamente chica, gini concentra riqueza,
-    no poblacion -- lo que se estrecha es el medio)."""
+    no poblacion, lo que se estrecha es el medio)."""
     mobility = max(0.0, min(1.0, (education + rights_index) / 2.0))
     elite = max(0.01, min(0.15, 0.02 + mobility * 0.05))
     media = max(0.05, min(0.55, 0.10 + mobility * 0.45 - gini * 0.25))
@@ -94,8 +94,8 @@ class SocialMovement:
     civ_id: int
     kind: str
     born_year: int
-    demand: float  # 0-1, cuanto reclama (empuja rights_index/gini al resolverse)
-    strength: float = 0.1  # 0-1, apoyo popular actual
+    demand: float  # 0 a 1, cuanto reclama (empuja rights_index/gini al resolverse)
+    strength: float = 0.1  # 0 a 1, apoyo popular actual
     resolved_year: Optional[int] = None
     outcome: Optional[str] = None  # "reforma" | "represion" | "fracaso"
     origin_class: Optional[str] = None  # "elite" | "media" | "masa": de que clase nace
@@ -107,7 +107,7 @@ class SocialMovement:
 
 @dataclass
 class IdentityGroup:
-    """Sub-poblacion identitaria dentro de una civilizacion, originada en
+    """Sub poblacion identitaria dentro de una civilizacion, originada en
     conquista (core/geography.py:Territory.claim_history ya registra
     'conquered_from_X'). genetic_distance usa el mismo Hamming que
     especiacion, como proxy de distancia etnica entre el grupo y la
@@ -118,5 +118,5 @@ class IdentityGroup:
     formed_year: int
     population_fraction: float = 0.1
     genetic_distance: int = 0
-    tension: float = 0.1  # 0-1, presion identitaria/nacionalista acumulada
+    tension: float = 0.1  # 0 a 1, presion identitaria/nacionalista acumulada
     source_civ_id: Optional[int] = None

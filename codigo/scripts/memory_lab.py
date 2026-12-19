@@ -5,13 +5,13 @@ del documento de preguntas con datos reales.
 
 Métricas:
   * mitos emergidos (por qué sí / por qué no)
-  * half-life de memorias (años hasta recall_strength < 0.5), popular vs oficial
+  * half life de memorias (años hasta recall_strength < 0.5), popular vs oficial
   * tasa de distorsión por retransmisión (bits de Hamming / recuento)
   * correlación trauma -> religión (memorias trauma vs sacredness de la civ)
   * divergencia oficial vs popular por civ
   * longevidad de civs vs ciclo de retransmisión (la ventana mitológica)
 
-Uso:  python scripts/memory_lab.py lab_checkpoint.pkl data_lab
+Uso: python scripts/memory_lab.py lab_checkpoint.pkl data_lab
 """
 
 from __future__ import annotations
@@ -67,7 +67,7 @@ def main() -> int:
         for m in civ.collective_memory:
             hl = recall_half_life_years(m, civ)
             if math.isinf(hl):
-                # mitos/institucionalizadas: no decaen — se cuentan aparte
+                # mitos/institucionalizadas: no decaen, se cuentan aparte
                 # (no entran a la mediana, y no rompen el JSON con Infinity)
                 immortal_n += 1
             else:
@@ -83,8 +83,8 @@ def main() -> int:
         sac = sacredness(civ, state.beliefs)
         sacredness_vals.append(sac)
 
-        # half-life oficial: la versión congelada no decae (vida infinita
-        # mientras exista la institución) — se reporta como None/inf
+        # half life oficial: la versión congelada no decae (vida infinita
+        # mientras exista la institución), se reporta como None/inf
         lifespan = (civ.extinct_year or year) - civ.born_year
         report["civs"].append({
             "civ_id": cid,

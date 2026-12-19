@@ -1,4 +1,4 @@
-# Cola de semillas grandes — pedido del 25/11/2026
+# Cola de semillas grandes, pedido del 25/11/2026
 
 Diez contrafactuales con semillas de 16 dígitos y horizontes distintos. Preparados
 para ejecutar **después** de que terminen la 40 M y la 16 M de seed 2025.
@@ -20,7 +20,7 @@ Total: **249 M años simulados**.
 
 ## Seguridad de las semillas
 
-El RNG (`core/rng.py:80-87`) deriva el estado con SHA-256 sobre `str(seed).encode("utf-8")`,
+El RNG (`core/rng.py:80-87`) deriva el estado con SHA 256 sobre `str(seed).encode("utf-8")`,
 así que acepta enteros arbitrariamente grandes. Los diez valores están por debajo
 de 2^63 (9,22e18), con lo que no hay problema de precisión ni en TOML ni en el motor.
 

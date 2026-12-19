@@ -1,5 +1,5 @@
 """
-Reflexividad sin sujeto ni cerebro — Fenotipo V2.
+Reflexividad sin sujeto ni cerebro, Fenotipo V2.
 
 Un sistema tiene "modelo" si puede predecir su entorno. La anomalía es
 sorpresa estadística. La detección del observador es qsd sobre modelo +
@@ -46,7 +46,7 @@ def surprise(model: dict, observation: str, previous: str | None = None) -> floa
 
 def detection_pressure(model: dict, observation: str, *, previous: str | None = None,
                        memory: float = 0.5, integration: float = 0.5) -> dict:
-    """¿La anomalía cruza el umbral de revelación?"""
+    """¿La anomalía cruza el umbral de revelación,"""
     s = surprise(model, observation, previous)
     f_anom = clamp(s / math.log(max(2, model.get("n", 2))))
     rep = pressure(0.68, {

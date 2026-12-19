@@ -1,4 +1,4 @@
-# CONTRATOS_RUNTIME — qué se ejercita de verdad
+# CONTRATOS_RUNTIME, qué se ejercita de verdad
 
 *Generado por `herramientas/contratos_runtime.py` (A8b). Instrumentación de una corrida real: no modifica el motor ni el golden.*
 
@@ -16,19 +16,19 @@
 | `agent_learned` | 1443 | 0 | `EvolutionModule` |
 | `agent_life_stage_changed` | 171 | 0 | `EvolutionModule` |
 | `agent_memory` | 7 | 0 | `CivilizationModule`, `MemoryModule` |
-| `ai_alignment_shift` | 0 | 0 | — |
-| `battle` | 0 | 0 | — |
+| `ai_alignment_shift` | 0 | 0 |  |
+| `battle` | 0 | 0 |  |
 | `circular_economy_adopted` | 1 | 0 | `Economy2Module` |
 | `citizen_science_emerged` | 1 | 0 | `EmergenceModule` |
-| `civil_war` | 0 | 0 | — |
+| `civil_war` | 0 | 0 |  |
 | `civilization_born` | 1 | 2 | `CivilizationModule` |
-| `civilization_collapsed` | 0 | 0 | — |
+| `civilization_collapsed` | 0 | 0 |  |
 | `disability_emerged` | 574 | 0 | `EvolutionModule` |
 | `disease_outbreak_local` | 4 | 0 | `EvolutionModule` |
-| `economic_crisis` | 0 | 0 | — |
-| `epidemic` | 0 | 0 | — |
+| `economic_crisis` | 0 | 0 |  |
+| `epidemic` | 0 | 0 |  |
 | `era_classified` | 1 | 0 | `HistoryModule` |
-| `famine` | 0 | 0 | — |
+| `famine` | 0 | 0 |  |
 | `figure_emerged` | 5 | 5 | `CivilizationModule` |
 | `first_contact_native` | 1 | 0 | `CivilizationModule` |
 | `game_practice_emerged` | 1 | 0 | `EmergenceModule` |
@@ -40,18 +40,18 @@
 | `kardashev_milestone` | 14 | 14 | `FiguresModule` |
 | `legal_system_established` | 1 | 0 | `LawModule` |
 | `literacy_milestone` | 1 | 0 | `KnowledgeModule` |
-| `mass_extinction` | 0 | 0 | — |
-| `natural_disaster` | 0 | 0 | — |
-| `peace_treaty` | 0 | 0 | — |
+| `mass_extinction` | 0 | 0 |  |
+| `natural_disaster` | 0 | 0 |  |
+| `peace_treaty` | 0 | 0 |  |
 | `planet_colonized` | 3 | 0 | `CivilizationModule` |
-| `revolution` | 0 | 0 | — |
-| `rights_expanded` | 0 | 0 | — |
-| `schism_religious` | 0 | 0 | — |
-| `simulation_hypothesis_discovered` | 0 | 0 | — |
+| `revolution` | 0 | 0 |  |
+| `rights_expanded` | 0 | 0 |  |
+| `schism_religious` | 0 | 0 |  |
+| `simulation_hypothesis_discovered` | 0 | 0 |  |
 | `social_movement_emerged` | 2 | 0 | `SocietyModule` |
 | `social_movement_resolved` | 2 | 0 | `SocietyModule` |
 | `tech_discovered` | 103 | 103 | `CivilizationModule` |
-| `war_declared` | 0 | 0 | — |
+| `war_declared` | 0 | 0 |  |
 
 ## 2. Handlers que nunca se invocaron en la ventana
 
@@ -120,6 +120,6 @@ Ninguno: todos los handlers corrieron sin excepción.
 
 ## 6. Límites
 
-- Una ventana corta no demuestra no-emergencia: solo lista lo no ejercitado.
+- Una ventana corta no demuestra no emergencia: solo lista lo no ejercitado.
 - La atribución de emisiones es por tick de módulo; los eventos emitidos dentro de un handler se atribuyen al módulo que disparó el tick.
 - No se instrumentan escrituras de estado: el grafo estático (`CONTRATOS.md`) cubre esa parte.

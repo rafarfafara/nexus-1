@@ -1,4 +1,4 @@
-# Ataque — R-033 (42 TECNOLOGÍA Y SOCIEDAD)
+# Ataque, R 033 (42 TECNOLOGÍA Y SOCIEDAD)
 
 A1 · **test verificado contra mutación**.
 

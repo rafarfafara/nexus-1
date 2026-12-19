@@ -1,4 +1,4 @@
-# Hallazgo R-030 — 35 SEXUALIDAD Y GÉNERO
+# Hallazgo R 030, 35 SEXUALIDAD Y GÉNERO
 
 Fase 3 lote 2 · categoría sin test propio.
 

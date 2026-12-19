@@ -1,4 +1,4 @@
-# Hallazgo R-038 — 20 CULTURA
+# Hallazgo R 038, 20 CULTURA
 
 Fase 3 lote 3 · sin test propio.
 

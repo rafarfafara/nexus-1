@@ -1,4 +1,4 @@
-# Ataque — R-045 (29 DIPLOMACIA)
+# Ataque, R 045 (29 DIPLOMACIA)
 
 A1 · **test verificado contra mutación**.
 

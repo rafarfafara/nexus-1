@@ -1,7 +1,7 @@
-"""Causal DAG v1 — enriquecimiento de eventos con procedencia auditable.
+"""Causal DAG v1, enriquecimiento de eventos con procedencia auditable.
 
 Feature flag: NEXUS_CAUSAL_DAG=1. Con el flag apagado, el comportamiento y los hashes
-son idénticos a NEXUS-0 v3 (golden byte-idéntico).
+son idénticos a NEXUS 0 v3 (golden byte idéntico).
 
 Los eventos que ya traen un reporte qsd conservan sus coeficientes originales.
 Los demás se marcan explícitamente como `source: reconstructed`: NO se inventa la causa

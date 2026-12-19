@@ -1,4 +1,4 @@
-"""Puente ctypes al núcleo Rust (nexus-core) para A/B: power vector + Meta-QSD.
+"""Puente ctypes al núcleo Rust (nexus core) para A/B: power vector + Meta QSD.
 
 Sólo se usa si el usuario lo pide explícitamente con NEXUS_POWER_RUST=1 o desde
 el script de paridad. El motor determinista de Python sigue siendo el oráculo.
@@ -79,7 +79,7 @@ class RustBridge:
     def _buf(n: int = 4096) -> ctypes.Array:
         return (ctypes.c_uint8 * n)()
 
-    # -- power vector -------------------------------------------------------
+    # power vector,
 
     def power_structural_hash(self, pol, econ, ia, graph_bits: bytes) -> str:
         g = (ctypes.c_uint8 * GRAPH_BYTES)(*graph_bits)
@@ -133,7 +133,7 @@ class RustBridge:
             raise RuntimeError(f"nexus_power_legacy_graph rc={rc}")
         return bytes(g)
 
-    # -- meta-qsd -----------------------------------------------------------
+    # meta qsd,
 
     def meta_default_tlv(self) -> bytes:
         out = self._buf()

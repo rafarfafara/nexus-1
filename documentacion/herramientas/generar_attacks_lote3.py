@@ -1,4 +1,4 @@
-"""Genera attack-<id>.md del lote 3."""
+"""Genera attack <id>.md del lote 3."""
 
 from pathlib import Path
 

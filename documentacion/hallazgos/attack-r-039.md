@@ -1,4 +1,4 @@
-# Ataque — R-039 (22 EDUCACIÓN)
+# Ataque, R 039 (22 EDUCACIÓN)
 
 A1 · **test verificado contra mutación**.
 

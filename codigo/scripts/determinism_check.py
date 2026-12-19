@@ -4,7 +4,7 @@ Determinismo del pipeline de memoria en simulación completa.
 Corre una sim corta (misma seed y config que tests/config_memory_test.toml,
 stop_at configurable) y vuelca un resumen canónico de TODO lo que la
 memoria produjo: métricas por civ + hash del log de eventos. Dos corridas
-con los mismos parámetros deben producir bytes idénticos en el resumen —
+con los mismos parámetros deben producir bytes idénticos en el resumen,
 eso es el test de determinismo bit a bit.
 
 Uso:

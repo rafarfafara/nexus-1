@@ -1,4 +1,4 @@
-# Ataque — R-051 (45 ENERGÍA)
+# Ataque, R 051 (45 ENERGÍA)
 
 A1 · **test verificado contra mutación**.
 

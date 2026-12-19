@@ -1,5 +1,5 @@
 """
-NEXUS-0: Estrato 8 -- Medios, alcance y automatizacion.
+NEXUS 0: Estrato 8, Medios, alcance y automatizacion.
 
 media_reach y automation_rate son targets moviles (mismo patron de
 inercia que gini/crime_rate/sectores en los estratos anteriores), no

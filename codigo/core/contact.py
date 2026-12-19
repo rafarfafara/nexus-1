@@ -1,9 +1,9 @@
 """
-NEXUS-0: Deteccion de "contacto" entre civilizaciones.
+NEXUS 0: Deteccion de "contacto" entre civilizaciones.
 
 Compartido por Modulo 7 (economia/comercio) y Modulo 8 (diplomacia/guerra)
 para no duplicar la logica ni depender del orden de ejecucion entre
-ambos modulos: cualquiera puede preguntar "estan en contacto A y B?"
+ambos modulos: cualquiera puede preguntar "estan en contacto A y B, "
 de forma independiente.
 """
 

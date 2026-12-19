@@ -1,5 +1,5 @@
 """
-Modulo 20: Memoria — popular, oficial, mito.
+Modulo 20: Memoria, popular, oficial, mito.
 
 Categoria 31 del documento de preguntas. El EventBus hoy esta medio
 muerto: AGENT_MEMORY / AGENT_RELATIONSHIP / AGENT_LEARNED estan en el
@@ -7,7 +7,7 @@ enum desde el inicio y NADIE los emitia. Este modulo es su emisor, y a
 la vez el consumidor que convierte el flujo crudo de eventos en las tres
 capas de memoria de cada civilizacion (ver core/memory_engine.py).
 
-Formacion (reactiva, via EventBus.on — el mecanismo que m17 ya usaba
+Formacion (reactiva, via EventBus.on, el mecanismo que m17 ya usaba
 para crisis internas; aca se cubren las que faltaban): guerras, batallas,
 hambrunas, epidemias, extinciones masivas, desastres, nacimiento y
 colapso de civilizaciones, figuras historicas. m17 sigue creando las de
@@ -65,7 +65,7 @@ class MemoryModule(Module):
     def setup(self, state: SimState) -> None:
         self._state = state  # los callbacks de EventBus solo reciben el Event
 
-        # -- formacion desde el bus (revive los eventos huerfanos) --
+        # formacion desde el bus (revive los eventos huerfanos),
         self.bus.on(EventType.WAR_DECLARED, self._on_war_declared)
         self.bus.on(EventType.BATTLE, self._on_battle)
         self.bus.on(EventType.BATTLE, self._on_battle_destruction)
@@ -80,7 +80,7 @@ class MemoryModule(Module):
         self.myth_formation_chance = self.config.tuned.get("myth_formation_chance", 0.10)
         self.ready = True
 
-    # -- archivos por civ ------------------------------------------------
+    # archivos por civ,
 
     def _archive(self, state: SimState, civ_id: int) -> MemoryArchive:
         arch = state.memory_archives.get(civ_id)
@@ -115,7 +115,7 @@ class MemoryModule(Module):
         ))
         return memory
 
-    # -- formacion reactiva -------------------------------------------------
+    # formacion reactiva,
 
     def _on_war_declared(self, event: Event) -> None:
         state = self._state
@@ -174,8 +174,8 @@ class MemoryModule(Module):
         """La guerra tambien se hace contra la memoria del otro: el templo
         se quema porque duele. Presion continua derivada del odio
         acumulado (grievance distorsionado) y de lo sagrado del atacante.
-        Si cae un monumento, el atacante FORMA memoria del acto — el
-        vandalismo es memorable — y el registro oficial del defensor
+        Si cae un monumento, el atacante FORMA memoria del acto, el
+        vandalismo es memorable, y el registro oficial del defensor
         pierde su soporte material (salvo canon digital: los bits no
         arden). Lo destruido no se excava: la arqueologia tambien pierde."""
         state = self._state
@@ -191,7 +191,7 @@ class MemoryModule(Module):
         rng = state.rng.fork(salt=f"destroy:{attacker.id}:{defender.id}:{event.year}:{event.description[:24]}")
         if not rng.chance(pressure):
             return
-        # que se destruye: lo que mas duele — saliencia de fundacion x
+        # que se destruye: lo que mas duele, saliencia de fundacion x
         # sacredness del kind (templos antes que estelas comemorativas)
         weights = [m.salience_at_foundation * monument_sacredness(m)
                    for m in archive.monuments]
@@ -213,7 +213,7 @@ class MemoryModule(Module):
                   "official_unprotected": desprotegio},
         ))
 
-    # -- dinamica proactiva ------------------------------------------------
+    # dinamica proactiva,
 
     def tick(self, state: SimState, dt_years: int) -> None:
         if state.year > 0 and state.year % RETRANSMISSION_CHECK_YEARS == 0:
@@ -231,7 +231,7 @@ class MemoryModule(Module):
 
     def _retransmit(self, state: SimState) -> None:
         """Las memorias que siguen vivas se cuentan. Cada recuento deriva
-        la huella (core/memory_engine.retell) — la distorsion NO es un bug,
+        la huella (core/memory_engine.retell), la distorsion NO es un bug,
         ES el mecanismo: dos civs que vivieron lo mismo terminan
         recordandolo distinto."""
         for civ in state.living_civilizations():
@@ -358,7 +358,7 @@ class MemoryModule(Module):
                           "divergence": round(divergence, 3)},
                 ))
             elif divergence <= 0.20:
-                archive.divergence_flagged = False  # puede re-abrirse: la memoria es dinamica
+                archive.divergence_flagged = False  # puede re abrirse: la memoria es dinamica
             # ruinas y mitos ajenos: el pasado de las civs muertas del mismo
             # planeta es material de memoria para las vivas (mismo ciclo)
             self._archaeology(state, civ, archive)
@@ -397,7 +397,7 @@ class MemoryModule(Module):
             if not rng.chance(pressure):
                 continue
             # candidatas: lo que el muerto materializo (oficiales + mitos).
-            # peso: intensidad x (1.5 si sacralizada) — lo sagrado resalta
+            # peso: intensidad x (1.5 si sacralizada), lo sagrado resalta
             # del paisaje de ruinas; el resto del corpus popular se perdio
             # con la gente que lo contaba. Dedup por identidad: una memoria
             # puede ser oficial Y mito a la vez, pero se excava una vez.
@@ -447,10 +447,10 @@ class MemoryModule(Module):
                          and m not in kept]
             civ.collective_memory = kept + protected
 
-    # -- consultas para otros modulos ---------------------------------------
+    # consultas para otros modulos,
     # (implementacion en core/memory_engine.py como funciones libres: los
     # modulos consumen funciones puras sobre SimState, sin acoplarse a
-    # este modulo — misma regla que el resto del motor)
+    # este modulo, misma regla que el resto del motor)
 
     def grievance_from_memory(self, state: SimState, civ, target_civ_id: int) -> float:
         return grievance_from_memory(civ, target_civ_id, state.year)

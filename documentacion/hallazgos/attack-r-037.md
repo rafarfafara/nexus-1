@@ -1,4 +1,4 @@
-# Ataque — R-037 (18 SOCIOLOGÍA)
+# Ataque, R 037 (18 SOCIOLOGÍA)
 
 A1 · **test verificado contra mutación**.
 

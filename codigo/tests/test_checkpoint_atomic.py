@@ -1,4 +1,4 @@
-"""Regresion: el checkpoint se escribe atomico (sin archivos .tmp residuales)."""
+"""Regresion: el checkpoint se escribe atomico (sin archivos.tmp residuales)."""
 import os
 import pickle
 import subprocess

@@ -1,4 +1,4 @@
-# Hallazgo R-043 — 27 MEDICINA
+# Hallazgo R 043, 27 MEDICINA
 
 Fase 3 lote 4 · sin test propio.
 

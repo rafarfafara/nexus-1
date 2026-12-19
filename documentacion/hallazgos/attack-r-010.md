@@ -1,4 +1,4 @@
-# Ataque — R-010
+# Ataque, R 010
 
 **Atacante:** A1 Red Team · **Vector:** `Engine.inject()` con `civ_param` (o `state` directo para `shared_worlds`) · **Resultado:** ❌ NO EXPLOITABLE
 

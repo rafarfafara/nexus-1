@@ -1,4 +1,4 @@
-"""Test de regresión del exploit attack-R-009.
+"""Test de regresión del exploit attack R 009.
 
 Verifica que el Observador NO pueda forzar campos emergentes vetados.
 Debe pasar cuando el fix esté cerrado.

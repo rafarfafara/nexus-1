@@ -1,4 +1,4 @@
-# Ataque — R-044 (28 GUERRA)
+# Ataque, R 044 (28 GUERRA)
 
 A1 · **test verificado contra mutación**.
 

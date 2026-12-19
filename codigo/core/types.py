@@ -1,5 +1,5 @@
 """
-NEXUS-0: Entidades de la simulacion.
+NEXUS 0: Entidades de la simulacion.
 
 Filosofia: se definen las REGLAS y las estructuras minimas. El resto
 (civilizaciones, religiones, arquetipos) EMERGE. Por eso muchos campos
@@ -9,7 +9,7 @@ predefinir que puede surgir.
 Los campos sin default van siempre antes que los que tienen default (orden
 estandar de dataclass, sin kw_only): se evito ese flag a proposito para que
 el codigo siga siendo compatible con interpretes que aun no lo soportan
-(PyPy 3.9, usado para acelerar corridas largas — ver core/rng.py y el
+(PyPy 3.9, usado para acelerar corridas largas, ver core/rng.py y el
 README de rendimiento). Todas las instanciaciones en el codigo ya usan
 keyword args de todas formas, asi que quitar kw_only no cambio ningun
 comportamiento, solo relajo una restriccion que no hacia falta.
@@ -54,7 +54,7 @@ class EventType(Enum):
     KARDASHEV_MILESTONE = "kardashev_milestone"
     # Fase B: escala reflexiva (capacidades epistemicas, no potencia).
     REFLEX_LEVEL_ADVANCED = "reflex_level_advanced"
-    # Fase C: efectos mecanicos de VII-X.
+    # Fase C: efectos mecanicos de VII X.
     REFLEX_SEEDING = "reflex_seeding"
     REFLEX_ETERNITY = "reflex_eternity"
     REFLEX_PERSISTENCE = "reflex_persistence"
@@ -88,22 +88,22 @@ class EventType(Enum):
     AGENT_LEARNED = "agent_learned"
     MEMORY_DIVERGENCE = "memory_divergence"  # Estrato 11 (m20): historia oficial vs popular
 
-    # -- Estrato 1: Cuerpo y curso de vida (core/social.py) --
+    # Estrato 1: Cuerpo y curso de vida (core/social.py),
     AGENT_LIFE_STAGE_CHANGED = "agent_life_stage_changed"
     DISABILITY_EMERGED = "disability_emerged"
     DISEASE_OUTBREAK_LOCAL = "disease_outbreak_local"
 
-    # -- Estrato 10: Historia y reflexividad (core/history.py) --
+    # Estrato 10: Historia y reflexividad (core/history.py),
     ERA_CLASSIFIED = "era_classified"
     ANTIFRAGILITY_GAIN = "antifragility_gain"
     SIMULATION_HYPOTHESIS_DISCOVERED = "simulation_hypothesis_discovered"
 
-    # -- Estrato 2: Lengua, culto y estetica (core/culture.py) --
+    # Estrato 2: Lengua, culto y estetica (core/culture.py),
     LANGUAGE_DIVERGED = "language_diverged"
     LANGUAGE_CONVERGED = "language_converged"
     SCHISM_RELIGIOUS = "schism_religious"
     ART_MOVEMENT_EMERGED = "art_movement_emerged"
-    # Estrato 21 (core/belief_engine.py, dia 2): la ecologia de creencias —
+    # Estrato 21 (core/belief_engine.py, dia 2): la ecologia de creencias,
     # difusion por contacto, secularizacion, fundamentalismo, sincretismo,
     # religion civil. Mismas reglas qsd: presion continua, nada binario.
     BELIEF_DIFFUSED = "belief_diffused"
@@ -113,7 +113,7 @@ class EventType(Enum):
     CIVIL_RELIGION = "civil_religion"
     NEW_RELIGION_EMERGED = "new_religion_emerged"  # del vacío religioso nacen movimientos
 
-    # -- Hitos de campos emergentes (MECANISMOS_NIVEL1.md) --
+    # Hitos de campos emergentes (MECANISMOS_NIVEL1.md),
     # Solo LO QUE PASA; el vocabulario de cada variante viaja en Event.data
     # como str libre. Ninguno de estos eventos se emite todavia: son el
     # contrato que los mecanismos disabled cumpliran al cablearse.
@@ -130,26 +130,26 @@ class EventType(Enum):
     SPORT_PRACTICE_EMERGED = "sport_practice_emerged"
     TOURISM_FLOW_FORMED = "tourism_flow_formed"
 
-    # -- Estrato 3: Sociedad (core/society.py) --
+    # Estrato 3: Sociedad (core/society.py),
     SOCIAL_MOVEMENT_EMERGED = "social_movement_emerged"
     SOCIAL_MOVEMENT_RESOLVED = "social_movement_resolved"
     IDENTITY_TENSION = "identity_tension"
     RIGHTS_EXPANDED = "rights_expanded"
     RIGHTS_RESTRICTED = "rights_restricted"
 
-    # -- Estrato 4: Ley, crimen y corrupcion (core/law.py) --
+    # Estrato 4: Ley, crimen y corrupcion (core/law.py),
     LEGAL_SYSTEM_ESTABLISHED = "legal_system_established"
     CRIME_WAVE = "crime_wave"
     CORRUPTION_SCANDAL = "corruption_scandal"
     ANTICORRUPTION_REFORM = "anticorruption_reform"
     WAR_CRIME_TRIBUNAL = "war_crime_tribunal"
 
-    # -- Estrato 6: Economia profunda (core/economy.py) --
+    # Estrato 6: Economia profunda (core/economy.py),
     SECTOR_SHIFT = "sector_shift"
     HOUSING_CRISIS = "housing_crisis"
     CIRCULAR_ECONOMY_ADOPTED = "circular_economy_adopted"
 
-    # -- Estrato 5: Saber e instruccion (core/knowledge.py) --
+    # Estrato 5: Saber e instruccion (core/knowledge.py),
     INSTITUTION_FOUNDED = "institution_founded"
     LITERACY_MILESTONE = "literacy_milestone"
     IP_REGIME_CHANGED = "ip_regime_changed"
@@ -161,25 +161,25 @@ class EventType(Enum):
     POLITICAL_INSTITUTIONS_FORMED = "political_institutions_formed"
     EDUCATION_SYSTEM_FORMED = "education_system_formed"
 
-    # -- Estrato 8: Tecnica, IA y medios (core/ai_entity.py, core/media.py) --
+    # Estrato 8: Tecnica, IA y medios (core/ai_entity.py, core/media.py),
     AI_CONSCIOUSNESS_EMERGED = "ai_consciousness_emerged"
     AI_ALIGNMENT_SHIFT = "ai_alignment_shift"
     AI_ROGUE = "ai_rogue"
     PROPAGANDA_CAMPAIGN = "propaganda_campaign"
     AUTOMATION_UNREST = "automation_unrest"
 
-    # -- Estrato 9: Planeta y recursos (core/planet_ecology.py) --
+    # Estrato 9: Planeta y recursos (core/planet_ecology.py),
     PLANET_TERRAFORMED = "planet_terraformed"
     CLIMATE_MIGRATION = "climate_migration"
     FOOD_SECURITY_CRISIS = "food_security_crisis"
     WATER_CRISIS = "water_crisis"
 
-    # -- Estrato 7: Guerra, paz y seguridad (core/security.py) --
+    # Estrato 7: Guerra, paz y seguridad (core/security.py),
     CYBER_ATTACK = "cyber_attack"
     PEACE_CULTURE_MILESTONE = "peace_culture_milestone"
     DISARMAMENT = "disarmament"
 
-    # -- NEXUS-1: primitivas de poder (A) y meta-QSD (B) --
+    # NEXUS 1: primitivas de poder (A) y meta QSD (B),
     INSTITUTIONAL_VECTOR_MUTATED = "institutional_vector_mutated"
     INSTITUTIONAL_NOVELTY_EMERGED = "institutional_novelty_emerged"
     META_QSD_MUTATED = "meta_qsd_mutated"
@@ -221,7 +221,7 @@ class Plate:
     lon: float
     is_continental: bool
     velocity_cm_yr: float
-    direction_deg: float  # rumbo del movimiento, 0-360
+    direction_deg: float  # rumbo del movimiento, 0 a 360
     area_cells: int = 0
 
 
@@ -278,8 +278,8 @@ class Climate:
     ice_fraction: float = 0.10
     temperature_map: Optional[np.ndarray] = None   # °C por celda (float32)
     precipitation_map: Optional[np.ndarray] = None  # mm/año por celda (float32)
-    humidity_map: Optional[np.ndarray] = None       # indice 0-100 por celda (float32)
-    biome_map: Optional[list] = None          # str por celda (texto libre, ver classify_biome) — sigue siendo list de str
+    humidity_map: Optional[np.ndarray] = None       # indice 0 a 100 por celda (float32)
+    biome_map: Optional[list] = None          # str por celda (texto libre, ver classify_biome), sigue siendo list de str
 
     def biome_at(self, col: int, row: int, grid_w: int) -> Optional[str]:
         if self.biome_map is None:
@@ -326,11 +326,11 @@ class Relationship:
 @dataclass
 class LearningState:
     """Lo que el agente aprendió por experiencia (plasticidad fenotípica)."""
-    fear_level: float = 0.0  # 0.0-1.0, afecta dispersal y reproducción
-    curiosity: float = 0.5  # 0.0-1.0, afecta exploración
-    sociability: float = 0.5  # 0.0-1.0, tendencia a buscar relaciones
-    aggression: float = 0.3  # 0.0-1.0, probabilidad de conflicto
-    trust_in_species: float = 0.5  # 0.0-1.0, confianza en otros de su especie
+    fear_level: float = 0.0  # 0.0 a 1.0, afecta dispersal y reproducción
+    curiosity: float = 0.5  # 0.0 a 1.0, afecta exploración
+    sociability: float = 0.5  # 0.0 a 1.0, tendencia a buscar relaciones
+    aggression: float = 0.3  # 0.0 a 1.0, probabilidad de conflicto
+    trust_in_species: float = 0.5  # 0.0 a 1.0, confianza en otros de su especie
     learned_skills: dict = field(default_factory=dict)  # skill -> proficiency
     preferred_locations: dict = field(default_factory=dict)  # loc_hash -> count
     trauma_count: int = 0
@@ -365,11 +365,11 @@ class Agent:
     alive: bool = True
     # Fenotipo decodificado del genoma (core/genome.py:decode_traits),
     # cacheado UNA VEZ al crear el agente. El genoma no cambia en la vida
-    # de un agente — recomputarlo cada tick de evolucion era trabajo
+    # de un agente, recomputarlo cada tick de evolucion era trabajo
     # perfectamente redundante. Bug de rendimiento real detectado
     # perfilando: decode_traits se llamaba 780.708 veces en una corrida de
     # 1M años (una por agente por tick), cuando con cache alcanza con una
-    # vez por agente creado (~20.000 veces) — ~35x menos trabajo.
+    # vez por agente creado (~20.000 veces), ~35x menos trabajo.
     traits: dict = field(default_factory=dict)
 
     # ===== MEMORIA Y EXPERIENCIA =====
@@ -441,7 +441,7 @@ class Language:
     has_writing: bool = False
     grammar_complexity: float = 0.1
     # Estrato 2 (core/culture.py): el vocabulario tratado como otro genoma
-    # de 256 bits -- diverge/converge con el mismo Hamming que especies.
+    # de 256 bits, diverge/converge con el mismo Hamming que especies.
     # origin_vocabulary queda FIJO al crear el idioma (referencia para
     # medir divergencia acumulada); vocabulary_core es el que deriva.
     vocabulary_core: bytes = b""
@@ -458,7 +458,7 @@ class Belief:
     kind: str = "undefined"
     deities: int = 0
     core_value: str = ""
-    # Estrato 2: cisma real -- parent_id de que creencia se separo.
+    # Estrato 2: cisma real, parent_id de que creencia se separo.
     parent_id: Optional[int] = None
 
 
@@ -495,12 +495,12 @@ class Civilization:
     wars: int = 0
     allies: list = field(default_factory=list)
 
-    # -- Demografia --
+    # Demografia,
     stability: float = 0.7
     births_per_year: float = 0.0
     deaths_per_year: float = 0.0
 
-    # -- Economia --
+    # Economia,
     treasury: dict = field(default_factory=lambda: {"food": 100.0, "energy": 10.0, "minerals": 10.0, "luxury": 1.0})
     food_flow_ratio: float = 1.0  # produccion/consumo de ESTE tick (ver modules/m5_civilization.py)
     gdp: float = 0.0
@@ -508,12 +508,12 @@ class Civilization:
     currency_id: Optional[int] = None
     trade_agreement_ids: list = field(default_factory=list)
 
-    # -- Tecnologia / investigacion --
+    # Tecnologia / investigacion,
     known_tech_keys: set = field(default_factory=set)
     researching_tech_key: Optional[str] = None
     research_progress_years: float = 0.0
     research_focus: str = "balanced"  # agriculture|energy|military|transport|medicine|communication|materials|balanced
-    research_allocation: dict = field(default_factory=dict)  # category -> peso 0-100
+    research_allocation: dict = field(default_factory=dict)  # category -> peso 0 a 100
     espionage_level: float = 0.1
     counterintelligence_level: float = 0.1
     # Efectos acumulados de todas las tecnologias conocidas (ver
@@ -522,24 +522,24 @@ class Civilization:
     tech_effects_accum: dict = field(default_factory=dict)
     emissions_rate: float = 0.0
 
-    # -- Militar --
+    # Militar,
     military_strength: float = 1.0
     active_conflict_ids: list = field(default_factory=list)
 
-    # -- Estrato 7: Guerra, paz y seguridad (core/security.py, modules/m19_security.py) --
+    # Estrato 7: Guerra, paz y seguridad (core/security.py, modules/m19_security.py),
     peace_culture: float = 0.0
 
-    # -- Politica / dinastia --
+    # Politica / dinastia,
     ruler_id: Optional[int] = None
     faction_ids: list = field(default_factory=list)
     political_institutions: dict = field(default_factory=dict)  # poderes/sufragio/burocracia/representacion, abierto
     dynasty_name: str = "sin-dinastia"
     total_rulers_in_dynasty: int = 1
 
-    # -- Territorio (planetas alcanzados / desbloqueados) --
+    # Territorio (planetas alcanzados / desbloqueados),
     unlocked_planets: set = field(default_factory=lambda: {"earth"})
 
-    # -- Fase 7 ("Modo Genesis" post-mortem): poblacion/tesoro REALES por
+    # Fase 7 ("Modo Genesis" post mortem): poblacion/tesoro REALES por
     # planeta colonizado, no un unico population/treasury globales que
     # ignoran donde vive la gente. civ.population/civ.treasury siguen
     # siendo el agregado (todo el resto del motor los sigue leyendo
@@ -549,15 +549,15 @@ class Civilization:
     population_by_planet: dict = field(default_factory=dict)
     treasury_by_planet: dict = field(default_factory=dict)
 
-    # -- Cultura --
+    # Cultura,
     culture_value: float = 0.1
 
-    # -- Estrato 2: Lengua, culto y estetica (core/culture.py, modules/m11_culture.py) --
+    # Estrato 2: Lengua, culto y estetica (core/culture.py, modules/m11_culture.py),
     languages_spoken: dict = field(default_factory=dict)   # lang_id -> fraccion de poblacion
     beliefs_held: dict = field(default_factory=dict)       # belief_id -> fraccion de poblacion
     cultural_output: dict = field(default_factory=dict)    # arte/moda/deporte/ocio
 
-    # -- Campos emergentes (MECANISMOS_NIVEL1.md) --
+    # Campos emergentes (MECANISMOS_NIVEL1.md),
     # Abiertos por diseno: str/dict, nunca Enum. Se resuelven por contexto
     # de la civilizacion con rng.fork(salt=...); ausencia = resultado valido.
     worldview: dict = field(default_factory=dict)            # eje -> {kind,weight,year,source}
@@ -576,21 +576,21 @@ class Civilization:
     consumption_profile: dict = field(default_factory=dict)   # libre -> lectura de oferta/demanda
     complexity_readings: dict = field(default_factory=dict)   # lectura -> {value,components,year}
 
-    # -- Estrato 3: Sociedad (core/society.py, modules/m12_society.py) --
+    # Estrato 3: Sociedad (core/society.py, modules/m12_society.py),
     gini: float = 0.35
     rights_index: float = 0.3
     rights_registry: dict = field(default_factory=dict)  # universalidad/protección/violaciones/defensores, abierto
     social_movements: list = field(default_factory=list)   # [SocialMovement]
     identity_groups: list = field(default_factory=list)     # [IdentityGroup]
 
-    # -- Estrato 4: Ley, crimen y corrupcion (core/law.py, modules/m13_law.py) --
+    # Estrato 4: Ley, crimen y corrupcion (core/law.py, modules/m13_law.py),
     legal_system: str = ""
     justice_effectiveness: float = 0.4
     crime_rate: float = 0.1
     justice_apparatus: dict = field(default_factory=dict)  # cobertura/encarcelamiento/penas/organizado, abierto
     corruption: float = 0.2
 
-    # -- Estrato 6: Economia profunda (core/economy.py, modules/m15_economy2.py) --
+    # Estrato 6: Economia profunda (core/economy.py, modules/m15_economy2.py),
     sectors: dict = field(default_factory=lambda: {
         "primario": 0.70, "secundario": 0.20, "terciario": 0.08, "cuaternario": 0.02,
     })
@@ -606,41 +606,41 @@ class Civilization:
     housing_market: dict = field(default_factory=dict)  # demanda/oferta/accesibilidad/tenencia, abierto
     circular_economy: bool = False
 
-    # -- Estrato 5: Saber e instruccion (core/knowledge.py, modules/m14_knowledge.py) --
+    # Estrato 5: Saber e instruccion (core/knowledge.py, modules/m14_knowledge.py),
     literacy: dict = field(default_factory=lambda: {"elite": 0.3, "media": 0.1, "masa": 0.02})
     education_system: dict = field(default_factory=dict)  # cobertura/curriculo/metodo/evaluacion, abierto
     institutions: set = field(default_factory=set)
     ip_regime: str = ""
 
-    # -- Clases sociales como entidades (core/society.py:target_class_shares) --
-    # Fraccion de poblacion por clase, no solo alfabetizacion (Estrato 5) --
+    # Clases sociales como entidades (core/society.py:target_class_shares),
+    # Fraccion de poblacion por clase, no solo alfabetizacion (Estrato 5),
     # se mueve con gini/movilidad, mismo patron de inercia que sectors.
     class_shares: dict = field(default_factory=lambda: {"elite": 0.03, "media": 0.20, "masa": 0.77})
 
-    # -- Estrato 8: Tecnica, IA y medios (core/ai_entity.py, core/media.py, modules/m16_technosociety.py) --
+    # Estrato 8: Tecnica, IA y medios (core/ai_entity.py, core/media.py, modules/m16_technosociety.py),
     ai_level: float = 0.0
     media_reach: float = 0.0
     automation_rate: float = 0.0
 
-    # -- Estrato 9: Planeta y recursos (core/planet_ecology.py, modules/m18_planet_ecology.py) --
+    # Estrato 9: Planeta y recursos (core/planet_ecology.py, modules/m18_planet_ecology.py),
     energy_mix: dict = field(default_factory=lambda: {
         "fosil": 0.90, "nuclear": 0.0, "renovable": 0.05, "fusion": 0.0,
     })
     food_security: float = 0.6
     water_stress: float = 0.2
 
-    # -- Sostenibilidad (MECANISMOS_NIVEL1.md §9) --
+    # Sostenibilidad (MECANISMOS_NIVEL1.md §9),
     # str libre: la postura es emergente, nunca un enum. El archivo por civ
     # guarda lecturas explicitas de pilares, no un indice sintetico.
     sustainability_posture: str = ""
 
-    # -- Estrato 10: Historia y reflexividad (core/history.py, modules/m17_history.py) --
+    # Estrato 10: Historia y reflexividad (core/history.py, modules/m17_history.py),
     collective_memory: list = field(default_factory=list)  # [Memory], reusa la dataclass de Estrato 1
     antifragility: float = 0.0
     resilience_profile: dict = field(default_factory=dict)  # absorción/adaptación/transformación, abierto
     simulation_awareness: float = 0.0
 
-    # -- Kardashev multidimensional (cacheado, recalculado en Modulo 6) --
+    # Kardashev multidimensional (cacheado, recalculado en Modulo 6),
     kardashev_energy: float = 0.0
     kardashev_military: float = 0.0
     kardashev_science: float = 0.0
@@ -648,7 +648,7 @@ class Civilization:
     kardashev_economic: float = 0.0
     # Fase A: indice de desarrollo (ex "compuesto"), no es Kardashev.
     kardashev_composite: float = 0.0
-    # Escala reflexiva (0..XII.4), Fases B-D.
+    # Escala reflexiva (0..XII.4), Fases B D.
     kardashev_reflexive: float = 0.0
     # Fase B: capacidades con inercia + modificador novelty. Campos abiertos.
     reflex_capacities: dict = field(default_factory=dict)
@@ -702,7 +702,7 @@ class Event:
             "description": self.description,
             "data": self.data,
         }
-        # Con el flag apagado el JSON es byte-idéntico al de NEXUS-0 v3.
+        # Con el flag apagado el JSON es byte idéntico al de NEXUS 0 v3.
         if self.event_id:
             base.update({
                 "event_id": self.event_id,

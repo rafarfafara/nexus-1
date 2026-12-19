@@ -1,7 +1,7 @@
-//! Meta-QSD (B) — port Rust de `codigo/core/meta_qsd.py`.
+//! Meta QSD (B), port Rust de `codigo/core/meta_qsd.py`.
 //! Ley social como genoma TLV: términos {name, base, weight, op} + ancla/composición.
 //! Operadores deterministas espejo de los de Python; la entropía la aporta el
-//! llamador mediante índices/randints explícitos (el RNG sigue en core::rng).
+//! llamador con índices/randints explícitos (el RNG sigue en core::rng).
 
 use std::collections::BTreeMap;
 use crate::sha256::sha256;
@@ -186,10 +186,10 @@ pub fn evaluate_from_names(rules: &Rules, factors: &BTreeMap<String, f64>) -> f6
 
 /// Mutación determinista con parámetros explícitos (espejo de `mutate_rules`).
 /// op: 0=punto, 1=duplicacion, 2=delecion, 3=recombinacion.
-/// - punto: p0=índice término, p1=randint(0,200)
-/// - duplicacion: p0=índice término, p1=índice en free, p2=randint(0,100), p3=randint(0,1)
-/// - delecion: p0=índice término
-/// - recombinacion: p0=índice término, p1=randint(0,50)
+/// punto: p0=índice término, p1=randint(0,200)
+/// duplicacion: p0=índice término, p1=índice en free, p2=randint(0,100), p3=randint(0,1)
+/// delecion: p0=índice término
+/// recombinacion: p0=índice término, p1=randint(0,50)
 pub fn mutate_rules(rules: &Rules, op: u32, p0: i32, p1: i32, p2: i32, p3: i32) -> Result<Rules, String> {
     let mut new = rules.clone();
     let n = new.terms.len();

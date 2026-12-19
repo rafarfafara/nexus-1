@@ -1,4 +1,4 @@
-"""Fase 3 comportamiento, lote 6 — precios, cisma, desigualdad, Kardashev."""
+"""Fase 3 comportamiento, lote 6, precios, cisma, desigualdad, Kardashev."""
 
 import sys
 import unittest
@@ -30,7 +30,7 @@ class TestComportamiento5(unittest.TestCase):
 
     def test_c20_gini_objetivo_tiene_joroba_tecnologica_y_sube_con_guerra(self):
         # La funcion es deliberadamente no monotonica (docstring society.py:43):
-        # industrializacion concentra; automatizacion post-escasez (tech>8) alivia.
+        # industrializacion concentra; automatizacion post escasez (tech>8) alivia.
         paz = target_gini(0.5, "democracia", 0.5, 0)
         guerra = target_gini(0.5, "democracia", 0.5, 5)
         industrial = target_gini(2.0, "democracia", 0.5, 0)

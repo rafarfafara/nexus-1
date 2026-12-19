@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NEXUS-0: corrida larga con exportacion completa de datos.
+NEXUS 0: corrida larga con exportacion completa de datos.
 
 Uso:
     python3 run_mega.py [config.toml] [dir_salida]

@@ -1,4 +1,4 @@
-# Ataque — R-056 (53 OCIO Y TURISMO)
+# Ataque, R 056 (53 OCIO Y TURISMO)
 
 A1 · **test verificado contra mutación**.
 

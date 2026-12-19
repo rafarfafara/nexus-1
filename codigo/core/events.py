@@ -1,5 +1,5 @@
 """
-NEXUS-0: Bus de eventos.
+NEXUS 0: Bus de eventos.
 
 Los modulos publican hitos (una especie surge, una civilizacion colapsa).
 Cualquier modulo puede suscribirse para reaccionar. La lista completa de

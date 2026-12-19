@@ -1,5 +1,5 @@
 """
-NEXUS-0: Interfaz base de un modulo.
+NEXUS 0: Interfaz base de un modulo.
 
 Cada modulo se inicializa una vez y luego avanza en cada tick. Se comunican
 solo por SimState (estado compartido) y EventBus (hitos). Sin acoplamiento

@@ -1,9 +1,9 @@
 """
-Genoma TLV abierto con prefijo legado — Fenotipo V2.
+Genoma TLV abierto con prefijo legado, Fenotipo V2.
 
 Formato:
-    HEADER  = MAGIC(1) | VERSION(1) | n_bloques(1) | CHECKSUM(1)
-    BLOQUE  = tag(1) | longitud(1) | payload(longitud)
+    HEADER = MAGIC(1) | VERSION(1) | n_bloques(1) | CHECKSUM(1)
+    BLOQUE = tag(1) | longitud(1) | payload(longitud)
 
 El bloque 0 es `core_v1`: los 256 bits (32 bytes) del genoma actual, sin
 cambiar de sitio. Los bloques posteriores son módulos opcionales. Un tag
@@ -108,7 +108,7 @@ def mutate(
     if not candidates:
         candidates = available
     if tag == 0:
-        target = 0  # pedido explícito de borrar el legado: no-op
+        target = 0  # pedido explícito de borrar el legado: no op
     elif tag in candidates:
         target = tag
     else:

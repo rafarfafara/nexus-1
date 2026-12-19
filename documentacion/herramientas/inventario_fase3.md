@@ -1,4 +1,4 @@
-# Inventario Fase 3 — categorías sin test propio
+# Inventario Fase 3, categorías sin test propio
 
 Total: **60** categorías Nivel 2/3 sin evidencia de test en MATURIDAD.md.
 
@@ -65,4 +65,4 @@ Total: **60** categorías Nivel 2/3 sin evidencia de test en MATURIDAD.md.
 | 97 | ECONOMÍA DE LA LONGEVIDAD | 2 | 0 |
 | 99 | ECONOMÍA DE LA SIMULACIÓN | 3 | 3 |
 
-Orden de ataque: primero las que ya tienen evento+estado y solo falta el test (73, 74, 75, 76, 63, 47, 48); después las que requieren corrida larga (88, 89, 99).
+Orden de ataque: primero las que ya tienen evento+estado y solo falta el test (73, 74, 75, 76, 63, 47, 48); después las que necesitan corrida larga (88, 89, 99).

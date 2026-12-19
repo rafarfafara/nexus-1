@@ -1,5 +1,5 @@
 """
-NEXUS-0: Modos de dificultad / calibracion.
+NEXUS 0: Modos de dificultad / calibracion.
 
 - easy: civs emergen mas facil, guerras menos frecuentes, tech mas rapida.
   Pensado para ver gameplay emergente de civilizaciones sin que todo
@@ -9,9 +9,9 @@ NEXUS-0: Modos de dificultad / calibracion.
   preindustrial, crecimiento poblacional preindustrial ~0.1-0.3%/anio).
 - hard: civs raras, guerras/hambrunas/plagas frecuentes, tech lenta.
 - qsd: CADA parametro se sortea independientemente (dentro de un rango
-  plausible) con el Rng determinista de la corrida — mismo seed, mismos
-  valores; distinto seed, una simulacion completamente distinta. Es el
-  modo pedido explicitamente por el usuario ("qsd,qsd si?").
+  plausible) con el Rng determinista de la corrida, mismo seed, mismos
+  valores; distinto seed, una simulacion del todo distinta. Es el
+  modo pedido explicitamente por el usuario ("qsd,qsd si, ").
 
 Los parametros resultantes viven en Config como atributos planos
 (config.awakening_chance, config.war_threshold, etc.) para que cualquier

@@ -43,7 +43,7 @@ def _sector(civ, key):
     return clamp((getattr(civ, "sectors", {}) or {}).get(key, 0.0))
 
 
-# -- presion qsd ---------------------------------------------------------------
+# presion qsd,
 
 def aesthetic_pressure(civ):
     a = A_ART
@@ -121,7 +121,7 @@ PRESSURES = {
 }
 
 
-# -- registros (rng = fork del writer) ---------------------------------------
+# registros (rng = fork del writer),
 
 def make_records(civ, rng, year):
     """Construye los siete registros con el fork ya resuelto."""
@@ -196,7 +196,7 @@ def make_records(civ, rng, year):
     return out
 
 
-# -- lectores (efecto real, sin logging) --------------------------------------
+# lectores (efecto real, sin logging),
 
 def aesthetic_modifier(field):
     return {"armonia": 1.06, "originalidad": 1.12, "funcion": 1.0}.get(

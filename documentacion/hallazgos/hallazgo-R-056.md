@@ -1,4 +1,4 @@
-# Hallazgo R-056 — 53 OCIO Y TURISMO
+# Hallazgo R 056, 53 OCIO Y TURISMO
 
 Fase 3 lote 6 · sin test propio.
 

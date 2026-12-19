@@ -1,4 +1,4 @@
-"""Fase 3, versión comportamiento — tests que ejercutan el motor, no símbolos.
+"""Fase 3, versión comportamiento, tests que ejercutan el motor, no símbolos.
 
 Cada test construye estado real, llama al código real y afirma un efecto
 observable. La mutación correspondiente se verifica test por test.

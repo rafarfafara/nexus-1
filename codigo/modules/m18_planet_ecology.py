@@ -3,7 +3,7 @@ Modulo 18: Planeta y recursos.
 
 Estrato 9 de "Modo Genesis". Transicion energetica, seguridad alimentaria
 e hidrica son targets moviles (mismo patron de inercia que sectores del
-Estrato 6) -- no valores elegidos a mano. La migracion climatica mueve
+Estrato 6), no valores elegidos a mano. La migracion climatica mueve
 poblacion REAL entre civilizaciones en contacto (core/contact.py) cuando
 el estres local es alto y hay una alternativa mejor cerca. La
 terraformacion ajusta gradualmente habitabilidad y clima de un planeta ya
@@ -65,7 +65,7 @@ class PlanetEcologyModule(Module):
         if state.year > 0 and state.year % MIGRATION_CHECK_YEARS == 0:
             self._maybe_climate_migration(state)
 
-    # -- transicion energetica (path-dependency, mismo patron que sectores) --
+    # transicion energetica (path dependency, mismo patron que sectores),
 
     def _update_energy_mix(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -85,14 +85,14 @@ class PlanetEcologyModule(Module):
                 for key in ENERGY_SOURCES:
                     civ.energy_mix[key] /= total
 
-            # energy_mix se actualizaba y no conectaba con nada mas --
+            # energy_mix se actualizaba y no conectaba con nada mas,
             # una mezcla limpia decae emissions_rate con el tiempo (no
             # pelea con el acumulado por tech de modules/m5_civilization.py,
             # solo lo atenua proporcionalmente).
             cleanliness = energy_mix_cleanliness(civ.energy_mix)
             civ.emissions_rate = max(0.0, civ.emissions_rate * (1.0 - cleanliness * ENERGY_MIX_EMISSIONS_DECAY_RATE))
 
-    # -- seguridad alimentaria e hidrica -----------------------------------------
+    # seguridad alimentaria e hidrica,
 
     def _update_food_and_water(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -138,7 +138,7 @@ class PlanetEcologyModule(Module):
                     data={"civ_id": civ.id, "water_stress": civ.water_stress},
                 ))
 
-    # -- terraformacion (ajusta el Planet real, no un stub) ---------------------
+    # terraformacion (ajusta el Planet real, no un stub),
 
     def _maybe_terraform(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -163,7 +163,7 @@ class PlanetEcologyModule(Module):
                     data={"civ_id": civ.id, "planet": planet_key, "habitability": planet.habitability},
                 ))
 
-    # -- migracion climatica (mueve poblacion real entre civs) -----------------
+    # migracion climatica (mueve poblacion real entre civs),
 
     def _maybe_climate_migration(self, state: SimState) -> None:
         living = state.living_civilizations()

@@ -1,4 +1,4 @@
-//! Primitivas y vectores de poder (A) — port Rust de `codigo/core/power_vector.py`.
+//! Primitivas y vectores de poder (A), port Rust de `codigo/core/power_vector.py`.
 //! Tres dominios (política, economía, IA) × 5 f64 + grafo de roles 16×16 bits,
 //! empaquetados en TLV, con hash estructural y salto arquitectónico.
 
@@ -83,7 +83,7 @@ pub fn legacy_graph_bits() -> [u8; GRAPH_BYTES] {
 }
 
 fn round_half_even(x: f64) -> f64 {
-    // Python round() usa redondeo al par más cercano; Rust round() redondea .5 lejos de cero.
+    // Python round() usa redondeo al par más cercano; Rust round() redondea.5 lejos de cero.
     let f = x.floor();
     let d = x - f;
     if d == 0.5 {

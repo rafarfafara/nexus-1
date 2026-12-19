@@ -1,4 +1,4 @@
-"""Fase 3 comportamiento, lote 8 — batalla -> trauma colectivo (m8 -> m20)."""
+"""Fase 3 comportamiento, lote 8, batalla -> trauma colectivo (m8 -> m20)."""
 
 import sys
 import unittest

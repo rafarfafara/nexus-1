@@ -1,4 +1,4 @@
-# Hallazgo R-041 — 25 ARTE
+# Hallazgo R 041, 25 ARTE
 
 Fase 3 lote 4 · sin test propio.
 

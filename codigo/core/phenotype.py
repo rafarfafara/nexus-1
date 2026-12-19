@@ -1,5 +1,5 @@
 """
-Fenotipo estructurado — Fenotipo V2.
+Fenotipo estructurado, Fenotipo V2.
 
 Convierte un genoma TLV + rasgos del bloque legado + nicho en un fenotipo
 abierto, con modulos presentes/ausentes, coeficientes qsd de cada decision y

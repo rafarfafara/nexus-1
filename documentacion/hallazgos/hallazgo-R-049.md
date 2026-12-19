@@ -1,4 +1,4 @@
-# Hallazgo R-049 — 41 CORRUPCIÓN
+# Hallazgo R 049, 41 CORRUPCIÓN
 
 Fase 3 lote 5 · sin test propio.
 

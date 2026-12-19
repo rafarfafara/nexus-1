@@ -1,5 +1,5 @@
 """
-NEXUS-0: Grid lat/lon <-> indices planos.
+NEXUS 0: Grid lat/lon <-> indices planos.
 
 Los mapas del mundo (heightmap, plate_ids, clima, biomas) se guardan como
 listas planas de largo grid_w*grid_h. Estas funciones centralizan la

@@ -1,4 +1,4 @@
-# Hallazgo R-034 — 43 INTELIGENCIA ARTIFICIAL
+# Hallazgo R 034, 43 INTELIGENCIA ARTIFICIAL
 
 Fase 3 lote 2 · categoría sin test propio.
 

@@ -1,4 +1,4 @@
-# Hallazgo R-033 — 42 TECNOLOGÍA Y SOCIEDAD
+# Hallazgo R 033, 42 TECNOLOGÍA Y SOCIEDAD
 
 Fase 3 lote 2 · categoría sin test propio.
 

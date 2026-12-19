@@ -1,4 +1,4 @@
-# Hallazgo R-054 — 51 MODA
+# Hallazgo R 054, 51 MODA
 
 Fase 3 lote 6 · sin test propio.
 

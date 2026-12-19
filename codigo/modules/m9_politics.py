@@ -1,15 +1,15 @@
 """
-Modulo 9: Politica interna — dinastias, sucesion, facciones, guerra civil.
+Modulo 9: Politica interna, dinastias, sucesion, facciones, guerra civil.
 
 Simplificacion deliberada por escala temporal: con pasos de simulacion de
-miles de años, un solo reinado humano (~20-40 años) es una fraccion
+miles de años, un solo reinado humano (~20 a 40 años) es una fraccion
 minuscula de un tick. Simular cada sucesion individualmente (un objeto
 Ruler por reinado, cientos de miles de ellos a lo largo de 500M de años
 por civilizacion) es a la vez innecesario para el nivel de detalle que
 importa (que dinastia gobierna, como llegan al poder, si hay crisis) y
 carisimo en Python puro. Por eso, cuando el intervalo de chequeo abarca
 muchas generaciones, se resuelve la sucesion en bloque (bounded a
-MAX_SUCCESSIONS_PER_CHECK) en vez de objeto-por-objeto: el arbol
+MAX_SUCCESSIONS_PER_CHECK) en vez de objeto por objeto: el arbol
 genealogico se mantiene (parent_id/children_ids reales), pero no cada
 generacion queda registrada individualmente mas alla de eso.
 
@@ -56,7 +56,7 @@ class PoliticsModule(Module):
         if state.year > 0 and state.year % REVOLUTION_CHECK_YEARS == 0:
             self._maybe_revolution(state)
 
-    # -- sucesion dinastica ---------------------------------------------------
+    # sucesion dinastica,
 
     def _process_successions(self, state: SimState, dt_years: int) -> None:
         for civ in state.living_civilizations():
@@ -78,7 +78,7 @@ class PoliticsModule(Module):
                 continue
 
             # Muchas generaciones pasaron en este intervalo (tick grueso: ver
-            # docstring del modulo). NO se instancia un Ruler por cada una —
+            # docstring del modulo). NO se instancia un Ruler por cada una,
             # eso acumularia millones de objetos permanentes en state.rulers
             # a lo largo de una corrida de cientos de millones de años (bug
             # de memoria real detectado probando 2M años: 8272 gobernantes
@@ -124,7 +124,7 @@ class PoliticsModule(Module):
             ))
         return heir
 
-    # -- facciones y guerra civil ----------------------------------------------
+    # facciones y guerra civil,
 
     def _maybe_spawn_factions(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -198,7 +198,7 @@ class PoliticsModule(Module):
                       "reflex_coherence": round(coherence, 4)},
             ))
 
-    # -- revolucion (inestabilidad sin faccion consolidada) --------------------
+    # revolucion (inestabilidad sin faccion consolidada),
 
     def _maybe_revolution(self, state: SimState) -> None:
         revolution_chance = self.config.tuned.get("revolution_chance_if_unstable", 0.3)
@@ -212,7 +212,7 @@ class PoliticsModule(Module):
             old_gov = civ.government
             pv_after = None
             if __import__("os").environ.get("NEXUS_POWER_VECTOR") == "1":
-                # NEXUS-1 (A): la revolución reconfigura el vector/grafo de poder
+                # NEXUS 1 (A): la revolución reconfigura el vector/grafo de poder
                 # en vez de elegir otra etiqueta de gobierno de una lista fija.
                 from core import power_vector as _pv
                 rec = _pv.ensure_archive(civ, state)

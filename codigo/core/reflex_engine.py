@@ -1,6 +1,6 @@
 """Fase B del rediseño de Kardashev: capacidades reflexivas.
 
-Funciones PURAS sobre el estado que NEXUS-0 ya produce. No inventan campos
+Funciones PURAS sobre el estado que NEXUS 0 ya produce. No inventan campos
 nuevos por fenomeno: leen instituciones, alfabetizacion, memoria, IA,
 creencias, cohesion y --clave-- los campos abiertos de m21 que antes solo
 se exportaban.
@@ -37,7 +37,7 @@ REFLEX_GATES = (
     (4.0, {"self_model": 0.75, "agency": 0.35}, 0.32),
     (4.4, {"self_model": 0.80, "agency": 0.40, "cohesion": 0.50}, 0.38),
     (5.0, {"anomaly": 0.50, "self_model": 0.80}, 0.06),
-    # Recalibrados contra los rangos REALES observados en corridas de 10-12 M:
+    # Recalibrados contra los rangos REALES observados en corridas de 10 a 12 M:
     # self_model ~0.93, anomaly ~0.62, agency ~1.0, transmission ~0.46,
     # cohesion ~0.40, novelty ~0.12. Pedir mas que eso hacia p ~ 0 y la
     # compuerta era inalcanzable por calibracion, no por diseno.
@@ -160,7 +160,7 @@ def reflex_pressure(capacities: dict, gate: tuple) -> tuple[float, float, dict]:
 
 
 # Umbrales de efecto mecanico (Fase C).
-REFLEX_VII = 7.0   # fusion mente-codigo -> coherencia colectiva
+REFLEX_VII = 7.0   # fusion mente codigo -> coherencia colectiva
 REFLEX_VIII = 8.0  # siembra -> colonias con herencia
 REFLEX_IX = 9.0    # eterno -> archivo sobrevive al colapso
 REFLEX_X = 10.0    # disolucion -> identidad persiste como informacion

@@ -1,4 +1,4 @@
-"""Fase 3 comportamiento, lote 4 — memoria→guerra, PI, economía circular."""
+"""Fase 3 comportamiento, lote 4, memoria→guerra, PI, economía circular."""
 
 import sys
 import unittest

@@ -1,4 +1,4 @@
-# Ataque — R-022 (fingerprint en memoria colectiva)
+# Ataque, R 022 (fingerprint en memoria colectiva)
 
 **Atacante:** A1 Red Team · **Resultado:** ❌ NO EXPLOITABLE tras el fix
 
@@ -8,14 +8,14 @@
    `ensure_fingerprint`; `m20:104` sí lo hacía y `m20:407` hereda la huella del archivo
    excavado. Quedó cerrado con el mismo `salt="mem_fp:{civ}:{year}:{desc[:40]}"`.
 2. **Consumir el stream global**: se usa `self._state.rng.fork(...)`, que deriva por
-   SHA-256 del path sin avanzar `_state`. La historia física no cambia.
+   SHA 256 del path sin avanzar `_state`. La historia física no cambia.
 3. **Colisión de salt**: dos memorias de la misma civ, año y descripción comparten salt
    (y por tanto huella), pero son el mismo contenido; es determinismo, no bug.
 
 ## Riesgo residual
 
 La huella nueva entra en `snapshot["archives"]`: **cambia el golden**. Se regenera con
-doble corrida y se registra, igual que en R-020.
+doble corrida y se registra, igual que en R 020.
 
 - [x] Intento documentado
 - [x] Productor cerrado, sin rng global

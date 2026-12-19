@@ -1,4 +1,4 @@
-# Ataque — R-034 (43 INTELIGENCIA ARTIFICIAL)
+# Ataque, R 034 (43 INTELIGENCIA ARTIFICIAL)
 
 A1 · **test verificado contra mutación**.
 

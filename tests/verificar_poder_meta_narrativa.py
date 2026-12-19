@@ -1,4 +1,4 @@
-"""Verificación de A (primitivas de poder), B (Meta-QSD) y C (traductor externo)."""
+"""Verificación de A (primitivas de poder), B (Meta QSD) y C (traductor externo)."""
 import copy
 import os
 import sys
@@ -51,7 +51,7 @@ def high_civ(state, cid=1, autonomy=1.0):
     return c
 
 
-# ---------------- A: vectores y primitivas de poder ----------------
+# A: vectores y primitivas de poder,
 s = fresh_state()
 civ = high_civ(s)
 legacy = pv.legacy_baseline_hashes()
@@ -104,7 +104,7 @@ assert low_score < 0.1, low_comps
 low_step = pv.evolution_step(low, s_low)
 assert low_step is None or not low_step["leap"], low_step
 
-# ---------------- B: Meta-QSD (reglas que reescriben reglas) ----------------
+# B: Meta QSD (reglas que reescriben reglas),
 rules0 = mq.default_rules()
 assert mq.decode_rules(mq.encode_rules(rules0))["terms"] == rules0["terms"]
 h0 = mq.rules_hash(rules0)
@@ -163,7 +163,7 @@ meta_events = [e for e in bus.log if e.type == EventType.META_QSD_MUTATED]
 assert any(e.data.get("trigger_event") == "civil_war" for e in meta_events), \
     [e.data.get("trigger_event") for e in meta_events]
 
-# M9: con flag ON, una revoluci?n reconfigura el vector en vez de cambiar la etiqueta.
+# M9: con flag ON, una revoluci a n reconfigura el vector en vez de cambiar la etiqueta.
 from core.config import Config
 from modules.m9_politics import PoliticsModule
 
@@ -197,7 +197,7 @@ assert civ5.government == gov_before, "flag ON no debe elegir etiqueta nueva"
 assert d["to"] == rec5["hash"] and d["from"] == rec5["history"][-1]["before_hash"]
 assert len(rec5["history"]) >= 1
 
-# ---------------- C: traductor narrativo externo (sin LLM en el motor) ----------------
+# C: traductor narrativo externo (sin LLM en el motor),
 from narrative import translator
 
 record = {

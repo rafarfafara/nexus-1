@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-NEXUS-0: renderiza el heightmap y el mapa de biomas a PNG para inspeccion visual.
+NEXUS 0: renderiza el heightmap y el mapa de biomas a PNG para inspeccion visual.
 
 Uso:
     python3 render_planet.py [config.toml] [dir_salida]
 
 Genera dos archivos en dir_salida (default: render/):
-    - planet_heightmap.png : elevacion + bordes de placa en rojo
-    - planet_biomes.png    : bioma por celda (Modulo 2), un color por bioma
+    - planet_heightmap.png: elevacion + bordes de placa en rojo
+    - planet_biomes.png: bioma por celda (Modulo 2), un color por bioma
 """
 
 from __future__ import annotations

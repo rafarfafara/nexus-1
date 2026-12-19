@@ -1,4 +1,4 @@
-# Hallazgo R-045 — 29 DIPLOMACIA
+# Hallazgo R 045, 29 DIPLOMACIA
 
 Fase 3 lote 4 · sin test propio.
 

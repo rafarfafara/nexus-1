@@ -1,5 +1,5 @@
 """
-Modulo 7: Economia — moneda, comercio, mercado, crisis.
+Modulo 7: Economia, moneda, comercio, mercado, crisis.
 
 Cada civilizacion decide POR SI MISMA si crear su propia moneda (no es
 automatico): evalua su GDP, tecnologia y estabilidad, y si decide
@@ -11,7 +11,7 @@ puede colapsar (hiperinflacion) si el respaldo es insuficiente y la
 civilizacion emisora esta inestable.
 
 El mercado es un unico precio de equilibrio GLOBAL por recurso (no hay
-order book por civilizacion — a la escala de esta simulacion, cientos de
+order book por civilizacion, a la escala de esta simulacion, cientos de
 civilizaciones y cientos de millones de años, un mercado walrasiano
 simple es lo que se puede correr rapido).
 """
@@ -76,7 +76,7 @@ class EconomyModule(Module):
         if state.year > 0 and state.year % RELIGIOUS_CONVERSION_CHECK_YEARS == 0:
             self._maybe_religious_conversion(state)
 
-    # -- mercado global ---------------------------------------------------
+    # mercado global,
 
     def _update_market(self, state: SimState) -> None:
         civs = state.living_civilizations()
@@ -101,7 +101,7 @@ class EconomyModule(Module):
             if len(history) > 1000:
                 history.pop(0)
 
-    # -- moneda -------------------------------------------------------------
+    # moneda,
 
     def _maybe_create_currencies(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -154,7 +154,7 @@ class EconomyModule(Module):
                     data={"currency_id": currency.id, "civ_id": currency.civ_id},
                 ))
 
-    # -- comercio -------------------------------------------------------------
+    # comercio,
 
     def _process_trade(self, state: SimState) -> None:
         civs = state.living_civilizations()
@@ -284,7 +284,7 @@ class EconomyModule(Module):
             ))
             return  # un acuerdo nuevo por chequeo alcanza
 
-    # -- conversion religiosa (via contacto comercial) -------------------------
+    # conversion religiosa (via contacto comercial),
 
     def _maybe_religious_conversion(self, state: SimState) -> None:
         for key, rel in list(state.relationships.items()):
@@ -322,7 +322,7 @@ class EconomyModule(Module):
                 data={"civ_id": target.id, "from_civ": source.id, "belief": target_belief.kind},
             ))
 
-    # -- crisis economica -----------------------------------------------------
+    # crisis economica,
 
     def _detect_economic_crises(self, state: SimState) -> None:
         for civ in state.living_civilizations():

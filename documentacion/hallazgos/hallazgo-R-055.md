@@ -1,4 +1,4 @@
-# Hallazgo R-055 — 52 DEPORTE
+# Hallazgo R 055, 52 DEPORTE
 
 Fase 3 lote 6 · sin test propio.
 

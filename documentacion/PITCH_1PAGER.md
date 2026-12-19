@@ -1,4 +1,4 @@
-# One-pager para la reunión (uso interno)
+# One pager para la reunión (uso interno)
 
 ## Tesis en 30 segundos
 
@@ -14,7 +14,7 @@
 
 1. **Abrir `demo/index.html`** (doble clic, sin servidor ni internet).
 2. **Explorá un mundo** (lo primero): cambiar de semilla y deslizar el tiempo. Que
-   vean el feed de eventos con coeficientes reales — esto es lo que se entrega.
+   vean el feed de eventos con coeficientes reales, esto es lo que se entrega.
 3. **Detector de mundos**: clic en "Analizar una ventana al azar". El clasificador
    adivina de qué semilla salieron 2.000 eventos. Corre en la página con pesos reales.
 4. **Comparador (sección 4)**: pasar de seed 123 a 999. El KL salta de 0,0145 a 0,3012.
@@ -32,7 +32,7 @@
 ## La pregunta concreta (la única que importa)
 
 > ¿Si pudieras pedir este mismo contrafactual con otra semilla, horizonte o perturbación,
-> lo usarías para entrenar o evaluar tus agentes? ¿Para qué decisión?
+> lo usarías para entrenar o evaluar tus agentes, ¿Para qué decisión,
 
 Si la respuesta es "sí, para X": ahí está el producto. Si es "lindo pero no": el frente
 del juego (Humankind evolucionado) sube al primer lugar.
@@ -40,7 +40,7 @@ del juego (Humankind evolucionado) sube al primer lugar.
 ## Datos de respaldo (si preguntan)
 
 - 512.791 eventos, 14 semillas, 8 M años cada una, 78 tipos de evento (modelo: 6 semillas / 231.762 eventos).
-- Markov-1: 63,2 % top-1 (leave-one-out), 39,9 % baseline, entropía −49,1 %.
+- Markov 1: 63,2 % top 1 (leave one out), 39,9 % baseline, entropía −49,1 %.
 - El modelo reconstruyó `reflex_level_advanced → kardashev_advanced` (82,6 %) sin ver código.
-- Golden byte-idéntico e independiente de `PYTHONHASHSEED` (8 M con 0 vs 16 M con 1).
+- Golden byte idéntico e independiente de `PYTHONHASHSEED` (8 M con 0 vs 16 M con 1).
 - Paper: `PAPER_NEXUS0.md`. Datos: `barrido_8m_v2/`. Demo v4: `demo/index.html`.

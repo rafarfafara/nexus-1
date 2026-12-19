@@ -1,35 +1,35 @@
 """
-NEXUS-0: Generador de numeros aleatorios determinista — hibrido
-SplitMix64 (tiradas secuenciales) + SHA-256 (independencia real en cada
+NEXUS 0: Generador de numeros aleatorios determinista, hibrido
+SplitMix64 (tiradas secuenciales) + SHA 256 (independencia real en cada
 fork), reemplaza el Mersenne Twister global.
 
 Por que este cambio: `random.Random` (MT19937) es un UNICO automata de
-estado finito (19.937 bits). Toda la simulacion completa — los 44+
-parametros QSD, cada mutacion de cada agente, cada guerra, cada decision —
+estado finito (19.937 bits). Toda la simulacion completa, los 44+
+parametros QSD, cada mutacion de cada agente, cada guerra, cada decision,
 pasaba secuencialmente por ESE MISMO estado. Eso pone un techo matematico
 duro: sin importar cuantos agentes, generaciones o parametros tenga el
 sistema, el numero de historias completas distinguibles que el motor podia
 producir jamas superaba 2^19937 (~10^6.001), porque todo el futuro de la
 corrida es funcion determinista de un unico estado de tamaño fijo.
 
-Version 1 de este reemplazo usaba SHA-256 puro para CADA numero generado
+Version 1 de este reemplazo usaba SHA 256 puro para CADA numero generado
 (modo contador tipo HKDF). Es correcto y realmente independiente, pero
-~15x mas lento que MT nativo (medido: 1.15M llamadas/seg vs 17.9M/seg) —
+~15x mas lento que MT nativo (medido: 1.15M llamadas/seg vs 17.9M/seg),
 inaceptable para corridas de cientos de millones de años.
 
 La razon real por la que hacia falta cambiar el generador no era la
-velocidad del algoritmo interno en si — es que TODO el codigo llamaba a
+velocidad del algoritmo interno en si, es que TODO el codigo llamaba a
 UN SOLO `state.rng` de punta a punta, secuencialmente. Con eso, no importa
-si el generador interno es lento y fuerte (SHA-256) o rapido y debil
+si el generador interno es lento y fuerte (SHA 256) o rapido y debil
 (SplitMix64): el techo de historias distinguibles sigue siendo el ancho de
 estado de ESE UNICO stream (2^19937 con MT, seria 2^64 con SplitMix64 sin
-mas cambios — seria PEOR, no mejor).
+mas cambios, seria PEOR, no mejor).
 
 El fix real esta en dos partes:
 
 1. Aca (motor): SplitMix64 (64 bits de estado, aritmetica pura, rapido)
-   para las tiradas dentro de una rama — no necesita ser criptografico,
-   solo pasar tests estadisticos basicos, que SplitMix64 pasa. SHA-256
+   para las tiradas dentro de una rama, no necesita ser criptografico,
+   solo pasar tests estadisticos basicos, que SplitMix64 pasa. SHA 256
    se usa SOLO al invocar `fork(salt)`, para derivar la semilla del hijo:
    ahi es donde se necesita independencia genuina (dominios disjuntos),
    no en cada numero individual.
@@ -39,15 +39,15 @@ El fix real esta en dos partes:
    `state.rng.fork(salt=f"repro:{parent.id}:{state.year}")` en vez de
    tirar del `state.rng` global compartido. Esto es lo que realmente
    multiplica el espacio de historias posibles por poblacion x
-   generaciones: cada agente-evento es una rama con su propia semilla
-   derivada por SHA-256 (256 bits de entropia en la derivacion), no un
+   generaciones: cada agente evento es una rama con su propia semilla
+   derivada por SHA 256 (256 bits de entropia en la derivacion), no un
    paso mas de un unico stream secuencial. Sin este cambio en los
    modulos, cambiar solo el algoritmo de aca no hubiera resuelto nada.
 
 Sigue siendo 100% determinista: mismo seed -> mismo arbol de forks -> misma
 historia, byte a byte. Y ya no depende de `hash()` de CPython (que no esta
 garantizado estable entre versiones de Python) para derivar los hijos de
-`fork()` — la derivacion es explicita via SHA-256 sobre el path completo.
+`fork()`, la derivacion es explicita via SHA 256 sobre el path completo.
 
 Sin numpy ni dependencias externas: solo `hashlib`, stdlib.
 """
@@ -63,30 +63,30 @@ _GOLDEN_GAMMA = 0x9E3779B97F4A7C15
 
 
 def _seed_from_path(path: bytes) -> int:
-    """Deriva un estado inicial de 64 bits con SHA-256 sobre el path
+    """Deriva un estado inicial de 64 bits con SHA 256 sobre el path
     completo (semilla raiz + cadena de forks). Este es el UNICO lugar
-    donde se paga el costo de SHA-256 por rama — no por numero generado."""
+    donde se paga el costo de SHA 256 por rama, no por numero generado."""
     digest = hashlib.sha256(path).digest()
     return int.from_bytes(digest[:8], "big")
 
 
 class Rng:
-    """SplitMix64 para tiradas rapidas dentro de una rama + SHA-256 para
+    """SplitMix64 para tiradas rapidas dentro de una rama + SHA 256 para
     derivar ramas genuinamente independientes en `fork()`. Misma API
     publica que las versiones anteriores (chance, uniform, randint,
-    choice, weighted_choice, genome, fork) — ningun modulo consumidor
+    choice, weighted_choice, genome, fork), ningun modulo consumidor
     necesita cambiar su forma de llamar al rng."""
 
     def __init__(self, seed: int, _path: bytes | None = None, _state: int | None = None):
         self.seed = seed
         # El path identifica de forma unica esta rama del arbol de forks:
         # semilla raiz + toda la cadena de salts que llevo hasta aca. Solo
-        # se usa para derivar el estado inicial (via SHA-256); despues el
+        # se usa para derivar el estado inicial (via SHA 256); despues el
         # avance es puro SplitMix64.
         self._path = _path if _path is not None else str(seed).encode("utf-8")
         self._state = _state if _state is not None else _seed_from_path(self._path)
 
-    # -- fuente de entropia cruda (SplitMix64, aritmetica pura) ------------
+    # fuente de entropia cruda (SplitMix64, aritmetica pura),
 
     def _next_uint64(self) -> int:
         self._state = (self._state + _GOLDEN_GAMMA) & _MASK64
@@ -100,7 +100,7 @@ class Rng:
         precision que random.random())."""
         return (self._next_uint64() >> 11) / float(1 << 53)
 
-    # -- API publica (identica a las versiones anteriores) -----------------
+    # API publica (identica a las versiones anteriores),
 
     def chance(self, probability: float) -> bool:
         """True con probabilidad `probability` (0.0 a 1.0)."""
@@ -140,9 +140,9 @@ class Rng:
 
     def fork(self, salt) -> "Rng":
         """Deriva un Rng hijo INDEPENDIENTE: su semilla se calcula con
-        SHA-256 sobre el path completo (padre + salt), asi que dos ramas
-        con distinto salt no comparten NINGUNA correlacion estructural —
-        a diferencia de simplemente re-seedear el mismo automata con un
+        SHA 256 sobre el path completo (padre + salt), asi que dos ramas
+        con distinto salt no comparten NINGUNA correlacion estructural,
+        a diferencia de solo re seedear el mismo automata con un
         entero derivado de forma mas debil. Determinista: mismo seed +
         misma cadena de forks -> mismo hijo, siempre.
 

@@ -1,4 +1,4 @@
-"""Fase 3 comportamiento, lote 5 — IA, fe, simulación y memoria."""
+"""Fase 3 comportamiento, lote 5, IA, fe, simulación y memoria."""
 
 import sys
 import unittest

@@ -1,13 +1,13 @@
 """
-NEXUS-0: Diplomacia, memoria y guerra.
+NEXUS 0: Diplomacia, memoria y guerra.
 
 Relationship es PERMANENTE por par de civilizaciones (nunca se borra,
-solo se actualiza) — asi una civ "recuerda" una guerra de hace 1M de
+solo se actualiza), asi una civ "recuerda" una guerra de hace 1M de
 anios y eso pesa en la decision de atacar de nuevo (revenge_factor).
 
 CivMemory modela que sabe cada civilizacion del resto del mundo, con
-`reliability` que decae con el tiempo desde el ultimo contacto — permite
-que una civ ataque en base a inteligencia vieja y se lleve una sorpresa.
+`reliability` que decae con el tiempo desde el ultimo contacto, permite
+que una civ ataque según inteligencia vieja y se lleve una sorpresa.
 """
 
 from __future__ import annotations

@@ -152,7 +152,7 @@ class TestEmergenceReaders(unittest.TestCase):
     def test_variante_acelera_aprendizaje_dentro_del_rango(self):
         self.assertEqual(disability_learning_modifier(1.0), 1.0)
         self.assertGreater(disability_learning_modifier(1.2), 1.0)
-        self.assertEqual(disability_learning_modifier(1.3), 1.0)  # fuera de 1.05–1.25
+        self.assertEqual(disability_learning_modifier(1.3), 1.0)  # fuera de 1.05 a 1.25
         self.assertEqual(disability_learning_modifier(None), 1.0)
 
     def test_utopia_alimenta_la_cultura_de_paz(self):

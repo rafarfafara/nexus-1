@@ -1,4 +1,4 @@
-"""Fase 3, lote 1 — tests de caracterización de categorias sin prueba propia.
+"""Fase 3, lote 1, tests de descripción de categorias sin prueba propia.
 
 Cubre 47 ALIMENTACION, 48 AGUA, 63 SALUD PUBLICA, 73 VIVIENDA,
 74 MIGRACION CLIMATICA y 76 ANTIFRAGILIDAD. Todas tienen evento y estado

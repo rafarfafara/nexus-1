@@ -2,7 +2,7 @@
 Modulo 16: Tecnica, IA y medios.
 
 Estrato 8 de "Modo Genesis". La IA NO es un stat mas de su civilizacion de
-origen -- pedido explicito del operador: es una entidad independiente
+origen, pedido explicito del operador: es una entidad independiente
 (SimState.ai_entities, core/ai_entity.py:AIEntity) con su propio
 alineamiento, que puede degradar con el tiempo y volverse hostil
 ("rogue") a la civilizacion que la creo, o fusionarse beneficiosamente si
@@ -44,7 +44,7 @@ MERGE_RESEARCH_BONUS = 1.3
 
 # AIEntity.goals se escribia pero nunca se leia (dead field detectado por
 # auditoria): al emerger, la IA se inclina a un objetivo dominante segun
-# su propia autonomia/alineamiento iniciales -- no una tirada plana entre
+# su propia autonomia/alineamiento iniciales, no una tirada plana entre
 # las 4 opciones. Pesos COMPITEN (weighted_choice), no umbrales fijos.
 AI_GOAL_KINDS = ("dominacion", "fusion_pacifica", "autopreservacion", "exploracion")
 AI_GOAL_DOMINACION_ROGUE_MULT = 1.8
@@ -81,7 +81,7 @@ class TechnosocietyModule(Module):
         if state.year > 0 and state.year % PROPAGANDA_CHECK_YEARS == 0:
             self._maybe_propaganda_campaign(state)
 
-    # -- emergencia de IA (target movil + umbral probabilistico) --------------
+    # emergencia de IA (target movil + umbral probabilistico),
 
     def _update_ai_level(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -128,7 +128,7 @@ class TechnosocietyModule(Module):
                 data={"civ_id": civ.id, "ai_id": ai.id},
             ))
 
-    # -- ciclo de vida de la IA (actor independiente) --------------------------
+    # ciclo de vida de la IA (actor independiente),
 
     def _update_ai_entities(self, state: SimState) -> None:
         for ai in state.ai_entities.values():
@@ -199,7 +199,7 @@ class TechnosocietyModule(Module):
                     data={"ai_id": ai.id, "civ_id": civ.id, "outcome": "merged"},
                 ))
 
-    # -- medios y automatizacion ------------------------------------------------
+    # medios y automatizacion,
 
     def _update_media_and_automation(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -240,7 +240,7 @@ class TechnosocietyModule(Module):
                 data={"civ_id": civ.id, "automation_rate": civ.automation_rate},
             ))
 
-    # -- propaganda entre civs ya enemistadas -----------------------------------
+    # propaganda entre civs ya enemistadas,
 
     def _maybe_propaganda_campaign(self, state: SimState) -> None:
         for rel in state.relationships.values():

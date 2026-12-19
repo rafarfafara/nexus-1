@@ -1,4 +1,4 @@
-# Hallazgo R-048 — 40 CRIMEN Y JUSTICIA
+# Hallazgo R 048, 40 CRIMEN Y JUSTICIA
 
 Fase 3 lote 5 · sin test propio.
 

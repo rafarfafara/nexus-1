@@ -1,4 +1,4 @@
-"""Fase 3, lote 2 — caracterización de 19, 35, 36, 56, 42 y 43."""
+"""Fase 3, lote 2, descripción de 19, 35, 36, 56, 42 y 43."""
 
 import sys
 from pathlib import Path

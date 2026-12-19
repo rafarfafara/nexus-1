@@ -1,10 +1,10 @@
-# Resultado medido — Tarea 1 de NEXUS-CausalBench
+# Resultado medido, Tarea 1 de NEXUS CausalBench
 
 **Fecha:** 18/12/2026 · **Estado:** primeras preguntas reales generadas; **no publicado**.
 
 ## Cómo se obtuvo el ground truth
 
-Los JSON archivados de NEXUS-0 no contienen coeficientes `qsd` legibles por máquina, así que
+Los JSON archivados de NEXUS 0 no contienen coeficientes `qsd` legibles por máquina, así que
 el ground truth se capturó **en el tick** con el flag `NEXUS_CAUSAL_DAG=1`:
 
 1. `core/qsd_pressure.py`: `pressure()` guarda `report_dict()` real (sin el objeto de estado) y
@@ -64,7 +64,7 @@ las cinco variables de la Tarea 1. **No se ocultó ni se rebalanceó artificialm
 
 ---
 
-## Split balanceado v2 — 4 semillas, filtro ≥3 factores (18/12/2026)
+## Split balanceado v2, 4 semillas, filtro ≥3 factores (18/12/2026)
 
 **Archivo:** `benchmark/tarea1_balanceado.jsonl` (242 preguntas, 77 eventos únicos).
 **Validación:** `tests/verificar_split_tarea1.py` → **PASS**.
@@ -89,7 +89,7 @@ pero su colapso sí quedó capturado directamente en `m5`.
 
 - `weights.source == "tick_capture"` obligatorio (0 reconstruidos, 0 inventados).
 - Cada evento debe tener ≥3 factores crudos y ≥3 factores semánticos.
-- **Variante subset-choice (`subset_max`):** cada pregunta muestra 3–5 factores
+- **Variante subset choice (`subset_max`):** cada pregunta muestra 3 a 5 factores
   reales del reporte de ese tick; el ground truth es el máximo **único** dentro
   del subconjunto mostrado. Los factores completos del reporte van en
   `ground_truth.factors`; el subconjunto mostrado en `ground_truth.subset_factors`.

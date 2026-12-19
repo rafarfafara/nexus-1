@@ -1,6 +1,6 @@
-//! nexus-core — núcleo de referencia de NEXUS-1 en Rust.
+//! nexus core, núcleo de referencia de NEXUS 1 en Rust.
 //! Python sigue siendo el oráculo hasta que cada lote coincida byte a byte.
-//! Licencia Apache-2.0.
+//! Licencia Apache 2.0.
 
 pub mod events;
 pub mod ffi;

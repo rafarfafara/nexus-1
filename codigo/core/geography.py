@@ -1,18 +1,18 @@
 """
-NEXUS-0: Geografia — territorio, planetas, expansion multi-mundo.
+NEXUS 0: Geografia, territorio, planetas, expansion multi mundo.
 
 Territorio: tiles de la grilla del mundo (misma grilla que Clima/Modulo 2)
 identificados por indice plano (row*grid_w+col). La ocupacion es un dict
-disperso tile_id -> {civ_id: fraccion} — solo se guardan tiles realmente
+disperso tile_id -> {civ_id: fraccion}, solo se guardan tiles realmente
 reclamados, no toda la grilla (séria memoria O(grid) por civ, inviable a
 esta escala de tiempo).
 
 Planetas: Tierra es el "home" (ya modelado en core/types.World). Los
 demas (Luna, Marte, cinturon de asteroides, lunas jovianas, Alpha
-Centauri, nucleo galactico, multiverso) son entradas mas simples —
+Centauri, nucleo galactico, multiverso) son entradas mas simples,
 grilla mucho mas chica, habitabilidad fija, abundancia de recursos
-relativa — que se "descubren" cuando una civilizacion cruza el nivel de
-Kardashev / tecnologia de transporte requerido (core/tech_tree.py,
+relativa, que se "descubren" cuando una civilizacion cruza el nivel de
+Kardashev / tecnologia de transporte necesitado (core/tech_tree.py,
 efecto "unlocks_planet").
 """
 
@@ -51,16 +51,16 @@ class Planet:
     grid_h: int
     colonizers: set = field(default_factory=set)  # civ_ids presentes
     # Estrato 9 ("Modo Genesis"): clima COMPLETO, no una version
-    # simplificada -- mismo pipeline (modules/m1_planet.py,
+    # simplificada, mismo pipeline (modules/m1_planet.py,
     # modules/m2_climate.py) que genero el planeta natal, a la escala de
     # grilla reducida que ya define PLANET_DEFS.
     world: Optional[World] = None
     atmosphere: Optional[Atmosphere] = None
     climate: Optional[Climate] = None
-    # Fase 10 ("Modo Genesis" post-mortem): vida nativa preexistente,
+    # Fase 10 ("Modo Genesis" post mortem): vida nativa preexistente,
     # rifada al momento de generar el planeta segun habitabilidad (ver
-    # _maybe_seed_native_life abajo) -- None si el planeta esta desierto.
-    # native_contacted evita que dos colonizaciones (o una re-colonizacion)
+    # _maybe_seed_native_life abajo), None si el planeta esta desierto.
+    # native_contacted evita que dos colonizaciones (o una re colonizacion)
     # dupliquen el primer contacto.
     native_seed: Optional[dict] = None
     native_contacted: bool = False
@@ -71,7 +71,7 @@ class Territory:
     """Ownership disperso de tiles, por planeta."""
     # (planet_key, tile_id) -> {civ_id: fraction}
     ownership: dict = field(default_factory=dict)
-    # (planet_key, tile_id) -> {civ_id: development_level 0-10}
+    # (planet_key, tile_id) -> {civ_id: development_level 0 a 10}
     development: dict = field(default_factory=dict)
     # historial de disputas: lista de (planet_key, tile_id, civ_id, year, action)
     claim_history: list = field(default_factory=list)
@@ -112,11 +112,11 @@ _HOME_PLATES_TYPICAL = 14
 
 def unlock_planet(state, key: str, year: int) -> "Planet":
     """Crea (si hace falta) la entrada de un planeta recien alcanzado, con
-    su propio World/Atmosphere/Climate REALES -- mismo pipeline de
+    su propio World/Atmosphere/Climate REALES, mismo pipeline de
     generacion que el planeta natal (modules/m1_planet.py,
     modules/m2_climate.py), a la grilla reducida de PLANET_DEFS. Import
     perezoso (dentro de la funcion): core/state.py importa este modulo, y
-    modules/m1_planet.py importa core/state.py -- un import a nivel de
+    modules/m1_planet.py importa core/state.py, un import a nivel de
     modulo aca crearia un ciclo."""
     if key in state.planets:
         return state.planets[key]
@@ -161,13 +161,13 @@ NATIVE_POPULATION_BASE = 50_000
 
 
 def _maybe_seed_native_life(rng, habitability: float) -> Optional[dict]:
-    """Fase 10: hoy toda inteligencia nace en la Tierra y se expande --
+    """Fase 10: hoy toda inteligencia nace en la Tierra y se expande,
     un planeta recien alcanzado puede YA tener vida inteligente propia,
     rifado en el momento de generarlo (no al colonizarlo: la vida nativa
     existe independientemente de que alguien la encuentre o no). Nace
     "ya organizada" (sin agentes/Estrato 1 detras, ver
-    modules/m5_civilization.py:_spawn_native_civilization) -- reevolucionar
-    un segundo planeta agente-por-agente multiplicaria el costo
+    modules/m5_civilization.py:_spawn_native_civilization), reevolucionar
+    un segundo planeta agente por agente multiplicaria el costo
     computacional sin cambiar la narrativa real, que es el contacto."""
     if not rng.chance(min(0.9, habitability * NATIVE_LIFE_CHANCE_SCALE)):
         return None

@@ -1,5 +1,5 @@
 """
-Desarrollo embrionario sobre grafo — Fenotipo V2.
+Desarrollo embrionario sobre grafo, Fenotipo V2.
 
 La forma NO es una cuadrícula de animal ni una tabla de rasgos: es un grafo
 dirigido de nodos/aristas producido por un programa determinista. Cualquier

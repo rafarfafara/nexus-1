@@ -1,4 +1,4 @@
-"""Paridad Rust (nexus_core.dll) ↔ Python para A (power vector TLV/grafo) y B (Meta-QSD)."""
+"""Paridad Rust (nexus_core.dll) ↔ Python para A (power vector TLV/grafo) y B (Meta QSD)."""
 import copy
 import os
 import sys
@@ -12,7 +12,7 @@ from core import meta_qsd as mq
 bridge = RustBridge()
 print("DLL:", bridge.path)
 
-# ---------------- A: power vector ----------------
+# A: power vector,
 legacy_graph_py = pv.graph_edges(pv.LEGACY_EDGES)
 legacy_bits_py = pv.graph_to_bytes(legacy_graph_py)
 legacy_bits_rs = bridge.power_legacy_graph()
@@ -85,7 +85,7 @@ assert ("decision:humano", "ejecucion:humano") not in edges_set
 print("A POWER RUST↔PY: PASS", {"samples": len(samples), "leap_hash": h_leap_rs,
                                  "tlv_bytes": len(tlv_rs), "legacy_bits": len(legacy_bits_rs)})
 
-# ---------------- B: Meta-QSD ----------------
+# B: Meta QSD,
 rules0 = mq.default_rules()
 tlv0_py = mq.encode_rules(rules0)
 tlv0_rs = bridge.meta_default_tlv()

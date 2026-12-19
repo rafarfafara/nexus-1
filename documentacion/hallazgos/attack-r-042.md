@@ -1,4 +1,4 @@
-# Ataque — R-042 (26 MEDIOS)
+# Ataque, R 042 (26 MEDIOS)
 
 A1 · **test verificado contra mutación**.
 

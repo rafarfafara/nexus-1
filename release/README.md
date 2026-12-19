@@ -1,4 +1,4 @@
-# Hito 16 — datasets contrafactuales públicos (PREPARADO, NO PUBLICADO)
+# Hito 16, datasets contrafactuales públicos (PREPARADO, NO PUBLICADO)
 
 **Modelo responsable:** `volume` (Hy4 flash)
 
@@ -16,7 +16,7 @@
 2. DOI del hito 4 (hoy pendiente, metadata preparada).
 3. Decisión de licencia ya tomada (Apache 2.0) aplicada al depósito público.
 
-## Anti-contaminación
+## Anti contaminación
 
 El benchmark del hito 17 usará **semillas nuevas**, nunca las de este release público.
 Este dataset es para reproducibilidad del paper, no para entrenar/evaluar el leaderboard.

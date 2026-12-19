@@ -1,4 +1,4 @@
-"""Fase 3 comportamiento, lote 3 — módulo 21 de emergencia."""
+"""Fase 3 comportamiento, lote 3, módulo 21 de emergencia."""
 
 import sys
 import unittest

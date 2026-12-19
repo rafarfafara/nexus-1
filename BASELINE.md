@@ -1,4 +1,4 @@
-# BASELINE — NEXUS-1 (tanda 1)
+# BASELINE, NEXUS 1 (tanda 1)
 
 Fecha: 2026-12-18 17:16:00
 Originales: **no modificados**. Esta copia de trabajo está en `C:\Users\29647\AppData\Local\Temp\opencode\nexus1`.
@@ -11,9 +11,9 @@ Originales: **no modificados**. Esta copia de trabajo está en `C:\Users\29647\A
 - Dataset final: 434.717 eventos, 94,8 MB en `barrido_8m_v3_full/`
 - Licencia aplicada en la copia: Apache 2.0 (`LICENSE`)
 
-## Hashes SHA-256
+## Hashes SHA 256
 
-| Archivo | SHA-256 |
+| Archivo | SHA 256 |
 |---|---|
 | `nexus0_memoria\.DS_Store` | `6dc38396b1f8ef2e697a960625ba4127f6b5ee0a4465f6ed021610eab60df7cd` |
 | `nexus0_memoria\config.toml` | `1d2db20273bc9ec8f4e5997443d276f68f4e75ca4ceb23c18289dc507f567249` |

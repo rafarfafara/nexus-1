@@ -1,4 +1,4 @@
-"""A8b -- Contratos en runtime (instrumentacion, solo lectura).
+"""A8b, Contratos en runtime (instrumentacion, solo lectura).
 
 Corre la misma ventana que el golden (seed 42, 1.6M anios) y registra:
   * eventos emitidos por tipo y por modulo;

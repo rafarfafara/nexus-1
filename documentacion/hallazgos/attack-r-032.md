@@ -1,4 +1,4 @@
-# Ataque — R-032 (56 GÉNERO Y FEMINISMO)
+# Ataque, R 032 (56 GÉNERO Y FEMINISMO)
 
 A1 · **test verificado contra mutación**.
 

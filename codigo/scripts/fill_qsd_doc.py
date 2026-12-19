@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Rellena NEXUS0_CATEGORIAS_Y_PREGUNTAS.md (categorias 11-101) siguiendo el
+Rellena NEXUS0_CATEGORIAS_Y_PREGUNTAS.md (categorias 11 a 101) siguiendo el
 protocolo "qsd" que el propio documento define en el Apendice A: para
-cada subcategoria, genera 2-4 variantes con probabilidad, conexiones con
-otras categorias reales (no genericas), y preguntas derivadas nuevas --
-mismo formato que las categorias 0-10 ya respondidas a mano.
+cada subcategoria, genera 2 a 4 variantes con probabilidad, conexiones con
+otras categorias reales (no genericas), y preguntas derivadas nuevas,
+mismo formato que las categorias 0 a 10 ya respondidas a mano.
 
 Descartable tras usarse (no es parte del motor de simulacion).
 """
@@ -219,7 +219,7 @@ CATEGORY_RE = re.compile(r"^## (\d+)\. (.+)$", re.MULTILINE)
 
 
 def category_at(cat_matches: list[re.Match], pos: int) -> tuple[int, str]:
-    """Ultima categoria (## N. NOMBRE) antes de la posicion dada -- busqueda
+    """Ultima categoria (## N. NOMBRE) antes de la posicion dada, busqueda
     lineal sobre una lista ya ordenada por posicion (pocas categorias, barato)."""
     current = (0, "COSMOGONÍA")
     for m in cat_matches:
@@ -235,7 +235,7 @@ def main() -> None:
     block_matches = list(BLOCK_RE.finditer(text))
 
     # Une categorias (para saber en que categoria cae cada bloque) sin
-    # mutar `text` -- todos los offsets se calculan UNA VEZ sobre el texto
+    # mutar `text`, todos los offsets se calculan UNA VEZ sobre el texto
     # original. Bug real detectado en la primera version de este script:
     # reemplazar texto dentro del loop invalidaba los offsets de las
     # categorias siguientes (cada reemplazo alarga el texto), produciendo

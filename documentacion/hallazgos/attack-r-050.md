@@ -1,4 +1,4 @@
-# Ataque — R-050 (44 ESPACIO)
+# Ataque, R 050 (44 ESPACIO)
 
 A1 · **test verificado contra mutación**.
 

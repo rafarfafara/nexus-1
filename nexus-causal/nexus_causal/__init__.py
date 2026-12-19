@@ -1,12 +1,12 @@
-"""nexus-causal — interfaz tipo Gymnasium sobre NEXUS-0.
+"""nexus causal, interfaz tipo Gymnasium sobre NEXUS 0.
 
 Prototipo: envuelve el motor existente sin modificarlo. La distribución PyPI real
-requiere vendorizar `codigo/`; aquí se resuelve por `NEXUS_ENGINE_PATH` o el
+necesita vendorizar `codigo/`; aquí se resuelve por `NEXUS_ENGINE_PATH` o el
 directorio hermano `../codigo` del repositorio de trabajo.
 
 Uso en 5 líneas:
     from nexus_causal import make
-    env = make("counterfactual-8m", seed=999)
+    env = make("counterfactual 8m", seed=999)
     obs = env.reset()
     obs, events, dag = env.step({"co2_ppm": 800})
     print(env.ground_truth()[-1])

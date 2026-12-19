@@ -1,4 +1,4 @@
-"""A8 -- Grafo de contratos NEXUS-0 (estatico, solo lectura).
+"""A8, Grafo de contratos NEXUS 0 (estatico, solo lectura).
 
 Responde, sin ejecutar la simulacion:
   modulo -> campos de SimState que escribe/lee -> eventos que emite -> modulos que consumen.
@@ -131,7 +131,7 @@ def _analizar(ruta: Path, campos: set[str], raices: set[str]) -> Contrato:
                 else:
                     c.consumos_dinamicos += 1
 
-            # Event(type=EventType.X, ...) y _emit(EventType.X, ...)
+            # Event(type=EventType.X...) y _emit(EventType.X...)
             candidatos = list(nodo.args) + [k.value for k in nodo.keywords if k.arg]
             for arg in candidatos:
                 if isinstance(arg, ast.Attribute) and isinstance(arg.value, ast.Name) \

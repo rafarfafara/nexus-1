@@ -1,4 +1,4 @@
-# Ataque — R-036 (17 DERECHO)
+# Ataque, R 036 (17 DERECHO)
 
 A1 · **test verificado contra mutación**.
 

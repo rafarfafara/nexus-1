@@ -1,4 +1,4 @@
-# Hito 9 — Writer columnar (estado real)
+# Hito 9, Writer columnar (estado real)
 
 **Modelo responsable:** `implementer` (DeepSeek V4.1 Flash) · **Fecha:** 18/12/2026
 
@@ -29,7 +29,7 @@ Compatibilidad: modo `legacy` permite columnas nullable; modo `v2` las exige.
 
 ## Criterio de aceptación pendiente
 
-1. Round-trip evento → Parquet → evento idéntico (JSON canónico).
+1. Round trip evento → Parquet → evento idéntico (JSON canónico).
 2. Misma lectura desde `nexus-causal` y desde el validador DAG.
 3. Tamaño menor que el JSON equivalente para el mismo dataset.
 

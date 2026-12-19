@@ -1,8 +1,8 @@
 """
-NEXUS-0: Estrato 8 -- Inteligencia artificial como actor propio.
+NEXUS 0: Estrato 8, Inteligencia artificial como actor propio.
 
 Pedido explicito del operador: la IA NO es un simple stat mas de la
-civilizacion que la crea -- es una entidad independiente
+civilizacion que la crea, es una entidad independiente
 (SimState.ai_entities), con su propia autonomia y alineamiento, que puede
 degradar con el tiempo y volverse hostil a su civilizacion de origen
 (status "rogue"). ai_level (en Civilization) es solo el indicador de que

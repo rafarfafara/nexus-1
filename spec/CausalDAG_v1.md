@@ -1,10 +1,10 @@
-# Causal DAG v1 — especificación formal
+# Causal DAG v1, especificación formal
 
-**Modelo responsable:** `architect` (GLM-5.3) · **Estado:** diseño validable, **no integrado** en el motor (feature flag OFF).
+**Modelo responsable:** `architect` (GLM 5.3) · **Estado:** diseño validable, **no integrado** en el motor (feature flag OFF).
 
 ## 1. Objetivo
 
-Convertir cada evento de NEXUS-0 en un nodo de un grafo acíclico dirigido donde la causa es
+Convertir cada evento de NEXUS 0 en un nodo de un grafo acíclico dirigido donde la causa es
 explícita y auditable. Hoy solo el 1,21 % de los eventos lleva coeficientes; este esquema define
 cómo llegar al 100 % **sin reescribir los datasets históricos**.
 

@@ -23,7 +23,7 @@ from core.genome import (
 from core.social import SocialSystem, derive_morphology, determine_orientation_affinity, maybe_assign_disability
 from modules.base import Module
 
-# TODO(real): la config pide 100_000_000. Ese volumen requiere estructuras
+# TODO(real): la config pide 100_000_000. Ese volumen necesita estructuras
 # vectorizadas (numpy) o un modelo de densidad por celda en vez de un
 # Agent por individuo; ver TODO(perf) del Modulo 1 para la misma disyuntiva.
 # Por ahora se siembra un numero chico que demuestra el comportamiento
@@ -31,9 +31,9 @@ from modules.base import Module
 SEED_AGENTS = 2000
 
 # Variacion minima entre los fundadores: son (casi) clones del mismo
-# ancestro, no genomas independientes al azar. Con genomas totalmente
+# ancestro, no genomas independientes al azar. Con genomas del todo
 # independientes, la distancia de Hamming inicial entre agentes ya
-# rondaria el 50% (~1024 de 2048 bits) — muy por encima de cualquier
+# rondaria el 50% (~1024 de 2048 bits), muy por encima de cualquier
 # umbral de especiacion razonable, disparando especies falsas desde el
 # dia cero. Un genoma fundador + mutacion minima es lo biologicamente
 # coherente con "LUCA" (ancestro comun universal): empiezan casi iguales.
@@ -41,7 +41,7 @@ FOUNDING_MUTATION_RATE_PCT = 0.02
 
 # Metabolismo ligado a la hipotesis de origen: las tres opciones son en
 # oscuridad total (oceano profundo), por lo que quimiosintesis es la unica
-# opcion coherente — no hay luz para fotosintesis en el punto de origen.
+# opcion coherente, no hay luz para fotosintesis en el punto de origen.
 _METABOLISM_BY_ORIGIN = {
     "ocean_deep": "chemosynthetic",
     "hydrothermal": "chemosynthetic",

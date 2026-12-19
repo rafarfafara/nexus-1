@@ -1,12 +1,12 @@
 """
-NEXUS-0: Estrato 4 -- Ley, crimen y corrupcion.
+NEXUS 0: Estrato 4, Ley, crimen y corrupcion.
 
 legal_system emerge de creencia + gobierno (weighted_choice, mismo patron
 que _pick_belief en modules/m5_civilization.py:294) en vez de asignarse a
 mano. crime_rate depende de la desigualdad (core/society.py:gini) y la
 estabilidad; corruption drena tesoro EN SILENCIO cada tick Y ADEMAS
 dispara eventos narrativos propios (CORRUPTION_SCANDAL /
-ANTICORRUPTION_REFORM) -- las dos cosas a la vez, pedido explicito del
+ANTICORRUPTION_REFORM), las dos cosas a la vez, pedido explicito del
 operador: no es solo un multiplicador oculto.
 """
 
@@ -18,7 +18,7 @@ LEGAL_SYSTEM_BASE_WEIGHTS = {
     "consuetudinario": 30.0, "codificado": 25.0, "religioso": 20.0, "hibrido": 25.0,
 }
 
-# Sesgo multiplicativo por tipo de gobierno -- una tribu tiende a derecho
+# Sesgo multiplicativo por tipo de gobierno, una tribu tiende a derecho
 # consuetudinario, una democracia moderna a codificado, una teocracia a
 # religioso; el resto queda mas hibrido.
 GOVERNMENT_LEGAL_BIAS = {
@@ -54,7 +54,7 @@ LAW_ADJUST_RATE = 0.08  # fraccion de la brecha hacia el target que se cierra po
 
 def legal_system_weights(government: str, belief_kind: str) -> tuple[list, list]:
     """Pesos que compiten para elegir el sistema legal al fundarse la
-    civilizacion (state.rng.weighted_choice) -- nunca un valor fijo."""
+    civilizacion (state.rng.weighted_choice), nunca un valor fijo."""
     weights = dict(LEGAL_SYSTEM_BASE_WEIGHTS)
     for kind, mult in GOVERNMENT_LEGAL_BIAS.get(government, {}).items():
         weights[kind] *= mult
@@ -65,9 +65,9 @@ def legal_system_weights(government: str, belief_kind: str) -> tuple[list, list]
 
 def target_crime_rate(gini: float, stability: float, justice_effectiveness: float,
                        identity_tension: float = 0.0) -> float:
-    """Tasa de crimen de equilibrio (0-1): sube con desigualdad y caida de
+    """Tasa de crimen de equilibrio (0 a 1): sube con desigualdad y caida de
     estabilidad, baja con justicia efectiva. identity_tension (Estrato 3,
-    core/society.py:IdentityGroup) suma un termino propio -- un grupo
+    core/society.py:IdentityGroup) suma un termino propio, un grupo
     identitario oprimido con tension alta deberia ver mas crimen, no solo
     la civ en agregado."""
     base = max(0.0, gini - 0.3) * 0.6 + max(0.0, 0.5 - stability) * 0.5 + identity_tension * 0.3

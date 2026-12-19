@@ -1,12 +1,12 @@
 """
-NEXUS-0: Estrato 9 -- Planeta y recursos.
+NEXUS 0: Estrato 9, Planeta y recursos.
 
 Transicion energetica y seguridad alimentaria/hidrica son targets moviles
 (mismo patron de inercia/path-dependency que sectores del Estrato 6):
 fosil domina temprano, nuclear/renovable ganan terreno con tech media,
 fusion solo a tech muy alta. La migracion climatica mueve poblacion real
 entre civilizaciones en contacto cuando el estres local es alto y hay
-alternativa mejor cerca -- no un numero abstracto.
+alternativa mejor cerca, no un numero abstracto.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import math
 
 ENERGY_SOURCES = ("fosil", "nuclear", "renovable", "fusion")
 
-# Cuanto emite cada fuente, relativo a fosil=1.0 -- antes energy_mix se
+# Cuanto emite cada fuente, relativo a fosil=1.0, antes energy_mix se
 # actualizaba (abajo) sin conectar con emissions_rate en ningun lado.
 ENERGY_EMISSIONS_PER_SOURCE = {"fosil": 1.0, "nuclear": 0.05, "renovable": 0.02, "fusion": 0.0}
 ENERGY_MIX_EMISSIONS_DECAY_RATE = 0.02
@@ -28,7 +28,7 @@ TERRAFORM_RATE = 0.01
 
 
 def energy_mix_cleanliness(energy_mix: dict) -> float:
-    """0.0 (100% fosil) a ~1.0 (100% fusion) -- que tan limpia es la
+    """0.0 (100% fosil) a ~1.0 (100% fusion), que tan limpia es la
     mezcla energetica actual."""
     dirtiness = sum(energy_mix.get(k, 0.0) * v for k, v in ENERGY_EMISSIONS_PER_SOURCE.items())
     return max(0.0, min(1.0, 1.0 - dirtiness))
@@ -36,7 +36,7 @@ def energy_mix_cleanliness(energy_mix: dict) -> float:
 
 def target_energy_mix(tech_level: float) -> dict:
     """Mezcla energetica de equilibrio: fosil cae, nuclear/renovable
-    ganan con tech media, fusion solo a tech muy alta -- suman 1.0."""
+    ganan con tech media, fusion solo a tech muy alta, suman 1.0."""
     t = max(0.0, tech_level)
     fosil = max(0.05, 1.0 - t * 0.30)
     nuclear = min(0.40, max(0.0, t - 0.4) * 0.30)

@@ -1,7 +1,7 @@
-# Hito 4 — archivo de datos con DOI (PREPARADO, NO PUBLICADO)
+# Hito 4, archivo de datos con DOI (PREPARADO, NO PUBLICADO)
 
 **Estado:** preparado localmente. **No se subió nada a servicios externos.**
-La publicación requiere aprobación explícita del usuario en el mismo turno.
+La publicación necesita aprobación explícita del usuario en el mismo turno.
 
 ## Artefactos
 - `MANIFEST_SHA256.csv`: 71 archivos de `barrido_8m_v3_full/` y `morfologia_real/` con hash.

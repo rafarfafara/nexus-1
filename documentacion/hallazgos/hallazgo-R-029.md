@@ -1,4 +1,4 @@
-# Hallazgo R-029 — 19 PSICOLOGÍA
+# Hallazgo R 029, 19 PSICOLOGÍA
 
 Fase 3 lote 2 · categoría sin test propio.
 

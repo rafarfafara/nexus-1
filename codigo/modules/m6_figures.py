@@ -5,7 +5,7 @@ v2: dos cambios centrales sobre v1.
 
   - KARDASHEV MULTIDIMENSIONAL: v1 media una sola cosa (energia). Ahora
     cada civilizacion tiene 5 dimensiones (energia, militar, ciencia,
-    cultura, economia) y un compuesto (promedio) — asi una civilizacion
+    cultura, economia) y un compuesto (promedio), asi una civilizacion
     puede ser "Tipo II energetico" pero cientificamente atrasada, o
     culturalmente dominante sin ser la mas poderosa militarmente. El
     Kardashev GLOBAL de la simulacion (state.kardashev, usado por
@@ -15,12 +15,12 @@ v2: dos cambios centrales sobre v1.
   - FIGURAS CON EFECTO REAL: v1 solo las registraba (logging). Ahora cada
     arquetipo tiene un efecto mecanico real sobre su civilizacion,
     proporcional al impacto:
-      * fundador   -> estabilidad inicial (+)
-      * tirano     -> fuerza militar (+), estabilidad (-) (el poder
+      * fundador -> estabilidad inicial (+)
+      * tirano -> fuerza militar (+), estabilidad ( ) (el poder
         concentrado es fuerte pero fragil)
       * legislador -> estabilidad permanente (+)
-      * profeta    -> creencia mas atractiva/diplomacia (+)
-      * sabio      -> velocidad de investigacion (+)
+      * profeta -> creencia mas atractiva/diplomacia (+)
+      * sabio -> velocidad de investigacion (+)
       * explorador -> radio de contacto (+, contacto con otras civs antes)
 """
 
@@ -102,13 +102,13 @@ class FiguresModule(Module):
         self.bus.on(EventType.GOVERNMENT_CHANGED, self._on_government_changed)
         self.bus.on(EventType.TECH_DISCOVERED, self._on_tech_discovered)
         # Los 10 estratos de "Modo Genesis" no conectaban con ninguna
-        # Figura -- 4 arquetipos nuevos, mismo patron (deteccion reactiva
+        # Figura, 4 arquetipos nuevos, mismo patron (deteccion reactiva
         # via EventBus.on + efecto mecanico real) que fundador/tirano/
         # legislador/profeta/sabio/explorador ya tienen.
         self.bus.on(EventType.SIMULATION_HYPOTHESIS_DISCOVERED, self._on_simulation_hypothesis)
         # el desenlace "reforma" de un SocialMovement (modules/m12_society.py
         # :_resolve_movement) emite RIGHTS_EXPANDED, no SOCIAL_MOVEMENT_RESOLVED
-        # (ese solo lo emiten represion/fracaso) -- mismo dato (outcome=
+        # (ese solo lo emiten represion/fracaso), mismo dato (outcome=
         # "reforma"), evento distinto.
         self.bus.on(EventType.RIGHTS_EXPANDED, self._on_social_movement_resolved)
         self.bus.on(EventType.AI_ALIGNMENT_SHIFT, self._on_ai_alignment_shift)
@@ -120,7 +120,7 @@ class FiguresModule(Module):
             self._check_periodic_figures(state)
         self._update_kardashev(state)
 
-    # -- figuras disparadas por eventos, con efecto real ---------------------
+    # figuras disparadas por eventos, con efecto real,
 
     def _make_figure(self, state: SimState, civ_id: int, archetype: str,
                       impact: float, context: dict) -> Figure:
@@ -162,7 +162,7 @@ class FiguresModule(Module):
             civ.culture_value += 0.05 * scale
         elif fig.archetype == "sabio":
             # tech_progress_speed normalmente se acumula SUMANDO (ver
-            # apply_tech_effects) — aca se multiplica porque un "sabio" es
+            # apply_tech_effects), aca se multiplica porque un "sabio" es
             # un salto cualitativo, no un tick mas de investigacion, pero
             # con el mismo tope que cualquier otro efecto multiplicativo
             # para no reabrir el mismo bug de crecimiento sin freno.
@@ -171,9 +171,9 @@ class FiguresModule(Module):
             accum["contact_radius_deg"] = accum.get("contact_radius_deg", 0.0) + 10.0 * scale
         elif fig.archetype == "filosofo-simulacionista":
             # kardashev_science se recalcula entero cada tick desde
-            # len(known_tech_keys) en _update_kardashev -- un bonus directo
+            # len(known_tech_keys) en _update_kardashev, un bonus directo
             # se perderia al proximo tick, asi que se acumula aca y se lee
-            # alli (mismo patron que cualquier "*_bonus" no-"_mult" en
+            # alli (mismo patron que cualquier "*_bonus" no "_mult" en
             # tech_effects_accum).
             accum["kardashev_science_bonus"] = accum.get("kardashev_science_bonus", 0.0) + 0.02 * scale
         elif fig.archetype == "activista":
@@ -251,7 +251,7 @@ class FiguresModule(Module):
             self._make_figure(state, civ_id, "profeta-cismatico", impact,
                                {"new_belief_id": event.data.get("new_belief_id")})
 
-    # -- figuras chequeadas periodicamente ------------------------------------
+    # figuras chequeadas periodicamente,
 
     def _check_periodic_figures(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -271,7 +271,7 @@ class FiguresModule(Module):
                     self._make_figure(state, civ.id, "explorador", impact,
                                        {"population": civ.population})
 
-    # -- Kardashev multidimensional -------------------------------------------
+    # Kardashev multidimensional,
 
     def _update_kardashev(self, state: SimState) -> None:
         global_max_composite = -1.0
@@ -330,7 +330,7 @@ class FiguresModule(Module):
         No hay piso de tiempo: cada hito resuelve
         p = clamp(a_emp(N) × ∏f_i) con un fork propio. Como `a_emp` crece
         con N, los primeros hitos cuestan y los ultimos se conceden rapido
-        — la aceleracion exponencial del crecimiento energetico real.
+        la aceleracion exponencial del crecimiento energetico real.
         La secuencia es monotone: si la energia cae, no se pierde lo ganado.
         """
         idx = self._next_milestone.get(civ.id, 0)

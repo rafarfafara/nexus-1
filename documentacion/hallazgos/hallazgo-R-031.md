@@ -1,4 +1,4 @@
-# Hallazgo R-031 — 36 FAMILIA
+# Hallazgo R 031, 36 FAMILIA
 
 Fase 3 lote 2 · categoría sin test propio.
 

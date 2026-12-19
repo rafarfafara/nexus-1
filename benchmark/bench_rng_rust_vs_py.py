@@ -1,4 +1,4 @@
-"""Hito 10 — comparación medida de la primitiva RNG: Rust (DLL, bucle interno) vs Python.
+"""Hito 10, comparación medida de la primitiva RNG: Rust (DLL, bucle interno) vs Python.
 
 NO es el benchmark del motor completo (el núcleo Rust todavía no implementa toda la
 simulación): mide sólo SplitMix64 + fork inicial, que es la primitiva compartida por

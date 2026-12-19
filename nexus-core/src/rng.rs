@@ -1,4 +1,4 @@
-//! RNG determinista: SplitMix64 para tiradas + SHA-256 solo al derivar `fork(salt)`.
+//! RNG determinista: SplitMix64 para tiradas + SHA 256 solo al derivar `fork(salt)`.
 //! Réplica del contrato de `core/rng.py`; los vectores sevalidan en tests/differential.rs.
 
 use crate::sha256::sha256;
@@ -53,7 +53,7 @@ impl Rng {
         low + (self.next_u64() % span)
     }
 
-    /// Rama independiente: SHA-256 sobre `path|fork:<salt>`. Mismo seed + misma cadena
+    /// Rama independiente: SHA 256 sobre `path|fork:<salt>`. Mismo seed + misma cadena
     /// de forks produce siempre el mismo hijo, sin depender de `hash()` de CPython.
     pub fn fork(&self, salt: &str) -> Rng {
         let mut child_path = self.path.clone();

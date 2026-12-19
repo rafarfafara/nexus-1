@@ -1,4 +1,4 @@
-# Ataque — R-049 (41 CORRUPCIÓN)
+# Ataque, R 049 (41 CORRUPCIÓN)
 
 A1 · **test verificado contra mutación**.
 

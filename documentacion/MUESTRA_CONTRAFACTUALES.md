@@ -1,10 +1,10 @@
-# Muestra de contrafactuales — NEXUS-0
+# Muestra de contrafactuales, NEXUS 0
 
 Esto no es un dataset de texto. Son **historias contrafactuales reproducibles** de un
 sistema complejo: cada evento lleva el contexto que lo produjo (ancla empírica y
 coeficientes de presión), y la misma semilla regenera exactamente el mismo mundo.
 
-La pregunta que responde: *¿qué pasó, por qué pasó, y qué habría pasado con otra semilla?*
+La pregunta que responde: *¿qué pasó, por qué pasó, y qué habría pasado con otra semilla, *
 
 ## Un evento real
 
@@ -58,7 +58,7 @@ El patrón importa más que los totales: cada aparato (justicia, política, educ
 información, género, experiencia) se articula **una vez por civilización**, y los
 campos culturales aparecen a razón de ~7 por civilización. No es ruido de logging:
 es estado con inercia y sorteo propio. La semilla 999 es el contrafactual degenerado
-(1 civilización viva, 2 colapsos, K_reflex 6.0) — prueba de que *no emerger* es un
+(1 civilización viva, 2 colapsos, K_reflex 6.0), prueba de que *no emerger* es un
 resultado real, no un fallo.
 
 ## Cómo se reproduce
@@ -68,11 +68,11 @@ python scripts/sim_runner.py tests/config_sweep_999.toml \
   --checkpoint <temp>/sweep_v2_999.pkl --budget 2400 --stop-at 8000000
 ```
 
-Misma semilla → mismos eventos, verificado con golden de doble corrida byte-idéntica.
+Misma semilla → mismos eventos, verificado con golden de doble corrida byte idéntica.
 
 ## Lo que NO es (importante)
 
-- No compite en volumen: 17k–54k eventos por corrida, 111,7 MB para las catorce.
+- No compite en volumen: 17k a 54k eventos por corrida, 111,7 MB para las catorce.
 - No es texto generado ni un modelo de lenguaje; el motor no usa LLM.
 - No cubre todo: quedan subcategorías D0 deliberadas (género no modela identidad,
   experiencia no modela diseño). Está documentado en `PROFUNDIDAD.md`.
@@ -83,6 +83,6 @@ Misma semilla → mismos eventos, verificado con golden de doble corrida byte-id
 Una corrida de 40 M con seed 42 alcanzó 19,6 M en 11.030 s y murió al escribir el
 checkpoint por disco lleno. La velocidad cayó de 1.777 a ~180 años/s al crecer a 107
 civilizaciones: el motor se degrada sobrelinealmente. Hoy se pueden producir
-contrafactuales de 8 M; los de 40 M requieren resolver ese techo primero.
+contrafactuales de 8 M; los de 40 M necesitan resolver ese techo primero.
 
 Detalle completo: `BARRIDO_SEMILLAS_8M.md`. Archivos: `barrido_8m_v2/`.

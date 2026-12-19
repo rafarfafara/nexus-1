@@ -1,4 +1,4 @@
-# Hallazgo R-036 — 17 DERECHO
+# Hallazgo R 036, 17 DERECHO
 
 Fase 3 lote 3 · sin test propio.
 

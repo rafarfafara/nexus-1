@@ -1,4 +1,4 @@
-# Ataque — R-041 (25 ARTE)
+# Ataque, R 041 (25 ARTE)
 
 A1 · **test verificado contra mutación**.
 

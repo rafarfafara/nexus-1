@@ -1,4 +1,4 @@
-# Ataque — R-057 (55 DERECHOS HUMANOS)
+# Ataque, R 057 (55 DERECHOS HUMANOS)
 
 A1 · **test verificado contra mutación**.
 

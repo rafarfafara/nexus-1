@@ -1,9 +1,9 @@
 """
-Modulo 12: Sociedad -- desigualdad, movimientos sociales, grupos identitarios.
+Modulo 12: Sociedad, desigualdad, movimientos sociales, grupos identitarios.
 
 Estrato 3 de la expansion "Modo Genesis". Gini se mueve gradualmente hacia
 un target derivado de tech+gobierno+cultura+guerra (core/society.py); no
-salta de un tick a otro (path-dependency real). Cuando la brecha entre
+salta de un tick a otro (path dependency real). Cuando la brecha entre
 gini y rights_index crece demasiado, emergen movimientos sociales reales
 que se resuelven con efecto mecanico (reforma o represion), no solo
 logging. Los grupos identitarios nacen cuando una civilizacion incorpora
@@ -44,7 +44,7 @@ REFORM_TENSION_RELIEF = 0.30
 
 
 def _collective_trauma_pressure(civ, current_year: int) -> float:
-    """Cuanta presion aporta la memoria colectiva de traumas recientes --
+    """Cuanta presion aporta la memoria colectiva de traumas recientes,
     antes se acumulaba (modules/m17_history.py) y nadie la leia."""
     total = 0.0
     for memory in civ.collective_memory:
@@ -59,7 +59,7 @@ def _max_identity_tension(civ) -> float:
 
 
 def _apply_reform_effect(civ, kind: str) -> None:
-    """El 'kind' del movimiento dejaba de importar apenas se resolvia --
+    """El 'kind' del movimiento dejaba de importar apenas se resolvia,
     ahora cada tipo tiene un efecto propio ademas del bonus generico de
     rights_index/gini que ya aplicaba _resolve_movement."""
     if kind == "laboral":
@@ -94,7 +94,7 @@ class SocietyModule(Module):
         if state.year > 0 and state.year % IDENTITY_CHECK_YEARS == 0:
             self._update_identity_groups(state)
 
-    # -- desigualdad y derechos --------------------------------------------
+    # desigualdad y derechos,
 
     def _update_gini_and_rights(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -103,7 +103,7 @@ class SocietyModule(Module):
             civ.gini = max(0.05, min(0.95, civ.gini))
 
             # Derechos: se erosionan con desigualdad alta sostenida, se
-            # recuperan lento con estabilidad -- movimiento propio, no
+            # recuperan lento con estabilidad, movimiento propio, no
             # atado 1:1 a gini (una sociedad puede ser desigual con
             # derechos formales altos, y viceversa).
             civ.rights_registry = update_rights_registry(
@@ -115,7 +115,7 @@ class SocietyModule(Module):
             rights_drift *= rights_drift_multiplier(civ.rights_registry)
             civ.rights_index = max(0.0, min(1.0, civ.rights_index + rights_drift))
 
-    # -- clases sociales (fraccion de poblacion, no solo alfabetizacion) ------
+    # clases sociales (fraccion de poblacion, no solo alfabetizacion),
 
     def _update_class_shares(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -128,7 +128,7 @@ class SocietyModule(Module):
                 for key in ("elite", "media", "masa"):
                     civ.class_shares[key] /= total
 
-    # -- movimientos sociales ------------------------------------------------
+    # movimientos sociales,
 
     def _maybe_spawn_movement(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -139,7 +139,7 @@ class SocietyModule(Module):
             grievance += _collective_trauma_pressure(civ, state.year) * COLLECTIVE_TRAUMA_GRIEVANCE_WEIGHT
             grievance += _max_identity_tension(civ) * IDENTITY_TENSION_GRIEVANCE_WEIGHT
             # Estrato 11 (core/memory_engine.py): la identidad colectiva
-            # como SUPERPOSICION de memorias — una civ con mucho recuerdo
+            # como SUPERPOSICION de memorias, una civ con mucho recuerdo
             # coherente (y mitificado) moviliza mas: el pasado compartido
             # es combustible politico, no solo trauma puntual.
             from core.memory_engine import collective_identity_pressure
@@ -259,7 +259,7 @@ class SocietyModule(Module):
                       "reflex_coherence": round(coherence, 4)},
             ))
 
-    # -- grupos identitarios --------------------------------------------------
+    # grupos identitarios,
 
     def _update_identity_groups(self, state: SimState) -> None:
         for civ in state.living_civilizations():

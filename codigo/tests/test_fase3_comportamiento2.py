@@ -1,4 +1,4 @@
-"""Fase 3 comportamiento, lote 2 — migración, antifragilidad, vivienda, paz.
+"""Fase 3 comportamiento, lote 2, migración, antifragilidad, vivienda, paz.
 
 Igual estándar: motor real, efecto observable, mutación test por test.
 """

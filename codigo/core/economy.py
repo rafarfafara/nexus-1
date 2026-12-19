@@ -1,9 +1,9 @@
 """
-NEXUS-0: Economia — recursos, moneda, mercado.
+NEXUS 0: Economia, recursos, moneda, mercado.
 
 Recursos son un vector fijo por civilizacion (treasury). El mercado global
 computa precio de equilibrio via oferta/demanda agregada (todas las
-civilizaciones vivas), no hay orderbook por civ — a esta escala (cientos
+civilizaciones vivas), no hay orderbook por civ, a esta escala (cientos
 de civilizaciones, cientos de millones de anios) un mercado walrasiano
 simple es lo que se puede correr rapido y sigue siendo economicamente real
 (precio sube con escasez, baja con superabundancia).
@@ -21,7 +21,7 @@ from typing import Optional
 RESOURCES = ("food", "energy", "minerals", "luxury")
 
 # Claves EXACTAS de core/climate_math.py:classify_biome (español, arbol
-# Koppen simplificado) — bug real detectado probando 30M años: la version
+# Koppen simplificado), bug real detectado probando 30M años: la version
 # anterior de este dict usaba claves en ingles ("ocean", "forest", etc.)
 # que NUNCA coincidian con los strings reales que devuelve classify_biome
 # ("oceano", "bosque_templado", etc.), asi que resource_yield_for_biome
@@ -29,7 +29,7 @@ RESOURCES = ("food", "energy", "minerals", "luxury")
 # equilibrio nulo con el consumo) para PRACTICAMENTE TODAS las
 # civilizaciones sin importar donde nacieran. Resultado observado: 85
 # civilizaciones nacidas en una corrida, las 85 en hambruna perpetua desde
-# el primer tick y colapsadas en ~10.000 años, todas identicas — no era
+# el primer tick y colapsadas en ~10.000 años, todas identicas, no era
 # una cuestion de mala suerte de bioma, el bioma real nunca se leia.
 BASE_REGEN_BY_BIOME = {
     "oceano":                 {"food": 3.0, "energy": 0.3, "minerals": 0.3, "luxury": 0.2},
@@ -154,8 +154,8 @@ SECTOR_INERTIA_RATE = 0.03  # fraccion de la brecha hacia el target que se cierr
 def target_sectors(tech_level: float) -> dict:
     """Mezcla de sectores 'ideal' segun tech_level. civ.sectors se mueve
     GRADUALMENTE hacia esto (modules/m15_economy2.py, SECTOR_INERTIA_RATE)
-    -- nunca salta de un tick a otro: una civilizacion puede quedar
-    rezagada respecto de lo que su tech_level "deberia" dar (path-
+    nunca salta de un tick a otro: una civilizacion puede quedar
+    rezagada respecto de lo que su tech_level "deberia" dar (path
     dependency real, pedido explicito del operador)."""
     t = max(0.0, tech_level)
     primario = max(0.05, 1.0 - t * 0.35)
@@ -171,7 +171,7 @@ def target_sectors(tech_level: float) -> dict:
 
 def target_housing_stress(gini: float, population: int) -> float:
     """Estres habitacional de equilibrio: sube con densidad (proxy: escala
-    logaritmica de poblacion, no requiere conocer la capacidad de carga
+    logaritmica de poblacion, no necesita conocer la capacidad de carga
     real de modules/m5_civilization.py) y con desigualdad."""
     density_component = min(0.30, math.log10(max(10, population)) * 0.03)
     inequality_component = max(0.0, gini - 0.4) * 0.5

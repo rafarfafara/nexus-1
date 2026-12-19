@@ -1,7 +1,7 @@
 """Normas institucionales de género (categoría 56 · GÉNERO Y FEMINISMO).
 
 Este módulo NO modela identidades individuales ni interseccionalidad: esas
-subcategorías quedan D0 de forma explícita. Modela únicamente el régimen
+subcategorías quedan D0 de forma explícita. Modela solo el régimen
 social de género que una civilización institucionaliza, a partir de
 `rights_index`, empleo, instituciones y grupos identitarios que el motor
 ya mantiene. Sin enum y sin dato demográfico inventado.

@@ -1,4 +1,4 @@
-# Hallazgo R-047 — 39 MIGRACIÓN
+# Hallazgo R 047, 39 MIGRACIÓN
 
 Fase 3 lote 5 · sin test propio.
 

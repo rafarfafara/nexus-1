@@ -1,4 +1,4 @@
-"""Genera los attack-<id>.md del lote 2 (vector inject(), ya vetado)."""
+"""Genera los attack <id>.md del lote 2 (vector inject(), ya vetado)."""
 
 from pathlib import Path
 

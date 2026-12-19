@@ -1,4 +1,4 @@
-# Hallazgo R-040 — 23 CIENCIA
+# Hallazgo R 040, 23 CIENCIA
 
 Fase 3 lote 3 · sin test propio.
 

@@ -1,27 +1,27 @@
 """
-NEXUS-0: Motor de creencias (categoría 21 del documento de preguntas).
+NEXUS 0: Motor de creencias (categoría 21 del documento de preguntas).
 
 La categoría RELIGIÓN tenía un solo fenómeno vivo: el cisma (m11). Este
 motor le da a la fe la MISMA dignidad dinámica que la memoria (Estrato 11):
 cinco procesos continuos, todos derivados del contexto de cada civ (qsd,
 nada fijado):
 
-  DIFUSIÓN       (Creencia/Práctica): las creencias viajan por contacto
-                 sostenido, como el vocabulario — pero el odio cierra
+  DIFUSIÓN (Creencia/Práctica): las creencias viajan por contacto
+                 sostenido, como el vocabulario, pero el odio cierra
                  puertas y el poder blando las abre.
   SECULARIZACIÓN (Secularización): la fe sin práctica se diluye con
                  alfabetización/tecnología; los mitos vivos la sostienen.
   FUNDAMENTALISMO(Fundamentalismo): sacredness alta + inestabilidad +
                  mitos densos concentran la fe y la vuelven agresiva.
-  SINCRETISMO    (Nuevos movimientos): los mitos AJENOS adoptados por
+  SINCRETISMO (Nuevos movimientos): los mitos AJENOS adoptados por
                  arqueología se funden con la creencia dominante cuando
                  circularon lo suficiente.
-  RELIGIÓN CIVIL (Religión civil): detección — deidades que se agotan,
+  RELIGIÓN CIVIL (Religión civil): detección, deidades que se agotan,
                  mitos de fundación dominantes: el Estado sagrado sin dios.
 
 Mismo estilo que core/memory_engine.py: funciones libres puras sobre
-SimState/civ, rng SOLO por fork() (ramas independientes por SHA-256, no
-consumen el stream global — cambiar frecuencias no altera la historia
+SimState/civ, rng SOLO por fork() (ramas independientes por SHA 256, no
+consumen el stream global, cambiar frecuencias no altera la historia
 física), presiones continuas en [0,1] con sorteos, "ambas cosas" siempre.
 """
 
@@ -54,7 +54,7 @@ def diffusion_rate(civ_from, civ_to, beliefs: dict, grievance: float) -> float:
     sacredness del emisor (la fe intensa contagia mas), poder blando
     relativo (cultural_output: la cultura atractiva arrastra), y el odio
     (grievance del receptor contra el emisor: nadie se convierte al que
-    odia — la puerta se cierra). [0,1]."""
+    odia, la puerta se cierra). [0,1]."""
     from core.culture import compute_cultural_output
     sac = sacredness(civ_from, beliefs)
     out_from = sum(compute_cultural_output(civ_from).values())
@@ -160,7 +160,7 @@ def apply_fundamentalism(civ, beliefs: dict, archive, rng) -> bool:
 
 def holy_war_pressure(attacker, defender, beliefs: dict, archive_attacker) -> float:
     """Aporte de la fe a la decision de guerra (consume m8): el
-    fundamentalismo del atacante multiplicado por lo SAGRADO del blanco —
+    fundamentalismo del atacante multiplicado por lo SAGRADO del blanco,
     destruir una sociedad piadosa es la profanacion maxima. Devuelve [0,1]."""
     from core.memory_engine import grievance_from_memory
     f = fundamentalism_pressure(attacker, beliefs, archive_attacker)
@@ -215,7 +215,7 @@ def form_syncretism(civ, memory, beliefs: dict, state) -> object:
 def new_movement_pressure(civ, beliefs: dict) -> float:
     """Del vacío religioso nacen movimientos nuevos. El brazo C (3.5M
     años) mostró el ciclo sin cierre: la secularización extinguió toda fe
-    y nadie volvió a predicar — un atracción falsa. En la realidad las
+    y nadie volvió a predicar, un atracción falsa. En la realidad las
     sociedades secularizadas ESTRESADAS producen nuevas religiones (el
     vacío + el dolor = el sermón). Presión = vacío (poco held) × estrés
     (inestabilidad, desigualdad). [0,1]."""
@@ -252,7 +252,7 @@ def form_new_movement(civ, beliefs: dict, state, kinds: tuple) -> object:
 def civil_religion_detected(civ, beliefs: dict, archive) -> bool:
     """Deteccion (no imposicion): la creencia dominante agoto sus deidades
     (el politeismo se desinfla a cero), la sociedad sigue muy sagrada, y
-    los mitos dominantes son de fundacion/triunfo — no de trauma. El culto
+    los mitos dominantes son de fundacion/triunfo, no de trauma. El culto
     al Estado/fundador: sagrado sin dios."""
     belief = beliefs.get(civ.belief_id)
     if belief is None or belief.deities > 0:

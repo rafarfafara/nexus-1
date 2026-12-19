@@ -1,4 +1,4 @@
-"""Fase 3 comportamiento, lote 7 — lenguaje, fe, alfabetización, ciber."""
+"""Fase 3 comportamiento, lote 7, lenguaje, fe, alfabetización, ciber."""
 
 import sys
 import unittest

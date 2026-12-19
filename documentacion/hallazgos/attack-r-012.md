@@ -1,4 +1,4 @@
-# Ataque — R-012
+# Ataque, R 012
 
 **Atacante:** A1 Red Team · **Vector:** `Engine.inject()` · **Resultado:** ❌ NO EXPLOITABLE
 

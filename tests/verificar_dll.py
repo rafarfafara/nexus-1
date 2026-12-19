@@ -1,4 +1,4 @@
-"""Verifica la C ABI de nexus-core cargando nexus_core.dll con ctypes (sin ejecutar .exe)."""
+"""Verifica la C ABI de nexus core cargando nexus_core.dll con ctypes (sin ejecutar.exe)."""
 import json, os, sys
 
 ROOT = r"C:\Users\29647\Projects\nexus1"

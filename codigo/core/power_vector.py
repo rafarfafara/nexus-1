@@ -1,4 +1,4 @@
-"""Primitivas y vectores de poder — política, economía e IA (NEXUS-1).
+"""Primitivas y vectores de poder, política, economía e IA (NEXUS 1).
 
 Aplica el mismo truco del Fenotipo V2 (TLV + grafos) a las instituciones:
 en vez de etiquetas humanas ("monarquía", "democracia"), el estado se
@@ -7,7 +7,7 @@ de roles que deciden/ejecutan/recuerdan. Ninguna dinámica usa nombres de
 gobiernos: las etiquetas no entran al hash estructural.
 
 Flag: NEXUS_POWER_VECTOR=1. Con flag OFF este módulo no se importa en el
-camino de ejecución del motor y el resultado es byte-idéntico a v3.
+camino de ejecución del motor y el resultado es byte idéntico a v3.
 """
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ ROLE_INDEX = {name: i for i, name in enumerate(ROLE_NODES)}
 N_ROLES = len(ROLE_NODES)
 GRAPH_BYTES = (N_ROLES * N_ROLES + 7) // 8  # 32 bytes
 
-# Grafo base: instituciones humanas históricas (sólo nodos :humano deciden y
+# Grafo base: instituciones humanas históricas (sólo nodos:humano deciden y
 # ejecutan). Es el espacio conocido contra el que se mide novedad estructural.
 LEGACY_EDGES = (
     ("decision:humano", "ejecucion:humano"),
@@ -236,7 +236,7 @@ def legacy_baseline_hashes() -> set:
     return out
 
 
-# -- derivación inicial desde el SimState ------------------------------------
+# derivación inicial desde el SimState,
 
 def _ai_entities_of(civ, state) -> list:
     return [a for a in (getattr(state, "ai_entities", {}) or {}).values()
@@ -341,7 +341,7 @@ def ensure_archive(civ, state) -> dict:
     return rec
 
 
-# -- mutaciones (mismo espíritu que genome_tlv.mutate) ----------------------
+# mutaciones (mismo espíritu que genome_tlv.mutate),
 
 def _random_delta(rng) -> float:
     return (rng.randint(0, 200) - 100) / 400.0  # [-0.25, +0.25]
@@ -495,7 +495,7 @@ def evolution_step(civ, state, rng=None, op: str | None = None,
                    extra_p: float = 0.0) -> dict | None:
     """Un paso de evolución institucional. Devuelve el registro o None.
 
-    `extra_p` permite que la ley social mutada por Meta-QSD sesgue la presión
+    `extra_p` permite que la ley social mutada por Meta QSD sesgue la presión
     de cambio institucional (las reglas reescritas influyen en la estructura).
     """
     rec = ensure_archive(civ, state)

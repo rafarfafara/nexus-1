@@ -1,5 +1,5 @@
 """
-Escala de Kardashev Extendida para NEXUS-0.
+Escala de Kardashev Extendida para NEXUS 0.
 
 La TABLA `KARDASHEV_LEVELS` documenta la escala completa (0 a XII.4) y la
 usa `kardashev_to_energy` / `format_kardashev`. La conversion desde potencia
@@ -17,7 +17,7 @@ from typing import Tuple
 
 # Tabla de referencia: (nivel, energía_inicial_W, nombre_nivel, descripción)
 KARDASHEV_LEVELS = [
-    # NIVEL 0: PROTO-CIVILIZACIÓN
+    # NIVEL 0: PROTO CIVILIZACIÓN
     (0.0, 1e6, "Nómada", "Caza, recolección, fuego natural"),
     (0.1, 1e7, "Aldea", "Agricultura incipiente, domesticación"),
     (0.2, 1e8, "Ciudad", "Metalurgia (cobre, bronce), escritura"),
@@ -121,7 +121,7 @@ K_ENERGY_MAX_W = 1e46
 
 
 def energy_to_kardashev(power_w: float) -> Tuple[float, str, str]:
-    """Convierte potencia en W al nivel FISICO de Kardashev (0 .. IV.4).
+    """Convierte potencia en W al nivel FISICO de Kardashev (0.. IV.4).
 
     Interpola en escala logaritmica entre los niveles con energia finita y
     satura en IV.4 en vez de desbordar a XII.4. Los niveles V..XII pertenecen
@@ -193,7 +193,7 @@ def kardashev_to_energy(level: float) -> float:
 
 
 def get_kardashev_name_and_desc(level: float) -> Tuple[str, str]:
-    """Obtiene el nombre y descripción de un nivel Kardashev."""
+    """Consigue el nombre y descripción de un nivel Kardashev."""
     level_rounded = round(level * 10) / 10
     return LEVEL_NAMES.get(level_rounded, ("Desconocido", "Nivel no definido"))
 

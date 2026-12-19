@@ -6,8 +6,8 @@ mecanismo que modules/m19_security.py): guerras civiles, revoluciones y
 crisis economicas dejan memoria colectiva REAL (reusa la dataclass Memory
 de Estrato 1), hitos Kardashev y tratados de paz dejan triunfos. La
 antifragilidad sube cuando una civilizacion se recupera de una caida real
-de estabilidad -- no solo resiste, se fortalece. La hipotesis de
-simulacion es descubrible in-universo: ciencia muy avanzada + probabilidad
+de estabilidad, no solo resiste, se fortalece. La hipotesis de
+simulacion es descubrible in universo: ciencia muy avanzada + probabilidad
 baja, con consecuencia mecanica real (golpe de estabilidad + bonus de
 investigacion), guardado contra repetirse para la misma civilizacion.
 """
@@ -30,10 +30,10 @@ from modules.base import Module
 
 ANTIFRAGILITY_CHECK_YEARS = 20_000
 SIMULATION_AWARENESS_CHECK_YEARS = 20_000
-ERA_CHECK_YEARS = 1_000_000  # meta-analisis de la corrida completa, espaciado a proposito
+ERA_CHECK_YEARS = 1_000_000  # meta analisis de la corrida completa, espaciado a proposito
 ERA_EFFECT_CHECK_YEARS = 20_000  # mas frecuente: la era clasificada retroalimenta entre clasificaciones
 
-# era_log se acumulaba y era puramente descriptivo -- ahora la era vigente
+# era_log se acumulaba y era puramente descriptivo, ahora la era vigente
 # (guardada entre clasificaciones) empuja/frena a las civs mientras dure.
 ERA_STABILITY_DRAG = 0.01
 ERA_GOLDEN_BONUS = 0.005
@@ -68,13 +68,13 @@ class HistoryModule(Module):
         if state.year > 0 and state.year % ERA_EFFECT_CHECK_YEARS == 0:
             self._apply_era_effect(state)
 
-    # -- memoria colectiva (reactiva, via EventBus.on) --------------------------
+    # memoria colectiva (reactiva, via EventBus.on),
 
     def _add_memory(self, civ, mem_type: MemoryType, event: Event, intensity: float) -> None:
         memory = Memory(type=mem_type, year=event.year, description=event.description, intensity=intensity)
         # Toda memoria colectiva debe tener huella verificable. m20 lo hace en
         # su propio _remember (m20:104); este registro crudo de Estrato 10
-        # llegaba sin huella (hallazgo R-022). Mismo salt determinista, fork
+        # llegaba sin huella (hallazgo R 022). Mismo salt determinista, fork
         # propio: no consume el stream global ni altera la historia fisica.
         ensure_fingerprint(
             memory,
@@ -84,7 +84,7 @@ class HistoryModule(Module):
         )
         civ.collective_memory.append(memory)
         # Estrato 11 (modules/m20_memory.py): la poda ya no es FIFO por
-        # llegada — m20 _prune() recorta por SALIENCIA (una memoria vieja
+        # llegada, m20 _prune() recorta por SALIENCIA (una memoria vieja
         # mitificada sobrevive a una reciente intrascendente). Este modulo
         # solo alimenta el registro crudo.
 
@@ -106,7 +106,7 @@ class HistoryModule(Module):
         if loser is not None:
             self._add_memory(loser, MemoryType.TRAUMA, event, 0.5)
 
-    # -- antifragilidad (recuperacion real, no solo resistencia) ----------------
+    # antifragilidad (recuperacion real, no solo resistencia),
 
     def _update_antifragility(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -125,7 +125,7 @@ class HistoryModule(Module):
                                    civ.stability, civ.gini, state.year))
             self._last_stability[civ.id] = civ.stability
 
-    # -- hipotesis de simulacion (descubrible in-universo) ----------------------
+    # hipotesis de simulacion (descubrible in universo),
 
     def _update_simulation_awareness(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -145,7 +145,7 @@ class HistoryModule(Module):
                     data={"civ_id": civ.id, "tech_level": civ.tech_level},
                 ))
 
-    # -- clasificacion de era (meta-analisis, categoria 100 del documento) ------
+    # clasificacion de era (meta analisis, categoria 100 del documento),
 
     def _classify_era(self, state: SimState) -> None:
         living = state.living_civilizations()
@@ -172,7 +172,7 @@ class HistoryModule(Module):
         self._current_era = era
 
     def _apply_era_effect(self, state: SimState) -> None:
-        """era_log se acumulaba y era puramente descriptivo -- la era
+        """era_log se acumulaba y era puramente descriptivo, la era
         vigente (entre clasificaciones de _classify_era) ahora empuja o
         frena a las civs mientras dure, no solo queda de reporte."""
         if self._current_era == "colapsos_en_cascada":

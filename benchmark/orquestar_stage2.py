@@ -2,7 +2,7 @@
 y lanza stage2 en segundo plano (5,8 M años, todos los flags + Rust, por tramos).
 
 Uso:
-  python benchmark/orquestar_stage2.py --stage1-dir ... --stage2-dir ...
+  python benchmark/orquestar_stage2.py --stage1-dir... --stage2-dir...
 """
 import argparse
 import json

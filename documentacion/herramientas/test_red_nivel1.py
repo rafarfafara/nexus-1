@@ -1,8 +1,8 @@
-"""Tests RED de Fase 1 — NEXUS-0.
+"""Tests RED de Fase 1, NEXUS 0.
 
-Cada test afirma un contrato que los mecanismos diseñados requieren y que HOY NO EXISTE.
+Cada test afirma un contrato que los mecanismos diseñados necesitan y que HOY NO EXISTE.
 Si un test pasa, la medición está mal y hay que revisarlo.
-CORRE CON:  "C:\\Program Files\\LibreOffice\\program\\python.exe" test_red_nivel1.py -v
+CORRE CON: "C:\\Program Files\\LibreOffice\\program\\python.exe" test_red_nivel1.py -v
 
 No modifica el motor. Solo importa y lee código.
 """

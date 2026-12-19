@@ -1,4 +1,4 @@
-# Ataque — R-054 (51 MODA)
+# Ataque, R 054 (51 MODA)
 
 A1 · **test verificado contra mutación**.
 

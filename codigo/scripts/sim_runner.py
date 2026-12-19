@@ -56,7 +56,7 @@ def main() -> int:
             m.tick(engine.state, cfg.year_step)
         engine.state.year += cfg.year_step
         # El runner llama los ticks a mano en vez de usar engine.run(); sin
-        # esta linea el canal del Observador (intervenciones pre-programadas
+        # esta linea el canal del Observador (intervenciones pre programadas
         # y observer_commands.json) nunca se procesa en corridas largas.
         if engine.state.year % cfg.observer.check_every_years == 0:
             engine._check_observer()

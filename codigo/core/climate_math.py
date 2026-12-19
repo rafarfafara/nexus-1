@@ -1,5 +1,5 @@
 """
-NEXUS-0: Funciones puras del clima. Sin estado, sin dependencias externas.
+NEXUS 0: Funciones puras del clima. Sin estado, sin dependencias externas.
 
 Modelo simplificado pero con motivacion fisica real, no ruido decorativo:
 
@@ -7,13 +7,13 @@ Modelo simplificado pero con motivacion fisica real, no ruido decorativo:
     de -6.5 C/km sobre tierra, forzante de CO2 logaritmica (como en clima
     real: cada duplicacion de CO2 suma ~T grados) con amplificacion polar.
   - Precipitacion: bandas de Hadley/Ferrel/Polar aproximadas con gaussianas
-    centradas en 0°, ±30°, ±50-60°, ±90° (humedo-seco-humedo-seco, como en
+    centradas en 0°, ±30°, ±50 a 60°, ±90° (humedo seco humedo seco, como en
     la Tierra real), modulado por continentalidad (mas seco lejos del
     oceano, via distancia BFS) y un bonus orografico (mas lluvia donde el
     terreno se eleva localmente).
   - Humedad: proxy simple precip/capacidad-por-temperatura, NO es humedad
     relativa meteorologica real (documentado como heuristica).
-  - Bioma: arbol de decision Koppen-simplificado, exhaustivo (sin "unknown").
+  - Bioma: arbol de decision Koppen simplificado, exhaustivo (sin "unknown").
 """
 
 from __future__ import annotations
@@ -78,8 +78,8 @@ def base_precip_at_lat(lat: float) -> float:
 
 
 def ocean_distance_cells(is_ocean: list[bool], grid_w: int, grid_h: int) -> list[int]:
-    """BFS multi-fuente: distancia en celdas al oceano mas cercano.
-    La longitud envuelve (columna 0 es vecina de columna gw-1); la latitud
+    """BFS multi fuente: distancia en celdas al oceano mas cercano.
+    La longitud envuelve (columna 0 es vecina de columna gw 1); la latitud
     no (los polos son bordes reales del grid)."""
     n = grid_w * grid_h
     dist = [-1] * n
@@ -136,7 +136,7 @@ def humidity_proxy_pct(precip_mm: float, temp_c: float) -> float:
 
 
 def land_elevation_threshold(heightmap: list, target_fraction: float = 0.20) -> float:
-    """Elevacion tal que aproximadamente `target_fraction` de la TIERRA (no
+    """Elevacion tal que más o menos `target_fraction` de la TIERRA (no
     del grid completo) queda por encima. Se usa para "montaña": un corte
     absoluto (ej. h>0.55) no sirve porque la distribucion de elevacion en
     tierra depende del sesgo continental y del bonus de borde, y puede

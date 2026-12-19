@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Auditoría de cobertura NEXUS-0: categories del documento vs. código implementado.
+"""Auditoría de cobertura NEXUS 0: categories del documento vs. código implementado.
 
-SOLO LECTURA del motor. Escribe exclusivamente cobertura_categorias.md en esta
-misma carpeta (herramientas/). No modifica config.toml, .py del motor ni docs.
+SOLO LECTURA del motor. Escribe solo cobertura_categorias.md en esta
+misma carpeta (herramientas/). No modifica config.toml.py del motor ni docs.
 
 Uso: python cobertura_categorias.py
-Requiere: Python 3.11+ (solo biblioteca estándar).
+Necesita: Python 3.11+ (solo biblioteca estándar).
 """
 
 from __future__ import annotations
@@ -16,9 +16,9 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-# ---------------------------------------------------------------------------
+# 
 # Rutas (slash forward = válido en Windows y en Python)
-# ---------------------------------------------------------------------------
+# 
 CATALOG = Path(
     "C:/Users/29647/OneDrive - Plan Sarmiento/Documentos/Proyecto predeterminado/"
     "NEXUS0_DOCUMENTACION/NEXUS0_CATEGORIAS_Y_PREGUNTAS.md"
@@ -35,15 +35,15 @@ BASES = [
 ]
 REPORT = Path(__file__).with_name("cobertura_categorias.md")
 
-# ---------------------------------------------------------------------------
-# CATEGORY_MAP — EDITABLE.
+# 
+# CATEGORY_MAP, EDITABLE.
 #   número -> (nombres de módulos/archivos ancla, palabras clave / patrones)
 # Un módulo ancla cuenta como hit por su sola existencia (ruta del archivo).
 # Una keyword preceded de "re:" se compila como regex; el resto es literal.
 # Las categorías sin anclaje se rellenan con ([], []) al final y son Nivel 0.
 # Los anclajes se basan en core/types.py (EventType, campos) y en los módulos
 # core/ y modules/ reales de ambas versiones del motor.
-# ---------------------------------------------------------------------------
+# 
 CATEGORY_MAP: dict[int, tuple[list[str], list[str]]] = {
     0: (["core/config.py", "core/rng.py", "core/engine.py"],
         ["seed", "semilla", "WORLD_GENERATED", "world_seed", "checkpoint", "PRNG"]),
@@ -319,7 +319,7 @@ for _n in range(102):
     CATEGORY_MAP.setdefault(_n, ([], []))
 
 # ===========================================================================
-# Reglas del NIVEL HEURÍSTICO (0-4), documentadas y ajustadas:
+# Reglas del NIVEL HEURÍSTICO (0 a 4), documentadas y ajustadas:
 #   0 = sin anclaje en CATEGORY_MAP -> "solo plantilla" del documento.
 #   1 = anclaje declarado (spec desarrollada) pero 0 hits en el código.
 #   2 = al menos 1 hit en archivos de código.
@@ -341,9 +341,9 @@ VERDICTS = {
 }
 
 
-# ---------------------------------------------------------------------------
+# 
 # Catálogo
-# ---------------------------------------------------------------------------
+# 
 CATEGORY_RE = re.compile(r"^(?:##\s+)?(\d{1,3})\.\s+(.+?)\s*$")
 QUESTION_RE = re.compile(r"^\s*\d+\.\s")
 
@@ -407,9 +407,9 @@ def parse_catalog(path: Path) -> dict[int, dict]:
     return result
 
 
-# ---------------------------------------------------------------------------
+# 
 # Código fuente
-# ---------------------------------------------------------------------------
+# 
 class Source:
     __slots__ = ("rel", "name", "text", "is_test", "is_init", "is_code")
 
@@ -423,7 +423,7 @@ class Source:
 
 
 def load_sources(bases: list[Path]) -> list[Source]:
-    """Lee todos los .py de ambas versiones; nunca escribe en ellas."""
+    """Lee todos los.py de ambas versiones; nunca escribe en ellas."""
     out: list[Source] = []
     for base in bases:
         if not base.is_dir():
@@ -539,9 +539,9 @@ def analyze(sources: list[Source], catalog: dict[int, dict]) -> dict[int, dict]:
     return data
 
 
-# ---------------------------------------------------------------------------
+# 
 # Reporte
-# ---------------------------------------------------------------------------
+# 
 def md_cell(items: list[str], limit: int) -> str:
     names = [p.rsplit("/", 1)[-1] for p in items]
     shown = ", ".join(f"`{n}`" for n in names[:limit])

@@ -1,6 +1,6 @@
-# Hito 15 — `pip install nexus-causal`
+# Hito 15, `pip install nexus-causal`
 
-**Modelo responsable:** `architect` (GLM-5.3) · **Estado:** prototipo ejecutable local, **no publicado** en PyPI.
+**Modelo responsable:** `architect` (GLM 5.3) · **Estado:** prototipo ejecutable local, **no publicado** en PyPI.
 
 ## API verificada
 
@@ -18,13 +18,13 @@ Salida real (extracto): `{'year': 100, 'species': 1, 'agents': 2000, 'civilizati
 
 ## Archivos
 
-- `nexus-causal/pyproject.toml` — metadatos, licencia Apache 2.0, Python ≥3.11, numpy.
-- `nexus-causal/nexus_causal/__init__.py` — `make()`, `Env.reset()`, `Env.step()`, `Env.ground_truth()`.
-- `nexus-causal/EJEMPLO_5_LINEAS.py` — ejemplo ejecutado.
+- `nexus-causal/pyproject.toml`, metadatos, licencia Apache 2.0, Python ≥3.11, numpy.
+- `nexus-causal/nexus_causal/__init__.py`, `make()`, `Env.reset()`, `Env.step()`, `Env.ground_truth()`.
+- `nexus-causal/EJEMPLO_5_LINEAS.py`, ejemplo ejecutado.
 
 ## Límites honestos
 
-- El paquete **no está en PyPI**; publicar requiere aprobación y vendorizar `codigo/`.
+- El paquete **no está en PyPI**; publicar necesita aprobación y vendorizar `codigo/`.
 - La intervención demostrada es mínima (asigna atributos del estado); no es un lenguaje de
   intervenciones causal completo tipo `do(X=x)` de Pearl.
 - `ground_truth()` devuelve campos DAG solo si `NEXUS_CAUSAL_DAG=1` (flag del hito 11).
@@ -36,6 +36,6 @@ Salida real (extracto): `{'year': 100, 'species': 1, 'agents': 2000, 'civilizati
 | Criterio | Estado |
 |---|---|
 | Ejemplo en 5 líneas ejecutado | ✅ |
-| Forma Gymnasium-like (`make/reset/step`) | ✅ |
+| Forma Gymnasium like (`make/reset/step`) | ✅ |
 | Publicación PyPI | ❌ pendiente de aprobación |
 | Hito | **PARCIAL (local verificado)** |

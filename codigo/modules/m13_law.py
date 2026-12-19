@@ -5,7 +5,7 @@ Estrato 4 de "Modo Genesis". El sistema legal de una civilizacion no se
 elige a mano: emerge de su creencia y su gobierno (weighted_choice, mismo
 patron que _pick_belief en modules/m5_civilization.py:294). crime_rate y
 corruption se mueven gradualmente hacia un target (core/law.py), igual
-que gini en modules/m12_society.py -- pedido explicito del operador:
+que gini en modules/m12_society.py, pedido explicito del operador:
 corruption ademas de drenar tesoro EN SILENCIO cada tick, genera sus
 propios hitos narrativos (CORRUPTION_SCANDAL / ANTICORRUPTION_REFORM), no
 es solo un multiplicador oculto.
@@ -62,7 +62,7 @@ class LawModule(Module):
             self._maybe_crime_wave(state)
             self._maybe_war_crime_tribunal(state)
 
-    # -- sistema legal ---------------------------------------------------------
+    # sistema legal,
 
     def _ensure_legal_system(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -82,7 +82,7 @@ class LawModule(Module):
                 ))
                 continue
 
-            # legal_system se fijaba una vez y nunca cambiaba -- si gini
+            # legal_system se fijaba una vez y nunca cambiaba, si gini
             # se movio mucho desde entonces, cabe una reforma (baja
             # probabilidad, no automatica).
             baseline = self._legal_system_context.get(civ.id, civ.gini)
@@ -101,7 +101,7 @@ class LawModule(Module):
                         data={"civ_id": civ.id, "legal_system": new_system, "from": old_system},
                     ))
 
-    # -- crimen y corrupcion (path-dependency, mismo patron que gini) ---------
+    # crimen y corrupcion (path dependency, mismo patron que gini),
 
     def _update_crime_and_corruption(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -126,7 +126,7 @@ class LawModule(Module):
                 for r in RESOURCES:
                     civ.treasury[r] = civ.treasury.get(r, 0.0) * (1.0 - drain)
 
-    # -- eventos de corrupcion (silencioso + narrativo, ambos) ----------------
+    # eventos de corrupcion (silencioso + narrativo, ambos),
 
     def _maybe_corruption_events(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -195,7 +195,7 @@ class LawModule(Module):
                 data={"civ_id": civ.id, "crime_rate": civ.crime_rate, "population_loss_frac": loss},
             ))
 
-    # -- tribunales de guerra --------------------------------------------------
+    # tribunales de guerra,
 
     def _maybe_war_crime_tribunal(self, state: SimState) -> None:
         for conflict in state.conflicts.values():

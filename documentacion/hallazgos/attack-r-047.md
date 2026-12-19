@@ -1,4 +1,4 @@
-# Ataque — R-047 (39 MIGRACIÓN)
+# Ataque, R 047 (39 MIGRACIÓN)
 
 A1 · **test verificado contra mutación**.
 

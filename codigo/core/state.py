@@ -1,5 +1,5 @@
 """
-NEXUS-0: Estado global de la simulacion.
+NEXUS 0: Estado global de la simulacion.
 
 Es el unico objeto que los modulos comparten y mutan. El motor lo pasa de
 modulo en modulo. Incluye el Rng determinista y los contadores de ID.
@@ -42,7 +42,7 @@ class SimState:
     technologies: dict[int, Technology] = field(default_factory=dict)
     figures: dict[int, Figure] = field(default_factory=dict)
 
-    # -- v2: economia, territorio, diplomacia, dinastias --
+    # v2: economia, territorio, diplomacia, dinastias,
     planets: dict[str, Planet] = field(default_factory=dict)
     territory: Territory = field(default_factory=Territory)
     currencies: dict[int, Currency] = field(default_factory=dict)
@@ -55,16 +55,16 @@ class SimState:
     rulers: dict[int, Ruler] = field(default_factory=dict)
     factions: dict[int, Faction] = field(default_factory=dict)
 
-    # -- Estrato 8: IA como actor propio (core/ai_entity.py) --
+    # Estrato 8: IA como actor propio (core/ai_entity.py),
     ai_entities: dict[int, AIEntity] = field(default_factory=dict)
 
-    # -- Estrato 7: Ciberguerra (core/security.py) --
+    # Estrato 7: Ciberguerra (core/security.py),
     cyber_conflicts: dict[int, CyberConflict] = field(default_factory=dict)
 
-    # -- Estrato 10: Historia y reflexividad (core/history.py) --
+    # Estrato 10: Historia y reflexividad (core/history.py),
     era_log: list = field(default_factory=list)
 
-    # -- Estrato 11: Memoria (core/memory_engine.py, modules/m20_memory.py) --
+    # Estrato 11: Memoria (core/memory_engine.py, modules/m20_memory.py),
     # Las tres capas (popular/oficial/mito) + monumentos + métricas de
     # emergencia, por civilización.
     memory_archives: dict = field(default_factory=dict)  # civ_id -> MemoryArchive
@@ -79,7 +79,7 @@ class SimState:
     philosophy_archives: dict = field(default_factory=dict)  # civ_id -> articulaciones de worldview
     ledger_archives: dict = field(default_factory=dict)      # civ_id -> registros distribuidos (modo/auditorias)
     shared_worlds: dict = field(default_factory=dict)        # id -> entorno compartido (mode/governance/participants)
-    # NEXUS-1 (flags NEXUS_POWER_VECTOR / NEXUS_META_QSD): archivos estructurales.
+    # NEXUS 1 (flags NEXUS_POWER_VECTOR / NEXUS_META_QSD): archivos estructurales.
     institutional_archives: dict = field(default_factory=dict)  # civ_id -> vector/grafo/historial
     institutional_registry: dict = field(default_factory=dict)  # hash -> primera vez
     meta_qsd_archives: dict = field(default_factory=dict)       # civ_id -> genoma de reglas
@@ -98,7 +98,7 @@ class SimState:
     # una corrida de 100M+ años: sin esto, living_species()/
     # living_civilizations() y el recuento de poblacion recorrian TODO el
     # diccionario historico (incluidas entidades muertas hace eones) cada
-    # vez que se llamaban — costo O(total_creado_alguna_vez), no O(vivos).
+    # vez que se llamaban, costo O(total_creado_alguna_vez), no O(vivos).
     # Con miles de especies acumuladas el costo por año simulado crecia sin
     # techo (~cuadratico en el total de años), explicando por que el motor
     # se iba frenando: 44M años tardaron a ~192K años/seg, muy por debajo
@@ -122,7 +122,7 @@ class SimState:
         self._counters[kind] = n
         return n
 
-    # Helpers de consulta -------------------------------------------------
+    # Helpers de consulta,
 
     def living_species(self) -> list[Species]:
         return [self.species[i] for i in self.alive_species_ids]

@@ -1,5 +1,5 @@
 """
-QSD como cálculo de posibilidad — sustrato de emergencia del Fenotipo V2.
+QSD como cálculo de posibilidad, sustrato de emergencia del Fenotipo V2.
 
 Forma canónica: p = clamp(a_emp × ∏ f_i(v_i), 0, 1)
 Todos los factores v_i son adimensionales y se derivan del estado real.
@@ -15,8 +15,8 @@ from collections import deque
 from dataclasses import dataclass, field
 from typing import Iterable
 
-# Captura de coeficientes en el tick para NEXUS-CausalBench (flag NEXUS_CAUSAL_DAG=1).
-# Con el flag apagado NO se ejecuta nada de esto: el motor es byte-idéntico al v3.
+# Captura de coeficientes en el tick para NEXUS CausalBench (flag NEXUS_CAUSAL_DAG=1).
+# Con el flag apagado NO se ejecuta nada de esto: el motor es byte idéntico al v3.
 _CAPTURE_ENABLED = os.environ.get("NEXUS_CAUSAL_DAG") == "1"
 _CAPTURE: deque = deque(maxlen=256)
 _COUNT = [0]   # último seq emitido
@@ -87,7 +87,7 @@ def pressure(
 
     Modos:
       instant: usa los valores actuales.
-      accum:   integra cada factor en `state.integral`.
+      accum: integra cada factor en `state.integral`.
       trigger: usa la derivada respecto del valor anterior.
       history: suaviza con histeresis.
 

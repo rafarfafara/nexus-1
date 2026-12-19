@@ -1,4 +1,4 @@
-# Hallazgo R-037 — 18 SOCIOLOGÍA
+# Hallazgo R 037, 18 SOCIOLOGÍA
 
 Fase 3 lote 3 · sin test propio.
 

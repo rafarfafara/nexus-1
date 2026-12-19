@@ -1,4 +1,4 @@
-# Ataque — R-029 (19 PSICOLOGÍA)
+# Ataque, R 029 (19 PSICOLOGÍA)
 
 A1 · **test verificado contra mutación**.
 

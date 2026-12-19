@@ -1,4 +1,4 @@
-# Ataque — R-038 (20 CULTURA)
+# Ataque, R 038 (20 CULTURA)
 
 A1 · **test verificado contra mutación**.
 

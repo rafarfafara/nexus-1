@@ -1,6 +1,6 @@
-"""Bindings Python (ctypes) sobre la C ABI de nexus-core.
+"""Bindings Python (ctypes) sobre la C ABI de nexus core.
 
-PENDIENTE DE ENLACE: requiere un .dll/.so compilado (bloqueado por falta de linker MSVC).
+PENDIENTE DE ENLACE: necesita un .dll/.so compilado (bloqueado por falta de linker MSVC).
 La API ya está definida; cuando se compile, esto misma código la consume sin cambios.
 """
 from __future__ import annotations

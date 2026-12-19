@@ -1,4 +1,4 @@
-# Ataque — R-030 (35 SEXUALIDAD Y GÉNERO)
+# Ataque, R 030 (35 SEXUALIDAD Y GÉNERO)
 
 A1 · **test verificado contra mutación**.
 

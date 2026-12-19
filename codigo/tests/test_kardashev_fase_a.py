@@ -104,7 +104,7 @@ class TestKardashevFaseA(unittest.TestCase):
         mod._capability_ticks = {}
         mod.bus = FakeBus()
 
-        # Anti-destello: antes de MIN_TICKS no se concede nada.
+        # Anti destello: antes de MIN_TICKS no se concede nada.
         for _ in range(K_MILESTONE_MIN_TICKS - 1):
             mod._check_milestones(FakeState, FakeCiv, 4.4)
         self.assertEqual(len(mod.bus.events), 0)

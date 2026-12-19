@@ -3,9 +3,9 @@ Tests del motor de creencias (categoría 21: RELIGIÓN).
 
 La fe tiene los mismos estandares que la memoria (Estrato 11): presiones
 continuas derivadas del contexto, rng solo por fork (determinismo por
-construccion), y un cableo end-to-end que ejercita el CultureModule real.
+construccion), y un cableo end to end que ejercita el CultureModule real.
 
-Correr:  python -m unittest tests.test_belief_engine -v
+Correr: python -m unittest tests.test_belief_engine -v
 """
 
 from __future__ import annotations

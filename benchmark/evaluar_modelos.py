@@ -1,6 +1,6 @@
-"""Hito 18 — arnés de evaluación (NO EJECUTADO).
+"""Hito 18, arnés de evaluación (NO EJECUTADO).
 
-Requiere: (1) aprobación explícita para gastar créditos, (2) semillas secretas generadas,
+Necesita: (1) aprobación explícita para gastar créditos, (2) semillas secretas generadas,
 (3) acceso a los modelos frontera. Sin eso, este archivo es solo la estructura del protocolo.
 """
 import json, os, argparse

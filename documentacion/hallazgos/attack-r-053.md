@@ -1,4 +1,4 @@
-# Ataque — R-053 (50 ARQUITECTURA)
+# Ataque, R 053 (50 ARQUITECTURA)
 
 A1 · **test verificado contra mutación**.
 

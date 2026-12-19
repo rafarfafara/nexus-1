@@ -1,17 +1,17 @@
-# NEXUS-0: contrafactuales deterministas de sistemas complejos
+# NEXUS 0: contrafactuales deterministas de sistemas complejos
 
-**Borrador técnico — 27/11/2026.** Describe el estado actual del sistema y sus
+**Borrador técnico, 27/11/2026.** Describe el estado actual del sistema y sus
 resultados. No es un artículo revisado por pares. Todas las cifras son recuentos
 o métricas medidas sobre los datos archivados; no se reportan porcentajes de
 "potencial" ni estimaciones no verificadas.
 
 ## Resumen
 
-NEXUS-0 es un motor determinista de 22 módulos acoplados que modela planeta,
+NEXUS 0 es un motor determinista de 22 módulos acoplados que modela planeta,
 clima, vida, evolución, civilizaciones, economía, diplomacia, política, memoria,
 emergencia, sociedad, derecho, conocimiento, tecnología, seguridad, cultura y
 reflexividad. Cada fenómeno emergente se produce por una presión qsd canónica
-`p = clamp(a_emp × ∏ f_i(v_i), 0, 1)`, con sorteo mediante `state.rng.fork(salt=...)`,
+`p = clamp(a_emp × ∏ f_i(v_i), 0, 1)`, con sorteo con `state.rng.fork(salt=...)`,
 coeficientes reportados en el evento y ausencia válida.
 
 Presentamos 14 contrafactuales de 8.000.000 años (**434.717 eventos**, 94,8 MB)
@@ -21,13 +21,13 @@ ecológica, semiosis, apareamiento por señales y reflexividad por anomalía. Ca
 mecanismo tiene call site real y test (`FENOTIPO_V2_CHECKLIST.md`). La arquitectura
 se audita en 726 subcategorías: 268 con mecanismo estructurado (D3+) y **ninguna
 categoría en cero**. Los modelos diagnósticos muestran estructura predecible
-(Markov-1 58,2 % contra 35,7 % del baseline) y firma por semilla (clasificador
+(Markov 1 58,2 % contra 35,7 % del baseline) y firma por semilla (clasificador
 49,3 % ± 8,1 % en 10 splits, contra 38,3 % crudo y 16,7 % al azar).
 
 También reportamos resultados negativos: con igual cantidad de datos, cinco
 mundos rinden **5,3 puntos peor** que uno; las variantes por era no superan al
 modelo plano; y la morfología observada es poco diversa (2 de 10 módulos activos,
-3–4 formas distintas por semilla). Las tres corridas largas de 16 M años y la de
+3 a 4 formas distintas por semilla). Las tres corridas largas de 16 M años y la de
 40 M se generaron con motores anteriores y se reportan como históricas. La
 contribución no es volumen ni precisión de benchmark: es **trazabilidad causal
 con reproducibilidad bit a bit**.
@@ -37,11 +37,11 @@ con reproducibilidad bit a bit**.
 ### 1.1 Arquitectura
 
 22 módulos en orden físico fijo sobre `SimState` y `EventBus`; `year_step=100`.
-El RNG es SplitMix64 + SHA-256 con `fork(salt=...)`: ningún sorteo usa el RNG
+El RNG es SplitMix64 + SHA 256 con `fork(salt=...)`: ningún sorteo usa el RNG
 global. Golden canónico:
 `17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef`,
 `events_hash b875b80cbc37eddf35b7403075d40fca09034b43e6d6ea558a3114aca1604f90`,
-verificado con doble corrida byte-idéntica bajo `PYTHONHASHSEED=0` y `1`.
+verificado con doble corrida byte idéntica bajo `PYTHONHASHSEED=0` y `1`.
 
 ### 1.2 Profundidad vs madurez
 
@@ -58,8 +58,8 @@ válido del diseño qsd.
 
 ### 1.3 Kardashev
 
-Dos escalas separadas: `K_energía` física 0–IV.4 (techo 1e46 W) y `K_reflexivo`
-epistémico 0–XII.4. No se promedian. El XII bilateral requiere revelación,
+Dos escalas separadas: `K_energía` física 0 a IV.4 (techo 1e46 W) y `K_reflexivo`
+epistémico 0 a XII.4. No se promedian. El XII bilateral necesita revelación,
 `acknowledge` del operador y sorteo de presión qsd favorable.
 
 ## 2. Método experimental
@@ -67,7 +67,7 @@ epistémico 0–XII.4. No se promedian. El XII bilateral requiere revelación,
 14 corridas, `difficulty=easy`, `stop_at=8_000_000`, `year_step=100`,
 `PYTHONHASHSEED=0`. Cada corrida exporta 16 archivos JSON, incluido
 `species.json` con el fenotipo real. Los datos se archivan en
-`barrido_8m_v3_full/` con SHA-256 por archivo. Los datasets anteriores
+`barrido_8m_v3_full/` con SHA 256 por archivo. Los datasets anteriores
 (`barrido_8m/`, `barrido_8m_v2/`, `barrido_8m_v3/`) se generaron con motores
 previos y no se mezclan con los resultados finales. Semillas: 7, 11, 13, 123,
 777, 1618, 2024, 2025, 2026, 2718, 999, 8080, 31415, 314159.
@@ -111,18 +111,18 @@ eventos finales; los tipos dominantes siguen siendo `tech_discovered`,
 
 ### 3.3 Modelo 1: predictor de eventos
 
-Markov-1 sobre 80 tipos, leave-one-seed-out (6 pliegues):
+Markov 1 sobre 80 tipos, leave one seed out (6 pliegues):
 
-| modelo | accuracy top-1 |
+| modelo | accuracy top 1 |
 |---|---:|
 | marginal (baseline) | 0,3570 |
-| Markov-1 | 0,5821 |
-| Markov-2 interpolado (λ=0,4) | 0,6046 |
+| Markov 1 | 0,5821 |
+| Markov 2 interpolado (λ=0,4) | 0,6046 |
 
 Entropía condicional 1,2221 contra marginal 2,0590 (−40,6 %). La transición
 `reflex_level_advanced → kardashev_advanced` aparece en 207 de 236 ocasiones
 (87,7 %). Variantes por era: 0,5834 / 0,5817 / 0,5834, todas por debajo del
-Markov-2 interpolado.
+Markov 2 interpolado.
 
 ### 3.4 Modelo 2: clasificador de mundos
 
@@ -133,7 +133,7 @@ ventanas, 6 clases, 10 splits:
 |---|---:|---:|
 | frecuencia cruda, V=45 | 0,3833 | 0,0885 |
 | **log1p, V=60** | **0,4933** | **0,0814** |
-| random | 0,1667 | — |
+| random | 0,1667 |  |
 
 Mejora de +11,0 puntos respecto al modelo crudo. Solo el 1,21 % de los eventos
 lleva coeficientes (2.448 de 203.083 en las seis semillas del modelo).
@@ -142,7 +142,7 @@ lleva coeficientes (2.448 de 203.083 en las seis semillas del modelo).
 
 - **Variedad vs volumen (negativo):** con igual datos, 5 mundos rinden **5,3
   puntos peor** que 1 (0,5265 contra 0,5792); con más volumen, 0,5821 (+0,3).
-- **Cobertura de rarezas:** con 1 mundo faltan 0–3 tipos; con 5, faltan 0–1.
+- **Cobertura de rarezas:** con 1 mundo faltan 0 a 3 tipos; con 5, faltan 0 a 1.
 - **Transferencia (positivo):** predecir `K_reflexivo` por ventana baja RMSE de
   2,853 a **1,744 (−38,9 %)** en 5 splits.
 
@@ -152,7 +152,7 @@ lleva coeficientes (2.448 de 203.083 en las seis semillas del modelo).
 coeficientes, grafo de desarrollo y etapas. Resultado medido, no prometido:
 aparecen **2 de los 10 módulos** (`thermoregulation` y `reproduccion`) en todas
 las especies; los otros ocho quedan en `modulos_ausentes` con coeficientes.
-Las formas son pocas: **3–4 hashes distintos por semilla**, con la mayoría de
+Las formas son pocas: **3 a 4 hashes distintos por semilla**, con casi todos
 los grafos saturados en 16 nodos. Se generaron 42 PNG deterministas en
 `morfologia_real/` con manifiesto de `form_hash` y `sha256`. Esto muestra que el
 mecanismo funciona y es auditable, pero **el espacio morfológico explorado es
@@ -184,7 +184,7 @@ automática del tiempo ni de la complejidad. La 40 M alcanzó 21,43 M años con
 ## 4. Limitaciones
 
 1. **Sin validación externa.** Ningún modelo ajeno se entrenó con estos datos.
-2. **Muestra pequeña.** 14 semillas, 99 ventanas, 5–10 splits.
+2. **Muestra pequeña.** 14 semillas, 99 ventanas, 5 a 10 splits.
 3. **Motor no optimizado.** La 40 M cae a ~1.190 años/s con 130 civilizaciones.
 4. **Sin LLM ni secretos** en el motor; los modelos son Python puro.
 5. **Coeficientes en el 1,21 %** de los eventos; los modelos usan tipos.
@@ -192,7 +192,7 @@ automática del tiempo ni de la complejidad. La 40 M alcanzó 21,43 M años con
    el total pero no emiten `civilization_born`; se documenta, no se corrige.
 7. **No se mide "calidad" ni "potencial".** D3+ es un recuento estructural.
 8. **Datasets anteriores obsoletos**, conservados solo como históricos.
-9. **Morfología poco diversa**: 2/10 módulos y 3–4 formas por semilla.
+9. **Morfología poco diversa**: 2/10 módulos y 3 a 4 formas por semilla.
 10. **Observador pasivo**: el XII bilateral nunca se ejercitó.
 
 ## 5. Reproducibilidad

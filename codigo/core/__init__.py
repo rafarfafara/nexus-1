@@ -1,1 +1,1 @@
-"""NEXUS-0 core."""
+"""NEXUS 0 core."""

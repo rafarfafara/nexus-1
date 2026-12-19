@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-NEXUS-0: capa narrativa (Fase 9 del plan post "Modo Genesis").
+NEXUS 0: capa narrativa (Fase 9 del plan post "Modo Genesis").
 
-Post-procesamiento puro -- no toca el motor, no corre durante la
+Post procesamiento puro, no toca el motor, no corre durante la
 simulacion. Lee los JSON ya exportados por Engine.export() (eras.json,
 civilizations.json, figures.json, events.json, society.json) y arma una
 cronica en prosa agrupada por era: cada tramo de eras.json con el mismo

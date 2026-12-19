@@ -8,7 +8,7 @@ Dos capas:
   * Integracion: corrida corta completa (misma seed -> mismas memorias
     bit a bit) + golden contra snapshot (tests/golden_memory.json).
 
-Correr:  python -m unittest discover -s tests -v
+Correr: python -m unittest discover -s tests -v
 """
 
 from __future__ import annotations
@@ -157,7 +157,7 @@ class TestMitos(unittest.TestCase):
         m.metadata["retellings"] = 40
         p = myth_pressure(m, civ, beliefs)
         self.assertGreater(p, 0.3)
-        # no-trauma con la misma historia: cero
+        # no trauma con la misma historia: cero
         m2 = make_memory(mtype=MemoryType.TRIUMPH, intensity=0.9)
         m2.metadata["retellings"] = 40
         self.assertEqual(myth_pressure(m2, civ, beliefs), 0.0)
@@ -386,7 +386,7 @@ class TestArqueologia(unittest.TestCase):
         civ = make_civ(literacy={"elite": 0.8})
         dead, _, mem = self._dead_civ_with_ruins()
         # con 0.35%/byte sobre 32 bytes, un solo paso puede no mover ningun
-        # bit (~40% de chance) — pero en 8 excavaciones independientes la
+        # bit (~40% de chance), pero en 8 excavaciones independientes la
         # traduccion SI deja marca (P(ninguna distorsione) < 0.07%)
         fps = set()
         for i in range(8):
@@ -417,7 +417,7 @@ class TestArqueologia(unittest.TestCase):
 
 
 class TestArqueologiaCableo(unittest.TestCase):
-    """Cableo end-to-end: el MemoryModule entero (no solo las funciones
+    """Cableo end to end: el MemoryModule entero (no solo las funciones
     libres) excava ruinas de una civ muerta del mismo planeta durante su
     dinamica normal de tick. Estado montado, seed fija: reproducible."""
 
@@ -440,7 +440,7 @@ class TestArqueologiaCableo(unittest.TestCase):
                               lat=1.0, lon=1.0, planet="earth", extinct_year=950_000)
         state.beliefs[1] = Belief(id=1, kind="monotheism", deities=2)
         # lo que el muerto materializo: memoria oficial sacralizada + estela
-        # (colapso reciente: la ruina todavia es legible, pressure ~1.0 —
+        # (colapso reciente: la ruina todavia es legible, pressure ~1.0,
         # el cableo queda ejercitado en cada corrida del test)
         muerta_mem = make_memory(year=900_000, intensity=0.9)
         ensure_fingerprint(muerta_mem, Rng(7).fork(salt="dead"))
@@ -485,7 +485,7 @@ class TestArqueologiaCableo(unittest.TestCase):
 
 
 class TestDestruccion(unittest.TestCase):
-    """Destruccion de monumentos en guerra: el contra-mecanismo que hace
+    """Destruccion de monumentos en guerra: el contra mecanismo que hace
     la arqueologia rara en vez de solo lenta. Lo destruido no se excava."""
 
     def _guerra_montada(self):

@@ -1,4 +1,4 @@
-# Ataque — R-018
+# Ataque, R 018
 
 **Atacante:** A1 Red Team · **Vector:** `Engine.inject()` · **Resultado:** ❌ NO EXPLOITABLE
 

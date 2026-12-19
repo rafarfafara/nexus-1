@@ -1,4 +1,4 @@
-//! Genoma TLV abierto — misma especificación que `codigo/core/genome_tlv.py`.
+//! Genoma TLV abierto, misma especificación que `codigo/core/genome_tlv.py`.
 //! HEADER = MAGIC(1) | VERSION(1) | n_bloques(1) | CHECKSUM(1)
 //! BLOQUE = tag(1) | longitud(1) | payload(longitud)
 

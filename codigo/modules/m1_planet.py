@@ -16,7 +16,7 @@ Genera:
 Sin numpy instalado, todo corre en stdlib puro (ruta original). Si numpy
 esta disponible, se usa una ruta vectorizada (core/noise_np.py) para el
 heightmap: perfilando el setup completo, el ruido de Perlin escalar
-explicaba 9.8 de 11.7 segundos (84%) — el cuello de botella real, no la
+explicaba 9.8 de 11.7 segundos (84%), el cuello de botella real, no la
 busqueda de placa mas cercana como se sospechaba en el TODO(perf)
 original. numpy es opcional a proposito: el proyecto arranca en cualquier
 sesion nueva sin depender de que este preinstalado (ver README).
@@ -39,12 +39,12 @@ except ImportError:
     _HAS_NUMPY = False
 
 # Sesgo de elevacion antes de calibrar por percentil (unidades arbitrarias,
-# la escala real la fija el paso de sea-level).
+# la escala real la fija el paso de sea level).
 _CONTINENTAL_BIAS = 0.35
 _OCEANIC_BIAS = -0.45
 _NOISE_AMPLITUDE = 0.6
 
-# Cuanto puede mover el stress de borde la elevacion final (post sea-level).
+# Cuanto puede mover el stress de borde la elevacion final (post sea level).
 _BOUNDARY_MAX_BONUS = 0.45
 # Ancho angular (radianes) de la "zona de borde" donde el stress se siente.
 _BOUNDARY_WIDTH_RAD = math.radians(9.0)
@@ -54,7 +54,7 @@ _STRESS_SATURATION_CM_YR = 18.0
 
 def generate_world(rng, gw: int, gh: int, num_plates: int, ocean_fraction: float,
                     star_age_ga: float, radius_km: float, seed: int) -> World:
-    """Genera un mundo completo (placas + heightmap) para el grid dado --
+    """Genera un mundo completo (placas + heightmap) para el grid dado,
     EXACTAMENTE el mismo pipeline que usa PlanetModule.setup() para el
     planeta natal, extraido como funcion reusable. core/geography.py lo
     reusa tal cual para planetas colonizados (Estrato 9), a una escala de
@@ -126,7 +126,7 @@ class PlanetModule(Module):
         pass
 
 
-# -- construccion de placas -------------------------------------------
+# construccion de placas,
 
 def _build_plates(rng, num_plates: int,
                    ocean_fraction: float) -> tuple[list[Plate], list[tuple[float, float, float]]]:
@@ -150,7 +150,7 @@ def _build_plates(rng, num_plates: int,
     return plates, xyz
 
 
-# -- heightmap ----------------------------------------------------------
+# heightmap,
 
 def _build_heightmap(gw: int, gh: int, plates: list[Plate],
                       plate_xyz: list[tuple[float, float, float]],
@@ -165,7 +165,7 @@ def _build_heightmap(gw: int, gh: int, plates: list[Plate],
     # Ruta de respaldo (sin numpy). O(celdas * placas): perfilado real
     # muestra que esto es BARATO comparado al ruido de Perlin escalar
     # (ver _build_heightmap_numpy, la ruta usada cuando numpy esta
-    # disponible — ahi esta el ~84% del costo real, no aca).
+    # disponible, ahi esta el ~84% del costo real, no aca).
     for idx, col, row, lat, lon in iter_cells(gw, gh):
         p_xyz = latlon_to_xyz(lat, lon)
 
@@ -207,9 +207,9 @@ def _build_heightmap_numpy(gw: int, gh: int, plates: list[Plate],
                             plate_xyz: list[tuple[float, float, float]],
                             rng) -> tuple[list[float], list[int]]:
     """Misma logica que _build_heightmap (ruido + Voronoi esferico +
-    sea-level por percentil + stress de borde), vectorizada. Devuelve
-    listas planas Python identicas en FORMA a la ruta escalar — el
-    resto del pipeline (Modulos 2-6) no sabe ni le importa cual de las
+    sea level por percentil + stress de borde), vectorizada. Devuelve
+    listas planas Python identicas en FORMA a la ruta escalar, el
+    resto del pipeline (Modulos 2 a 6) no sabe ni le importa cual de las
     dos rutas genero el mundo."""
     from core.noise_np import Perlin3DVectorized
 
@@ -245,7 +245,7 @@ def _build_heightmap_numpy(gw: int, gh: int, plates: list[Plate],
     shifted = base_elev - sea_level
 
     # Stress de borde: bearing entre TODAS las placas se precalcula una
-    # sola vez (P es chico, ~14) y se indexa por celda — evita
+    # sola vez (P es chico, ~14) y se indexa por celda, evita
     # recalcular trigonometria esferica 131072 veces.
     plate_lat_r = np.radians(np.array([p.lat for p in plates]))
     plate_lon_r = np.radians(np.array([p.lon for p in plates]))
@@ -328,7 +328,7 @@ def plates_ocean_fraction(plates: list[Plate]) -> float:
 
 
 def _percentile(values: list[float], fraction: float) -> float:
-    """Valor tal que aproximadamente `fraction` de la lista queda por
+    """Valor tal que más o menos `fraction` de la lista queda por
     debajo. Se usa para calibrar el nivel del mar y respetar ocean_fraction."""
     if not values:
         return 0.0

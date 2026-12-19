@@ -1,4 +1,4 @@
-# Ataque — R-019
+# Ataque, R 019
 
 **Atacante:** A1 Red Team · **Vector:** estado global / rng directo · **Resultado:** ❌ NO EXPLOITABLE
 

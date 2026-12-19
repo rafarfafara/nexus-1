@@ -1,43 +1,43 @@
-# Cobertura de categorías NEXUS-0 vs. código
+# Cobertura de categorías NEXUS 0 vs. código
 
 Generado: 2026-11-21 22:12:01  
 Fuente: `NEXUS0_CATEGORIAS_Y_PREGUNTAS.md`  
-Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\extracted\nexus0`, `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria` — 146 archivos `.py`.
+Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\extracted\nexus0`, `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria`, 146 archivos `.py`.
 
 ## Resumen
 
 - Total de categorías: **102** (0..101).
 - Conteo por nivel: **Nivel 0: 0**, **Nivel 1: 0**, **Nivel 2: 0**, **Nivel 3: 18**, **Nivel 4: 84**
-- Nivel 0 (0): —
+- Nivel 0 (0):,
 
 ## Tabla por categoría (ordenada por nivel ascendente)
 
-| N | Categoría | Nivel | Preg. | Decisión qsd? | Archivos de código | Eventos | Tests | Veredicto |
+| N | Categoría | Nivel | Preg. | Decisión qsd, | Archivos de código | Eventos | Tests | Veredicto |
 |---:|---|---:|---:|:---:|---|---|---|---|
-| 2 | GEOLOGÍA | 3 | 50 | sí | `climate_math.py`, `contact.py`, `engine.py`, `geo.py`, `geography.py` +13 más | `WORLD_GENERATED` | — | Integrada (evento/export) |
-| 4 | ATMÓSFERA | 3 | 40 | sí | `climate_math.py`, `config.py`, `economy.py`, `engine.py`, `genome.py` +9 más | `CLIMATE_SETTLED` | — | Integrada (evento/export) |
-| 5 | BIOGEOGRAFÍA | 3 | 35 | sí | `climate_math.py`, `economy.py`, `engine.py`, `genome.py`, `geography.py` +11 más | `LIFE_SEEDED` | — | Integrada (evento/export) |
-| 6 | TAXONOMÍA | 3 | 45 | sí | `culture.py`, `engine.py`, `genome.py`, `memory_engine.py`, `rng.py` +8 más | `SPECIES_EMERGED`, `SPECIES_EXTINCT` | — | Integrada (evento/export) |
-| 8 | EVOLUCIÓN | 3 | 50 | sí | `config.py`, `culture.py`, `difficulty.py`, `engine.py`, `genome.py` +11 más | `RADIATIVE_ADAPTATION_END`, `RADIATIVE_ADAPTATION_START`, `SPECIES_EMERGED`, `SPECIES_EXTINCT` | — | Integrada (evento/export) |
-| 10 | HOMINIZACIÓN | 3 | 50 | sí | `difficulty.py`, `economy.py`, `engine.py`, `genome.py`, `geography.py` +21 más | `CIVILIZATION_BORN`, `INTELLIGENCE_EMERGED` | — | Integrada (evento/export) |
-| 32 | FUTURO | 3 | 63 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `FUTURE_IMAGINARY_FORMED` | — | Integrada (evento/export) |
-| 34 | ESTÉTICA | 3 | 56 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `AESTHETIC_JUDGEMENT_FORMED` | — | Integrada (evento/export) |
-| 38 | DISCAPACIDAD Y NEURODIVERSIDAD | 3 | 48 | sí | `belief_engine.py`, `difficulty.py`, `engine.py`, `events.py`, `genome.py` +28 más | `DISABILITY_EMERGED` | — | Integrada (evento/export) |
-| 54 | JUEGOS Y GAMIFICACIÓN | 3 | 56 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `GAME_PRACTICE_EMERGED` | — | Integrada (evento/export) |
-| 60 | GLOBALIZACIÓN | 3 | 55 | sí | `difficulty.py`, `economy.py`, `engine.py`, `knowledge.py`, `security.py` +9 más | `TRADE_AGREEMENT_BROKEN`, `TRADE_AGREEMENT_SIGNED` | — | Integrada (evento/export) |
-| 67 | INDUSTRIA | 3 | 48 | sí | `difficulty.py`, `economy.py`, `engine.py`, `state.py`, `types.py` +5 más | `SECTOR_SHIFT` | — | Integrada (evento/export) |
-| 68 | FINANZAS | 3 | 47 | sí | `difficulty.py`, `economy.py`, `engine.py`, `state.py`, `types.py` +6 más | `CURRENCY_COLLAPSED`, `CURRENCY_CREATED`, `ECONOMIC_CRISIS` | — | Integrada (evento/export) |
-| 69 | COMERCIO | 3 | 46 | sí | `difficulty.py`, `economy.py`, `engine.py`, `knowledge.py`, `security.py` +9 más | `TRADE_AGREEMENT_BROKEN`, `TRADE_AGREEMENT_SIGNED` | — | Integrada (evento/export) |
-| 70 | PROPIEDAD INTELECTUAL | 3 | 47 | sí | `difficulty.py`, `engine.py`, `knowledge.py`, `types.py`, `m14_knowledge.py` +1 más | `IP_REGIME_CHANGED` | — | Integrada (evento/export) |
-| 77 | COMPLEJIDAD | 3 | 48 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +10 más | `SCHISM_RELIGIOUS` | — | Integrada (evento/export) |
-| 84 | CIENCIA CIUDADANA | 3 | 39 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `CITIZEN_SCIENCE_EMERGED` | — | Integrada (evento/export) |
-| 85 | OPEN SOURCE | 3 | 40 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `OPEN_COMMONS_FORMED` | — | Integrada (evento/export) |
+| 2 | GEOLOGÍA | 3 | 50 | sí | `climate_math.py`, `contact.py`, `engine.py`, `geo.py`, `geography.py` +13 más | `WORLD_GENERATED` |  | Integrada (evento/export) |
+| 4 | ATMÓSFERA | 3 | 40 | sí | `climate_math.py`, `config.py`, `economy.py`, `engine.py`, `genome.py` +9 más | `CLIMATE_SETTLED` |  | Integrada (evento/export) |
+| 5 | BIOGEOGRAFÍA | 3 | 35 | sí | `climate_math.py`, `economy.py`, `engine.py`, `genome.py`, `geography.py` +11 más | `LIFE_SEEDED` |  | Integrada (evento/export) |
+| 6 | TAXONOMÍA | 3 | 45 | sí | `culture.py`, `engine.py`, `genome.py`, `memory_engine.py`, `rng.py` +8 más | `SPECIES_EMERGED`, `SPECIES_EXTINCT` |  | Integrada (evento/export) |
+| 8 | EVOLUCIÓN | 3 | 50 | sí | `config.py`, `culture.py`, `difficulty.py`, `engine.py`, `genome.py` +11 más | `RADIATIVE_ADAPTATION_END`, `RADIATIVE_ADAPTATION_START`, `SPECIES_EMERGED`, `SPECIES_EXTINCT` |  | Integrada (evento/export) |
+| 10 | HOMINIZACIÓN | 3 | 50 | sí | `difficulty.py`, `economy.py`, `engine.py`, `genome.py`, `geography.py` +21 más | `CIVILIZATION_BORN`, `INTELLIGENCE_EMERGED` |  | Integrada (evento/export) |
+| 32 | FUTURO | 3 | 63 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `FUTURE_IMAGINARY_FORMED` |  | Integrada (evento/export) |
+| 34 | ESTÉTICA | 3 | 56 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `AESTHETIC_JUDGEMENT_FORMED` |  | Integrada (evento/export) |
+| 38 | DISCAPACIDAD Y NEURODIVERSIDAD | 3 | 48 | sí | `belief_engine.py`, `difficulty.py`, `engine.py`, `events.py`, `genome.py` +28 más | `DISABILITY_EMERGED` |  | Integrada (evento/export) |
+| 54 | JUEGOS Y GAMIFICACIÓN | 3 | 56 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `GAME_PRACTICE_EMERGED` |  | Integrada (evento/export) |
+| 60 | GLOBALIZACIÓN | 3 | 55 | sí | `difficulty.py`, `economy.py`, `engine.py`, `knowledge.py`, `security.py` +9 más | `TRADE_AGREEMENT_BROKEN`, `TRADE_AGREEMENT_SIGNED` |  | Integrada (evento/export) |
+| 67 | INDUSTRIA | 3 | 48 | sí | `difficulty.py`, `economy.py`, `engine.py`, `state.py`, `types.py` +5 más | `SECTOR_SHIFT` |  | Integrada (evento/export) |
+| 68 | FINANZAS | 3 | 47 | sí | `difficulty.py`, `economy.py`, `engine.py`, `state.py`, `types.py` +6 más | `CURRENCY_COLLAPSED`, `CURRENCY_CREATED`, `ECONOMIC_CRISIS` |  | Integrada (evento/export) |
+| 69 | COMERCIO | 3 | 46 | sí | `difficulty.py`, `economy.py`, `engine.py`, `knowledge.py`, `security.py` +9 más | `TRADE_AGREEMENT_BROKEN`, `TRADE_AGREEMENT_SIGNED` |  | Integrada (evento/export) |
+| 70 | PROPIEDAD INTELECTUAL | 3 | 47 | sí | `difficulty.py`, `engine.py`, `knowledge.py`, `types.py`, `m14_knowledge.py` +1 más | `IP_REGIME_CHANGED` |  | Integrada (evento/export) |
+| 77 | COMPLEJIDAD | 3 | 48 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +10 más | `SCHISM_RELIGIOUS` |  | Integrada (evento/export) |
+| 84 | CIENCIA CIUDADANA | 3 | 39 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `CITIZEN_SCIENCE_EMERGED` |  | Integrada (evento/export) |
+| 85 | OPEN SOURCE | 3 | 40 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +7 más | `OPEN_COMMONS_FORMED` |  | Integrada (evento/export) |
 | 0 | COSMOGONÍA | 4 | 27 | sí | `config.py`, `difficulty.py`, `engine.py`, `genome.py`, `geography.py` +21 más | `WORLD_GENERATED` | `test_memory_engine.py`, `test_memory_integration.py` | Cubierta por tests |
 | 1 | ASTRONOMÍA | 4 | 30 | sí | `contact.py`, `culture.py`, `diplomacy.py`, `engine.py`, `geo.py` +22 más | `KARDASHEV_ADVANCED`, `KARDASHEV_MILESTONE`, `PLANET_COLONIZED` | `test_fase3_comportamiento5.py`, `test_fase3_lote5.py` | Cubierta por tests |
 | 3 | HIDROGRAFÍA | 4 | 40 | sí | `difficulty.py`, `engine.py`, `geography.py`, `planet_ecology.py`, `society.py` +8 más | `WATER_CRISIS` | `test_fase3_comportamiento2.py`, `test_fase3_lote1.py` | Cubierta por tests |
-| 7 | ECOLOGÍA | 4 | 55 | sí | `difficulty.py`, `engine.py`, `geography.py`, `planet_ecology.py`, `tech_tree.py` +6 más | — | `test_fase3_comportamiento2.py`, `test_fase3_lote1.py`, `test_fase3_lote5.py` | Cubierta por tests |
+| 7 | ECOLOGÍA | 4 | 55 | sí | `difficulty.py`, `engine.py`, `geography.py`, `planet_ecology.py`, `tech_tree.py` +6 más |  | `test_fase3_comportamiento2.py`, `test_fase3_lote1.py`, `test_fase3_lote5.py` | Cubierta por tests |
 | 9 | ANATOMÍA Y FISIOLOGÍA | 4 | 50 | sí | `belief_engine.py`, `config.py`, `engine.py`, `events.py`, `geography.py` +27 más | `AGENT_LIFE_STAGE_CHANGED` | `test_fase3_lote2.py`, `test_fase3_lote4.py` | Cubierta por tests |
-| 11 | DEMOGRAFÍA | 4 | 72 | sí | `config.py`, `difficulty.py`, `dynasty.py`, `economy.py`, `engine.py` +32 más | — | `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py` +1 más | Cubierta por tests |
+| 11 | DEMOGRAFÍA | 4 | 72 | sí | `config.py`, `difficulty.py`, `dynasty.py`, `economy.py`, `engine.py` +32 más |  | `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py` +1 más | Cubierta por tests |
 | 12 | ANTROPOLOGÍA FÍSICA | 4 | 55 | sí | `belief_engine.py`, `difficulty.py`, `engine.py`, `events.py`, `genome.py` +28 más | `AGENT_LIFE_STAGE_CHANGED` | `test_fase3_lote4.py` | Cubierta por tests |
 | 13 | LINGÜÍSTICA | 4 | 79 | sí | `belief_engine.py`, `culture.py`, `difficulty.py`, `engine.py`, `memory_engine.py` +5 más | `LANGUAGE_CONVERGED`, `LANGUAGE_DIVERGED` | `test_fase3_lote3.py` | Cubierta por tests |
 | 14 | TECNOLOGÍA | 4 | 88 | sí | `ai_entity.py`, `difficulty.py`, `diplomacy.py`, `engine.py`, `geography.py` +11 más | `KARDASHEV_ADVANCED`, `TECHNOLOGY_TRANSFER`, `TECH_DISCOVERED` | `test_fase3_lote1.py`, `test_fase3_lote3.py`, `test_fase3_lote5.py` +1 más | Cubierta por tests |
@@ -45,7 +45,7 @@ Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-0
 | 16 | POLÍTICA | 4 | 80 | sí | `config.py`, `difficulty.py`, `diplomacy.py`, `dynasty.py`, `engine.py` +28 más | `GOVERNMENT_CHANGED`, `REVOLUTION` | `test_fase3_comportamiento3.py`, `test_fase3_lote3.py` | Cubierta por tests |
 | 17 | DERECHO | 4 | 63 | sí | `difficulty.py`, `engine.py`, `knowledge.py`, `law.py`, `society.py` +5 más | `LEGAL_SYSTEM_ESTABLISHED`, `WAR_CRIME_TRIBUNAL` | `test_fase3_lote3.py`, `test_fase3_lote5.py` | Cubierta por tests |
 | 18 | SOCIOLOGÍA | 4 | 80 | sí | `difficulty.py`, `engine.py`, `genome.py`, `knowledge.py`, `law.py` +10 más | `SOCIAL_MOVEMENT_EMERGED`, `SOCIAL_MOVEMENT_RESOLVED` | `test_fase3_comportamiento5.py`, `test_fase3_lote2.py`, `test_fase3_lote3.py` +1 más | Cubierta por tests |
-| 19 | PSICOLOGÍA | 4 | 80 | sí | `belief_engine.py`, `difficulty.py`, `economy.py`, `engine.py`, `events.py` +31 más | — | `test_belief_engine.py`, `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py` +6 más | Cubierta por tests |
+| 19 | PSICOLOGÍA | 4 | 80 | sí | `belief_engine.py`, `difficulty.py`, `economy.py`, `engine.py`, `events.py` +31 más |  | `test_belief_engine.py`, `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py` +6 más | Cubierta por tests |
 | 20 | CULTURA | 4 | 96 | sí | `belief_engine.py`, `culture.py`, `difficulty.py`, `engine.py`, `memory_engine.py` +12 más | `ART_MOVEMENT_EMERGED`, `PEACE_CULTURE_MILESTONE` | `test_belief_engine.py`, `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py` +8 más | Cubierta por tests |
 | 21 | RELIGIÓN | 4 | 72 | sí | `belief_engine.py`, `culture.py`, `difficulty.py`, `engine.py`, `memory_engine.py` +7 más | `CIVIL_RELIGION`, `NEW_RELIGION_EMERGED`, `RELIGIOUS_CONVERSION`, `SCHISM_RELIGIOUS` | `test_belief_engine.py` | Cubierta por tests |
 | 22 | EDUCACIÓN | 4 | 64 | sí | `difficulty.py`, `engine.py`, `knowledge.py`, `society.py`, `types.py` +3 más | `INSTITUTION_FOUNDED`, `LITERACY_MILESTONE` | `test_fase3_lote3.py` | Cubierta por tests |
@@ -60,7 +60,7 @@ Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-0
 | 31 | MEMORIA | 4 | 70 | sí | `belief_engine.py`, `config.py`, `culture.py`, `diplomacy.py`, `engine.py` +35 más | `AGENT_MEMORY`, `BELIEF_DIFFUSED` | `test_belief_engine.py`, `test_fase3_comportamiento.py`, `test_fase3_comportamiento3.py` +6 más | Cubierta por tests |
 | 33 | ÉTICA | 4 | 64 | sí | `ai_entity.py`, `belief_engine.py`, `culture.py`, `difficulty.py`, `memory_engine.py` +7 más | `AI_ALIGNMENT_SHIFT` | `test_fase3_lote2.py` | Cubierta por tests |
 | 35 | SEXUALIDAD Y GÉNERO | 4 | 64 | sí | `belief_engine.py`, `difficulty.py`, `engine.py`, `events.py`, `genome.py` +29 más | `IDENTITY_TENSION` | `test_fase3_lote3.py`, `test_fase3_lote6.py` | Cubierta por tests |
-| 36 | FAMILIA | 4 | 56 | sí | `ai_entity.py`, `belief_engine.py`, `difficulty.py`, `dynasty.py`, `engine.py` +14 más | — | `test_belief_engine.py`, `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py` +12 más | Cubierta por tests |
+| 36 | FAMILIA | 4 | 56 | sí | `ai_entity.py`, `belief_engine.py`, `difficulty.py`, `dynasty.py`, `engine.py` +14 más |  | `test_belief_engine.py`, `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py` +12 más | Cubierta por tests |
 | 37 | EDAD Y GENERACIONES | 4 | 56 | sí | `belief_engine.py`, `difficulty.py`, `engine.py`, `events.py`, `genome.py` +28 más | `AGENT_LIFE_STAGE_CHANGED` | `test_fase3_lote4.py`, `test_memory_engine.py` | Cubierta por tests |
 | 39 | MIGRACIÓN | 4 | 64 | sí | `difficulty.py`, `engine.py`, `genome.py`, `memory_engine.py`, `planet_ecology.py` +8 más | `CLIMATE_MIGRATION` | `test_fase3_comportamiento2.py`, `test_fase3_lote1.py`, `test_fase3_lote5.py` | Cubierta por tests |
 | 40 | CRIMEN Y JUSTICIA | 4 | 55 | sí | `ai_entity.py`, `difficulty.py`, `engine.py`, `law.py`, `media.py` +6 más | `CRIME_WAVE`, `WAR_CRIME_TRIBUNAL` | `test_fase3_comportamiento3.py`, `test_fase3_emergencia.py`, `test_fase3_lote5.py` | Cubierta por tests |
@@ -83,7 +83,7 @@ Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-0
 | 58 | CLASE SOCIAL | 4 | 48 | sí | `difficulty.py`, `economy.py`, `knowledge.py`, `law.py`, `society.py` +8 más | `SOCIAL_MOVEMENT_EMERGED` | `test_fase3_lote3.py` | Cubierta por tests |
 | 59 | NACIONALISMO E IDENTIDAD | 4 | 46 | sí | `belief_engine.py`, `culture.py`, `difficulty.py`, `knowledge.py`, `law.py` +7 más | `IDENTITY_TENSION` | `test_fase3_lote3.py`, `test_fase3_lote6.py` | Cubierta por tests |
 | 61 | DESARROLLO | 4 | 47 | sí | `difficulty.py`, `economy.py`, `engine.py`, `geography.py`, `memory_engine.py` +24 más | `SECTOR_SHIFT` | `test_memory_engine.py` | Cubierta por tests |
-| 62 | POBLACIÓN Y DEMOGRAFÍA | 4 | 47 | sí | `config.py`, `difficulty.py`, `dynasty.py`, `economy.py`, `engine.py` +32 más | — | `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py` +1 más | Cubierta por tests |
+| 62 | POBLACIÓN Y DEMOGRAFÍA | 4 | 47 | sí | `config.py`, `difficulty.py`, `dynasty.py`, `economy.py`, `engine.py` +32 más |  | `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py` +1 más | Cubierta por tests |
 | 63 | SALUD PÚBLICA | 4 | 56 | sí | `difficulty.py`, `genome.py`, `memory_engine.py`, `planet_ecology.py`, `social.py` +8 más | `EPIDEMIC` | `test_fase3_lote1.py`, `test_fase3_lote4.py` | Cubierta por tests |
 | 64 | SEGURIDAD | 4 | 48 | sí | `difficulty.py`, `engine.py`, `planet_ecology.py`, `security.py`, `state.py` +7 más | `CYBER_ATTACK`, `ESPIONAGE_CAUGHT`, `ESPIONAGE_SUCCESS`, `FOOD_SECURITY_CRISIS` | `test_fase3_comportamiento2.py`, `test_fase3_comportamiento6.py`, `test_fase3_emergencia.py` +1 más | Cubierta por tests |
 | 65 | COMUNICACIÓN | 4 | 55 | sí | `ai_entity.py`, `belief_engine.py`, `culture.py`, `difficulty.py`, `history.py` +8 más | `LANGUAGE_DIVERGED`, `PROPAGANDA_CAMPAIGN` | `test_fase3_emergencia.py`, `test_fase3_lote2.py`, `test_fase3_lote3.py` +1 más | Cubierta por tests |
@@ -94,14 +94,14 @@ Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-0
 | 74 | MIGRACIÓN CLIMÁTICA | 4 | 39 | sí | `difficulty.py`, `genome.py`, `memory_engine.py`, `planet_ecology.py`, `social.py` +5 más | `CLIMATE_MIGRATION` | `test_fase3_comportamiento2.py`, `test_fase3_lote1.py`, `test_fase3_lote5.py` | Cubierta por tests |
 | 75 | RESILIENCIA | 4 | 40 | sí | `difficulty.py`, `engine.py`, `history.py`, `memory_engine.py`, `state.py` +6 más | `ANTIFRAGILITY_GAIN`, `RADIATIVE_ADAPTATION_END`, `RADIATIVE_ADAPTATION_START` | `test_fase3_lote1.py`, `test_memory_engine.py` | Cubierta por tests |
 | 76 | ANTIFRAGILIDAD | 4 | 40 | sí | `difficulty.py`, `engine.py`, `history.py`, `state.py`, `types.py` +5 más | `ANTIFRAGILITY_GAIN` | `test_fase3_comportamiento2.py`, `test_fase3_lote1.py` | Cubierta por tests |
-| 78 | SISTEMAS ADAPTATIVOS COMPLEJOS | 4 | 39 | sí | `ai_entity.py`, `difficulty.py`, `engine.py`, `types.py`, `main.py` +28 más | — | `test_fase3_emergencia.py` | Cubierta por tests |
+| 78 | SISTEMAS ADAPTATIVOS COMPLEJOS | 4 | 39 | sí | `ai_entity.py`, `difficulty.py`, `engine.py`, `types.py`, `main.py` +28 más |  | `test_fase3_emergencia.py` | Cubierta por tests |
 | 79 | TEORÍA DE JUEGOS | 4 | 40 | sí | `engine.py`, `game_theory.py`, `security.py`, `transport_engine.py`, `types.py` +12 más | `WAR_DECLARED` | `test_fase3_lote4.py` | Cubierta por tests |
-| 80 | REDES | 4 | 40 | sí | `difficulty.py`, `economy.py`, `genome.py`, `grid.py`, `life_math.py` +16 más | — | `test_fase3_comportamiento.py` | Cubierta por tests |
+| 80 | REDES | 4 | 40 | sí | `difficulty.py`, `economy.py`, `genome.py`, `grid.py`, `life_math.py` +16 más |  | `test_fase3_comportamiento.py` | Cubierta por tests |
 | 81 | INFORMACIÓN | 4 | 48 | sí | `difficulty.py`, `knowledge.py`, `media.py`, `types.py`, `m14_knowledge.py` +3 más | `PROPAGANDA_CAMPAIGN` | `test_fase3_emergencia.py`, `test_fase3_lote2.py`, `test_fase3_lote4.py` | Cubierta por tests |
 | 82 | CONOCIMIENTO | 4 | 48 | sí | `difficulty.py`, `engine.py`, `knowledge.py`, `social.py`, `tech_tree.py` +7 más | `AGENT_LEARNED`, `LITERACY_MILESTONE` | `test_fase3_comportamiento.py`, `test_fase3_comportamiento3.py`, `test_fase3_comportamiento6.py` +2 más | Cubierta por tests |
 | 83 | EDUCACIÓN SUPERIOR | 4 | 48 | sí | `difficulty.py`, `knowledge.py`, `types.py`, `m14_knowledge.py`, `m8_diplomacy.py` | `INSTITUTION_FOUNDED` | `test_fase3_lote3.py` | Cubierta por tests |
-| 86 | BLOCKCHAIN | 4 | 40 | sí | `engine.py`, `game_theory.py`, `state.py`, `transport_engine.py`, `types.py` +8 más | — | `test_fase3_emergencia.py` | Cubierta por tests |
-| 87 | METAVERSO | 4 | 40 | sí | `engine.py`, `game_theory.py`, `state.py`, `transport_engine.py`, `main.py` +7 más | — | `test_fase3_emergencia.py` | Cubierta por tests |
+| 86 | BLOCKCHAIN | 4 | 40 | sí | `engine.py`, `game_theory.py`, `state.py`, `transport_engine.py`, `types.py` +8 más |  | `test_fase3_emergencia.py` | Cubierta por tests |
+| 87 | METAVERSO | 4 | 40 | sí | `engine.py`, `game_theory.py`, `state.py`, `transport_engine.py`, `main.py` +7 más |  | `test_fase3_emergencia.py` | Cubierta por tests |
 | 88 | CIBERSEGURIDAD | 4 | 40 | sí | `difficulty.py`, `engine.py`, `security.py`, `state.py`, `types.py` +3 más | `CYBER_ATTACK`, `ESPIONAGE_SUCCESS` | `test_fase3_comportamiento6.py` | Cubierta por tests |
 | 89 | GUERRA DEL FUTURO | 4 | 47 | sí | `ai_entity.py`, `difficulty.py`, `engine.py`, `security.py`, `state.py` +9 más | `AI_ROGUE`, `CYBER_ATTACK`, `WAR_DECLARED` | `test_fase3_comportamiento6.py`, `test_fase3_lote2.py`, `test_fase3_lote4.py` | Cubierta por tests |
 | 90 | PAZ | 4 | 40 | sí | `contact.py`, `difficulty.py`, `diplomacy.py`, `engine.py`, `game_theory.py` +12 más | `DISARMAMENT`, `PEACE_CULTURE_MILESTONE`, `PEACE_TREATY` | `test_fase3_comportamiento2.py`, `test_fase3_comportamiento3.py`, `test_fase3_lote4.py` | Cubierta por tests |
@@ -111,11 +111,11 @@ Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-0
 | 94 | ECONOMÍA DEL COMPORTAMIENTO | 4 | 39 | sí | `difficulty.py`, `economy.py`, `engine.py`, `genome.py`, `memory_engine.py` +12 más | `BEHAVIORAL_BIAS_ACTED` | `test_fase3_emergencia.py`, `test_fase3_lote2.py` | Cubierta por tests |
 | 95 | ECONOMÍA DE LA ATENCIÓN | 4 | 40 | sí | `difficulty.py`, `engine.py`, `media.py`, `types.py`, `m16_technosociety.py` +1 más | `AUTOMATION_UNREST`, `PROPAGANDA_CAMPAIGN` | `test_fase3_emergencia.py`, `test_fase3_lote2.py`, `test_fase3_lote4.py` | Cubierta por tests |
 | 96 | ECONOMÍA DE LA EXPERIENCIA | 4 | 32 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `types.py`, `main.py` +9 más | `AGENT_LEARNED` | `test_fase3_comportamiento.py`, `test_memory_engine.py` | Cubierta por tests |
-| 97 | ECONOMÍA DE LA LONGEVIDAD | 4 | 40 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `main.py`, `m21_emergence.py` +6 más | — | `test_fase3_comportamiento.py` | Cubierta por tests |
+| 97 | ECONOMÍA DE LA LONGEVIDAD | 4 | 40 | sí | `engine.py`, `game_theory.py`, `transport_engine.py`, `main.py`, `m21_emergence.py` +6 más |  | `test_fase3_comportamiento.py` | Cubierta por tests |
 | 98 | ECONOMÍA DEL ESPACIO | 4 | 40 | sí | `engine.py`, `geography.py`, `kardashev_extended.py`, `noise_np.py`, `tech_tree.py` +7 más | `KARDASHEV_MILESTONE`, `PLANET_COLONIZED` | `test_fase3_lote5.py` | Cubierta por tests |
 | 99 | ECONOMÍA DE LA SIMULACIÓN | 4 | 40 | sí | `belief_engine.py`, `config.py`, `difficulty.py`, `engine.py`, `genome.py` +18 más | `SIMULATION_HYPOTHESIS_DISCOVERED` | `test_fase3_comportamiento4.py` | Cubierta por tests |
 | 100 | CATEGORÍAS META | 4 | 48 | sí | `belief_engine.py`, `config.py`, `difficulty.py`, `genome.py`, `history.py` +10 más | `SIMULATION_HYPOTHESIS_DISCOVERED` | `test_fase3_comportamiento4.py` | Cubierta por tests |
-| 101 | SISTEMA NEXUS-0 | 4 | 56 | sí | `ai_entity.py`, `belief_engine.py`, `climate_math.py`, `config.py`, `contact.py` +61 más | — | `test_belief_engine.py`, `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py` +6 más | Cubierta por tests |
+| 101 | SISTEMA NEXUS 0 | 4 | 56 | sí | `ai_entity.py`, `belief_engine.py`, `climate_math.py`, `config.py`, `contact.py` +61 más |  | `test_belief_engine.py`, `test_fase3_comportamiento.py`, `test_fase3_comportamiento2.py` +6 más | Cubierta por tests |
 
 ## Reglas del nivel heurístico
 

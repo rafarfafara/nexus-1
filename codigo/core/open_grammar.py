@@ -1,4 +1,4 @@
-"""Gramática composicional abierta (prototipo) — hitos 13/14 de NEXUS-1.
+"""Gramática composicional abierta (prototipo), hitos 13/14 de NEXUS 1.
 
 Flag: NEXUS_OPEN_GRAMMAR=1. Con flag OFF el motor es idéntico a v3.
 

@@ -1,4 +1,4 @@
-"""Traductores narrativos EXTERNOS — NUNCA se ejecutan dentro del motor.
+"""Traductores narrativos EXTERNOS, NUNCA se ejecutan dentro del motor.
 
 El motor determinista (Rust/Python) sólo produce vectores, grafos y ecuaciones
 numéricas. Este módulo lee el archivo `institutions.json` exportado y construye:
@@ -8,7 +8,7 @@ numéricas. Este módulo lee el archivo `institutions.json` exportado y construy
 
 No importa nada de `codigo/` ni de la API de ningún proveedor. No hace
 peticiones HTTP. La reproducibilidad de la simulación no depende de este
-archivo: si usted borra `narrative/`, el motor sigue siendo byte-idéntico.
+archivo: si usted borra `narrative/`, el motor sigue siendo byte idéntico.
 """
 from __future__ import annotations
 

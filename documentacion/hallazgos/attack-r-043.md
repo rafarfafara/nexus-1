@@ -1,4 +1,4 @@
-# Ataque — R-043 (27 MEDICINA)
+# Ataque, R 043 (27 MEDICINA)
 
 A1 · **test verificado contra mutación**.
 

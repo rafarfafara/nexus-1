@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-NEXUS-0: punto de entrada.
+NEXUS 0: punto de entrada.
 
 Uso:
-    python main.py                # usa config.toml si existe, si no defaults
-    python main.py otra.toml      # config alternativa
+    python main.py # usa config.toml si existe, si no defaults
+    python main.py otra.toml # config alternativa
 """
 
 from __future__ import annotations

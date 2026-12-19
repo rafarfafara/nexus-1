@@ -1,4 +1,4 @@
-# Ataque — R-046 (37 EDAD Y GENERACIONES)
+# Ataque, R 046 (37 EDAD Y GENERACIONES)
 
 A1 · **test verificado contra mutación**.
 

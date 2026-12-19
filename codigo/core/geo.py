@@ -1,5 +1,5 @@
 """
-NEXUS-0: Utilidades geometricas para el planeta.
+NEXUS 0: Utilidades geometricas para el planeta.
 
 Distribucion de puntos sobre la esfera (semillas de placas tectonicas) y
 asignacion de Voronoi esferico: cada celda del grid pertenece a la placa
@@ -60,7 +60,7 @@ def angular_distance(a_xyz: tuple[float, float, float],
 
 
 def bearing_deg(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
-    """Rumbo inicial (grados, 0-360) del punto 1 hacia el punto 2, sobre la
+    """Rumbo inicial (grados, 0 a 360) del punto 1 hacia el punto 2, sobre la
     esfera (formula estandar de navegacion, correcta en los polos)."""
     phi1, phi2 = math.radians(lat1), math.radians(lat2)
     dlambda = math.radians(lon2 - lon1)

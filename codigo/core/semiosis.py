@@ -1,8 +1,8 @@
 """
-Semiosis: señales, tradición, institución e innovación — Fenotipo V2.
+Semiosis: señales, tradición, institución e innovación, Fenotipo V2.
 
 La cultura son patrones estabilizados por qsd, transmitidos con copia
-imperfecta mediante un rng forkeado. No supone lenguaje humano ni individuos.
+imperfecta con un rng forkeado. No supone lenguaje humano ni individuos.
 
 Archivo NUEVO: no modifica el motor en marcha.
 """
@@ -35,7 +35,7 @@ def transmit(pat: dict, rng, salt: str = "") -> tuple[dict, dict]:
 
 
 def persistence(pat: dict, generations: int, theta: float = 0.6) -> dict:
-    """¿Es tradición? Persistencia = copias / generaciones posibles."""
+    """¿Es tradición, Persistencia = copias / generaciones posibles."""
     p = clamp(pat.get("copias", 0) / max(1, generations))
     return pressure(0.75, {"copias": p, "edad": clamp(1.0 - pat.get("edad", 0) / 100.0)},
                     composition="and", state=None) if p >= theta else {

@@ -43,7 +43,7 @@ from core.social import (
 from modules.base import Module
 
 # Cada paso de evolucion abstrae muchas generaciones reales de organismos
-# unicelulares (dias/horas) comprimidas en años simulados — coherente con
+# unicelulares (dias/horas) comprimidas en años simulados, coherente con
 # el tema central del proyecto (tiempo comprimido). No se evoluciona cada
 # tick del motor (cada 100 años) para acotar el costo; alcanza con esto.
 #
@@ -66,7 +66,7 @@ ENERGY_CAP = 5.0
 # Mortalidad de fondo (envejecimiento/depredacion/accidente), independiente
 # del balance energetico. Sin esto: un agente bien adaptado (fitness~1)
 # jamas muere por hambre, y en cuanto la poblacion toca el limite de
-# reproduccion (MAX_LIVING_AGENTS) deja de haber nacimientos Y muertes —
+# reproduccion (MAX_LIVING_AGENTS) deja de haber nacimientos Y muertes,
 # la poblacion se congela para siempre, sin recambio generacional y por lo
 # tanto sin mutacion nueva ni especiacion posible. Bug real detectado: con
 # founder bien adaptado, la poblacion doblo una vez (2000->4000), toco el
@@ -80,14 +80,14 @@ NATURAL_DEATH_PROB = 0.02
 MAX_LIVING_AGENTS = 4_000
 
 # Vida social: cada agente intenta UNA interaccion social por paso con un
-# vecino elegido al azar de la poblacion viva (no todos contra todos —
+# vecino elegido al azar de la poblacion viva (no todos contra todos,
 # séria O(n^2) e inviable a escala; O(n) con muestreo es el mismo efecto
 # estadistico sin el costo). La probabilidad de que la interaccion sea
 # conflicto vs vinculo depende de sociability/aggression aprendidos.
 SOCIAL_INTERACTION_PROB = 0.15
 MATE_BOND_MIN_AGE = 2  # pasos de evolucion antes de poder aparearse
 
-# Reencuentro con alguien ya conocido en vez de un desconocido uniforme --
+# Reencuentro con alguien ya conocido en vez de un desconocido uniforme,
 # sin esto, profundizar FRIEND->ALLY (maybe_deepen_friendship) requeria
 # elegir al MISMO agente al azar entre miles de vivos, estadisticamente
 # nulo (verificado en corrida de 15M años: 0 ALLY pese a >60.000 FRIEND).
@@ -156,7 +156,7 @@ class EvolutionModule(Module):
             rep = selection_pressure(niche, ph)
             sp.phenotype = apply_selection(ph, rep)
 
-    # -- paso principal: fitness, energia, reproduccion ---------------------
+    # paso principal: fitness, energia, reproduccion,
 
     def _evolve_step(self, state: SimState) -> None:
         world, climate = state.world, state.climate
@@ -194,8 +194,8 @@ class EvolutionModule(Module):
             behavior = SocialSystem.get_behavioral_modifiers(agent, state.year)
             fitness = max(0.0, fitness + behavior["mood_modifier"] + behavior["network_bonus"] * 0.1)
             fitness = min(1.0, fitness - behavior["fear"] * 0.1)
-            # Estrato 1: trade-off real de discapacidad/neurodivergencia
-            # (aplicado una vez por agente, cacheado al nacer — ver
+            # Estrato 1: trade off real de discapacidad/neurodivergencia
+            # (aplicado una vez por agente, cacheado al nacer, ver
             # _reproduce/modules/m3_life.py), no una penalizacion gratis.
             fitness *= agent.disability_fitness_mult
 
@@ -224,7 +224,7 @@ class EvolutionModule(Module):
                 agent.life_stage = new_stage
                 # 'Notable' de verdad (mismo espiritu que Figuras
                 # historicas: rareza, no un log exhaustivo de miles de
-                # agentes) -- bug real detectado probando 15M años: con
+                # agentes), bug real detectado probando 15M años: con
                 # solo el filtro de red social, disparaba 184.462 eventos
                 # (la mayoria de los agentes llega a vejez con algo de red
                 # social gracias a SOCIAL_INTERACTION_PROB acumulado).
@@ -241,7 +241,7 @@ class EvolutionModule(Module):
 
             # Salud separada de energia: enfermedad, no metabolismo.
             # Contagio muestreado O(1) (mismo patron que la interaccion
-            # social de abajo), nunca proximidad par-a-par O(n^2).
+            # social de abajo), nunca proximidad par a par O(n^2).
             if agent.infected:
                 agent.health = max(0.0, agent.health - HEALTH_INFECTED_DECAY)
                 if state.rng.chance(self.disease_contagion_chance):
@@ -257,7 +257,7 @@ class EvolutionModule(Module):
                 if state.rng.chance(self.disease_spontaneous_chance * (1.0 - _res)):
                     agent.infected = True
                     # Un evento por especie por VENTANA de tiempo, no por
-                    # brote activo/inactivo -- bug real detectado probando
+                    # brote activo/inactivo, bug real detectado probando
                     # 15M años: rastrear "especie con brote activo" con un
                     # set que se limpiaba cuando UN agente cualquiera
                     # llegaba a salud 0 (por cualquier causa, no solo esta
@@ -284,13 +284,13 @@ class EvolutionModule(Module):
             # Aprendizaje por experiencia: la curiosidad (rasgo aprendido,
             # modulado por memoria) determina que tan seguido el agente
             # extrae una habilidad util de su situacion actual. Gate barato
-            # con state.rng.chance() (sin fork — SplitMix64 puro); nada mas
+            # con state.rng.chance() (sin fork, SplitMix64 puro); nada mas
             # costoso se paga salvo que la habilidad realmente se aprenda.
             if state.rng.chance(behavior["curiosity"] * 0.05):
                 self._learn_from_environment(state, agent, traits, fitness, behavior)
 
             # Interaccion social: un vecino al azar de la poblacion viva
-            # (muestreo O(1), no O(n) por agente — ver comentario en
+            # (muestreo O(1), no O(n) por agente, ver comentario en
             # SOCIAL_INTERACTION_PROB).
             if n_living > 1 and state.rng.chance(SOCIAL_INTERACTION_PROB):
                 self._social_interaction(state, agent, living_ids, behavior)
@@ -306,7 +306,7 @@ class EvolutionModule(Module):
                                 fitness: float, behavior: dict) -> None:
         """El agente extrae una habilidad de su situacion actual: que
         aprende depende de que necesidad domina (temperatura, energia,
-        vida social) — no es azar puro, es la experiencia real del agente
+        vida social), no es azar puro, es la experiencia real del agente
         en este paso. El evento AGENT_LEARNED solo OBSERVA ese aprendizaje
         (tasa rara, fork propio): no crea un segundo mecanismo de aprendizaje
         ni consume el stream global de RNG."""
@@ -325,7 +325,7 @@ class EvolutionModule(Module):
         SocialSystem.learn_skill(agent, skill, proficiency=prof)
         after = agent.learning.learned_skills.get(skill, 0.0)
 
-        # Ancla: ELDER_NOTABLE_CHANCE (0.02) -- hito raro de agente.
+        # Ancla: ELDER_NOTABLE_CHANCE (0.02), hito raro de agente.
         r = state.rng.fork(salt=f"skill:{agent.id}:{skill}:{state.year}:observed")
         if r.chance(0.02):
             self.bus.emit(Event(
@@ -470,7 +470,7 @@ class EvolutionModule(Module):
 
         # Aprendizaje heredado: el hijo parte de una version ligeramente
         # mutada del temperamento del padre (plasticidad con componente
-        # heredable), no de valores neutros fijos — un padre miedoso o
+        # heredable), no de valores neutros fijos, un padre miedoso o
         # sociable tiende a criar hijos con la misma tendencia inicial.
         child_learning = LearningState(
             fear_level=max(0.0, min(1.0, parent.learning.fear_level * 0.5 + rng.uniform(-0.1, 0.1))),
@@ -482,7 +482,7 @@ class EvolutionModule(Module):
 
         child_traits = decode_traits(child_genome)
         # Estrato 1: fenotipo visible + afinidad ('ambas' fuentes: genoma
-        # + termino aprendido) + disability (trade-off real) -- todo
+        # + termino aprendido) + disability (trade off real), todo
         # cacheado UNA VEZ al nacer, mismo patron que traits/learning de
         # arriba (nunca recomputado por tick).
         disability_kind, disability_fitness_mult, disability_learning_mult = maybe_assign_disability(rng)
@@ -515,9 +515,9 @@ class EvolutionModule(Module):
                 data={"agent_id": child.id, "disability": disability_kind},
             ))
 
-        # Familia: registra padre-hijo (asimetrico: PARENT/CHILD) y
-        # conecta hermanos vivos entre si (SIBLING) -- y si el padre
-        # tiene pareja, la marca como segundo progenitor (co-crianza).
+        # Familia: registra padre hijo (asimetrico: PARENT/CHILD) y
+        # conecta hermanos vivos entre si (SIBLING), y si el padre
+        # tiene pareja, la marca como segundo progenitor (co crianza).
         siblings = [state.agents[sid] for sid in parent.family.children_ids
                     if sid in state.agents and state.agents[sid].alive]
         SocialSystem.set_family_bond(parent, child, siblings=siblings)
@@ -573,7 +573,7 @@ class EvolutionModule(Module):
                     },
                 ))
 
-    # -- extincion masiva -----------------------------------------------------
+    # extincion masiva,
 
     def _mass_extinction(self, state: SimState) -> None:
         severity = self.extinction_severity_pct / 100.0
@@ -596,7 +596,7 @@ class EvolutionModule(Module):
 
     def _trigger_radiative_adaptation(self, state: SimState) -> None:
         """Tras una extincion masiva, los sobrevivientes irradian hacia
-        nichos vacios: mutacion elevada por 5-10M años (config.tuned
+        nichos vacios: mutacion elevada por 5 a 10M años (config.tuned
         radiative_mutation_boost define el multiplicador)."""
         boost = self.config.tuned.get("radiative_mutation_boost", 10.0)
         duration = state.rng.randint(5_000_000, 10_000_000)
@@ -614,7 +614,7 @@ class EvolutionModule(Module):
             data={"end_year": end_year, "mutation_boost": boost},
         ))
 
-    # -- recuento de poblacion por especie -------------------------------------
+    # recuento de poblacion por especie,
 
     def _recount_species(self, state: SimState) -> None:
         counts: dict[int, int] = {}
@@ -623,7 +623,7 @@ class EvolutionModule(Module):
                 counts[agent.species_id] = counts.get(agent.species_id, 0) + 1
 
         # Iterar sobre el indice de VIVAS (copia, porque el loop modifica
-        # el set), no sobre state.species.values() completo — recorrer el
+        # el set), no sobre state.species.values() completo, recorrer el
         # historial entero cada vez era O(total jamas creado), el bug real
         # que hacia mas lenta la simulacion cuanto mas duraba.
         for species_id in list(state.alive_species_ids):

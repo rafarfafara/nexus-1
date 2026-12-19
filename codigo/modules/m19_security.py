@@ -2,13 +2,13 @@
 Modulo 19: Ciberguerra, cultura de paz y desarme.
 
 Estrato 7 de "Modo Genesis". La ciberguerra evalua el umbral tecnologico
-SOLO del lado atacante (core/security.py:cyber_attack_feasible) -- a
+SOLO del lado atacante (core/security.py:cyber_attack_feasible), a
 diferencia de toda guerra convencional en modules/m8_diplomacy.py, no
-requiere civs_in_contact ni tecnologia alguna de la victima.
+necesita civs_in_contact ni tecnologia alguna de la victima.
 
 peace_culture se actualiza reactivamente via EventBus.on() (primer uso de
 ese mecanismo en el motor: cualquier modulo puede suscribirse a eventos
-de OTRO modulo sin acoplarse a el) -- sube con cada PEACE_TREATY exitoso,
+de OTRO modulo sin acoplarse a el), sube con cada PEACE_TREATY exitoso,
 decae cuando la misma civilizacion vuelve a declarar guerra
 (WAR_DECLARED). El multiplicador real que hace efecto esta en
 modules/m8_diplomacy.py:evaluate_war_option.
@@ -50,7 +50,7 @@ class SecurityModule(Module):
         if state.year > 0 and state.year % DISARMAMENT_CHECK_YEARS == 0:
             self._maybe_disarmament(state)
 
-    # -- cultura de paz (reactiva, via EventBus.on) -----------------------------
+    # cultura de paz (reactiva, via EventBus.on),
 
     def _on_peace_treaty(self, event: Event) -> None:
         state = self._state
@@ -81,14 +81,14 @@ class SecurityModule(Module):
         if attacker is not None:
             attacker.peace_culture = max(0.0, attacker.peace_culture - PEACE_CULTURE_DECAY_PER_WAR)
 
-    # -- ciberguerra (solo importa la tech de la atacante) ----------------------
+    # ciberguerra (solo importa la tech de la atacante),
 
     def _maybe_cyber_attack(self, state: SimState) -> None:
         living = state.living_civilizations()
         living_by_id = {c.id: c for c in living}
 
         # Ciberconflictos activos escalan en vez de crear uno nuevo cada
-        # vez -- antes cada ataque era un evento de un solo tick
+        # vez, antes cada ataque era un evento de un solo tick
         # (end_year=state.year en la misma linea que lo creaba), sin
         # duracion ni resolucion real. Ahora persiste hasta que la
         # counterintelligence_level de la defensora (campo YA existente
@@ -146,7 +146,7 @@ class SecurityModule(Module):
                 data={"attacker_id": attacker.id, "defender_id": defender.id, "damage": damage},
             ))
 
-    # -- desarme (dividendo de paz real: menos musculo militar) -----------------
+    # desarme (dividendo de paz real: menos musculo militar),
 
     def _maybe_disarmament(self, state: SimState) -> None:
         for civ in state.living_civilizations():

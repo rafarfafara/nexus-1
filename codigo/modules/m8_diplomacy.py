@@ -2,11 +2,11 @@
 Modulo 8: Diplomacia, territorio, guerra y espionaje.
 
 Cubre lo que en v1 no existia: territorio disputado, causas reales de
-guerra (no un sorteo plano "50% conflicto"), guerra multi-turno con
+guerra (no un sorteo plano "50% conflicto"), guerra multi turno con
 batallas y bajas, tratados de paz con reparaciones o conquista de
 territorio, alianzas, y espionaje/robo/difusion tecnologica. El radio de
 contacto (que tan lejos "se ven" dos civilizaciones) crece con el nivel
-Kardashev y con tecnologia de transporte/comunicacion — a nivel
+Kardashev y con tecnologia de transporte/comunicacion, a nivel
 Kardashev III+ el contacto deja de ser geografico (core/diplomacy.py:
 base_contact_radius_deg).
 
@@ -66,7 +66,7 @@ def evaluate_war_option(state: SimState, attacker, defender, rel) -> float:
     revenge_term = min(1.0, rel.war_count * 0.25)
 
     # Estrato 11 (core/memory_engine.py): la venganza real no sale del
-    # contador crudo de guerras, sale de LO QUE SE RECUERDA — memorias
+    # contador crudo de guerras, sale de LO QUE SE RECUERDA, memorias
     # colectivas distorsionadas contra esta civ. Un agravio deformado por
     # siglos de retransmision pesa mas que el acta original.
     from core.memory_engine import grievance_from_memory
@@ -74,7 +74,7 @@ def evaluate_war_option(state: SimState, attacker, defender, rel) -> float:
 
     # Estrato 21 (core/belief_engine.py): la guerra santa. El fundamentalismo
     # del atacante encuentra un blanco piadoso: destruir una sociedad sagrada
-    # es la profanacion maxima. Pesa como la memoria — la fe mueve ejercitos.
+    # es la profanacion maxima. Pesa como la memoria, la fe mueve ejercitos.
     from core.belief_engine import holy_war_pressure
     holy_term = holy_war_pressure(attacker, defender, state.beliefs,
                                   state.memory_archives.get(attacker.id))
@@ -172,7 +172,7 @@ class DiplomacyModule(Module):
         if state.year > 0 and state.year % TERRITORY_EXPANSION_YEARS == 0:
             self._expand_territory(state)
 
-    # -- contacto ---------------------------------------------------------
+    # contacto,
 
     def _discover_contacts(self, state: SimState) -> None:
         civs = state.living_civilizations()
@@ -206,7 +206,7 @@ class DiplomacyModule(Module):
                         known_tech_level=a.tech_level, known_military_strength=a.military_strength,
                     )
 
-    # -- guerra -------------------------------------------------------------
+    # guerra,
 
     def _maybe_declare_wars(self, state: SimState) -> None:
         war_threshold = self.config.tuned.get("war_threshold", 0.4)
@@ -379,7 +379,7 @@ class DiplomacyModule(Module):
         conflict.end_year = state.year
         state.active_conflict_ids.discard(conflict.id)
 
-    # -- alianzas -------------------------------------------------------------
+    # alianzas,
 
     def _maybe_form_alliances(self, state: SimState) -> None:
         civs = state.living_civilizations()
@@ -427,7 +427,7 @@ class DiplomacyModule(Module):
                     data={"civ_a": rel.civ_a, "civ_b": rel.civ_b},
                 ))
 
-    # -- espionaje y difusion tecnologica --------------------------------------
+    # espionaje y difusion tecnologica,
 
     def _espionage_and_leakage(self, state: SimState) -> None:
         civs = state.living_civilizations()
@@ -455,7 +455,7 @@ class DiplomacyModule(Module):
 
                 # Estrato 5 (core/knowledge.py): el regimen de PI de quien
                 # TIENE la tecnologia (b, la fuente) modula que tan rapido
-                # se difunde -- abierto la difunde mas, patentado la frena.
+                # se difunde, abierto la difunde mas, patentado la frena.
                 leakage_chance = TECH_LEAKAGE_CHANCE * commons_leakage_multiplier(
         ip_regime_leakage_multiplier(b.ip_regime),
         getattr(b, "commons_practices", {}),
@@ -477,7 +477,7 @@ class DiplomacyModule(Module):
                     # espionage_level/counterintelligence_level crecen con
                     # la tecnologia conocida (mas ciencia -> mejores espias
                     # Y mejor contrainteligencia) en vez de quedar fijos en
-                    # 0.1 para siempre — con valores fijos, la tasa de
+                    # 0.1 para siempre, con valores fijos, la tasa de
                     # exito nunca mejoraba y el 97% de los intentos
                     # terminaba en "descubierto" sin importar cuanto
                     # avanzara la civilizacion (ruido: 40.799 eventos
@@ -510,7 +510,7 @@ class DiplomacyModule(Module):
                                 data={"spy": a.id, "target": b.id, "tech_key": target_key},
                             ))
 
-    # -- territorio -----------------------------------------------------------
+    # territorio,
 
     def _expand_territory(self, state: SimState) -> None:
         gw, gh = state.world.grid_w, state.world.grid_h

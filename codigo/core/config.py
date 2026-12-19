@@ -1,5 +1,5 @@
 """
-NEXUS-0: Configuracion.
+NEXUS 0: Configuracion.
 
 Carga config.toml con tomllib (stdlib, sin dependencias). Cada seccion es
 un dataclass plano. Los valores "qsd" (que se defina) se resuelven en los
@@ -58,10 +58,10 @@ class CivilizationCfg:
 
 @dataclass
 class ObserverCfg:
-    """Fase 8 ("Modo Genesis" post-mortem): Modo Observador. El operador
+    """Fase 8 ("Modo Genesis" post mortem): Modo Observador. El operador
     puede intervenir una corrida ya en marcha de dos formas (definidas
     por el operador, no un default arbitrario): intervenciones
-    pre-programadas por config ([[observer.intervention]] en el TOML,
+    pre programadas por config ([[observer.intervention]] en el TOML,
     cargadas una vez al arrancar) y un archivo de comandos que el motor
     chequea periodicamente durante el loop principal (funciona con
     corridas largas desatendidas en background, sin parar el proceso)."""
@@ -80,7 +80,7 @@ class Config:
     save_dir: str = "./data"
     difficulty: str = "qsd"           # easy | realistic | hard | qsd
 
-    # Sub-configuraciones
+    # Sub configuraciones
     world: WorldCfg = field(default_factory=WorldCfg)
     atmosphere: AtmosphereCfg = field(default_factory=AtmosphereCfg)
     life: LifeCfg = field(default_factory=LifeCfg)
@@ -88,13 +88,13 @@ class Config:
     civilization: CivilizationCfg = field(default_factory=CivilizationCfg)
     observer: ObserverCfg = field(default_factory=ObserverCfg)
 
-    # Intervenciones pre-programadas ([[observer.intervention]] en el
-    # TOML) -- lista de dicts libres, ver Engine.inject() para el
+    # Intervenciones pre programadas ([[observer.intervention]] en el
+    # TOML), lista de dicts libres, ver Engine.inject() para el
     # esquema (type: "narrative" | "civ_param" | "global_param").
     observer_interventions: list = field(default_factory=list)
 
     # Parametros resueltos por dificultad (ver core/difficulty.py), llenados
-    # en Engine.setup() una vez que existe el Rng de la corrida — no aca,
+    # en Engine.setup() una vez que existe el Rng de la corrida, no aca,
     # porque dependen de la semilla (mismo seed -> mismos valores en modo qsd).
     tuned: dict = field(default_factory=dict)
 

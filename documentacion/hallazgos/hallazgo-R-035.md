@@ -1,4 +1,4 @@
-# Hallazgo R-035 — 16 POLÍTICA
+# Hallazgo R 035, 16 POLÍTICA
 
 Fase 3 lote 3 · sin test propio.
 

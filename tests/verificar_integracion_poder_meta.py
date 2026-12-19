@@ -50,7 +50,7 @@ eng.state.ai_entities[1] = AIEntity(id=1, parent_civ_id=1, born_year=0,
                                     autonomy=1.0, alignment=0.9)
 
 eng.state.year = 20_000
-mod.tick(eng.state, cfg.year_step)  # crea archivo + meta-QSD muta (K>=8)
+mod.tick(eng.state, cfg.year_step)  # crea archivo + meta QSD muta (K>=8)
 eng.state.year = 40_000
 mod.tick(eng.state, cfg.year_step)  # salto arquitectónico + otra mutación meta
 eng.state.year = 40_100

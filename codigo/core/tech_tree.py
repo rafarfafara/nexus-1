@@ -1,17 +1,17 @@
 """
-NEXUS-0: Arbol tecnologico.
+NEXUS 0: Arbol tecnologico.
 
 7 categorias (agriculture, energy, military, transport, medicine,
 communication, materials), cada una con una progresion de nodos
 nombrados con prerequisitos reales, algunas ramas mutuamente excluyentes
 (ej: economia fosil vs renovable), y efectos concretos sobre la
-civilizacion (no solo "tier-N" generico).
+civilizacion (no solo "tier N" generico).
 
 Mas alla del ultimo nodo nombrado de una categoria, la investigacion
 continua con nodos PROCEDURALES ("refinamiento avanzado de X, nivel N"):
 sin esto, una corrida de cientos de millones de anios no podria seguir
 subiendo en la escala Kardashev extendida (65 niveles, hasta 10^46+ W)
-una vez agotado el arbol escrito a mano — no es realista escribir miles
+una vez agotado el arbol escrito a mano, no es realista escribir miles
 de tecnologias unicas, pero SI es realista que una civilizacion siga
 refinando lo que ya sabe indefinidamente (mas eficiencia, mas escala).
 """
@@ -34,7 +34,7 @@ class TechDef:
     name: str
     prerequisites: tuple = ()       # keys que hacen falta ANTES
     incompatible_with: tuple = ()   # keys que si ya se tienen, bloquean esta
-    requires_other_category: tuple = ()  # (category, min_tier) cross-category
+    requires_other_category: tuple = ()  # (category, min_tier) cross category
     effects: dict = field(default_factory=dict)
     resource_cost: dict = field(default_factory=dict)
     base_research_years: float = 1000.0
@@ -43,7 +43,7 @@ class TechDef:
 
 
 # ============================================================
-# AGRICULTURA — capacidad de carga y resistencia a hambruna
+# AGRICULTURA, capacidad de carga y resistencia a hambruna
 # ============================================================
 _AGRICULTURE = [
     ("agri_gathering", 0.0, "Recoleccion", (), {"population_capacity_mult": 1.05}),
@@ -65,7 +65,7 @@ _AGRICULTURE = [
 ]
 
 # ============================================================
-# ENERGIA — motor directo de Kardashev (power_watts)
+# ENERGIA, motor directo de Kardashev (power_watts)
 # ============================================================
 _ENERGY = [
     ("energy_fire", 0.0, "Fuego", (), {"power_per_capita": 1e3}),
@@ -73,7 +73,7 @@ _ENERGY = [
     ("energy_wind", 0.2, "Energia eolica", ("energy_waterwheel",), {"power_per_capita": 3e3}),
     ("energy_coal", 0.3, "Carbon", ("energy_wind",), {"power_per_capita": 1e4}, (), (), {}, 1000.0, 0.0, 1.0),
     ("energy_steam", 0.4, "Motor de vapor", ("energy_coal",), {"power_per_capita": 3e4, "military_strength": 0.05}),
-    # Rama fosil vs renovable — mutuamente excluyentes
+    # Rama fosil vs renovable, mutuamente excluyentes
     ("energy_oil_economy", 0.55, "Economia de combustibles fosiles", ("energy_steam",), {"power_per_capita": 5e5},
      ("energy_renewable_transition",), (), {}, 3000.0, 0.0, 1.4),
     ("energy_renewable_transition", 0.55, "Transicion renovable temprana", ("energy_steam",), {"power_per_capita": 2e5, "stability_bonus": 0.05},
@@ -126,7 +126,7 @@ _MILITARY = [
 ]
 
 # ============================================================
-# TRANSPORTE — habilita expansion multi-planeta
+# TRANSPORTE, habilita expansion multi planeta
 # ============================================================
 _TRANSPORT = [
     ("trans_foot", 0.0, "A pie", (), {"contact_radius_deg": 5.0}),
@@ -177,7 +177,7 @@ _MEDICINE = [
 ]
 
 # ============================================================
-# COMUNICACION — expande contact_radius y velocidad de difusion
+# COMUNICACION, expande contact_radius y velocidad de difusion
 # ============================================================
 _COMMUNICATION = [
     ("comm_speech", 0.0, "Lenguaje hablado", (), {"diplomacy_bonus": 0.05}),
@@ -283,9 +283,9 @@ def procedural_tech(category: str, tier: float) -> TechDef:
     # Bug real detectado en una corrida de 34M años: con miles de ciclos de
     # investigacion procedural completados (civs de vida larga investigan
     # una cada pocos miles de años durante decenas de millones de años), el
-    # tier procedural crece sin techo y el exponente ((tier-max_tier)*2)
+    # tier procedural crece sin techo y el exponente ((tier max_tier)*2)
     # desborda un float de Python (max ~1.8e308) MUCHO antes de que el
-    # propio "scale" se pudiera acotar con min() — hay que acotar el
+    # propio "scale" se pudiera acotar con min(), hay que acotar el
     # EXPONENTE, no el resultado (10**exponente_gigante ya explota al
     # calcularlo). Tope generoso (10^250): alcanza y sobra para llevar
     # power_per_capita bien mas alla de lo que exige el nivel XII.4 de la

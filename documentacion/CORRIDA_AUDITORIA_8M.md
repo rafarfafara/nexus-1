@@ -1,4 +1,4 @@
-# Corrida de auditoría — 8.345.100 años, configuración por defecto
+# Corrida de auditoría, 8.345.100 años, configuración por defecto
 
 **Propósito:** contrastar con datos reales las conclusiones de `PROFUNDIDAD.md` y verificar si el "máximo de Kardashev" es gradual o un artefacto.
 
@@ -20,18 +20,18 @@ Nota sobre la tasa: en esta corrida el número que imprime `sim_runner.py` es co
 
 ## Resultado principal: Kardashev
 
-| | Corrida defaults (esta) | Laboratorio (`easy`/`fast`/seed 7) |
+|    | Corrida defaults (esta) | Laboratorio (`easy`/`fast`/seed 7) |
 |---|---:|---:|
 | Primera civilización | **4.500.000** | ~1.500.000 |
 | Hito 0.5 / 1.0 | 4.538.000 | 1.522.000 |
-| Hitos 2.4 → 12.0 | **4.570.000** | 1.569.000–1.571.000 |
+| Hitos 2.4 → 12.0 | **4.570.000** | 1.569.000 a 1.571.000 |
 | `kardashev_energy` | 12.4 ("Nexus absoluto") | 12.4 |
 | Compuesto reportado | **3,01** | 3,00 |
-| Tiempo de reloj hasta el salto | ~16 min | ~5–13 min |
+| Tiempo de reloj hasta el salto | ~16 min | ~5 a 13 min |
 
-**El salto no es gradual.** Los 14 hitos (0.5, 1.0, 1.2, … 11.0 "Detección de NEXUS-0", 12.0 "Contacto con el Creador") se emiten en **32.000 años simulados** (4.538.000 → 4.570.000). Causa confirmada en código: `procedural_tech` escala `power_per_capita` por `10^(2·(tier−max_tier))` y `energy_to_kardashev` devuelve 12.4 cuando `power_w > 1e50`. Es un techo de potencia, no una progresión física.
+**El salto no es gradual.** Los 14 hitos (0.5, 1.0, 1.2, … 11.0 "Detección de NEXUS 0", 12.0 "Contacto con el Creador") se emiten en **32.000 años simulados** (4.538.000 → 4.570.000). Causa confirmada en código: `procedural_tech` escala `power_per_capita` por `10^(2·(tier−max_tier))` y `energy_to_kardashev` devuelve 12.4 cuando `power_w > 1e50`. Es un techo de potencia, no una progresión física.
 
-El **compuesto sigue estancado en ~3.0** aunque la energía sea 12.4. Civ con mayor energía: energía 12.4, militar 0,501, ciencia 0,3606, cultura 0,0148, economía 1,6753 → compuesto 2,9903. Las cuatro dimensiones no-energía son `log10(x)/10`: más años no las mueven.
+El **compuesto sigue estancado en ~3.0** aunque la energía sea 12.4. Civ con mayor energía: energía 12.4, militar 0,501, ciencia 0,3606, cultura 0,0148, economía 1,6753 → compuesto 2,9903. Las cuatro dimensiones no energía son `log10(x)/10`: más años no las mueven.
 
 ## Tecnología
 
@@ -44,7 +44,7 @@ El **compuesto sigue estancado en ~3.0** aunque la energía sea 12.4. Civ con ma
 | tier ≥ 40 | 6.854.000 |
 | tier ≥ 80 | nunca en 8,3 M |
 
-6.363 descubrimientos, repartidos 904 / 2.000 / 1.961 / 1.147 / 351 por millón de años (4M–8M). El pico está en 5M–6M; después cae. `civ-1` termina en tier 49,2 con población 19.999.999.999 (tope de capacidad).
+6.363 descubrimientos, repartidos 904 / 2.000 / 1.961 / 1.147 / 351 por millón de años (4M a 8M). El pico está en 5M a 6M; después cae. `civ-1` termina en tier 49,2 con población 19.999.999.999 (tope de capacidad).
 
 ## Primeras apariciones (año simulado)
 
@@ -89,7 +89,7 @@ Sí emiten y se exportan, pero siguen sin lector fuera del export:
 | `game_practice_emerged` | 47 | 4.680.000 | `emergente`, `institucional`, `importada` |
 | `citizen_science_emerged` | 56 | 4.740.000 | `participation 0,8298`, gobernanza institucional |
 | `behavioral_bias_acted` | 8 | 4.680.000 | `anclaje`, `marco`, `_aversion`, intensidad ~0,017 |
-| `open_commons_formed` | 0 | — | sin commons |
+| `open_commons_formed` | 0 |  | sin commons |
 
 Esto **confirma D1** para FILOSOFÍA, FUTURO, ÉTICA, JUEGOS, CIENCIA CIUDADANA y ECONOMÍA DEL COMPORTAMIENTO: hay evento y campo, cero consecuencia mecánica.
 
@@ -97,7 +97,7 @@ Esto **confirma D1** para FILOSOFÍA, FUTURO, ÉTICA, JUEGOS, CIENCIA CIUDADANA 
 
 **Cambia:**
 - Mis estimaciones anteriores: venían del laboratorio acelerado. En defaults la civilización aparece a 4,5 M, no a 1,5 M. El horizonte útil es 8,3 M, no 3,5 M.
-- La velocidad real es ~4.900 años/s, el doble de mi estimación conservadora (2.500–3.000), porque hay 3 civs y 11k agentes en vez de 17 civs.
+- La velocidad real es ~4.900 años/s, el doble de mi estimación conservadora (2.500 a 3.000), porque hay 3 civs y 11k agentes en vez de 17 civs.
 - Con 28 min se cubre todo lo que importa: no hace falta 100 M ni 4.000 M.
 
 **No cambia:**

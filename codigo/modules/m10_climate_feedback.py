@@ -5,7 +5,7 @@ Modulo 2 genera el clima "natural" del planeta. Este modulo es la parte
 que v1 no tenia: las civilizaciones EMITEN (segun que tecnologias
 energeticas usan, core/tech_tree.py: emissions_per_watt) y eso sube CO2
 global, que sube la temperatura, que se aplica de vuelta sobre el mapa de
-temperatura real que el Modulo 4 usa para calcular fitness — una
+temperatura real que el Modulo 4 usa para calcular fitness, una
 civilizacion con economia fosil intensiva literalmente empeora las
 condiciones de vida (incluida la suya) a largo plazo. Tambien maneja
 desastres naturales puntuales (independientes del cambio climatico
@@ -47,7 +47,7 @@ class ClimateFeedbackModule(Module):
             return
 
         # Emisiones proporcionales a log10(poblacion), no a la poblacion
-        # lineal: bug real detectado probando 2M años — con poblaciones que
+        # lineal: bug real detectado probando 2M años, con poblaciones que
         # llegan a decenas de miles de millones (population_capacity_mult
         # acumulado, con tope propio en modules/m5_civilization.py), una
         # formula lineal empujaba el CO2 a miles de millones de ppm (mas

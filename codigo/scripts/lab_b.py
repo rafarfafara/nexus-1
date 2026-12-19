@@ -4,12 +4,12 @@ Brazo B del laboratorio: régimen mitológico.
 Misma mecánica, parámetros del régimen de memoria más densos, para explorar
 la ventana donde los mitos SÍ emergen. Nota experimental importante: el
 MemoryModule consume rng SOLO via fork() (ramas independientes derivadas por
-SHA-256, no consumen el stream global) — cambiar la frecuencia de sus checks
+SHA 256, no consumen el stream global), cambiar la frecuencia de sus checks
 NO altera la historia global de la simulación. Misma seed -> misma historia
 física, distinta dinámica de memoria. Comparación limpia.
 
-Parámetros del régimen B (se re-aplican en cada tanda, también al reanudar
-desde checkpoint — el pickle no guarda globals de módulo):
+Parámetros del régimen B (se re aplican en cada tanda, también al reanudar
+desde checkpoint, el pickle no guarda globals de módulo):
   * MYTH_RETELL_NORM: 25 -> 8 retransmisiones normalizan el umbral de mito
   * RETRANSMISSION_CHECK_YEARS: 20K -> 5K (la oralidad circula más seguido)
   * myth_formation_chance (tuned): 0.10 -> 0.60

@@ -71,9 +71,9 @@ pub extern "C" fn nexus_hello() -> *mut c_char {
     CString::new("nexus-core C ABI listo").unwrap().into_raw()
 }
 
-// ---------------------------------------------------------------------------
-// NEXUS-1 A/B: primitivas de poder y Meta-QSD (C ABI, buffers del llamador).
-// ---------------------------------------------------------------------------
+// 
+// NEXUS 1 A/B: primitivas de poder y Meta QSD (C ABI, buffers del llamador).
+// 
 
 fn write_out(data: &[u8], out: *mut u8, cap: u32, out_len: *mut u32) -> i32 {
     if out.is_null() || out_len.is_null() { return -1; }

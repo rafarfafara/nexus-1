@@ -1,4 +1,4 @@
-# Ataque — R-048 (40 CRIMEN Y JUSTICIA)
+# Ataque, R 048 (40 CRIMEN Y JUSTICIA)
 
 A1 · **test verificado contra mutación**.
 

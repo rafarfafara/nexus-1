@@ -6,30 +6,30 @@ contexto que el motor ya calcula, y devuelven modificadores acotados.
 Anclas (no números inventados):
   * ethos: ancla `0.04` de `MECANISMOS_NIVEL1.md §3` (codificación ética).
   * behavioral_bias: ancla `behavioral_asym_anchor=0.02` de `difficulty.py`.
-  * citizen_science: `MECANISMOS_NIVEL1.md §5` —ciencia ciudadana cierra la
+  * citizen_science: `MECANISMOS_NIVEL1.md §5`, ciencia ciudadana cierra la
     brecha de `masa=0.1` en `literacy_research_multiplier`.
-  * commons_practices: `MECANISMOS_NIVEL1.md §6` —multiplicador extra sobre
+  * commons_practices: `MECANISMOS_NIVEL1.md §6`, multiplicador extra sobre
     `tech_leakage_chance`, tope `0.02 × 2.5 = 0.05`.
-  * ledger_mode: `MECANISMOS_NIVEL1.md §7` —`ledger_mode` modula
+  * ledger_mode: `MECANISMOS_NIVEL1.md §7`, `ledger_mode` modula
     `currency_value` / `m19`.
-  * shared_worlds: `MECANISMOS_NIVEL1.md §8` —`mode` cohesivo/fragmentado
+  * shared_worlds: `MECANISMOS_NIVEL1.md §8`, `mode` cohesivo/fragmentado
     modula `media_reach` y convergencia cultural.
-  * sustainability_posture: `MECANISMOS_NIVEL1.md §9` —tres lecturas con
+  * sustainability_posture: `MECANISMOS_NIVEL1.md §9`, tres lecturas con
     umbrales del motor, sin `sustainability_index` nuevo.
 
-   * epistemologia: `MECANISMOS_NIVEL1.md §24` —ancla `a_filo≈2e-2/check` y
+   * epistemologia: `MECANISMOS_NIVEL1.md §24`, ancla `a_filo≈2e-2/check` y
      conexión 24 → 14 TECNOLOGÍA; sus tres `kind` sesgan la selección de
      investigación en `m5`, sin `philosophy_score` ni enum.
-   * future_imaginaries: `MECANISMOS_NIVEL1.md §32` —ancla `a_imag≈1e-2/check`;
+   * future_imaginaries: `MECANISMOS_NIVEL1.md §32`, ancla `a_imag≈1e-2/check`;
      reordena `research_allocation` en `m5` sin `optimism_index` ni lista
      cerrada de futuros.
-   * play_practices: `MECANISMOS_NIVEL1.md §54` —ancla `A_play=0.08`
+   * play_practices: `MECANISMOS_NIVEL1.md §54`, ancla `A_play=0.08`
      (`art_movement_chance`); la forma abierta sesga arte/ocio en `m11`,
      sin catálogo de géneros ni `civs_fun_index`.
-   * disability_learning_mult: `core/social.py:77-88` —el trade-off ya se
-     calcula al nacer (fitness 0.85–0.97, aprendizaje 1.05–1.25) pero el
+   * disability_learning_mult: `core/social.py:77-88`, el trade off ya se
+     calcula al nacer (fitness 0.85 a 0.97, aprendizaje 1.05 a 1.25) pero el
      segundo multiplicador nunca se aplicaba.
-   * utopía: rama de `MECANISMOS_NIVEL1.md §32` —`salience` del imaginario
+   * utopía: rama de `MECANISMOS_NIVEL1.md §32`, `salience` del imaginario
      alimenta `peace_culture`, sin `optimism_index`.
 
 Ninguna función sortea: si el campo no está activo, devuelve el neutro (1.0)
@@ -162,8 +162,8 @@ def epistemology_research_modifier(worldview: dict, features: dict) -> float:
     `MECANISMOS_NIVEL1.md §24` prescribe la conexión 24 → 14 TECNOLOGÍA.
     Los tres `kind` son texto libre abierto (sin enum) y sesgan la elección:
 
-      * `auto`  → tecnologías que cruzan categorías (exploración);
-      * `rule`  → mayor `tier` (profundización incremental);
+      * `auto` → tecnologías que cruzan categorías (exploración);
+      * `rule` → mayor `tier` (profundización incremental);
       * `chaos` → categorías poco presentes en lo ya conocido (cambio).
 
     La intensidad replica la forma de la presión de articulación de §24
@@ -238,7 +238,7 @@ def play_culture_output_weights(output: dict, play_practices: dict) -> dict:
 def disability_learning_modifier(learning_mult: float) -> float:
     """Variante neurodivergente → ganancia de aprendizaje.
 
-    `core/social.py:maybe_assign_disability` ya calcula el trade-off real
+    `core/social.py:maybe_assign_disability` ya calcula el trade off real
     (fitness penalizado, aprendizaje acelerado) y guarda el segundo valor en
     `Agent.disability_learning_mult`, que hasta ahora nadie leía. Este lector
     solo lo aplica, acotado al rango observado; fuera de él vuelve al neutro.

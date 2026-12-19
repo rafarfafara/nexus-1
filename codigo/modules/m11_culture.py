@@ -5,13 +5,13 @@ Estrato 2 de "Modo Genesis". El vocabulario de un idioma es otro vector
 de 256 bits: deriva con el tiempo (core/genome.py:mutate, reusado tal
 cual) y converge por contacto sostenido (core/culture.py:borrow_vocabulary)
 usando la MISMA distancia de Hamming que ya mide especiacion en
-modules/m4_evolution.py -- no una metrica nueva por fenomeno.
+modules/m4_evolution.py, no una metrica nueva por fenomeno.
 
 El cisma religioso es explicitamente "ambas cosas" (probabilidad continua
 que escala con tension, nunca un corte binario): ver
 core/culture.py:schism_probability. La salida cultural (arte/moda/
 deporte/ocio) alimenta civ.culture_value con una fuente real detras, en
-vez de un float base fijo -- kardashev_culture (modules/m6_figures.py) ya
+vez de un float base fijo, kardashev_culture (modules/m6_figures.py) ya
 lee culture_value, asi que esto no duplica ese calculo.
 """
 
@@ -53,7 +53,7 @@ BELIEF_DYNAMICS_CHECK_YEARS = 20_000  # Estrato 21: mismo paso que el resto del 
 CULTURAL_OUTPUT_BONUS_RATE = 0.002  # cuanto de culture_value viene de la salida cultural real
 
 # Poder blando (cierra circulo: cultural_output se actualizaba y solo
-# alimentaba su propio promedio -- ahora sesga convergencia linguistica y
+# alimentaba su propio promedio, ahora sesga convergencia linguistica y
 # nudge de culture_value entre vecinos en contacto).
 SOFT_POWER_BORROW_SCALE = 1.5
 CULTURAL_CONVERSION_RATE = 0.001
@@ -92,7 +92,7 @@ class CultureModule(Module):
             self._update_cultural_output(state)
             self._update_network_topology(state)
 
-    # -- inicializacion perezosa (mismo patron que LawModule._ensure_legal_system) --
+    # inicializacion perezosa (mismo patron que LawModule._ensure_legal_system),
 
     def _ensure_vocabulary(self, state: SimState) -> None:
         for lang in state.languages.values():
@@ -108,7 +108,7 @@ class CultureModule(Module):
             if not civ.beliefs_held and civ.belief_id is not None:
                 civ.beliefs_held[civ.belief_id] = 1.0
 
-    # -- deriva y divergencia --------------------------------------------------
+    # deriva y divergencia,
 
     def _drift_languages(self, state: SimState) -> None:
         for lang in state.languages.values():
@@ -127,7 +127,7 @@ class CultureModule(Module):
                     data={"language_id": lang.id, "hamming_distance": distance},
                 ))
 
-    # -- convergencia por contacto ----------------------------------------------
+    # convergencia por contacto,
 
     def _contact_convergence(self, state: SimState) -> None:
         living = state.living_civilizations()
@@ -144,7 +144,7 @@ class CultureModule(Module):
 
                 # Poder blando: la civ con mas cultural_output empuja la
                 # convergencia (la otra la imita mas de lo que la imitan
-                # a ella) -- antes la tasa era plana en ambas direcciones.
+                # a ella), antes la tasa era plana en ambas direcciones.
                 output_diff = _avg_cultural_output(civ_a) - _avg_cultural_output(civ_b)
                 rate_a = self.contact_borrow_rate_pct * max(0.2, 1.0 - output_diff * SOFT_POWER_BORROW_SCALE)
                 rate_b = self.contact_borrow_rate_pct * max(0.2, 1.0 + output_diff * SOFT_POWER_BORROW_SCALE)
@@ -191,7 +191,7 @@ class CultureModule(Module):
                         data={"language_a": lang_a.id, "language_b": lang_b.id, "hamming_distance": distance},
                     ))
 
-    # -- cisma religioso (probabilidad continua, ver core/culture.py) --------
+    # cisma religioso (probabilidad continua, ver core/culture.py),
 
     def _maybe_schism(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -199,8 +199,8 @@ class CultureModule(Module):
             if parent_belief is None:
                 continue
             p = schism_probability(civ.stability, civ.rights_index, civ.gini)
-            # Estrato 11 (core/memory_engine.py): los MITOS de la civ —
-            # traumas sacralizados por retransmision — son materia prima
+            # Estrato 11 (core/memory_engine.py): los MITOS de la civ,
+            # traumas sacralizados por retransmision, son materia prima
             # de cisma: cada relato sagrado es una interpretacion posible
             # del mundo, y las interpretaciones compiten. La presion sube
             # con la cantidad de mitos y con lo sagrada que es la sociedad.
@@ -242,7 +242,7 @@ class CultureModule(Module):
                       "new_belief_id": new_belief.id, "fraction": split_fraction},
             ))
 
-    # -- movimientos artisticos --------------------------------------------------
+    # movimientos artisticos,
 
     def _maybe_art_movement(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -260,7 +260,7 @@ class CultureModule(Module):
                 data={"civ_id": civ.id, "kind": kind},
             ))
 
-    # -- salida cultural real -----------------------------------------------------
+    # salida cultural real,
 
     def _update_cultural_output(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -278,7 +278,7 @@ class CultureModule(Module):
                                   * experience_culture_multiplier(
                                       getattr(civ, "experience_economy", {})))
 
-    # -- topologia de red (cat. 80) -----------------------------------------------
+    # topologia de red (cat. 80),
 
     def _update_network_topology(self, state: SimState) -> None:
         for civ in state.living_civilizations():
@@ -288,7 +288,7 @@ class CultureModule(Module):
             civ.network_topology = update_network_topology(
                 civ.network_topology, targets)
 
-    # -- Estrato 21: ecologia de creencias (core/belief_engine.py) -----------------
+    # Estrato 21: ecologia de creencias (core/belief_engine.py),
 
     def _barchive(self, state: SimState, civ_id: int) -> BeliefArchive:
         arch = state.belief_archives.get(civ_id)
@@ -304,7 +304,7 @@ class CultureModule(Module):
     def _belief_dynamics(self, state: SimState) -> None:
         """Cinco procesos continuos por ciclo, todo derivado del contexto:
         difusion por contacto, secularizacion, fundamentalismo, sincretismo
-        y deteccion de religion civil. El sorteo decide en cada paso — la
+        y deteccion de religion civil. El sorteo decide en cada paso, la
         presion nunca es un interruptor."""
         living = state.living_civilizations()
 
@@ -351,7 +351,7 @@ class CultureModule(Module):
                                   "beliefs": [b for b, _ in transfers]},
                         ))
 
-        # 2-5) procesos internos por civ
+        # 2 a 5) procesos internos por civ
         for civ in living:
             archive = state.memory_archives.get(civ.id)
             barch = self._barchive(state, civ.id)
@@ -425,7 +425,7 @@ class CultureModule(Module):
                 break  # una fusion por ciclo: el sincretismo es lento
 
             # nuevos movimientos: del vacío religioso y el estrés social
-            # nace la predicación — el ciclo que el brazo C mostró abierto
+            # nace la predicación, el ciclo que el brazo C mostró abierto
             nm = new_movement_pressure(civ, state.beliefs)
             rng = state.rng.fork(salt=f"newrel:{civ.id}:{state.year}")
             if nm > 0.15 and rng.chance(nm):

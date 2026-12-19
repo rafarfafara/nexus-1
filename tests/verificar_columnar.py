@@ -1,4 +1,4 @@
-"""Hito 9 (prototipo CSV, no Parquet): round-trip exacto sobre datos reales."""
+"""Hito 9 (prototipo CSV, no Parquet): round trip exacto sobre datos reales."""
 import os, sys, json
 
 REPO = r"C:\Users\29647\Projects\nexus1"

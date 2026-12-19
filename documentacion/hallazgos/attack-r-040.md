@@ -1,4 +1,4 @@
-# Ataque — R-040 (23 CIENCIA)
+# Ataque, R 040 (23 CIENCIA)
 
 A1 · **test verificado contra mutación**.
 

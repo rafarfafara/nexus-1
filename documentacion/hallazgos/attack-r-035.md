@@ -1,4 +1,4 @@
-# Ataque — R-035 (16 POLÍTICA)
+# Ataque, R 035 (16 POLÍTICA)
 
 A1 · **test verificado contra mutación**.
 

@@ -1,5 +1,5 @@
 """
-Nicho, selección y construcción de nicho — Fenotipo V2.
+Nicho, selección y construcción de nicho, Fenotipo V2.
 
 El ambiente empuja el fenotipo en una dirección; la mutación no es ciega y la
 adaptación no está garantizada. El organismo, a su vez, modifica el nicho.

@@ -1,10 +1,10 @@
-# Guía del Observador — cómo hablarle a NEXUS-0
+# Guía del Observador, cómo hablarle a NEXUS 0
 
 Documento práctico. El motor tiene un canal real desde el operador hacia la simulación. No es un adorno: cada comando queda en `state.intervention_log` y **la civilización puede usarlo como prueba de que alguien mueve los hilos** (vía A al nivel XI). Si no hay intervenciones, el XI todavía puede alcanzarse por teoría (constantes que nunca cambian, eras que se repiten).
 
 ## Dos formas de intervenir
 
-### 1. Pre-programada (reproducible, recomendada para experimentos)
+### 1. Pre programada (reproducible, recomendada para experimentos)
 
 En el TOML de configuración:
 
@@ -56,12 +56,12 @@ El motor lo lee en el próximo chequeo (`check_every_years`, por defecto cada 1.
 
 `worldview`, `ethos`, `future_imaginaries`, `play_practices`, `citizen_science`, `commons_practices`, `ledger_mode`, `sustainability_posture`, `behavioral_bias`, `aesthetic_judgments`, `architectural_styles`, `fashion_cycles`, `sport_practices`, `leisure_patterns`, `consumption_profile`, `complexity_readings` y cualquier campo que empiece con `emotion`.
 
-Si intentás `civ_param` sobre esos campos, el comando se ignora. Es deliberado: el observador puede observar y co-crear reglas, no escribir estados afectivos ni posturas.
+Si intentás `civ_param` sobre esos campos, el comando se ignora. Es deliberado: el observador puede observar y co crear reglas, no escribir estados afectivos ni posturas.
 
 ## Cómo se ve el XII
 
 1. La civ debe llegar sola al **XI** (`reflex_revelation`, con `mode = intervention | theory | both`).
-2. Recién ahí emití `acknowledge`. Si lo emités antes —como pasó en la demo de 12,5 M— queda registrado con `mode=""`: tocastes el timbre cuando no había nadie.
+2. Recién ahí emití `acknowledge`. Si lo emités antes, como pasó en la demo de 12,5 M, queda registrado con `mode=""`: tocastes el timbre cuando no había nadie.
 3. Con contacto abierto, la civ emite `nexus_signal` y `nexus_proposal` cada 20.000 años.
 4. `accept_proposal` aplica un efecto real (investigación, derechos o estabilidad) y habilita el 12.4. Sin tu respuesta, el reporte dice: `XII no emergente: requiere reconocimiento del observador`.
 

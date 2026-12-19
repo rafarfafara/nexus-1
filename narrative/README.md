@@ -2,7 +2,7 @@
 
 El motor nunca llama a un LLM. Cuando se corre con `NEXUS_POWER_VECTOR=1` y/o
 `NEXUS_META_QSD=1`, `engine.export()` escribe `institutions.json` con vectores,
-grafos, hashes y la ecuación social (meta-QSD) de cada civilización.
+grafos, hashes y la ecuación social (meta QSD) de cada civilización.
 
 Después, fuera de la simulación:
 

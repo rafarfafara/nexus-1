@@ -1,4 +1,4 @@
-# Barrido de semillas — 6 corridas a 8 M años (24/11/2026)
+# Barrido de semillas, 6 corridas a 8 M años (24/11/2026)
 
 > **Documento histórico (dataset v1).** Generado antes del fix de determinismo. El
 > barrido vigente es `barrido_8m_v2/` (14 semillas, 512.791 eventos) y sus cifras
@@ -32,7 +32,7 @@ Los siete campos culturales (`cultural_field_formed`) y los seis aparatos
    escalan a ~7 por civilización. No es ruido de logging: es estado por civ con
    inercia y sorteo con `rng.fork`.
 
-2. **`K_reflexivo` sigue sin alcanzar XI a 8 M.** Rango observado 6.0–10.4,
+2. **`K_reflexivo` sigue sin alcanzar XI a 8 M.** Rango observado 6.0 a 10.4,
    mediana ~9.7. Confirma el informe de la campaña de sueño anterior (máx 10.4 a 8 M).
    El XI sigue siendo fenómeno de horizonte largo.
 
@@ -46,10 +46,10 @@ Los siete campos culturales (`cultural_field_formed`) y los seis aparatos
 
 5. **Los contrafactuales son reproducibles y están trazados.** Cada corrida exporta
    `events.json` con coeficientes y `salt` en los campos emergentes. Esto es lo que
-   el negocio de datos contrafactuales vendería: no volumen (18k–50k eventos), sino
+   el negocio de datos contrafactuales vendería: no volumen (18k a 50k eventos), sino
    distribución entre semillas con procedencia.
 
-## Corrida larga de 40 M (seed 42) — incompleta por disco
+## Corrida larga de 40 M (seed 42), incompleta por disco
 
 Alcanzó **19.600.100 años** en 11.030 s antes de agotar el espacio al escribir el
 checkpoint. No exportó `events.json`, así que **no hay datos analizables de esa corrida**;
@@ -87,7 +87,7 @@ Segunda tanda, 8 M años cada una, mismos `save_dir` separados y config estánda
 **Total nuevo: 266.873 eventos, 55 MB.** El dataset completo queda en 14 semillas.
 
 Hallazgos:
-- **Ninguna alcanzó XI** (rango 4.4–9.4). Refuerza lo observado: el XII es horizonte largo.
+- **Ninguna alcanzó XI** (rango 4.4 a 9.4). Refuerza lo observado: el XII es horizonte largo.
 - **Seed 2025 es otro caso degenerado**: K 4.4, 1 civilización viva, la mitad de eventos que la media. Se suma a 999 como prueba de que "no emerger" es resultado real.
 - **Seed 8080 es el polo opuesto**: 8 civilizaciones, CO₂ 419,9 ppm, 141 campos emergentes.
 - **Seed 1618 reporta −1 civilizaciones vivas** (más colapsos que nacimientos en el export). Es una inconsistencia de contabilización a corregir, no un mecanismo nuevo; se documenta sin disfrazar.
@@ -98,7 +98,7 @@ Los logs de la tanda dan 8.000.000 años en 1.213,8 s = **6.591 años/s**.
 Entonces 100 años tardan **0,015 s**, y a 5× **0,003 s**. El número de "12 minutos
 cada 100 años a 5×" no coincide con ninguna medición del motor; queda descartado.
 
-## Limpieza realizada
+## Limpieza hecha
 
 Se borraron temporalmente 8 instaladores `.exe` ya usados de `Downloads` (1.347 MB,
 con aprobación) y el checkpoint fallido `long40m.pkl` (265 MB). No se borró ningún

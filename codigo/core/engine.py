@@ -1,5 +1,5 @@
 """
-NEXUS-0: Motor de simulacion.
+NEXUS 0: Motor de simulacion.
 
 Ensambla el estado, corre setup de cada modulo en orden, y avanza el loop
 principal en pasos de `year_step`. Los modulos se ejecutan siempre en el
@@ -89,10 +89,10 @@ class Engine:
         # global_temperature_anomaly ya actualizado este año) -> historia
         # y reflexividad (Estrato 10, ultimo antes de figuras: memoria
         # colectiva reactiva via EventBus, antifragilidad, hipotesis de
-        # simulacion, clasificacion de era -- necesita TODO lo anterior ya
+        # simulacion, clasificacion de era, necesita TODO lo anterior ya
         # actualizado este año) -> figuras
         # (Kardashev multidimensional, ultimo: necesita el resto ya
-        # actualizado este año para medir composite correctamente).
+        # actualizado este año para medir composite bien).
         self.modules = [
             PlanetModule(config, self.bus),
             ClimateModule(config, self.bus),
@@ -117,7 +117,7 @@ class Engine:
             ReflexModule(config, self.bus),  # Fase B: escala reflexiva
             FiguresModule(config, self.bus),
         ]
-        # NEXUS-1: primitivas de poder + meta-QSD (sólo con flags ON).
+        # NEXUS 1: primitivas de poder + meta QSD (sólo con flags ON).
         # Con flags OFF la lista y el consumo de RNG quedan idénticos a v3.
         if _meta_inst_enabled():
             self.modules.append(MetaInstitutionsModule(config, self.bus))
@@ -126,10 +126,10 @@ class Engine:
         # Serie de tiempo para graficos: una entrada por snapshot (cada
         # snapshot_every años), ademas del log de eventos discretos que ya
         # trackea EventBus. Sin esto no hay forma de graficar "especies
-        # vivas en el tiempo" — solo se sabe el conteo FINAL.
+        # vivas en el tiempo", solo se sabe el conteo FINAL.
         self.history: list[dict] = []
 
-        # Fase 8: Modo Observador -- intervenciones pre-programadas
+        # Fase 8: Modo Observador, intervenciones pre programadas
         # (config.observer_interventions, [[observer.intervention]] en el
         # TOML) ordenadas por año, consumidas a medida que el loop las
         # alcanza; el archivo de comandos en vivo se chequea aparte en
@@ -178,13 +178,13 @@ class Engine:
             slowest = sorted(module_times.items(), key=lambda x: -x[1])[:5]
             print(f"\n[PROFILE] Slowest modules: {slowest[:3]}")
 
-    # -- Modo Observador (Fase 8) -----------------------------------------
+    # Modo Observador (Fase 8),
 
     def inject(self, command: dict) -> None:
         """Aplica UNA intervencion del Observador, invocable entre ticks
         del loop principal (desde _check_observer, o directamente si algo
         mas tiene una referencia al Engine). Queda registrada en la
-        historia como EventType.OBSERVER_INTERVENTION -- un evento mas del
+        historia como EventType.OBSERVER_INTERVENTION, un evento mas del
         bus, no un hack invisible. Esquema de `command` (dict libre,
         mismo espiritu "que se defina" que el resto del motor):
 
@@ -212,9 +212,9 @@ class Engine:
             civ = self.state.civilizations.get(civ_id)
             if civ is None or field_name is None or not hasattr(civ, field_name):
                 return
-            # Filosofia de no-forzamiento: los campos EMERGENTES no son
+            # Filosofia de no forzamiento: los campos EMERGENTES no son
             # escribibles desde fuera. El Observador puede observar y
-            # co-crear reglas, no escribir estados afectivos/posturas.
+            # co crear reglas, no escribir estados afectivos/posturas.
             # Ver DECISION_EMOCION.md y attack-R-009.md.
             EMERGING_FIELDS_VETO = {
                 "worldview", "ethos", "future_imaginaries", "play_practices",
@@ -303,9 +303,9 @@ class Engine:
 
     def _check_observer(self) -> None:
         """Dos fuentes de intervenciones, ninguna bloquea a la otra: las
-        pre-programadas por config (year <= año actual, se consumen una
+        pre programadas por config (year <= año actual, se consumen una
         vez) y el archivo de comandos en vivo (mismo esquema que inject(),
-        pensado para una corrida larga desatendida en background -- se
+        pensado para una corrida larga desatendida en background, se
         escribe el archivo mientras corre, se recoge en el proximo
         chequeo, y se vacia para no reaplicar)."""
         while self._pending_interventions and self._pending_interventions[0].get("year", 0) <= self.state.year:
@@ -434,7 +434,7 @@ class Engine:
 
     def export(self, out_dir: str) -> None:
         """Vuelca history (serie de tiempo), events (log completo), y un
-        resumen final a JSON, para post-procesar en graficos sin tener que
+        resumen final a JSON, para post procesar en graficos sin tener que
         volver a correr la simulacion."""
         import json
         import os
@@ -514,7 +514,7 @@ class Engine:
                 "resilience_profile": c.resilience_profile,
                 "simulation_awareness": round(c.simulation_awareness, 3),
                 "collective_memory_count": len(c.collective_memory),
-                # Campos emergentes (Modulo 21) — observabilidad = Nivel 3.
+                # Campos emergentes (Modulo 21), observabilidad = Nivel 3.
                 "worldview": c.worldview,
                 "future_imaginaries": c.future_imaginaries,
                 "ethos": c.ethos,
@@ -531,7 +531,7 @@ class Engine:
                 "leisure_patterns": c.leisure_patterns,
                 "consumption_profile": c.consumption_profile,
                 "complexity_readings": c.complexity_readings,
-                # e0 derivada de la mortalidad REAL del motor (m5:599-603):
+                # e0 derivada de la mortalidad REAL del motor (m5:599 a 603):
                 # death_rate = deaths_per_year/poblacion*1000 -> e0 = 1000/death_rate.
                 # Referencia externa WHO 2023 = 73.3 anios, solo comparacion.
                 "deaths_per_1000": round(
@@ -543,7 +543,7 @@ class Engine:
             }
             for c in self.state.civilizations.values()
         ]
-        # NEXUS-1: archivos estructurales y meta-QSD (sólo con flags ON).
+        # NEXUS 1: archivos estructurales y meta QSD (sólo con flags ON).
         from core import power_vector as _pv, meta_qsd as _mq
         if _pv.enabled() or _mq.enabled():
             for c in civs:

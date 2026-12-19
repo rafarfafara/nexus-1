@@ -1,11 +1,11 @@
-"""Módulo 23: primitivas de poder (política/economía/IA) y Meta-QSD.
+"""Módulo 23: primitivas de poder (política/economía/IA) y Meta QSD.
 
 Se instancia sólo si al menos uno de los flags está encendido:
   - NEXUS_POWER_VECTOR=1: vectores estructurales + grafo TLV y novedad.
   - NEXUS_META_QSD=1: genomas de reglas qsd que se reescriben a sí mismos.
 
 Con ambos flags OFF el módulo no existe en Engine.modules y el motor es
-byte-idéntico a v3.
+byte idéntico a v3.
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ class MetaInstitutionsModule(Module):
                 self.bus.on(et, self._on_extreme)
         self.ready = True
 
-    # -- tick ---------------------------------------------------------------
+    # tick,
 
     def tick(self, state: SimState, dt_years: int) -> None:
         if state.year <= 0 or state.year % power_vector.CHECK_YEARS != 0:
@@ -71,7 +71,7 @@ class MetaInstitutionsModule(Module):
                     if step:
                         self._emit_power(civ, state, step)
 
-    # -- eventos ------------------------------------------------------------
+    # eventos,
 
     def _emit_power(self, civ, state, step: dict) -> None:
         is_novel = bool(step.get("novel"))

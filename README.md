@@ -121,3 +121,11 @@ No se publicó, subió ni envió nada a servicios externos. Licencia: **Apache L
 - **Estado:** generado y verificado offline (`tests/verificar_bench_v2.py`). No se
   corrieron modelos reales ni se publicó en Hugging Face: requiere aprobación y keys.
   Especificación y límites en `benchmark/PRUEBA_MAXIMA_V2.md`.
+
+## Enlaces
+
+- Repositorio: <https://github.com/rafarfafara/nexus-1> (Apache 2.0)
+- Demo interactiva (GitHub Pages): <https://rafarfafara.github.io/nexus-1/>
+- Preprint PDF: [`preprint/NEXUS-1_Preprint.pdf`](preprint/NEXUS-1_Preprint.pdf)
+- Notas de la release v1.0.0: [`release/RELEASE_NOTES_v1.0.0.md`](release/RELEASE_NOTES_v1.0.0.md)
+- Dataset card para Hugging Face: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md)

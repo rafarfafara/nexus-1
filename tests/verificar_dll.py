@@ -1,7 +1,7 @@
 """Verifica la C ABI de nexus core cargando nexus_core.dll con ctypes (sin ejecutar.exe)."""
 import json, os, sys
 
-ROOT = r"C:\Users\29647\Projects\nexus1"
+ROOT = r"."
 DLL = os.path.join(ROOT, "nexus-core", "target", "release", "nexus_core.dll")
 sys.path.insert(0, os.path.join(ROOT, "nexus-causal"))
 os.environ["NEXUS_CORE_DLL"] = DLL

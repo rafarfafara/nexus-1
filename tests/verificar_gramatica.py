@@ -1,9 +1,9 @@
 """Compuerta de los hitos 13/14: flag OFF intacto, novedad estructural y determinismo."""
-import os, sys, subprocess, shutil, hashlib, json
+import os, sys, re, subprocess, shutil, hashlib, json, tempfile
 
-REPO = r"C:\Users\29647\Projects\nexus1"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(REPO, "codigo")
-PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
+PY = sys.executable
 sys.path.insert(0, CODE)
 from core.rng import Rng
 from core import open_grammar as og
@@ -29,13 +29,12 @@ print("200 ticks: %d/%d = %.3f (tasa decreciente, no open-endedness demostrado)"
 
 # 4) flag OFF conserva el hash del smoke
 CFG = os.path.join(CODE, "tests", "config_smoke_v3_999.toml")
-TMP = r"C:\Users\29647\AppData\Local\Temp\opencode\grammar_off"
+TMP = os.path.join(tempfile.gettempdir(), "nexus1_grammar_off")
 out = os.path.join(TMP, "out")
 if os.path.isdir(TMP): shutil.rmtree(TMP)
 os.makedirs(TMP, exist_ok=True)
 original = open(CFG, encoding="utf-8").read()
-cfg = original.replace('save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/smoke_v3_999"',
-                       'save_dir       = "%s"' % out.replace("\\","/"))
+cfg = re.sub(r'save_dir\s*=\s*"[^"]+"', 'save_dir = "%s"' % out.replace("\\","/"), original)
 cp = os.path.join(TMP, "cfg.toml")
 with open(cp, "w", encoding="utf-8") as f: f.write(cfg)
 env = dict(os.environ); env["PYTHONHASHSEED"]="0"; env["PYTHONIOENCODING"]="utf-8"; env.pop("NEXUS_OPEN_GRAMMAR", None)

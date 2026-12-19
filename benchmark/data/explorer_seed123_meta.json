@@ -1,0 +1,70 @@
+[
+ {
+  "year": 500000,
+  "operation": "recombinacion",
+  "trigger_event": "tick",
+  "extreme": false,
+  "equation_before": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*(1-0.400*f_riesgo)*0.600*f_innovacion,0,1)",
+  "equation_after": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*0.880*f_riesgo*0.600*f_innovacion,0,1)",
+  "before_hash": "81114edcefc898fd",
+  "after_hash": "aed8b6499d0aead9",
+  "terms": [
+   "f_estabilidad",
+   "f_legitimidad",
+   "f_riesgo",
+   "f_innovacion"
+  ]
+ },
+ {
+  "year": 540000,
+  "operation": "duplicacion",
+  "trigger_event": "tick",
+  "extreme": false,
+  "equation_before": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*0.880*f_riesgo*0.600*f_innovacion,0,1)",
+  "equation_after": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*0.880*f_riesgo*0.600*f_innovacion*0.903*f_memoria,0,1)",
+  "before_hash": "aed8b6499d0aead9",
+  "after_hash": "cd25b9270b04d604",
+  "terms": [
+   "f_estabilidad",
+   "f_legitimidad",
+   "f_riesgo",
+   "f_innovacion",
+   "f_memoria_2"
+  ]
+ },
+ {
+  "year": 600000,
+  "operation": "punto",
+  "trigger_event": "war_declared",
+  "extreme": true,
+  "equation_before": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*0.880*f_riesgo*0.600*f_innovacion*0.903*f_memoria,0,1)",
+  "equation_after": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*0.880*f_riesgo*0.743*f_innovacion*0.903*f_memoria,0,1)",
+  "before_hash": "cd25b9270b04d604",
+  "after_hash": "6db840d4c48a88a7",
+  "terms": [
+   "f_estabilidad",
+   "f_legitimidad",
+   "f_riesgo",
+   "f_innovacion",
+   "f_memoria_2"
+  ]
+ },
+ {
+  "year": 620000,
+  "operation": "duplicacion",
+  "trigger_event": "tick",
+  "extreme": false,
+  "equation_before": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*0.880*f_riesgo*0.743*f_innovacion*0.903*f_memoria,0,1)",
+  "equation_after": "p=clamp(0.180*0.800*f_estabilidad*0.700*f_legitimidad*0.880*f_riesgo*0.743*f_innovacion*0.903*f_memoria*0.854*f_escasez,0,1)",
+  "before_hash": "6db840d4c48a88a7",
+  "after_hash": "55728aa95ba3d9d5",
+  "terms": [
+   "f_estabilidad",
+   "f_legitimidad",
+   "f_riesgo",
+   "f_innovacion",
+   "f_memoria_2",
+   "f_escasez_2"
+  ]
+ }
+]

@@ -1,6 +1,6 @@
 [
  {
-  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_filamento.png",
+  "file": "fenotipo_muestra\\forma_filamento.png",
   "width": 56,
   "height": 40,
   "sha256": "a7bc4ba91ca39d93500bd9079142766de7c0034f9879d1b906af5c96b648c9e1",
@@ -27,7 +27,7 @@
   "nota": "genoma sintetico de prueba, no extraido de una corrida"
  },
  {
-  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_red.png",
+  "file": "fenotipo_muestra\\forma_red.png",
   "width": 72,
   "height": 56,
   "sha256": "1ce336ffb020f17c2cd616f8ef05220a320fece0a9bca9299dc4fa89b6b56d89",
@@ -54,7 +54,7 @@
   "nota": "genoma sintetico de prueba, no extraido de una corrida"
  },
  {
-  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_colonia.png",
+  "file": "fenotipo_muestra\\forma_colonia.png",
   "width": 56,
   "height": 48,
   "sha256": "8ff0b3d215e3f582588c4e37a1e0f2b5890ea7197d5d8698bf873a51443639b2",
@@ -81,7 +81,7 @@
   "nota": "genoma sintetico de prueba, no extraido de una corrida"
  },
  {
-  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_cristal.png",
+  "file": "fenotipo_muestra\\forma_cristal.png",
   "width": 40,
   "height": 40,
   "sha256": "cd58b099899a2e883dcc620f9a24cd316c3471b31c90c64bfa4392b1385e5435",
@@ -108,7 +108,7 @@
   "nota": "genoma sintetico de prueba, no extraido de una corrida"
  },
  {
-  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_simbionte.png",
+  "file": "fenotipo_muestra\\forma_simbionte.png",
   "width": 56,
   "height": 64,
   "sha256": "80f9d897151670f39f6c36a08837f2ffaf08a7c06c9abbd86b1568964daea98b",
@@ -135,7 +135,7 @@
   "nota": "genoma sintetico de prueba, no extraido de una corrida"
  },
  {
-  "file": "C:\\Users\\29647\\OneDrive - Plan Sarmiento\\Documentos\\Proyecto predeterminado\\NEXUS0_DOCUMENTACION\\fenotipo_muestra\\forma_enjambre.png",
+  "file": "fenotipo_muestra\\forma_enjambre.png",
   "width": 48,
   "height": 48,
   "sha256": "63c11d0634f3efa0f312aca2c2fba7c344beb9ba69d82181798e1760a6ef617e",

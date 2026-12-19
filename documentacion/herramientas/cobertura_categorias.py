@@ -20,16 +20,16 @@ from pathlib import Path
 # Rutas (slash forward = válido en Windows y en Python)
 # 
 CATALOG = Path(
-    "C:/Users/29647/OneDrive - Plan Sarmiento/Documentos/Proyecto predeterminado/"
+    ""
     "NEXUS0_DOCUMENTACION/NEXUS0_CATEGORIAS_Y_PREGUNTAS.md"
 )
 BASES = [
     Path(
-        "C:/Users/29647/Documents/kimi/tasks/2026-11-06/20-19-21-a6a36729/"
+        "<home>/Documents/kimi/tasks/2026-11-06/20-19-21-a6a36729/"
         "extracted/nexus0"
     ),
     Path(
-        "C:/Users/29647/Documents/kimi/tasks/2026-11-06/20-19-21-a6a36729/"
+        "<home>/Documents/kimi/tasks/2026-11-06/20-19-21-a6a36729/"
         "nexus0_memoria"
     ),
 ]

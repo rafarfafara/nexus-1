@@ -95,3 +95,12 @@ La documentación (este directorio) contiene:
 - `barrido_8m/` y `modelo_final.json` son v1 y **no se usan en ninguna cifra**.
 
 No se publicó, subió ni envió nada a servicios externos. Licencia: **Apache License 2.0** (archivo `LICENSE` en la raíz del repositorio NEXUS 1).
+
+## NEXUS 1, extensiones verificadas (Rust, Causal DAG, Meta-QSD, CausalBench)
+
+- **Rust C ABI + motor paralelo:** `nexus-core/src/batch.rs` corre semillas en paralelo con `std::thread::scope` sin crates externos; paridad exacta batch vs secuencial. Medición de la primitiva RNG: **65.5M draws/s** en Rust (DLL, 1 hilo) vs 241k draws/s en Python, **271.6x**.
+- **Causal DAG:** `nexus-core/src/dag.rs` valida aciclicidad con DFS iterativo de 3 colores y anterioridad temporal; 5.845 eventos y 17.529 aristas de seed 7 en ~1.6 ms, 0 errores.
+- **Meta-QSD:** leyes sociales como genomas TLV mutables por eventos extremos o K reflexivo alto; 4 mutaciones registradas en seed 123 (500k a 620k).
+- **NEXUS-CausalBench:** **311 preguntas** en `benchmark/causal_bench_v1.jsonl` (Tarea 1: 242, Tarea 2: 5, Tarea 3: 40, Tarea 4: 24), con filtro de >=3 factores en Tarea 1, ground truth `tick_capture`, `item_sha256` y balanceo estricto (máximo 25% por opción).
+- **Hashes de referencia:** golden flag OFF `88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197`; golden histórico v3 `17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef`.
+- **Suite:** 274 tests OK. Adaptadores Inspect AI + lm-eval, servidor MCP stdlib, evaluador con canaries, gráficas SVG y trazas SFT/DPO incluidos en el repo local.

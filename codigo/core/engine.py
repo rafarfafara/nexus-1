@@ -206,6 +206,51 @@ class Engine:
         if len(self.state.intervention_log) > 2000:
             self.state.intervention_log = self.state.intervention_log[-2000:]
 
+        # Intervención contrafactual do(target += delta), p.ej. {"target": "literacy", "delta": 0.25}
+        target = command.get("target")
+        delta = command.get("delta")
+        if target is not None and delta is not None:
+            kind = command.get("type") or "intervention"
+            self.state.intervention_log[-1].update({"kind": kind, "target": target, "delta": delta})
+            if command.get("civ_id") is not None:
+                ids = [command.get("civ_id")]
+            else:
+                ids = [c.id for c in self.state.living_civilizations()]
+            for cid in ids:
+                civ = self.state.civilizations.get(cid)
+                if civ is None:
+                    continue
+                old = None
+                new = None
+                if target == "literacy" and isinstance(getattr(civ, "literacy", None), dict):
+                    old = dict(civ.literacy)
+                    civ.literacy = {k: max(0.0, min(1.0, float(v) + float(delta)))
+                                    for k, v in old.items()}
+                    new = dict(civ.literacy)
+                elif target in ("emissions", "emissions_rate"):
+                    old = float(getattr(civ, "emissions_rate", 0.0))
+                    if target == "emissions":
+                        new = max(0.0, old * (1.0 + float(delta)))
+                    else:
+                        new = max(0.0, old + float(delta))
+                    civ.emissions_rate = new
+                elif hasattr(civ, target):
+                    old = getattr(civ, target)
+                    if isinstance(old, (int, float)) and not isinstance(old, bool):
+                        if target == "population":
+                            new = max(1, int(old + float(delta)))
+                        else:
+                            new = max(0.0, min(1.0, float(old) + float(delta)))
+                        setattr(civ, target, new)
+                self.bus.emit(Event(
+                    type=EventType.OBSERVER_INTERVENTION,
+                    year=self.state.year,
+                    description=description or f"Intervención do({target} += {delta}) sobre {civ.name}",
+                    data={"kind": kind, "civ_id": cid, "target": target, "delta": delta,
+                          "field": target, "from": old, "to": new},
+                ))
+            return
+
         if kind == "civ_param":
             civ_id = command.get("civ_id")
             field_name = command.get("field")

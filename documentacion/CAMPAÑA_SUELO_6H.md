@@ -40,4 +40,4 @@ Todas las corridas nuevas se ajustaron a **8 M** para que el barrido entrara en 
 - Los efectos de Fase C (siembra, eternidad, persistencia informativa) tampoco aparecieron a 8 M. Necesitan niveles ≥8/9/10 y contextos de colonización/colapso que aquí no se dieron a tiempo.
 - El `acknowledge` programado en 11 M no se alcanzó en este horizonte de 8 M: las corridas armadas solo ejercitaron la vía A. El XII se reporta como **no observado en este barrido**, no como fallo del mecanismo.
 
-Detalle completo: `C:\Users\29647\AppData\Local\Temp\opencode\sleep6h\`.
+Detalle completo: `<temp>\sleep6h\`.

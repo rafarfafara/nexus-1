@@ -1,0 +1,309 @@
+"""Servidor MCP NEXUS-1 en stdlib puro (JSON-RPC 2.0 por stdin/stdout).
+
+Tools:
+  - nexus_batch_simulate: corre N semillas en paralelo vía nexus_core.dll
+  - nexus_validate_causal_dag: valida aciclicidad/anterioridad y centralidad
+  - nexus_mutate_social_law: mutación Meta-QSD sobre genoma TLV
+  - nexus_query_realworld: consulta las 72 observaciones reales verificadas
+"""
+from __future__ import annotations
+
+import ctypes
+import csv
+import json
+import os
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DLL = os.environ.get("NEXUS_CORE_DLL", str(ROOT / "nexus-core" / "target" / "release" / "nexus_core.dll"))
+
+
+class BatchSeedResult(ctypes.Structure):
+    _fields_ = [("seed", ctypes.c_uint64), ("final_hash", ctypes.c_uint64),
+                ("max_p", ctypes.c_double), ("total_emerged", ctypes.c_uint32),
+                ("total_draws", ctypes.c_uint64)]
+
+
+class _Dll:
+    def __init__(self):
+        self.lib = ctypes.CDLL(DLL)
+        L = self.lib
+        L.nexus_batch_run.argtypes = [ctypes.POINTER(ctypes.c_uint64), ctypes.c_size_t,
+                                      ctypes.c_uint64, ctypes.POINTER(BatchSeedResult)]
+        L.nexus_batch_run.restype = ctypes.c_int
+        L.nexus_dag_analyze.argtypes = [ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(ctypes.c_int64),
+                                        ctypes.POINTER(ctypes.c_size_t), ctypes.POINTER(ctypes.c_size_t),
+                                        ctypes.c_size_t, ctypes.c_size_t,
+                                        ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_size_t)]
+        L.nexus_dag_analyze.restype = ctypes.c_int
+        L.nexus_metaqsd_default_tlv.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint32,
+                                                ctypes.POINTER(ctypes.c_uint32)]
+        L.nexus_metaqsd_default_tlv.restype = ctypes.c_int
+        L.nexus_metaqsd_mutate.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint32, ctypes.c_uint32,
+                                           ctypes.c_int32, ctypes.c_int32, ctypes.c_int32, ctypes.c_int32,
+                                           ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint32,
+                                           ctypes.POINTER(ctypes.c_uint32)]
+        L.nexus_metaqsd_mutate.restype = ctypes.c_int
+        L.nexus_metaqsd_equation.argtypes = [ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint32,
+                                            ctypes.POINTER(ctypes.c_uint8), ctypes.c_uint32,
+                                            ctypes.POINTER(ctypes.c_uint32)]
+        L.nexus_metaqsd_equation.restype = ctypes.c_int
+        L.nexus_metaqsd_rules_hash.argtypes = L.nexus_metaqsd_equation.argtypes
+        L.nexus_metaqsd_rules_hash.restype = ctypes.c_int
+
+    @staticmethod
+    def _buf(n=4096):
+        return (ctypes.c_uint8 * n)()
+
+
+_DLL = None
+
+
+def dll():
+    global _DLL
+    if _DLL is None:
+        _DLL = _Dll()
+    return _DLL
+
+
+def tool_batch(args):
+    seeds = [int(s) for s in args.get("seeds", [])]
+    steps = int(args.get("steps_per_seed", 1000))
+    if not seeds:
+        return {"error": "seeds vacío"}
+    arr = (ctypes.c_uint64 * len(seeds))(*seeds)
+    out = (BatchSeedResult * len(seeds))()
+    rc = dll().lib.nexus_batch_run(arr, len(seeds), steps, out)
+    if rc != 0:
+        return {"error": "nexus_batch_run rc=%d" % rc}
+    return {"results": [{"seed": r.seed, "final_hash": "%016x" % r.final_hash,
+                         "final_hash_u64": int(r.final_hash), "max_p": r.max_p,
+                         "total_emerged": int(r.total_emerged),
+                         "total_draws": int(r.total_draws)} for r in out]}
+
+
+def tool_dag(args):
+    events = args.get("events")
+    if events is None:
+        return {"error": "faltan events"}
+    n = len(events)
+    ids = (ctypes.c_uint64 * n)()
+    years = (ctypes.c_int64 * n)()
+    idx = {}
+    for i, e in enumerate(events):
+        eid = e.get("event_id", str(i))
+        try:
+            v = int(eid, 16) if isinstance(eid, str) else int(eid)
+        except Exception:
+            v = abs(hash(eid)) & ((1 << 64) - 1)
+        ids[i] = v & ((1 << 64) - 1)
+        years[i] = int(e.get("year", 0))
+        idx[eid] = i
+    ef, et = [], []
+    for i, e in enumerate(events):
+        for p in e.get("parent_event_ids", []) or []:
+            if p in idx:
+                ef.append(idx[p]); et.append(i)
+    m = len(ef)
+    pf = (ctypes.c_size_t * m)(*ef) if m else None
+    pt = (ctypes.c_size_t * m)(*et) if m else None
+    outc = (ctypes.c_double * n)()
+    err = ctypes.c_size_t(0)
+    rc = dll().lib.nexus_dag_analyze(ids, years, pf, pt, n, m, outc, ctypes.byref(err))
+    if rc != 0:
+        return {"ok": False, "rc": rc, "error_node": int(err.value), "acyclic": rc != -1,
+                "temporal_ok": rc != -2}
+    scores = list(outc)
+    top = sorted(range(n), key=lambda i: (-scores[i], i))[:5]
+    return {"ok": True, "rc": 0, "acyclic": True, "temporal_ok": True,
+            "n_nodes": n, "n_edges": m,
+            "max_centrality": max(scores) if scores else 0.0,
+            "top_centrality": [{"index": i, "score": scores[i]} for i in top]}
+
+
+def tool_mutate(args):
+    rules_hex = args.get("rules_tlv_hex")
+    if rules_hex:
+        tlv = bytes.fromhex(rules_hex)
+    else:
+        out = dll()._buf(); n = ctypes.c_uint32(0)
+        rc = dll().lib.nexus_metaqsd_default_tlv(out, len(out), ctypes.byref(n))
+        if rc != 0:
+            return {"error": "default tlv rc=%d" % rc}
+        tlv = bytes(out[:n.value])
+    op_map = {"punto": 0, "duplicacion": 1, "delecion": 2, "recombinacion": 3}
+    op_name = args.get("operation") or args.get("op") or "punto"
+    op = op_map.get(op_name)
+    if op is None:
+        return {"error": "operation inválida"}
+    params = args.get("params") or [0, 50, 0, 0]
+    p = [int(params[i]) if i < len(params) else 0 for i in range(4)]
+    inp = (ctypes.c_uint8 * len(tlv))(*tlv)
+    out = dll()._buf(); n = ctypes.c_uint32(0)
+    rc = dll().lib.nexus_metaqsd_mutate(inp, len(tlv), op, p[0], p[1], p[2], p[3],
+                                        out, len(out), ctypes.byref(n))
+    if rc != 0:
+        return {"error": "mutate rc=%d" % rc}
+    new_tlv = bytes(out[:n.value])
+    eq_buf = dll()._buf(); eq_n = ctypes.c_uint32(0)
+    dll().lib.nexus_metaqsd_equation((ctypes.c_uint8 * len(new_tlv))(*new_tlv), len(new_tlv),
+                                     eq_buf, len(eq_buf), ctypes.byref(eq_n))
+    hs_buf = dll()._buf(); hs_n = ctypes.c_uint32(0)
+    dll().lib.nexus_metaqsd_rules_hash((ctypes.c_uint8 * len(new_tlv))(*new_tlv), len(new_tlv),
+                                       hs_buf, len(hs_buf), ctypes.byref(hs_n))
+    return {"operation": op_name, "tlv_hex": new_tlv.hex(),
+            "equation": bytes(eq_buf[:eq_n.value]).decode("utf-8"),
+            "rules_hash": bytes(hs_buf[:hs_n.value]).decode("ascii")}
+
+
+COL_MAP = {
+    "owid_inflation.csv": (("Code", "ARG", "Year"), {"inflacion_anual_pct": ("Inflation, consumer prices (annual %)", "% anual")}),
+    "owid_co2.csv": (("Code", "ARG", "Year"), {"co2_per_capita": ("CO₂ emissions per capita", "toneladas por persona")}),
+    "owid_co2_data_argentina.csv": (("iso_code", "ARG", "year"), {
+        "gdp_usd": ("gdp", "USD corrientes"), "poblacion": ("population", "personas"),
+        "co2_mt": ("co2", "millones de toneladas"), "metano_mt": ("methane", "millones de toneladas CO₂eq"),
+        "oxido_nitroso_mt": ("nitrous_oxide", "millones de toneladas CO₂eq"),
+        "energia_per_capita_kwh": ("energy_per_capita", "kWh por persona"),
+        "trade_co2_share_pct": ("trade_co2_share", "% del CO₂"),
+        "temperatura_cambio_por_co2": ("temperature_change_from_co2", "°C")}),
+    "owid_undernourishment_argentina.csv": (("Entity", "Argentina", "Year"),
+        {"prevalencia_desnutricion_pct": ("Prevalence of undernourishment (World Bank 2017 & UN FAO SOFI (2018))", "% población")}),
+}
+
+
+YEAR_WINDOWS = {
+    "owid_inflation.csv": (2018, 2024),
+    "owid_co2.csv": (2018, 2024),
+    "owid_co2_data_argentina.csv": (2018, 2024),
+    "owid_undernourishment_argentina.csv": (2012, 2015),
+}
+
+
+def tool_realworld(args):
+    data_dir = ROOT / "realworld" / "data"
+    proc = json.loads((data_dir / "procedencia.json").read_text(encoding="utf-8"))
+    var_filter = args.get("variable")
+    year_from = args.get("year_from")
+    year_to = args.get("year_to")
+    obs = []
+    for f in proc.get("fuentes", []):
+        name = f.get("archivo")
+        if name not in COL_MAP:
+            continue
+        (cpais, vpais, cyanio), cols = COL_MAP[name]
+        with open(data_dir / name, encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                if row.get(cpais) != vpais:
+                    continue
+                try:
+                    year = int(row[cyanio])
+                except Exception:
+                    continue
+                wy0, wy1 = YEAR_WINDOWS.get(name, (0, 9999))
+                if not (wy0 <= year <= wy1):
+                    continue
+                if year_from is not None and year < int(year_from):
+                    continue
+                if year_to is not None and year > int(year_to):
+                    continue
+                for var, (col, unit) in cols.items():
+                    if var_filter and var != var_filter:
+                        continue
+                    raw = row.get(col)
+                    if raw in (None, ""):
+                        continue
+                    try:
+                        val = float(raw)
+                    except Exception:
+                        continue
+                    obs.append({"variable": var, "valor": val, "unidad": unit,
+                                "fecha": date(year, 12, 31).isoformat(),
+                                "fuente": f.get("url"), "licencia": f.get("licencia", proc.get("licencia"))})
+    return {"pais": proc.get("pais"), "licencia": proc.get("licencia"),
+            "total_observaciones": len(obs), "observaciones": obs,
+            "procedencia": proc.get("fuentes")}
+
+
+TOOLS = [
+    {"name": "nexus_batch_simulate",
+     "description": "Simula N semillas en paralelo con el motor Rust (nexus_batch_run).",
+     "inputSchema": {"type": "object", "properties": {
+         "seeds": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+         "steps_per_seed": {"type": "integer", "minimum": 1, "default": 1000}},
+         "required": ["seeds"], "additionalProperties": False}},
+    {"name": "nexus_validate_causal_dag",
+     "description": "Valida aciclicidad y anterioridad temporal de un CausalDAG y devuelve la centralidad causal.",
+     "inputSchema": {"type": "object", "properties": {
+         "events": {"type": "array", "items": {"type": "object", "properties": {
+             "event_id": {"type": ["string", "integer"]}, "year": {"type": "integer"},
+             "parent_event_ids": {"type": "array", "items": {"type": ["string", "integer"]}}},
+             "required": ["event_id", "year"]}}},
+         "required": ["events"], "additionalProperties": False}},
+    {"name": "nexus_mutate_social_law",
+     "description": "Aplica una mutación Meta-QSD sobre una ley social TLV y devuelve la ecuación resultante.",
+     "inputSchema": {"type": "object", "properties": {
+         "rules_tlv_hex": {"type": "string"},
+         "operation": {"type": "string", "enum": ["punto", "duplicacion", "delecion", "recombinacion"]},
+         "params": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4}},
+         "required": ["operation"], "additionalProperties": False}},
+    {"name": "nexus_query_realworld",
+     "description": "Consulta las 72 observaciones verificadas con SHA-256 del Modo Mundo Real.",
+     "inputSchema": {"type": "object", "properties": {
+         "variable": {"type": "string"}, "year_from": {"type": "integer"}, "year_to": {"type": "integer"}},
+         "required": [], "additionalProperties": False}},
+]
+HANDLERS = {"nexus_batch_simulate": tool_batch, "nexus_validate_causal_dag": tool_dag,
+            "nexus_mutate_social_law": tool_mutate, "nexus_query_realworld": tool_realworld}
+
+
+def handle(msg):
+    method = msg.get("method")
+    mid = msg.get("id")
+    if method == "initialize":
+        return {"jsonrpc": "2.0", "id": mid, "result": {
+            "protocolVersion": "2024-11-05",
+            "capabilities": {"tools": {}},
+            "serverInfo": {"name": "nexus-causal-mcp", "version": "1.0.0"}}}
+    if method in ("notifications/initialized", "notifications/cancelled") or (mid is None and method):
+        return None
+    if method == "tools/list":
+        return {"jsonrpc": "2.0", "id": mid, "result": {"tools": TOOLS}}
+    if method == "tools/call":
+        params = msg.get("params") or {}
+        name = params.get("name")
+        if name not in HANDLERS:
+            return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32602, "message": "tool desconocida: %s" % name}}
+        try:
+            result = HANDLERS[name](params.get("arguments") or {})
+            return {"jsonrpc": "2.0", "id": mid, "result": {
+                "content": [{"type": "text", "text": json.dumps(result, ensure_ascii=False)}],
+                "isError": bool(isinstance(result, dict) and result.get("error"))}}
+        except Exception as e:
+            return {"jsonrpc": "2.0", "id": mid, "result": {
+                "content": [{"type": "text", "text": json.dumps({"error": str(e)})}], "isError": True}}
+    if method == "ping":
+        return {"jsonrpc": "2.0", "id": mid, "result": {}}
+    if mid is not None:
+        return {"jsonrpc": "2.0", "id": mid, "error": {"code": -32601, "message": "método no encontrado"}}
+    return None
+
+
+def main():
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            msg = json.loads(line)
+        except Exception as e:
+            print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(e)}}), flush=True)
+            continue
+        resp = handle(msg)
+        if resp is not None:
+            print(json.dumps(resp, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()

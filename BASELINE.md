@@ -1,7 +1,7 @@
 # BASELINE, NEXUS 1 (tanda 1)
 
 Fecha: 2026-12-18 17:16:00
-Originales: **no modificados**. Esta copia de trabajo está en `C:\Users\29647\AppData\Local\Temp\opencode\nexus1`.
+Originales: **no modificados**. Esta copia de trabajo está en `<temp>\nexus1`.
 
 ## Puntos de control
 

@@ -7,6 +7,8 @@ use std::os::raw::{c_char, c_double, c_uint, c_void};
 
 use crate::qsd::clamp;
 use crate::rng::Rng;
+use crate::batch::{self, BatchSeedResult};
+use crate::dag;
 use crate::{meta, power};
 use std::slice;
 
@@ -231,6 +233,157 @@ pub extern "C" fn nexus_metaqsd_rules_hash(
         Ok(h) => write_out(h.as_bytes(), out, cap, out_len),
         Err(_) => -3,
     }
+}
+
+// ---------------------------------------------------------------------------
+// C: motor paralelo multi semilla (batch.rs)
+// ---------------------------------------------------------------------------
+
+#[no_mangle]
+pub unsafe extern "C" fn nexus_batch_run(
+    seeds_ptr: *const u64,
+    n_seeds: usize,
+    steps_per_seed: u64,
+    out_ptr: *mut BatchSeedResult,
+) -> i32 {
+    if n_seeds == 0 {
+        return 0;
+    }
+    if seeds_ptr.is_null() || out_ptr.is_null() {
+        return -1;
+    }
+    let seeds = slice::from_raw_parts(seeds_ptr, n_seeds);
+    let results = batch::run_batch(seeds, steps_per_seed);
+    let out = slice::from_raw_parts_mut(out_ptr, n_seeds);
+    out.copy_from_slice(&results);
+    0
+}
+
+/// Versión secuencial explícita (referencia de paridad y baseline de throughput).
+#[no_mangle]
+pub unsafe extern "C" fn nexus_batch_run_sequential(
+    seeds_ptr: *const u64,
+    n_seeds: usize,
+    steps_per_seed: u64,
+    out_ptr: *mut BatchSeedResult,
+) -> i32 {
+    if n_seeds == 0 {
+        return 0;
+    }
+    if seeds_ptr.is_null() || out_ptr.is_null() {
+        return -1;
+    }
+    let seeds = slice::from_raw_parts(seeds_ptr, n_seeds);
+    let results = batch::run_sequential(seeds, steps_per_seed);
+    let out = slice::from_raw_parts_mut(out_ptr, n_seeds);
+    out.copy_from_slice(&results);
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn nexus_batch_result_size() -> u32 {
+    std::mem::size_of::<BatchSeedResult>() as u32
+}
+
+// ---------------------------------------------------------------------------
+// D: CausalDAG: validación topológica + anterioridad temporal + centralidad
+// ---------------------------------------------------------------------------
+
+unsafe fn dag_impl(
+    event_ids: *const u64,
+    years: *const i64,
+    edges_from: *const usize,
+    edges_to: *const usize,
+    n_nodes: usize,
+    n_edges: usize,
+    out_outdegree: *mut f64,
+    out_depth: *mut f64,
+    out_centrality: *mut f64,
+    out_error_node: *mut usize,
+) -> i32 {
+    if let Some(p) = out_error_node.as_mut() {
+        *p = usize::MAX;
+    }
+    if n_nodes == 0 {
+        return 0;
+    }
+    if event_ids.is_null() || years.is_null() || out_centrality.is_null() {
+        return -3;
+    }
+    if n_edges > 0 && (edges_from.is_null() || edges_to.is_null()) {
+        return -3;
+    }
+    let ids = slice::from_raw_parts(event_ids, n_nodes);
+    let yrs = slice::from_raw_parts(years, n_nodes);
+    let from: &[usize] = if n_edges == 0 { &[] } else { slice::from_raw_parts(edges_from, n_edges) };
+    let to: &[usize] = if n_edges == 0 { &[] } else { slice::from_raw_parts(edges_to, n_edges) };
+    match dag::analyze(ids, yrs, from, to, n_nodes) {
+        Ok(res) => {
+            unsafe {
+                std::ptr::copy_nonoverlapping(res.centrality.as_ptr(), out_centrality, n_nodes);
+                if !out_outdegree.is_null() {
+                    std::ptr::copy_nonoverlapping(res.out_degree.as_ptr(), out_outdegree, n_nodes);
+                }
+                if !out_depth.is_null() {
+                    std::ptr::copy_nonoverlapping(res.max_depth.as_ptr(), out_depth, n_nodes);
+                }
+            }
+            0
+        }
+        Err((code, node)) => {
+            if let Some(p) = out_error_node.as_mut() {
+                *p = node;
+            }
+            code
+        }
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn nexus_dag_analyze(
+    event_ids: *const u64,
+    years: *const i64,
+    edges_from: *const usize,
+    edges_to: *const usize,
+    n_nodes: usize,
+    n_edges: usize,
+    out_centrality: *mut f64,
+    out_error_node: *mut usize,
+) -> i32 {
+    dag_impl(event_ids, years, edges_from, edges_to, n_nodes, n_edges,
+             std::ptr::null_mut(), std::ptr::null_mut(), out_centrality, out_error_node)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn nexus_dag_analyze_full(
+    event_ids: *const u64,
+    years: *const i64,
+    edges_from: *const usize,
+    edges_to: *const usize,
+    n_nodes: usize,
+    n_edges: usize,
+    out_outdegree: *mut f64,
+    out_depth: *mut f64,
+    out_centrality: *mut f64,
+    out_error_node: *mut usize,
+) -> i32 {
+    dag_impl(event_ids, years, edges_from, edges_to, n_nodes, n_edges,
+             out_outdegree, out_depth, out_centrality, out_error_node)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn nexus_dag_validate(
+    event_ids: *const u64,
+    years: *const i64,
+    edges_from: *const usize,
+    edges_to: *const usize,
+    n_nodes: usize,
+    n_edges: usize,
+    out_centrality: *mut f64,
+    out_error_node: *mut usize,
+) -> i32 {
+    nexus_dag_analyze(event_ids, years, edges_from, edges_to, n_nodes, n_edges,
+                      out_centrality, out_error_node)
 }
 
 #[cfg(test)]

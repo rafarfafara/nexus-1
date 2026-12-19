@@ -2,7 +2,7 @@
 
 *Generado por `herramientas/grafo_contratos.py` (A8). Análisis estático, solo lectura: no ejecuta la simulación ni modifica el motor.*
 
-- Motor: `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria`
+- Motor: `<legacy>\nexus0_memoria`
 - Campos de `SimState`: **43**
 - Módulos analizados: **21**
 - Campos escritos: **40** · leídos: **42** · mutados por método: **1**

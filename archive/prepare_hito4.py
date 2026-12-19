@@ -1,6 +1,6 @@
 import os, io, csv, hashlib, json, datetime
 
-WS = r"C:\Users\29647\Projects\nexus1"
+WS = r"."
 DATA = os.path.join(WS, "documentacion", "barrido_8m_v3_full")
 MORF = os.path.join(WS, "documentacion", "morfologia_real")
 OUT = os.path.join(WS, "archive")

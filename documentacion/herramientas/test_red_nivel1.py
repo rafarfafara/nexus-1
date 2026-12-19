@@ -14,7 +14,7 @@ import sys
 import unittest
 
 MOTOR = pathlib.Path(
-    r"C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria"
+    r"./codigo"
 )
 PYLIBS = MOTOR.parent / "pylibs"
 if PYLIBS.exists():

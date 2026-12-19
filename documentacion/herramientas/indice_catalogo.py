@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-DOC = Path(r"C:\Users\29647\OneDrive - Plan Sarmiento\Documentos\Proyecto predeterminado\NEXUS0_DOCUMENTACION")
+DOC = Path(r"./documentacion")
 SRC = DOC / "NEXUS0_CATEGORIAS_Y_PREGUNTAS.md"
 
 lineas = SRC.read_text(encoding="utf-8").splitlines()

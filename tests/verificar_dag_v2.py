@@ -1,11 +1,11 @@
 """Compuerta de los hitos 11/12: flag OFF conserva el golden; flag ON da DAG al 100%."""
-import os, sys, subprocess, shutil, hashlib, json, collections
+import os, sys, re, subprocess, shutil, hashlib, json, collections, tempfile
 
-REPO = r"C:\Users\29647\Projects\nexus1"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODE = os.path.join(REPO, "codigo")
-PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
+PY = sys.executable
 CFG = os.path.join(CODE, "tests", "config_smoke_v3_999.toml")
-TMP = r"C:\Users\29647\AppData\Local\Temp\opencode\dag_v2"
+TMP = os.path.join(tempfile.gettempdir(), "nexus1_dag_v2")
 os.makedirs(TMP, exist_ok=True)
 original = open(CFG, encoding="utf-8").read()
 EXPECTED_OFF = "88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197"
@@ -14,10 +14,7 @@ EXPECTED_OFF = "88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197
 def run(name, enable):
     out = os.path.join(TMP, "out_" + name)
     if os.path.isdir(out): shutil.rmtree(out)
-    cfg = original.replace(
-        'save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/smoke_v3_999"',
-        'save_dir       = "%s"' % out.replace("\\", "/"),
-    )
+    cfg = re.sub(r'save_dir\s*=\s*"[^"]+"', 'save_dir = "%s"' % out.replace("\\", "/"), original)
     cp = os.path.join(TMP, "cfg_" + name + ".toml")
     with open(cp, "w", encoding="utf-8") as f: f.write(cfg)
     env = dict(os.environ); env["PYTHONHASHSEED"]="0"; env["PYTHONIOENCODING"]="utf-8"

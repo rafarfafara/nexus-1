@@ -1,7 +1,7 @@
 import os, io
 
-ROOT = r"C:\Users\29647\Projects\nexus1"
-OLD = r"C:\Users\29647\Projects\nexus1"
+ROOT = r"."
+OLD = r"."
 NEW = ROOT
 OLDE = OLD.replace("\\", "\\\\")
 NEWE = NEW.replace("\\", "\\\\")

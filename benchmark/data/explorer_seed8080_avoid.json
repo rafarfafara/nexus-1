@@ -1,0 +1,312 @@
+{
+ "summary": {
+  "seed": 8080,
+  "nexus_signal_total": 459,
+  "reflex_revelation_total": 3,
+  "intents": {
+   "avoid": 459
+  },
+  "first_revelation_year": 11160000,
+  "last_signal_year": 15980000
+ },
+ "events": [
+  {
+   "year": 11160000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11160000,
+   "type": "reflex_revelation",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11180000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11200000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11220000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11240000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11260000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11280000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11300000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11320000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11340000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11360000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11380000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11400000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11420000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11440000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11460000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11480000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11500000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11520000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11540000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11560000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11580000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11600000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11620000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11640000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11660000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11680000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11700000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11720000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11740000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11760000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11780000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11800000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11820000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11840000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11860000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11880000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11900000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11920000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 11940000,
+   "type": "nexus_signal",
+   "intent": "avoid",
+   "mode": "theory",
+   "civ_id": 2
+  },
+  {
+   "year": 13740000,
+   "type": "reflex_revelation",
+   "mode": "theory",
+   "civ_id": 4
+  },
+  {
+   "year": 13920000,
+   "type": "reflex_revelation",
+   "mode": "theory",
+   "civ_id": 1
+  }
+ ]
+}

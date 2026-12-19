@@ -2,7 +2,7 @@
 
 Generado: 2026-11-21 22:12:01  
 Fuente: `NEXUS0_CATEGORIAS_Y_PREGUNTAS.md`  
-Código escaneado (solo lectura): `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\extracted\nexus0`, `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria`, 146 archivos `.py`.
+Código escaneado (solo lectura): `<legacy>\extracted\nexus0`, `<legacy>\nexus0_memoria`, 146 archivos `.py`.
 
 ## Resumen
 

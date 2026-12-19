@@ -5,7 +5,7 @@ year_step      = 100
 snapshot_every = 10_000_000
 stop_at        = 20_000_000
 verbose        = false
-save_dir       = "./data_test"
+save_dir = "tmp/data_test"
 difficulty     = "easy"
 
 [world]

@@ -13,7 +13,7 @@ import sys
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "barrido_8m_v2")
 PAPER = os.path.join(BASE, "PAPER_NEXUS0.md")
-GOLDEN = r"C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria\tests\golden_memory.json"
+GOLDEN = r"./codigo/tests/golden_memory.json"
 EXPECTED_GOLDEN = "23f15850dc7d8e32ac521c3695a1c914a0899d251dcdabc0c954755fdf801cd9"
 
 fails = []

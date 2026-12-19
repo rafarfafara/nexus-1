@@ -1,8 +1,8 @@
 import os, sys, json
-REPO = r"C:\Users\29647\Projects\nexus1"
+REPO = r"."
 sys.path.insert(0, os.path.join(REPO, "nexus-causal"))
 from nexus_causal import columnar as col
-p = r"C:\Users\29647\OneDrive - Plan Sarmiento\Documentos\Proyecto predeterminado\NEXUS0_DOCUMENTACION\barrido_8m_v3_full\events_seed_7.json"
+p = r"./documentacion\barrido_8m_v3_full\events_seed_7.json"
 events = json.load(open(p, encoding="utf-8"))
 rebuilt = col.from_columns(col.to_columns(events))
 for i, (a, b) in enumerate(zip(events, rebuilt)):

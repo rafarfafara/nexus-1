@@ -106,6 +106,34 @@ pub fn from_pairs(pairs: &[(&str, f64)]) -> BTreeMap<String, f64> {
     pairs.iter().map(|(k, v)| (k.to_string(), *v)).collect()
 }
 
+/// Versión sin allocaciones de la presión qsd canónica para el motor paralelo.
+/// Misma fórmula: p = clamp(a_emp * composición(f_i), 0, 1), redondeada a 1e-10.
+pub fn fast_p(a_emp: f64, factors: &[f64], composition: &str, inhibition: &[usize], saturation: f64) -> f64 {
+    let mut prod = 1.0f64;
+    for (i, raw) in factors.iter().enumerate() {
+        let v = clamp(*raw);
+        if inhibition.contains(&i) {
+            continue;
+        }
+        if composition == "or" {
+            prod *= 1.0 - v;
+        } else {
+            prod *= v;
+        }
+    }
+    if composition == "or" {
+        prod = 1.0 - prod;
+    }
+    for idx in inhibition {
+        if let Some(v) = factors.get(*idx) {
+            prod *= 1.0 - clamp(*v);
+        }
+    }
+    let prod = clamp(prod);
+    let p = (a_emp.max(0.0) * prod + saturation.max(0.0)).min(1.0);
+    (p * 1e10).round() / 1e10
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

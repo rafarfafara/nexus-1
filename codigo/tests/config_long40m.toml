@@ -5,7 +5,7 @@ year_step      = 100
 snapshot_every = 10_000_000
 stop_at        = 40_000_000
 verbose        = false
-save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/long40m"
+save_dir = "tmp/long40m"
 difficulty     = "easy"
 
 [world]

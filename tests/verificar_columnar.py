@@ -1,13 +1,13 @@
 """Hito 9 (prototipo CSV, no Parquet): round trip exacto sobre datos reales."""
 import os, sys, json
 
-REPO = r"C:\Users\29647\Projects\nexus1"
+REPO = r"."
 sys.path.insert(0, os.path.join(REPO, "nexus-causal"))
 from nexus_causal import columnar as col
 
 sources = [
-    r"C:\Users\29647\AppData\Local\Temp\opencode\dag_v2\out_on\events.json",
-    r"C:\Users\29647\OneDrive - Plan Sarmiento\Documentos\Proyecto predeterminado\NEXUS0_DOCUMENTACION\barrido_8m_v3_full\events_seed_7.json",
+    r"C:/temp/nexus1_tmp\dag_v2\out_on\events.json",
+    r"./documentacion\barrido_8m_v3_full\events_seed_7.json",
 ]
 for p in sources:
     if not os.path.exists(p):

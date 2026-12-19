@@ -2,7 +2,7 @@
 
 *Cada hallazgo de `MATURIDAD.md` se reproduce como un test que **debe fallar** con el código actual. Un test que pasa aquí es un error de medición. Resultado registrado lote por lote; el pase a verde se documenta en `ESTADO.md` con su `attack-<id>.md`.*
 
-**Motor bajo prueba:** `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria\`
+**Motor bajo prueba:** `<legacy>\nexus0_memoria\`
 **Python:** `C:\Program Files\LibreOffice\program\python.exe` (3.12.13)
 **Fecha de inicio:** 21/11/2026 · **Modo:** A/B · **git:** no
 

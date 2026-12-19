@@ -1,10 +1,10 @@
 """Doble corrida smoke con hash seeds 0 y 1, salidas separadas, comparación byte a byte."""
-import os, sys, subprocess, hashlib, shutil, json
+import os, sys, re, subprocess, hashlib, shutil, json, tempfile
 
-CODE = r"C:\Users\29647\Projects\nexus1\codigo"
-PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
+CODE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "codigo")
+PY = sys.executable
 CFG = os.path.join(CODE, "tests", "config_smoke_v3_999.toml")
-TMP = r"C:\Users\29647\AppData\Local\Temp\opencode\det_smoke"
+TMP = os.path.join(tempfile.gettempdir(), "nexus1_det_smoke")
 os.makedirs(TMP, exist_ok=True)
 
 original = open(CFG, encoding="utf-8").read()
@@ -13,10 +13,7 @@ for seed in ("0", "1"):
     outdir = os.path.join(TMP, "out_" + seed)
     if os.path.isdir(outdir):
         shutil.rmtree(outdir)
-    cfg = original.replace(
-        'save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/smoke_v3_999"',
-        'save_dir       = "%s"' % outdir.replace("\\", "/"),
-    )
+    cfg = re.sub(r'save_dir\s*=\s*"[^"]+"', 'save_dir = "%s"' % outdir.replace("\\", "/"), original)
     cfg_path = os.path.join(TMP, "cfg_%s.toml" % seed)
     with open(cfg_path, "w", encoding="utf-8") as f:
         f.write(cfg)

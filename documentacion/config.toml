@@ -7,7 +7,7 @@ year_step      = 100             # granularidad del loop
 snapshot_every = 500_000         # cada cuantos años imprime snapshot
 stop_at        = 100_000_000     # 0 = correr hasta max_years (benchmark: 100M)
 verbose        = true
-save_dir       = "./data"
+save_dir = "tmp/data"
 
 [world]
 seed           = 42

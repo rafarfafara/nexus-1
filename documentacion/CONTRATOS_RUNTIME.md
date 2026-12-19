@@ -2,7 +2,7 @@
 
 *Generado por `herramientas/contratos_runtime.py` (A8b). Instrumentación de una corrida real: no modifica el motor ni el golden.*
 
-- Motor: `C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria`
+- Motor: `<legacy>\nexus0_memoria`
 - Ventana: seed 42, año 0 → **1,600,000**
 - Civilizaciones: **2** · eventos totales: **2444**
 - Tipos de evento emitidos: **24** · handlers suscritos: **24**

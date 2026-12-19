@@ -8,5 +8,10 @@
     {"sistema": "random", "accuracy": 0.1667, "fuente": "PAPER_NEXUS0.md:136"}
   ],
   "modelos_frontera": [],
-  "nota": "No se evaluó a GPT/Claude/Gemini/Llama/DeepSeek. Requiere aprobación y créditos."
+  "conteos_por_tarea": {"1": 242, "2": 5, "3": 40, "4": 24},
+  "total_preguntas": 311,
+  "golden_hash_flag_off": "88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197",
+  "golden_hash_v3": "17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef",
+  "speedup_rust_vs_python": 271.6,
+  "nota": "No se evaluaron GPT/Claude/Gemini/Llama/DeepSeek. Requiere aprobación y créditos."
 }

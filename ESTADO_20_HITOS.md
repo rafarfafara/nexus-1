@@ -1,6 +1,6 @@
 # Estado consolidado de los 20 hitos, NEXUS 1
 
-**Fecha:** 18/12/2026 · **Repo aislado:** `C:\Users\29647\Projects\nexus1` · **Commits:** 24
+**Fecha:** 18/12/2026 · **Repo aislado:** `<repo>` · **Commits:** 24
 
 Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión, credenciales o toolchain.
 
@@ -78,7 +78,7 @@ Leyenda: ✅ verificado · ◐ parcial/preparado · ⛔ bloqueado por decisión,
 
 ## Desbloqueos aplicados (tercera actualización)
 
-- **Bloqueo A (Rust exe):** repo movido a `C:\Users\29647\Projects\nexus1` y rutas actualizadas.
+- **Bloqueo A (Rust exe):** repo movido a `<repo>` y rutas actualizadas.
   El exe sigue bloqueado, pero se compiló `nexus_core.dll` (1.275.227 bytes) con
   `crate-type = ["rlib","cdylib"]` y se cargó con `ctypes`. `tests/verificar_dll.py`:
   draws[0] 0,19725698408945957 idéntico al oráculo, error máximo 0,0;

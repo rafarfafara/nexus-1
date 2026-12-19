@@ -114,6 +114,29 @@ presence. Only two of ten morphological modules (\texttt{thermoregulation}, \tex
 appear in every species; three to four distinct shapes per seed. Forty two deterministic PNGs with
 a manifest are archived. The mechanism is auditable but the explored morphological space is small.
 
+\section{NEXUS-1 Extensions}
+\subsection{Rust C ABI and Parallel Batch Execution (271.6x)}
+The core modules for deterministic RNG, qsd pressure, TLV power vectors and Meta-QSD rule genomes are implemented in Rust and exposed through a C ABI loaded with ctypes from \texttt{nexus\_core.dll}. The primitive RNG benchmark measures 65.5M draws/s in Rust against 241k draws/s in Python, a 271.6x speedup. A parallel multi-seed engine uses \texttt{std::thread::scope} with zero external crates and reproduces exactly the same per-seed \texttt{final\_hash} as the sequential path. The golden hash with flags off remains \texttt{88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197}; the historical v3 hash is \texttt{17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef}.
+
+\subsection{Causal DAG and Meta-QSD Rule Mutation}
+Each event records an exact causal DAG node: identifier, parent identifiers, equation, weights, factors and RNG branch. A Rust validator uses an iterative three-colour DFS for cycles and strict temporal precedence, then computes out-degree and longest cascade depth. On seed 7 (5,845 events, 17,529 edges) it finishes in about 1.6 ms with zero cycles and zero temporal violations. Meta-QSD represents a civilization's social law as a TLV genome whose weights and terms mutate through point, duplication, deletion and recombination operators.
+
+\subsection{NEXUS-CausalBench (4 Tasks and Canary Protocol)}
+NEXUS-CausalBench contains 311 public local items: Task 1 direct causal attribution (242 items, at least three factors, 100\% tick-captured ground truth), Task 2 Pearl-style counterfactual intervention (5 items), Task 3 hidden-variable inference of reflexive K (40 items), and Task 4 AI-safety observer detection and response (24 items). The unified file enforces a maximum 25\% share per answer option and stores an \texttt{item\_sha256} per row. A 10\% canary set permutes variable names against numeric weights to flag heuristic bias. Internal tests: 274.
+
+\begin{table}[h]
+\centering
+\caption{Leaderboard placeholder, to be filled only with approved model results.}
+\begin{tabular}{lccc}
+\toprule
+System & Task 1 & Task 2 & Task 4 \\
+\midrule
+Local majority baseline & pending & pending & pending \\
+Frontier models & pending & pending & pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Limitations}
 \begin{enumerate}
   \item No external validation: no foreign model was trained on these data.

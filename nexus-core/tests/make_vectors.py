@@ -1,7 +1,7 @@
 """Genera vectores dorados desde el motor Python (oráculo) para el test diferencial Rust."""
 import json, os, sys
 
-CODE = r"C:\Users\29647\Documents\kimi\tasks\2026-11-06\20-19-21-a6a36729\nexus0_memoria"
+CODE = r"./codigo"
 sys.path.insert(0, CODE)
 
 from core.rng import Rng

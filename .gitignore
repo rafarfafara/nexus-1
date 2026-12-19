@@ -1,0 +1,10 @@
+
+# generado / pesado, fuera de git
+__pycache__/
+*.pyc
+*.pkl
+*.log
+nexus-core/target/
+benchmark/.cache/
+codigo/data/events.json
+documentacion/barrido_8m_v3_full/events_seed_*.json

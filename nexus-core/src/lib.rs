@@ -2,6 +2,8 @@
 //! Python sigue siendo el oráculo hasta que cada lote coincida byte a byte.
 //! Licencia Apache 2.0.
 
+pub mod batch;
+pub mod dag;
 pub mod events;
 pub mod ffi;
 pub mod meta;
@@ -10,6 +12,8 @@ pub mod qsd;
 pub mod rng;
 pub mod sha256;
 pub mod tlv;
+
+pub use rng::Rng as NexusRng;
 
 pub const YEAR_STEP: u64 = 100;
 

@@ -1,19 +1,16 @@
 """Mide años/s del motor Python sobre una corrida acotada (evidencia del hito 10)."""
-import os, sys, time, subprocess, shutil, json
+import os, sys, re, time, subprocess, shutil, json, tempfile
 
-CODE = r"C:\Users\29647\Projects\nexus1\codigo"
-PY = r"C:\Users\29647\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe"
+CODE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "codigo")
+PY = sys.executable
 CFG = os.path.join(CODE, "tests", "config_smoke_v3_999.toml")
-TMP = r"C:\Users\29647\AppData\Local\Temp\opencode\bench10"
+TMP = os.path.join(tempfile.gettempdir(), "nexus1_bench10")
 os.makedirs(TMP, exist_ok=True)
 OUT = os.path.join(TMP, "out")
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 
 original = open(CFG, encoding="utf-8").read()
-cfg = original.replace(
-    'save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/smoke_v3_999"',
-    'save_dir       = "%s"' % OUT.replace("\\", "/"),
-)
+cfg = re.sub(r'save_dir\s*=\s*"[^"]+"', 'save_dir = "%s"' % OUT.replace("\\", "/"), original)
 cfg_path = os.path.join(TMP, "cfg.toml")
 with open(cfg_path, "w", encoding="utf-8") as f: f.write(cfg)
 

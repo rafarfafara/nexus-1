@@ -5,7 +5,7 @@ year_step      = 100
 snapshot_every = 10_000_000
 stop_at        = 2000000
 verbose        = false
-save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/smoke_v3_999"
+save_dir = "tmp/smoke_v3_999"
 difficulty     = "easy"
 
 [world]

@@ -5,7 +5,7 @@ year_step      = 100
 snapshot_every = 10_000_000
 stop_at        = 8000000
 verbose        = false
-save_dir       = "C:/Users/29647/AppData/Local/Temp/opencode/sweep_v3_11"
+save_dir = "tmp/sweep_v3_11"
 difficulty     = "easy"
 
 [world]

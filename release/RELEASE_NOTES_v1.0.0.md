@@ -52,8 +52,8 @@ de 500 ítems. Licencia Apache 2.0.
 - Nivel 4: las 4 revelaciones históricas de 16 M son `avoid`; `attract` se usa
   como señuelo. `reflex_revelation` es una señal determinista del módulo
   reflexivo, no se afirma conciencia ni intención.
-- El DOI de Zenodo se emitirá al activar el repositorio en Zenodo y publicar
-  esta release; hasta entonces citar el repositorio.
+- DOI de Zenodo: <https://doi.org/10.5281/zenodo.25423451> (concepto, todas las
+  versiones: <https://doi.org/10.5281/zenodo.25423450>).
 
 ## Reproducir
 

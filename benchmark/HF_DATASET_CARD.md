@@ -83,6 +83,8 @@ python benchmark/generar_split_privado.py --secret-seed 20260101 --assert-fresh
 
 ## Licencia y cita
 
-Apache License 2.0 (`LICENSE` en el repositorio). Sin DOI asignado todavía;
-hasta entonces citar el repositorio <https://github.com/rafarfafara/nexus-1>.
+Apache License 2.0 (`LICENSE` en el repositorio). DOI del software (concepto,
+todas las versiones): <https://doi.org/10.5281/zenodo.25423450>; versión v1.0.0:
+<https://doi.org/10.5281/zenodo.25423451>. Repositorio:
+<https://github.com/rafarfafara/nexus-1>.
 Más detalle: `benchmark/PRUEBA_MAXIMA_V2.md` y `preprint/NEXUS-1_Preprint.pdf`.

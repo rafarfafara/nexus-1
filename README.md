@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423450.svg)](https://doi.org/10.5281/zenodo.25423450)
+
 # NEXUS 0 / NEXUS 1, copia de trabajo aislada
 
 Este README es una **copia** del original. El original no fue modificado.
@@ -125,6 +127,7 @@ No se publicó, subió ni envió nada a servicios externos. Licencia: **Apache L
 ## Enlaces
 
 - Repositorio: <https://github.com/rafarfafara/nexus-1> (Apache 2.0)
+- DOI Zenodo (concepto, todas las versiones): <https://doi.org/10.5281/zenodo.25423450> — versión v1.0.0: <https://doi.org/10.5281/zenodo.25423451>
 - Demo interactiva (GitHub Pages): <https://rafarfafara.github.io/nexus-1/>
 - Preprint PDF: [`preprint/NEXUS-1_Preprint.pdf`](preprint/NEXUS-1_Preprint.pdf)
 - Notas de la release v1.0.0: [`release/RELEASE_NOTES_v1.0.0.md`](release/RELEASE_NOTES_v1.0.0.md)

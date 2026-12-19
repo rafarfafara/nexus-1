@@ -1,8 +1,10 @@
 # Zenodo record 25423451 — metadata update (English)
 
-Ready-to-paste metadata for editing the published v1.0.0 record
-(<https://zenodo.org/records/25423451>). The current record still lists the author
-as `rafarfafara` and a Spanish description with outdated "pending" notes.
+Metadata applied to the published v1.0.0 record on 2026-12-19 via the Zenodo
+REST API (edit draft + publish): <https://zenodo.org/records/25423451>.
+Verified on the public API: author `Romera Cordo, Rafael Argentino`, English
+description, related Hugging Face dataset identifier (`isSupplementedBy`) and
+clean title. Kept here as the source of the record text.
 
 ## Fields
 

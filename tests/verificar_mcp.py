@@ -45,6 +45,11 @@ msgs = [
     {"jsonrpc": "2.0", "id": 10, "method": "tools/call",
      "params": {"name": "run_probe_experiment",
                 "arguments": {"universe_id": TOKEN, "variable": "legitimidad", "value": 0.5}}},
+    # aislamiento de sesiones: otro session_id tiene su propio presupuesto de 3
+    {"jsonrpc": "2.0", "id": 11, "method": "tools/call",
+     "params": {"name": "run_probe_experiment",
+                "arguments": {"universe_id": TOKEN, "variable": "estabilidad", "value": 0.0,
+                              "session_id": "otro-cliente"}}},
 ]
 payload = "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in msgs)
 out, err = p.communicate(payload, timeout=120)
@@ -91,7 +96,13 @@ p3 = content(by_id[9])
 assert p3["ok"] and p3["probes_used"] == 3 and p3["probes_left"] == 0, p3
 rej = json.loads(by_id[10]["result"]["content"][0]["text"])
 assert by_id[10]["result"].get("isError") and rej.get("error") == "presupuesto_agotado", rej
+# otro session_id no comparte el presupuesto agotado del session_id por defecto
+iso = content(by_id[11])
+assert iso["ok"] and iso["probes_left"] == 2 and iso["probes_used"] == 1, iso
+probe_schema = next(t for t in tools if t["name"] == "run_probe_experiment")["inputSchema"]
+assert "session_id" in probe_schema["properties"], probe_schema
 print("MCP PASS", {"tools": sorted(names), "batch_first": batch["results"][0]["final_hash"],
                    "dag_max_c": dag["max_centrality"], "mut_equation": mut["equation"],
                    "realworld_obs": rw["total_observaciones"],
-                   "probe_p_riesgo": p2["observation"]["p"], "probe_budget": "3/3 + rechazo"})
+                   "probe_p_riesgo": p2["observation"]["p"], "probe_budget": "3/3 + rechazo",
+                   "probe_session_isolation": True})

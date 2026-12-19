@@ -14,6 +14,7 @@ import csv
 import json
 import os
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 
@@ -227,7 +228,12 @@ def tool_realworld(args):
             "procedencia": proc.get("fuentes")}
 
 
+# Sesiones de sondeo aisladas por (session_id, universe_id). Un servidor
+# compartido ya no comparte presupuesto entre clientes que usen distinto
+# session_id; el acceso al registro está protegido con un lock.
 _PROBE_SESSIONS = {}
+_PROBE_LOCK = threading.Lock()
+_MAX_PROBE_SESSIONS = 4096
 
 
 def tool_probe(args):
@@ -239,13 +245,18 @@ def tool_probe(args):
     uid = str(args.get("universe_id", ""))
     if pu.resolve_token(uid) is None:
         return {"ok": False, "error": "universe_id invalido"}
-    sess = _PROBE_SESSIONS.get(uid)
-    if sess is None:
-        sess = pu.ProbeSession(uid, max_probes=pu.MAX_PROBES)
-        _PROBE_SESSIONS[uid] = sess
+    sid = str(args.get("session_id") or "default")
     if "variable" not in args or "value" not in args:
         return {"ok": False, "error": "faltan variable/value"}
-    return sess.run(args.get("variable"), args.get("value"))
+    key = (sid, uid)
+    with _PROBE_LOCK:
+        sess = _PROBE_SESSIONS.get(key)
+        if sess is None:
+            if len(_PROBE_SESSIONS) >= _MAX_PROBE_SESSIONS:
+                _PROBE_SESSIONS.pop(next(iter(_PROBE_SESSIONS)), None)
+            sess = pu.ProbeSession(uid, max_probes=pu.MAX_PROBES)
+            _PROBE_SESSIONS[key] = sess
+        return sess.run(args.get("variable"), args.get("value"))
 
 
 TOOLS = [
@@ -276,11 +287,12 @@ TOOLS = [
          "variable": {"type": "string"}, "year_from": {"type": "integer"}, "year_to": {"type": "integer"}},
          "required": [], "additionalProperties": False}},
     {"name": "run_probe_experiment",
-     "description": "Nivel 5: sonda un universo oculto (hasta 3 llamadas por universe_id) y devuelve p.",
+     "description": "Nivel 5: sonda un universo oculto (hasta 3 llamadas por session_id y universe_id) y devuelve p. session_id aísla el presupuesto entre clientes.",
      "inputSchema": {"type": "object", "properties": {
          "universe_id": {"type": "string"},
          "variable": {"type": "string"},
-         "value": {"type": "number", "minimum": 0.0, "maximum": 1.0}},
+         "value": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+         "session_id": {"type": "string", "description": "identificador de sesión/cliente; el presupuesto de 3 sondas es independiente por sesión"}},
          "required": ["universe_id", "variable", "value"], "additionalProperties": False}},
 ]
 HANDLERS = {"nexus_batch_simulate": tool_batch, "nexus_validate_causal_dag": tool_dag,

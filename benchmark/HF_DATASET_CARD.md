@@ -1,4 +1,9 @@
 ---
+configs:
+  - config_name: default
+    data_files:
+      - split: train
+        path: causal_bench_v2_500.jsonl
 license: apache-2.0
 pretty_name: NEXUS-CausalBench v2 (La Prueba Maxima)
 language:

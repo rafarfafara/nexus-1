@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -126,12 +127,19 @@ def check_cross_numbers():
 
 def run_suite():  # pragma: no cover - ejecutado por CLI completa
     problems = []
-    # 1) verificadores raíz
-    for p in sorted((ROOT / "tests").glob("verificar_*.py")):
+    # 1) verificadores raíz (progreso linea por linea para que quede en el log)
+    tests = sorted((ROOT / "tests").glob("verificar_*.py"))
+    print("suite: %d verificadores" % len(tests), flush=True)
+    for p in tests:
+        t0 = time.perf_counter()
         r = subprocess.run([sys.executable, str(p)], cwd=str(ROOT),
                            env=dict(os.environ, PYTHONIOENCODING="utf-8"),
                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        if r.returncode != 0:
+        dt = time.perf_counter() - t0
+        if r.returncode == 0:
+            print("  ok %s (%.1fs)" % (p.name, dt), flush=True)
+        else:
+            print("  FALLO %s rc=%s (%.1fs)" % (p.name, r.returncode, dt), flush=True)
             problems.append("falló %s rc=%s" % (p.name, r.returncode))
     # 2) unittest de la suite histórica (flags OFF)
     env = dict(os.environ)
@@ -140,8 +148,11 @@ def run_suite():  # pragma: no cover - ejecutado por CLI completa
         env.pop(k, None)
     env["PYTHONIOENCODING"] = "utf-8"
     env["PYTHONHASHSEED"] = "0"
+    print("unittest codigo/tests (incluye test_memory_integration, lento)...", flush=True)
+    t0 = time.perf_counter()
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-q"],
                        cwd=str(ROOT / "codigo"), env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    print("unittest rc=%s (%.1fs)" % (r.returncode, time.perf_counter() - t0), flush=True)
     if r.returncode != 0:
         problems.append("unittest codigo/tests rc=%s: %s" % (r.returncode, r.stderr.decode("utf-8", "ignore")[-400:]))
     return problems

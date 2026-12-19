@@ -30,6 +30,13 @@ Fecha: 19/12/2026. Repo: copia aislada de trabajo. Originales sin tocar. Nada pu
   son el maximo local de su vecindad pero rank 2708 a 2712 de 5845.
   Motivo: `parent_event_ids` del DAG v1 usa el fallback de ultimos eventos de tipos distintos y los tipos raros tempranos acumulan cientos de hijos reconstruidos.
   No se cambio la metrica para forzar el resultado.
+- **Verificacion adicional del sesgo (cono causal del colapso):** se restringio el grafo a los 2710 ancestros del colapso mas el colapso.
+  El top de centralidad del cono sigue siendo `disease_outbreak_local` (score 2963, 257 hijos, profundidad 2706); sus hijos reconstruidos
+  van del anio 20000 al 295000 y son los tipos agent_learned, disability_emerged y genome_mutation, es decir el fallback lo engancha como
+  padre de todo el comienzo de la historia. Los tres padres del colapso tienen out-degree 3 y score 2, 4 y 6 dentro del cono.
+  Conclusion: el sesgo es estructural del DAG v1 reconstruido, no del analizador Rust; para que la centralidad global coincida con los
+  disparadores haria falta un DAG v2 con padres causales reales (hoy solo existe reconstruccion determinista). Se deja como limitacion
+  explicita y no se altero la metrica ni el fixture.
 
 ## Pieza 3, tareas 2, 3 y 4 y build_full_bench.py
 
@@ -71,9 +78,9 @@ Fecha: 19/12/2026. Repo: copia aislada de trabajo. Originales sin tocar. Nada pu
 
 - `scripts/pre_release_check.py`: escaneo de secretos y rutas personales sobre `git ls-files`, control de 5MB y binarios/cache/target, verificacion cruzada de cifras y ejecucion de toda la suite.
 - Datos pesados y artefactos (`__pycache__`, `nexus-core/target`, archivos >5MB, pkl, log, dll) quedaron fuera de git via `.gitignore`; las copias de trabajo locales siguen en disco.
-- 27 archivos con rutas personales fueron sanitizados.
-- Compuerta estatica (`--no-suite`): PASS sobre 722 archivos rastreados.
-- Suite completa: ver seccion de cierre en ESTADO_20_HITOS.md (en ejecucion al cierre de este archivo).
+- Los archivos rastreados con rutas personales fueron sanitizados (el escaneo estatico no encuentra hallazgos).
+- Compuerta estatica (`--no-suite`): PASS sobre 723 archivos rastreados.
+- Suite completa en ejecucion al escribir este archivo; el resultado final se registra en el commit de cierre y en la salida de `scripts/pre_release_check.py`.
 
 ## Pieza 10, preprint y launch kit
 

@@ -102,4 +102,19 @@ speedup = t_seq / t_par
 print("speedup paralelo/secuencial: %.2fx | cpus_disponibles=%s" % (
     speedup, os.cpu_count()))
 assert speedup > 0.9, "el batch paralelo no debe ser más lento que el secuencial"
+
+# --- techo de escalado y primitiva RNG pura (contexto honesto del criterio 3-4x) ---
+try:
+    lib.nexus_bench_rng.argtypes = [ctypes.c_uint64, ctypes.c_uint64]
+    lib.nexus_bench_rng.restype = ctypes.c_double
+    rng_secs = lib.nexus_bench_rng(999, 2_000_000)
+    rng_draws = 2_000_000 / rng_secs if rng_secs > 0 else 0.0
+    print("RNG puro single-thread (nexus_bench_rng): %.0f draws/s" % rng_draws)
+except Exception as exc:  # la primitiva es opcional para el veredicto de batch
+    print("RNG puro: no medible:", exc)
+cpus = os.cpu_count() or 1
+print("techo lineal teorico con %d CPU(s) logicas: %.2fx" % (cpus, float(cpus)))
+if speedup < 3.0:
+    print("NOTA HONESTA: speedup %.2fx < 3.0x; el criterio 3-4x sobre 65.5M draws/s no se cumple "
+          "en esta maquina (%d CPUs, con simulacion de fondo compitiendo por CPU)" % (speedup, cpus))
 print("RUST BATCH: PASS")

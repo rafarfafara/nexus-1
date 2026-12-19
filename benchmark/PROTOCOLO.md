@@ -29,3 +29,15 @@ Dado un mundo generado con semilla **secreta** y una intervención `do(X=x)`:
 **PREPARADO, NO PUBLICADO.** Necesita aprobación para subir a Hugging Face y anunciar en X.
 Sin credenciales HF no se crea el repo ni el leaderboard en vivo.
 `leaderboard.json` es una plantilla local con los baselines, no resultados de modelos frontera.
+
+## Live Seed v2
+
+Para generar un examen privado fresco de 500 ítems (5 niveles) sin reutilizar los ids
+del split público:
+
+```bash
+python benchmark/generar_split_privado.py --secret-seed <N> --assert-fresh
+```
+
+El archivo queda en `benchmark/private/` (ignorado por git). La especificación completa
+de la versión de 5 niveles está en `benchmark/PRUEBA_MAXIMA_V2.md`.

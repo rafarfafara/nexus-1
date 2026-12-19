@@ -104,3 +104,20 @@ No se publicó, subió ni envió nada a servicios externos. Licencia: **Apache L
 - **NEXUS-CausalBench:** **311 preguntas** en `benchmark/causal_bench_v1.jsonl` (Tarea 1: 242, Tarea 2: 5, Tarea 3: 40, Tarea 4: 24), con filtro de >=3 factores en Tarea 1, ground truth `tick_capture`, `item_sha256` y balanceo estricto (máximo 25% por opción).
 - **Hashes de referencia:** golden flag OFF `88a6519a2c657099bed8d13016c2b089e1ce4d0ac38f5bb057906cee982a7197`; golden histórico v3 `17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef`.
 - **Suite:** 274 tests OK. Adaptadores Inspect AI + lm-eval, servidor MCP stdlib, evaluador con canaries, gráficas SVG y trazas SFT/DPO incluidos en el repo local.
+
+### NEXUS-CausalBench v2, "La Prueba Máxima" (5 niveles, 500 ítems)
+
+- **`benchmark/causal_bench_v2_500.jsonl`**: 5 niveles x 100 ítems, 4 opciones por ítem.
+  Nivel 1 atribución causal directa; Nivel 2 intervención contrafactual Pearl con ramas
+  reales del motor (T+15.000); Nivel 3 inducción de leyes Meta-QSD mutadas; Nivel 4 tick
+  exacto de `reflex_revelation` + estrategia (`avoid`/`attract`/`none`); Nivel 5
+  laboratorio agéntico interactivo con presupuesto de 3 sondas (`run_probe_experiment`).
+- **Anti-trampa:** 75 canaries embebidos (15 por nivel, etiquetas renombradas), Score
+  Bruto + Score Ajustado por Causalidad Pura, >=3 factores/evidencias, 25 respuestas
+  correctas por letra A/B/C/D y 4 causas x 25 ítems por nivel, filtro ciego sin números
+  (`benchmark/blind_filter.py`), split privado fresco con
+  `python benchmark/generar_split_privado.py --secret-seed N`, y evaluación v2 con
+  trazas SHA-256, `leaderboard.json` (sección v2) y `benchmark/LEADERBOARD_V2.md`.
+- **Estado:** generado y verificado offline (`tests/verificar_bench_v2.py`). No se
+  corrieron modelos reales ni se publicó en Hugging Face: requiere aprobación y keys.
+  Especificación y límites en `benchmark/PRUEBA_MAXIMA_V2.md`.

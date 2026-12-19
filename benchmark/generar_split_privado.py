@@ -1,0 +1,71 @@
+"""Protocolo Live Seed: genera un examen privado fresco con --secret-seed N.
+
+Uso:
+  python benchmark/generar_split_privado.py --secret-seed 20260101
+  python benchmark/generar_split_privado.py --secret-seed 20260101 --out <ruta.jsonl>
+
+El examen privado usa el mismo esquema que el split publico (500 items, 5
+niveles) pero cambia, de forma determinista con la semilla secreta:
+  - seleccion de eventos/ventanas candidatas,
+  - ventanas de ruido y escenarios del Nivel 3,
+  - anios y opciones señuelo del Nivel 4,
+  - mundos ocultos y observaciones base del Nivel 5,
+  - orden de opciones (balanceo A/B/C/D) y seleccion de canaries.
+No se versiona: por defecto se escribe en benchmark/private/ (ignorado por git).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BENCH = ROOT / "benchmark"
+if str(BENCH) not in sys.path:
+    sys.path.insert(0, str(BENCH))
+
+import generadores_niveles as gn  # noqa: E402
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--secret-seed", type=int, required=True)
+    ap.add_argument("--out", default="")
+    ap.add_argument("--report", default="")
+    ap.add_argument("--no-blind", action="store_true")
+    ap.add_argument("--assert-fresh", action="store_true",
+                    help="falla si algun id/hash coincide con el split publico")
+    a = ap.parse_args()
+    out = Path(a.out) if a.out else (BENCH / "private" /
+                                     ("nexus_causalbench_privado_seed_%d.jsonl" % a.secret_seed))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rows, reports = gn.build_benchmark(a.secret_seed, split="private", use_blind=not a.no_blind)
+    out.write_text("".join(gn.canon(r) + "\n" for r in rows), encoding="utf-8")
+    digest = hashlib.sha256(out.read_bytes()).hexdigest()
+    rep = {"secret_seed": a.secret_seed, "split": "private", "total": len(rows),
+           "sha256_file": digest, "levels": reports, "out": str(out)}
+    if a.report:
+        Path(a.report).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("split privado fresco:", len(rows), "items | sha256:", digest[:16], "->", out)
+    for lvl in sorted(reports):
+        r = reports[lvl]
+        print("  nivel %s: causas=%s letras=%s canaries=%d" % (
+            lvl, r["por_causa"], r["por_letra"], r["canaries"]))
+    if a.assert_fresh:
+        pub_path = BENCH / "causal_bench_v2_500.jsonl"
+        if pub_path.exists():
+            pub = [json.loads(l) for l in pub_path.read_text(encoding="utf-8").splitlines() if l.strip()]
+            pub_ids = {r["id"] for r in pub}
+            pub_sha = {(r.get("nivel"), r.get("sha256")) for r in pub}
+            overlap = [r["id"] for r in rows if r["id"] in pub_ids or (r.get("nivel"), r.get("sha256")) in pub_sha]
+            if overlap:
+                print("ERROR: %d items privados coinciden con el split publico" % len(overlap))
+                return 3
+            print("frescura verificada: 0 ids/hashes compartidos con el split publico")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

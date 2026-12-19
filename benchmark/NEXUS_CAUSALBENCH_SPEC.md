@@ -105,7 +105,7 @@ Resultado medido en dos corridas reales (semillas 7 y 123):
 | Especificación de las 4 tareas | ✅ |
 | Esquema JSON/Parquet | ✅ |
 | Captura qsd en el tick (flag ON) | ✅ verificada; flag OFF conserva hash baseline |
-| Generador Tarea 1 sobre datos reales | ✅ 137 preguntas (`benchmark/tarea1.jsonl`); distribución sesgada |
+| Generador Tarea 1 sobre datos reales | ✅ piloto 137 (`tarea1.jsonl`); **split balanceado v2: 242 preguntas** (`benchmark/tarea1_balanceado.jsonl`, 4 semillas, `--variants subsets`, filtro ≥3 factores, `tests/verificar_split_tarea1.py` PASS) |
 | Tareas 2–4 ejecutables | ◐ (Tarea 4 usa el informe real del hito 20; Tarea 2 requiere Rust enlazado) |
 | Publicación HF/X | ⛔ credenciales y aprobación |
 | Resultados de modelos frontera | ⛔ créditos aprobados |

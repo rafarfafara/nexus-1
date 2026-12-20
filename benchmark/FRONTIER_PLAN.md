@@ -1,49 +1,56 @@
-# First real NEXUS-CausalBench v2 leaderboard — run plan (item 7)
+# First real NEXUS-CausalBench v2 leaderboard — run report
 
-**Status: BLOCKED on API keys.** No LLM was called and no model score was invented. This environment has no `GEMINI_API_KEY`, `GROQ_API_KEY` or `OPENROUTER_API_KEY`; the runner emits an explicit `blocked_no_keys` plan until a key is provided.
+**Status: RAN on 2026-12-19 (real model calls, public development set, stratified pilot subsets).** All calls were made with the user's keys under explicit approval. No score was fabricated; raw traces are in `benchmark/traces/`, with SHA-256 roots in `benchmark/leaderboard.json`.
 
-## Target models (open / free tiers where available)
+## Important scope notes
 
-| Preset | Label | Primary option | Fallbacks |
-|---|---|---|---|
-| `gemini-2.5-pro` | Gemini 2.5 Pro | `gemini` / `gemini-2.5-pro` (`GEMINI_API_KEY`) | — |
-| `gemini-2.5-flash` | Gemini 2.5 Flash | `gemini` / `gemini-2.5-flash` (`GEMINI_API_KEY`) | — |
-| `deepseek-r1` | DeepSeek-R1 | `openrouter` / `deepseek/deepseek-r1:free` (`OPENROUTER_API_KEY`) | `deepseek/deepseek-r1`, Groq `deepseek-r1-distill-llama-70b` |
-| `qwen-qwq-32b` | Qwen QwQ-32B | `openrouter` / `qwen/qwq-32b:free` (`OPENROUTER_API_KEY`) | `qwen/qwq-32b`, Groq `qwen-qwq-32b` |
-| `llama-3.3-70b` | Llama 3.3 70B | `openrouter` / `meta-llama/llama-3.3-70b-instruct:free` (`OPENROUTER_API_KEY`) | paid instruct, Groq `llama-3.3-70b-versatile` |
+- **The originally requested legacy models were unavailable on the supplied keys (verified 2026-12-19):**
+  - `gemini-2.5-pro` and `gemini-2.5-flash` → HTTP 404 "no longer available to new users" (the API points to newer models).
+  - Groq `deepseek-r1-distill-llama-70b` and `qwen-qwq-32b` → HTTP 400 "decommissioned".
+  - Groq `llama-3.3-70b-versatile` → HTTP 404 "does not exist or no access".
+  Available open/free-tier successors on the same keys were run instead and are labelled as such.
+- **Pilot subsets, not full 500:** free-tier quotas observed were Gemini **15 requests/minute/model** (HTTP 429 with retry delay) and Groq **100 requests/hour/model + 8000 tokens/minute**. With pacing, retries and resumable checkpoints, this run used deterministic stratified subsets (sampled evenly inside each level): **N=170 (34/level) for Gemini**, **N=50 (10/level) for Groq**. The leaderboard now shows an **N** column; N=170/50 rows must not be compared as full-500 results. The evaluator supports `--resume` and checkpoints so the full 500 can be completed later with higher quotas or across hourly windows.
+- **Public dev only:** answers are included in the public file; this is a development measurement, not a blind/held-out claim. Canary accuracy is an integrity check, not a capability correction.
 
-Provider model ids may change; edit `benchmark/frontier_models.json` if a live endpoint returns 404. Free-tier rate limits may require spacing runs (the evaluator retries 429 with exponential backoff).
+## Results (real runs)
 
-## What the run does
+| Model | Provider | N | Raw score | Canary acc. | Non-canary acc. | Canary drop | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 root |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| gemini-3.1-flash-lite | gemini | 170 | **0.5824** | 0.4615 | 0.6042 | **−0.1427** | 85.3% | 50.0% | 58.8% | 29.4% | 67.7% | `d67c96ca64bc6e50…` |
+| gemini-3.5-flash-lite | gemini | 170 | **0.5529** | 0.4615 | 0.5694 | **−0.1079** | 85.3% | 52.9% | 52.9% | 44.1% | 41.2% | `beaff34cf4b5639c…` |
+| qwen/qwen3.8-27b | groq | 50 | **0.4600** | 0.2000 | 0.5250 | **−0.3250** | 80.0% | 50.0% | 0.0% | 40.0% | 60.0% | `c85209e3cc5b8bcc…` |
+| openai/gpt-oss-120b | groq | 50 | **0.4200** | 0.3000 | 0.4500 | **−0.1500** | 100.0% | 50.0% | 10.0% | 50.0% | 0.0% | `b9b1ca847b44e13c…` |
 
-1. `benchmark/run_evals.py --run --provider ... --model ...` evaluates all **500 public dev items** (5 levels × 100, 75 renamed-label canaries), temperature 0, strict answer extraction, SHA-256 chained traces.
-2. `benchmark/canary_curve.py --write` recomputes the **canary integrity curve**: canary accuracy vs non-canary accuracy and the drop, overall and per level, plus `docs/assets/canary_curve.svg`, `benchmark/CANARY_CURVE.md`, `benchmark/canary_curve.json`.
-3. `benchmark/leaderboard.json` v2 `modelos` and `benchmark/LEADERBOARD_V2.md` are updated by the evaluator.
+**Headline:** every model scored **worse on renamed-label canary items than on non-canary items** (negative canary drop, −10.8 to −32.5 percentage points). The strongest pilot model, Gemini 3.1 Flash Lite, reaches 58.2% raw accuracy on 170 public-dev items, collapsing to 33.3% on its 6 Level-1 canary items (vs 90.3% on non-canary Level-1 items) and to 46.2% canary accuracy overall. With N=50 pilots and 10 canary items for the Groq models these numbers are noisy; they are a first real curve, not a final ranking.
 
-**Scope honesty:** this is the **public dev set** (answers visible). It is the first real curve, not a held-out claim. The blind split (`causal_bench_v2_500_blind.jsonl` + private key) and Live Seed exams are the held-out path and require organizer execution. Canary accuracy is an integrity check, not a scientific correction.
+**Failed / excluded:** `openai/gpt-oss-20b` (Groq) completed 46/50 pilot items and hit HTTP 400 `tool_use_failed` ("Tool choice is none, but model called a tool": `repo_browser.open_file`). It was excluded from the leaderboard rather than patched or reported partially.
 
-## Commands
+## Artifacts
+
+- `benchmark/leaderboard.json` (v2 section, 4 models), `benchmark/LEADERBOARD_V2.md`
+- `benchmark/canary_curve.json`, `benchmark/CANARY_CURVE.md`, `docs/assets/canary_curve.svg` (overall + per-level canary/non-canary table)
+- `benchmark/traces/eval_traces_<provider>_<slug>.jsonl` (real traces with SHA-256 chains; gitignored)
+- `benchmark/frontier_run_plan.json` (run metadata, quota notes, retirement evidence)
+- `benchmark/frontier_models.json` (presets; v2)
+
+## How to reproduce / extend
 
 ```bash
-# 1) inspect presets and missing keys (no network)
-python benchmark/run_leaderboard.py --list
+# dry-run plan (no network)
 python benchmark/run_leaderboard.py --dry-run
 
-# 2) with keys in the environment (explicit approval + budget):
-export GEMINI_API_KEY=...        # and/or GROQ_API_KEY, OPENROUTER_API_KEY
+# with keys in the environment:
+export GEMINI_API_KEY=...
+export GROQ_API_KEY=...
 python benchmark/run_leaderboard.py --run
 python benchmark/canary_curve.py --write
-
-# 3) subset example
-python benchmark/run_leaderboard.py --run --only gemini-2.5-flash,deepseek-r1
 ```
 
-`--plan-out` writes `benchmark/frontier_run_plan.json` (currently `status: blocked_no_keys`, with per-preset missing keys and exact command). Failed provider attempts are recorded; nothing is silently retried into a fake result. Keys are read only from environment variables and never written to disk.
+The evaluator paces requests (`gemini` 4.4 s, `groq` 5.2 s per model), honours HTTP 429 retry delays, retries transient errors, and writes resumable `.progress` checkpoints. To attempt the full N=500 for a model with adequate quota, run `benchmark/run_evals.py --run --provider ... --model ... --bench benchmark/causal_bench_v2_500.jsonl --resume` without `--per-level`; the canary curve automatically picks up the full trace file.
 
-## What the curve will show
+## Honest limitations
 
-For each preset: raw score, canary accuracy, non-canary accuracy, and `canary_drop = canary_accuracy − non_canary_accuracy`. A negative drop means the model did worse when factor labels were permuted, exposing a lexical/positional shortcut rather than number reading. Per-level rows are added when trace files are present (they are written by every run).
-
-## Estimate
-
-500 items × 5 levels with `temperature=0`: a few hundred thousand input tokens per model plus output tokens; Flash/free tiers are cheap, reasoning models (DeepSeek-R1, QwQ) produce longer outputs and may hit free-tier rate limits. No cost was incurred here.
+- Small pilot N and canary counts (especially Groq N=50, 10 canaries) → wide uncertainty; not a scientific ranking.
+- Original target models could not be measured; successors/alternatives are not the same models.
+- Public dev set includes answers; contamination cannot be excluded. Blind split and Live Seed remain the held-out path and require organizer-run keys.
+- `gpt-oss-20b` failure and a few 429 retries are provider/API behavior; traces are exact, no results were invented.

@@ -1,6 +1,6 @@
 # arXiv submission checklist — NEXUS-1 v1.1
 
-**Status: READY_LOCAL_NOT_SUBMITTED.** No arXiv account login, endorsement request or email was sent; these steps require the author. The PDF currently has **no real frontier-model leaderboard** because no API keys were available; the paper says so explicitly. If the first real leaderboard (item 7) is run before submission, update the PDF/tex and abstract first (see below).
+**Status: READY_LOCAL_NOT_SUBMITTED.** No arXiv account login, endorsement request or email was sent; these steps require the author. The PDF now includes the **first real leaderboard** (2026-12-19) on available successors of the requested legacy models, with deterministic stratified pilot subsets (N=170 Gemini, N=50 Groq) and the free-tier quota limits explained; the original legacy models were verified retired/unavailable. It also records that `nexus-causal` 1.0.0 and the 50k-trace dataset are published on PyPI and Hugging Face, while the `nexus1-core` crate is pending crates.io e-mail verification. If the full N=500 battery is completed before submission, update the results table/abstract first (see below). No mock or fabricated scores may be inserted.
 
 ## Target
 
@@ -34,7 +34,7 @@ The verifier checks: metadata fields, abstract length, PDF first page contains D
 ## Honest content checks (already reflected in the PDF)
 
 - Public dev benchmark is labelled a development set; blind/Live Seed limits are stated.
-- No frontier model results are claimed; the leaderboard is explicitly pending API keys.
-- 50k traces, PyPI/crates.io packages are marked built/verified locally but **not uploaded**.
+- The real leaderboard is explicitly a public-dev pilot (N=170/50, not full 500) on available successors, with the retirement evidence for Gemini 2.5 Pro/Flash, DeepSeek-R1, QwQ-32B and Llama 3.3 70B and the failed GPT-OSS 20B run documented.
+- 50k traces and the `nexus-causal` PyPI package are published; the Rust crate package is built/verified, its token accepted, but crates.io publication is pending account e-mail verification.
 - m22_reflex and RealWorld v2 are labelled simulator/stress-test artifacts, not empirical claims.
 - Break-the-Bench invitation names Murat Aslan and Hacker News readers only as invited, not as participants or endorsers.

@@ -3,7 +3,7 @@
   "authors": ["Rafael Argentino Romera Cordo"],
   "primary_category": "cs.AI",
   "cross_list_categories": ["cs.MA"],
-  "comments": "Preprint v1.1 (6 pages). Artifact paper + protocol; no frontier model results yet (API keys pending). Code, data and WASM demo linked in PDF.",
+  "comments": "Preprint v1.1 (7 pages). Artifact paper + protocol; includes first real leaderboard on available successors (stratified pilot subsets N=170/50 due to free-tier quotas). PyPI nexus-causal 1.0.0 and Hugging Face 50k traces published; nexus1-core crate pending crates.io e-mail verification; arXiv/workshop submission manual.",
   "journal_reference": "",
   "doi": "10.5281/zenodo.25423451",
   "license": "Apache-2.0 (code/data); arXiv license to be selected by author (recommended: arXiv.org perpetual, non-exclusive license)",

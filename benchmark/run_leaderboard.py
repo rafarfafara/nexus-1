@@ -59,11 +59,16 @@ def build_plan(cfg: dict | None = None, env=None) -> dict:
         if chosen:
             traces = "benchmark/traces/eval_traces_%s_%s.jsonl" % (
                 chosen["provider"], chosen["model"].replace("/", "_").replace(":", "_"))
+            pl = int(m.get("per_level") or 0)
             cmd = [sys.executable, "benchmark/run_evals.py", "--run", "--provider", chosen["provider"],
                    "--model", chosen["model"], "--bench", "benchmark/" + cfg["benchmark"],
                    "--traces-out", traces]
+            if pl > 0:
+                cmd += ["--per-level", str(pl)]
+            cmd += ["--resume"]
         rows.append({"name": m["name"], "label": m["label"], "status": status,
-                     "missing_keys": missing, "chosen": chosen, "options": opts, "command": cmd})
+                     "missing_keys": missing, "chosen": chosen, "options": opts, "command": cmd,
+                     "per_level": int(m.get("per_level") or 0)})
     return {"schema_version": 1, "benchmark": cfg["benchmark"], "bench_sha256": cfg["bench_sha256"],
             "keys_present": ks, "status": "ready" if any(r["status"] == "ready" for r in rows) else "blocked_no_keys",
             "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "models": rows,
@@ -122,6 +127,9 @@ def main() -> int:
                 o["provider"], o["model"].replace("/", "_").replace(":", "_"))
             cmd = [sys.executable, str(BENCH / "run_evals.py"), "--run", "--provider", o["provider"],
                    "--model", o["model"], "--bench", str(BENCH / cfg["benchmark"]), "--traces-out", str(ROOT / traces)]
+            if int(r.get("per_level") or 0) > 0:
+                cmd += ["--per-level", str(int(r["per_level"]))]
+            cmd += ["--resume"]
             env = dict(os.environ, PYTHONIOENCODING="utf-8")
             print("[leaderboard] running", r["name"], "via", o["provider"], o["model"], flush=True)
             proc = subprocess.run(cmd, cwd=str(ROOT), env=env, capture_output=True, text=True,
@@ -137,13 +145,14 @@ def main() -> int:
         results.append(success or {"name": r["name"], "status": "failed", "errors": last_err})
     if ran_any:
         subprocess.run([sys.executable, str(BENCH / "canary_curve.py"), "--write"], cwd=str(ROOT))
+    any_key = any(plan["keys_present"].values())
     out = {"schema_version": 1, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "status": "ran" if ran_any else "blocked_no_keys", "results": results}
+           "status": "ran" if ran_any else ("failed" if any_key else "blocked_no_keys"), "results": results}
     plan_out = Path(a.plan_out)
     plan_out.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("[leaderboard] run summary ->", plan_out)
     if not ran_any:
-        print("[leaderboard] BLOCKED: no model was called (missing keys).")
+        print("[leaderboard] BLOCKED: no model completed (%s)." % ("keys present but all attempts failed" if any_key else "missing keys"))
         return 2
     return 0
 

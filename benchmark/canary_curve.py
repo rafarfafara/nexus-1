@@ -38,7 +38,7 @@ def _sha256_text(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
-def _load_traces_for(provider: str, model: str) -> list[dict]:
+def _load_traces_for(provider: str, model: str, expected_n: int | None = None) -> list[dict]:
     cands = []
     if TRACES_DIR.exists():
         cands += sorted(TRACES_DIR.glob("*.jsonl"))
@@ -53,7 +53,8 @@ def _load_traces_for(provider: str, model: str) -> list[dict]:
             continue
         if not rows:
             continue
-        if rows[0].get("provider") == provider and rows[0].get("model") == model and len(rows) == 500:
+        if (rows[0].get("provider") == provider and rows[0].get("model") == model
+                and len(rows) > 0 and (expected_n is None or len(rows) == expected_n)):
             key = sha256_rows(rows)
             if key in seen:
                 continue
@@ -101,7 +102,7 @@ def compute_curve(lb_path: Path = LEADERBOARD) -> dict:
             "traces_sha256_root": m.get("traces_sha256_root", ""),
             "per_level": None,
         }
-        traces = _load_traces_for(provider, model)
+        traces = _load_traces_for(provider, model, n)
         if traces:
             per = {}
             for lvl in range(1, 6):
@@ -119,8 +120,8 @@ def compute_curve(lb_path: Path = LEADERBOARD) -> dict:
         models.append(rec)
     models.sort(key=lambda x: (-x["raw_score"], x["provider"], x["model"]))
     return {"benchmark": v2.get("benchmark"), "bench_sha256": v2.get("bench_sha256"),
-            "note": ("Canary = integrity check on 75 renamed-label items; drop = canary accuracy minus "
-                     "non-canary accuracy on the 500-item public dev set. Not a scientific capability correction."),
+            "note": ("Canary = integrity check on renamed-label items; drop = canary accuracy minus "
+                     "non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Not a scientific capability correction."),
             "status": "ok" if models else "pending_api_keys", "n_models": len(models), "models": models}
 
 

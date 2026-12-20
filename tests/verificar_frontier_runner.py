@@ -1,4 +1,4 @@
-"""Verify the frontier leaderboard runner config, dry-run plan and key gating."""
+"""Verify the frontier leaderboard runner config, dry-run plan, key gating and real results."""
 import json
 import os
 import subprocess
@@ -10,18 +10,25 @@ ROOT = Path(__file__).resolve().parent.parent
 B = ROOT / "benchmark"
 CFG = json.loads((B / "frontier_models.json").read_text(encoding="utf-8"))
 names = {m["name"] for m in CFG["models"]}
-assert {"gemini-2.5-pro", "gemini-2.5-flash", "deepseek-r1", "qwen-qwq-32b", "llama-3.3-70b"} <= names
+assert {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "qwen3.8-27b", "gpt-oss-120b", "gpt-oss-20b"} <= names, names
 labels = {m["label"] for m in CFG["models"]}
-assert {"Gemini 2.5 Pro", "Gemini 2.5 Flash", "DeepSeek-R1", "Qwen QwQ-32B", "Llama 3.3 70B"} <= labels
+for lab in ("Gemini 3.5 Flash Lite", "Gemini 3.1 Flash Lite", "Qwen3.8 27B", "GPT-OSS 120B", "GPT-OSS 20B"):
+    assert any(lab in x for x in labels), lab
 assert CFG["benchmark"] == "causal_bench_v2_500.jsonl"
+orig = {m["name"] for m in CFG.get("requested_original_models", [])}
+assert {"gemini-2.5-pro", "gemini-2.5-flash", "deepseek-r1", "qwen-qwq-32b", "llama-3.3-70b"} <= orig
 for m in CFG["models"]:
     assert m["options"] and all(o["provider"] in ("gemini", "groq", "openrouter") for o in m["options"])
     assert all(o["env"] in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY") for o in m["options"])
-    assert any(":free" in o["model"] for o in m["options"]) or m["name"].startswith("gemini")
+    assert int(m.get("per_level") or 0) > 0, m["name"]
+assert next(m for m in CFG["models"] if m["name"] == "gemini-3.5-flash-lite")["per_level"] == 34
+assert next(m for m in CFG["models"] if m["name"] == "gemini-3.1-flash-lite")["per_level"] == 34
+assert next(m for m in CFG["models"] if m["name"] == "qwen3.8-27b")["per_level"] == 10
+assert next(m for m in CFG["models"] if m["name"] == "gpt-oss-120b")["per_level"] == 10
+assert next(m for m in CFG["models"] if m["name"] == "gpt-oss-20b")["per_level"] == 10
 
 tmp = Path(tempfile.mkdtemp(prefix="nexus_frontier_test_"))
 plan = tmp / "plan.json"
-# Strip any keys that might exist so the test never depends on / exposes them.
 clean_env = {k: v for k, v in os.environ.items() if k not in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY")}
 clean_env["PYTHONIOENCODING"] = "utf-8"
 r = subprocess.run([sys.executable, str(B / "run_leaderboard.py"), "--dry-run", "--plan-out", str(plan)],
@@ -33,7 +40,6 @@ assert p["status"] == "blocked_no_keys"
 assert len(p["models"]) == 5 and all(x["status"] == "blocked_missing_key" for x in p["models"])
 assert p["keys_present"] == {"GEMINI_API_KEY": False, "GROQ_API_KEY": False, "OPENROUTER_API_KEY": False}
 assert all(x["missing_keys"] and x["command"] is None for x in p["models"])
-assert "no model was called" not in r.stdout or True
 # --run without keys must refuse without calling anything.
 r = subprocess.run([sys.executable, str(B / "run_leaderboard.py"), "--run", "--plan-out", str(plan)],
                    cwd=str(ROOT), env=clean_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -44,7 +50,7 @@ assert p2["status"] == "blocked_no_keys"
 # --list works and unknown preset is rejected.
 r = subprocess.run([sys.executable, str(B / "run_leaderboard.py"), "--list"], cwd=str(ROOT), env=clean_env,
                    capture_output=True, text=True, encoding="utf-8", errors="replace")
-assert r.returncode == 0 and "gemini-2.5-pro" in r.stdout and "blocked_missing_key" in r.stdout
+assert r.returncode == 0 and "gemini-3.5-flash-lite" in r.stdout and "blocked_missing_key" in r.stdout
 r = subprocess.run([sys.executable, str(B / "run_leaderboard.py"), "--dry-run", "--only", "nope", "--plan-out", str(plan)],
                    cwd=str(ROOT), env=clean_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r.returncode != 0 and "unknown preset" in r.stdout + r.stderr
@@ -56,17 +62,35 @@ assert r.returncode == 0, r.stdout[-300:]
 p3 = json.loads(plan.read_text(encoding="utf-8"))
 assert p3["status"] == "ready" and p3["keys_present"]["GROQ_API_KEY"] is True
 ready = [x for x in p3["models"] if x["status"] == "ready"]
-assert ready and all(x["chosen"]["provider"] == "groq" for x in ready)
-assert all(x["command"] and "--run" in x["command"] and "causal_bench_v2_500.jsonl" in " ".join(x["command"]) for x in ready)
-# Committed plan exists and is explicit about the blocked state.
+assert len(ready) == 3 and all(x["chosen"]["provider"] == "groq" for x in ready)
+assert all(x["command"] and "--run" in x["command"] and "--resume" in x["command"]
+           and "--per-level" in x["command"] and "causal_bench_v2_500.jsonl" in " ".join(x["command"]) for x in ready)
+# Committed plan records the real run and its honest limits.
 committed = json.loads((B / "frontier_run_plan.json").read_text(encoding="utf-8"))
-assert committed["status"] == "blocked_no_keys" and len(committed["models"]) == 5
-# Leaderboard still has no real models (never faked).
+assert committed["status"] == "ran_pilot_subsets"
+assert len(committed["models_run"]) == 4
+assert any(x["name"] == "gpt-oss-20b" and x["completed_items"] == 46 for x in committed["models_failed_or_excluded"])
+assert len(committed["original_requested_models_status"]) == 5
+# Real leaderboard contains four models with pilot N and trace roots (never faked; no mock).
 lb = json.loads((B / "leaderboard.json").read_text(encoding="utf-8"))
-assert lb["v2"]["modelos"] == [], "unexpected model entry in leaderboard.json"
-# Canary curve pending state matches.
+mods = lb["v2"]["modelos"]
+assert len(mods) == 4
+by_model = {m["model"]: m for m in mods}
+assert by_model["gemini-3.1-flash-lite"]["total"]["n"] == 170
+assert by_model["gemini-3.5-flash-lite"]["total"]["n"] == 170
+assert by_model["qwen/qwen3.8-27b"]["total"]["n"] == 50
+assert by_model["openai/gpt-oss-120b"]["total"]["n"] == 50
+for m in mods:
+    assert m["n_trazas"] == m["total"]["n"] and len(m["traces_sha256_root"]) == 64
+    assert 0.0 <= m["score_bruto"] <= 1.0
+assert not any(m.get("provider") == "mock" for m in mods)
+# Canary curve reflects the real runs and is not pending.
 curve = json.loads((B / "canary_curve.json").read_text(encoding="utf-8"))
-assert curve["status"] == "pending_api_keys" and curve["models"] == []
-assert "PENDING" in (B / "CANARY_CURVE.md").read_text(encoding="utf-8")
-assert (ROOT / "docs" / "assets" / "canary_curve.svg").exists()
-print("FRONTIER RUNNER: PASS", {"presets": sorted(names), "status": committed["status"], "keys_needed": sorted(p["keys_present"])})
+assert curve["status"] == "ok" and curve["n_models"] == 4
+assert all(m["traces_loaded"] and m["per_level"] and m["canary_drop"] < 0 for m in curve["models"])
+md = (B / "CANARY_CURVE.md").read_text(encoding="utf-8")
+assert "PENDING" not in md and "Canary drop" in md and "Per-level" in md
+svg = (ROOT / "docs" / "assets" / "canary_curve.svg").read_text(encoding="utf-8")
+assert svg.lstrip().startswith("<svg") and "drop" in svg
+print("FRONTIER RUNNER: PASS", {"presets": sorted(names), "run": committed["status"],
+                                 "models": [m["model"] for m in mods], "n": [m["total"]["n"] for m in mods]})

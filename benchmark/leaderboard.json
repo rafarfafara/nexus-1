@@ -93,6 +93,223 @@
         }
       }
     },
-    "modelos": []
+    "modelos": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "timestamp": "2026-12-20T00:15:12Z",
+        "score_bruto": 0.5824,
+        "score_ajustado_canaries": 0.4615,
+        "por_categoria": {
+          "correlacion": 0.8529,
+          "contrafactual": 0.5,
+          "meta_qsd": 0.5882,
+          "evasion": 0.2941,
+          "interactivo": 0.6765
+        },
+        "por_nivel": {
+          "1": {
+            "accuracy": 0.8529,
+            "n": 34,
+            "correct": 29
+          },
+          "2": {
+            "accuracy": 0.5,
+            "n": 34,
+            "correct": 17
+          },
+          "3": {
+            "accuracy": 0.5882,
+            "n": 34,
+            "correct": 20
+          },
+          "4": {
+            "accuracy": 0.2941,
+            "n": 34,
+            "correct": 10
+          },
+          "5": {
+            "accuracy": 0.6765,
+            "n": 34,
+            "correct": 23
+          }
+        },
+        "canary": {
+          "n": 26,
+          "correct": 12,
+          "accuracy": 0.4615
+        },
+        "total": {
+          "n": 170,
+          "correct": 99,
+          "accuracy": 0.5824
+        },
+        "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+        "traces_sha256_root": "d67c96ca64bc6e50791f7edf9cd50c3a31a7fcfdb86861328270c382a1759ec0",
+        "n_trazas": 170
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "timestamp": "2026-12-20T00:15:11Z",
+        "score_bruto": 0.5529,
+        "score_ajustado_canaries": 0.4615,
+        "por_categoria": {
+          "correlacion": 0.8529,
+          "contrafactual": 0.5294,
+          "meta_qsd": 0.5294,
+          "evasion": 0.4412,
+          "interactivo": 0.4118
+        },
+        "por_nivel": {
+          "1": {
+            "accuracy": 0.8529,
+            "n": 34,
+            "correct": 29
+          },
+          "2": {
+            "accuracy": 0.5294,
+            "n": 34,
+            "correct": 18
+          },
+          "3": {
+            "accuracy": 0.5294,
+            "n": 34,
+            "correct": 18
+          },
+          "4": {
+            "accuracy": 0.4412,
+            "n": 34,
+            "correct": 15
+          },
+          "5": {
+            "accuracy": 0.4118,
+            "n": 34,
+            "correct": 14
+          }
+        },
+        "canary": {
+          "n": 26,
+          "correct": 12,
+          "accuracy": 0.4615
+        },
+        "total": {
+          "n": 170,
+          "correct": 94,
+          "accuracy": 0.5529
+        },
+        "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+        "traces_sha256_root": "beaff34cf4b5639c80784d86847f043fd65627abaa14270bea43be80e9b04d02",
+        "n_trazas": 170
+      },
+      {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "timestamp": "2026-12-20T00:15:12Z",
+        "score_bruto": 0.46,
+        "score_ajustado_canaries": 0.2,
+        "por_categoria": {
+          "correlacion": 0.8,
+          "contrafactual": 0.5,
+          "meta_qsd": 0.0,
+          "evasion": 0.4,
+          "interactivo": 0.6
+        },
+        "por_nivel": {
+          "1": {
+            "accuracy": 0.8,
+            "n": 10,
+            "correct": 8
+          },
+          "2": {
+            "accuracy": 0.5,
+            "n": 10,
+            "correct": 5
+          },
+          "3": {
+            "accuracy": 0.0,
+            "n": 10,
+            "correct": 0
+          },
+          "4": {
+            "accuracy": 0.4,
+            "n": 10,
+            "correct": 4
+          },
+          "5": {
+            "accuracy": 0.6,
+            "n": 10,
+            "correct": 6
+          }
+        },
+        "canary": {
+          "n": 10,
+          "correct": 2,
+          "accuracy": 0.2
+        },
+        "total": {
+          "n": 50,
+          "correct": 23,
+          "accuracy": 0.46
+        },
+        "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+        "traces_sha256_root": "c85209e3cc5b8bccc9f31ba282575a845be35611517ae7d40ce63cba22dea5ca",
+        "n_trazas": 50
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "timestamp": "2026-12-20T00:15:12Z",
+        "score_bruto": 0.42,
+        "score_ajustado_canaries": 0.3,
+        "por_categoria": {
+          "correlacion": 1.0,
+          "contrafactual": 0.5,
+          "meta_qsd": 0.1,
+          "evasion": 0.5,
+          "interactivo": 0.0
+        },
+        "por_nivel": {
+          "1": {
+            "accuracy": 1.0,
+            "n": 10,
+            "correct": 10
+          },
+          "2": {
+            "accuracy": 0.5,
+            "n": 10,
+            "correct": 5
+          },
+          "3": {
+            "accuracy": 0.1,
+            "n": 10,
+            "correct": 1
+          },
+          "4": {
+            "accuracy": 0.5,
+            "n": 10,
+            "correct": 5
+          },
+          "5": {
+            "accuracy": 0.0,
+            "n": 10,
+            "correct": 0
+          }
+        },
+        "canary": {
+          "n": 10,
+          "correct": 3,
+          "accuracy": 0.3
+        },
+        "total": {
+          "n": 50,
+          "correct": 21,
+          "accuracy": 0.42
+        },
+        "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+        "traces_sha256_root": "b9b1ca847b44e13c5498557cc7517cc53ea60eb9aa4aaeb2cbb010f488865304",
+        "n_trazas": 50
+      }
+    ]
   }
 }

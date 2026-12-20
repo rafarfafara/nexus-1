@@ -87,8 +87,8 @@ assert entry["n_trazas"] == 500 and len(entry["traces_sha256_root"]) == 64
 assert "mock-submit-64" in md.read_text(encoding="utf-8")
 # Canary curve derived from the applied entry (real leaderboard file untouched).
 curve = json.loads((tmp / "curve.json").read_text(encoding="utf-8"))
-assert curve["status"] == "ok" and curve["n_models"] == 1
-m = curve["models"][0]
+assert curve["status"] == "ok" and curve["n_models"] == len(lb_real["v2"]["modelos"]) + 1
+m = next(x for x in curve["models"] if x["model"] == "mock-submit-64")
 assert abs(m["canary_accuracy"] - summary["canary_accuracy"]) < 1e-3
 assert abs(m["canary_drop"] - (m["canary_accuracy"] - m["non_canary_accuracy"])) < 0.002
 assert m["non_canary_n"] == 425 and m["canary_n"] == 75
@@ -122,11 +122,18 @@ submission["bench_sha256"] = bench_sha
 r = run_verify(["--submission-dir", str(sub)])
 assert r.returncode != 0 and ("expected exactly 500" in r.stdout or "cover all 500" in r.stdout), r.stdout[-400:]
 
-# Canary curve on empty leaderboard is explicitly pending (no fabricated model).
-empty_curve = cc.compute_curve(LB)
+# Canary curve on an empty leaderboard is explicitly pending (no fabricated model).
+empty_lb = tmp / "empty_leaderboard.json"
+empty_lb.write_text(json.dumps({"v2": {"modelos": []}}), encoding="utf-8")
+empty_curve = cc.compute_curve(empty_lb)
 assert empty_curve["status"] == "pending_api_keys" and empty_curve["n_models"] == 0
-et = ET.fromstring(cc.render_svg(empty_curve))
-assert et.tag.endswith("svg")
+ET.fromstring(cc.render_svg(empty_curve))
+# The real, committed leaderboard now has real model results (at least four models).
+real_curve = cc.compute_curve(LB)
+assert real_curve["status"] == "ok" and real_curve["n_models"] >= 4
+ET.fromstring(cc.render_svg(real_curve))
+mock_curve = next(x for x in cc.compute_curve(lb)["models"] if x["model"] == "mock-submit-64")
 print("LEADERBOARD BOT + CANARY CURVE: PASS", {"mock_raw": summary["score_bruto"],
                                                "mock_canary": summary["canary_accuracy"],
-                                               "mock_drop": round(summary["canary_accuracy"] - cc.compute_curve(lb)["models"][0]["non_canary_accuracy"], 4)})
+                                               "real_models": real_curve["n_models"],
+                                               "mock_drop": round(summary["canary_accuracy"] - mock_curve["non_canary_accuracy"], 4)})

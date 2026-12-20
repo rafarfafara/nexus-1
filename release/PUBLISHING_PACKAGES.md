@@ -1,54 +1,48 @@
 # Publishing the packages and the 50k-trace dataset
 
-**Status as of 2026-12-19:** everything below is **built and verified locally**, but **nothing was uploaded** because the build environment had no PyPI, crates.io or Hugging Face credentials. Do not describe these artifacts as published until the commands below succeed and the registry pages exist.
+**Status as of 2026-12-19 (updated after the user's explicit approval + tokens):**
 
-## 1. Python package — `nexus-causal` 1.0.0 (PyPI)
+| Artifact | Status | Link |
+|---|---|---|
+| Python `nexus-causal` 1.0.0 | ✅ **Published on PyPI** (sdist + wheel; isolated install from PyPI passed `nexus-causal selftest`) | <https://pypi.org/project/nexus-causal/1.0.0/> |
+| HF dataset 50k traces | ✅ **Published** (`sft` and `dpo` configs, datasets-server verified: 50,000 rows each) | <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-traces-50k> |
+| Rust crate `nexus1-core` 1.0.0 | ⚠️ **Packaged and token accepted; publication blocked by crates.io account e-mail verification** (HTTP 400: "A verified email address is required to publish crates") | verify e-mail at <https://crates.io/settings/profile>, then run the command below |
+| GitHub Pages / WASM | ✅ Live | <https://rafarfafara.github.io/nexus-1/> |
 
-- Source: `nexus-causal/` (wheel `nexus_causal-1.0.0-py3-none-any.whl`, 608,821 B locally; 107 entries; vendored `_engine/core`, `_engine/modules`, `worlds.py`, `data/*.jsonl`, CLI entry point).
-- Local verification (already PASS): `python tests/verificar_packaging.py` builds the wheel, installs it into an isolated temp target, imports it from outside the repository and runs `nexus-causal selftest` and `nexus-causal demo`.
-- Name availability checked on 2026-12-19: `https://pypi.org/pypi/nexus-causal/json` returned 404 (available).
+No token is stored in the repository. Do not print or commit tokens.
 
-```bash
-cd nexus-causal
-python -m pip install --upgrade build twine
-python scripts/../scripts/sync_python_package.py --check 2>/dev/null || (cd .. && python scripts/sync_python_package.py --check)
-python -m build
-twine check dist/*
-# needs a PyPI API token (never commit it):
-TWINE_USERNAME=__token__ TWINE_PASSWORD=<pypi-token> twine upload dist/*
-```
+## 1. Python package — `nexus-causal` 1.0.0 (PyPI) — DONE
 
-Alternative: configure PyPI **Trusted Publishing** for this GitHub repository + workflow `release-packages.yml` + environment `pypi`, then run the workflow on tag `v*` (no token stored in GitHub).
+- Source: `nexus-causal/` (vendored `_engine/core`, `_engine/modules`, `worlds.py`, `data/*.jsonl`, CLI).
+- Published files: `nexus_causal-1.0.0-py3-none-any.whl`, `nexus_causal-1.0.0.tar.gz`.
+- Verified: `twine check` PASS; `pip install --no-deps --target <tmp> nexus-causal==1.0.0` from PyPI + `python -m nexus_causal.cli selftest` PASS.
+- To publish a future version: bump `nexus-causal/pyproject.toml`, run `python tests/verificar_packaging.py`, `python -m build`, `twine upload` (or configure Trusted Publishing with `release-packages.yml`).
 
-## 2. Rust crate — `nexus1-core` 1.0.0 (crates.io)
+## 2. Rust crate — `nexus1-core` 1.0.0 (crates.io) — PENDING VERIFIED E-MAIL
 
 - Source: `nexus-core/` (library name `nexus_core`; C ABI + WASM).
-- **Name note:** `nexus-core` on crates.io is already taken by an unrelated crate (version `0.0.1-alpha`). The official NEXUS-1 crate is therefore `nexus1-core`; `https://crates.io/api/v1/crates/nexus1-core` returned 404 on 2026-12-19 (available). The library/artifact name stays `nexus_core` so `nexus_core.dll` / `nexus_core.wasm` paths are unchanged.
-- Local verification (already PASS): `cargo package --allow-dirty` in `nexus-core/` (22 files, 23,492 B `.crate`, verifies by compiling).
+- **Name note:** `nexus-core` on crates.io is already taken by an unrelated crate (`0.0.1-alpha`); the official NEXUS-1 crate is `nexus1-core`, available on 2026-12-19. Library/artifact names stay `nexus_core` (`nexus_core.dll`, `nexus_core.wasm`).
+- Verified locally: `cargo package --allow-dirty` PASS (22 files, 23,492 B `.crate`, compiled during verify).
+- Publish attempt reached crates.io and the token was accepted, then the registry returned **HTTP 400: "A verified email address is required to publish crates to crates.io. Visit https://crates.io/settings/profile to set and verify your email address."**
+- After the account e-mail is verified (manual author step):
 
 ```bash
 cd nexus-core
-cargo package --allow-dirty
-# needs a crates.io API token with publish rights for nexus1-core:
-cargo publish --token <crates-token>
+cargo publish --manifest-path Cargo.toml --allow-dirty
+# or with CARGO_REGISTRY_TOKEN set in the environment
 ```
 
-Alternative: add repository secret `CARGO_REGISTRY_TOKEN` and run the `release-packages.yml` workflow.
+Alternative: store `CARGO_REGISTRY_TOKEN` as a repository secret and run `release-packages.yml`.
 
-## 3. Hugging Face dataset — 50,000 causal SFT/DPO traces
+## 3. Hugging Face dataset — 50,000 causal SFT/DPO traces — DONE
 
-- Full local files (gitignored): `release/training/nexus_causal_50k/sft.jsonl` (56,111,241 B) and `dpo.jsonl` (78,515,140 B), 50,000 rows each; tracked manifest/preview/card.
-- Local verification (already PASS): `python tests/verificar_traces_50k.py` (hashes, counts, exact answers, SCM recomputation) and `python scripts/upload_hf_causal_50k.py --dry-run` (validates files + target repo, uploads nothing).
-- Target repo: `rafaaaa121212/nexus-causal-traces-50k` (does not exist yet; created on upload).
-
-```bash
-HF_TOKEN=<hf-write-token> python scripts/upload_hf_causal_50k.py --repo-id rafaaaa121212/nexus-causal-traces-50k
-```
-
-This uploads `sft.jsonl`, `dpo.jsonl`, `manifest.json` and `README.md` (from `CAUSAL_50K_HF_CARD.md`) with YAML configs `sft` and `dpo`.
+- Published at <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-traces-50k>.
+- Files: `sft.jsonl` (56,111,241 B), `dpo.jsonl` (78,515,140 B), `manifest.json`, `README.md` (YAML configs `sft` and `dpo`).
+- datasets-server `info` verified both configs: `sft` 50,000 examples, `dpo` 50,000 examples; `pending: []`, `failed: []`.
+- Local source files remain gitignored under `release/training/nexus_causal_50k/`; tracked manifest/preview/card are in `release/training/CAUSAL_50K_*`.
 
 ## 4. GitHub Pages / CI
 
-- Pages is served from `main` `/docs`; pushing `docs/index.html` + `docs/assets/nexus_core.wasm` updates the live demo automatically.
-- Workflows added: `.github/workflows/ci.yml`, `leaderboard-verify.yml`, `release-packages.yml`. They run once pushed; no secrets are embedded in the repository.
-- Nothing in this file sends emails or posts to social media. The endorsement and workshop drafts in `release/outreach/` are **not sent**; sending them is a manual author action.
+- Pages is served from `main` `/docs`; the live page includes the WASM live world tab (4), the real canary curve SVG and the updated leaderboard links.
+- Workflows: `.github/workflows/ci.yml`, `leaderboard-verify.yml`, `release-packages.yml`. No secrets are embedded in the repository.
+- Endorsement and workshop drafts in `release/outreach/` remain **NOT SENT**; arXiv submission is manual (see `preprint/arxiv/ARXIV_SUBMISSION.md`).

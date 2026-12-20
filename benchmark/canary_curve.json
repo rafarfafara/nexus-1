@@ -1,8 +1,217 @@
 {
   "benchmark": "causal_bench_v2_500.jsonl",
   "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
-  "note": "Canary = integrity check on 75 renamed-label items; drop = canary accuracy minus non-canary accuracy on the 500-item public dev set. Not a scientific capability correction.",
-  "status": "pending_api_keys",
-  "n_models": 0,
-  "models": []
+  "note": "Canary = integrity check on renamed-label items; drop = canary accuracy minus non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Not a scientific capability correction.",
+  "status": "ok",
+  "n_models": 4,
+  "models": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "raw_score": 0.5824,
+      "n": 170,
+      "canary_n": 26,
+      "canary_correct": 12,
+      "non_canary_n": 144,
+      "non_canary_correct": 87,
+      "canary_accuracy": 0.4615,
+      "non_canary_accuracy": 0.6042,
+      "canary_drop": -0.1427,
+      "traces_sha256_root": "d67c96ca64bc6e50791f7edf9cd50c3a31a7fcfdb86861328270c382a1759ec0",
+      "per_level": {
+        "1": {
+          "canary": 0.3333,
+          "non_canary": 0.9032,
+          "drop": -0.5699,
+          "n_canary": 3,
+          "n_non_canary": 31
+        },
+        "2": {
+          "canary": 0.6667,
+          "non_canary": 0.4643,
+          "drop": 0.2024,
+          "n_canary": 6,
+          "n_non_canary": 28
+        },
+        "3": {
+          "canary": 0.6,
+          "non_canary": 0.5862,
+          "drop": 0.0138,
+          "n_canary": 5,
+          "n_non_canary": 29
+        },
+        "4": {
+          "canary": 0.25,
+          "non_canary": 0.3077,
+          "drop": -0.0577,
+          "n_canary": 8,
+          "n_non_canary": 26
+        },
+        "5": {
+          "canary": 0.5,
+          "non_canary": 0.7,
+          "drop": -0.2,
+          "n_canary": 4,
+          "n_non_canary": 30
+        }
+      },
+      "traces_loaded": true
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "raw_score": 0.5529,
+      "n": 170,
+      "canary_n": 26,
+      "canary_correct": 12,
+      "non_canary_n": 144,
+      "non_canary_correct": 82,
+      "canary_accuracy": 0.4615,
+      "non_canary_accuracy": 0.5694,
+      "canary_drop": -0.1079,
+      "traces_sha256_root": "beaff34cf4b5639c80784d86847f043fd65627abaa14270bea43be80e9b04d02",
+      "per_level": {
+        "1": {
+          "canary": 0.6667,
+          "non_canary": 0.871,
+          "drop": -0.2043,
+          "n_canary": 3,
+          "n_non_canary": 31
+        },
+        "2": {
+          "canary": 0.5,
+          "non_canary": 0.5357,
+          "drop": -0.0357,
+          "n_canary": 6,
+          "n_non_canary": 28
+        },
+        "3": {
+          "canary": 0.2,
+          "non_canary": 0.5862,
+          "drop": -0.3862,
+          "n_canary": 5,
+          "n_non_canary": 29
+        },
+        "4": {
+          "canary": 0.375,
+          "non_canary": 0.4615,
+          "drop": -0.0865,
+          "n_canary": 8,
+          "n_non_canary": 26
+        },
+        "5": {
+          "canary": 0.75,
+          "non_canary": 0.3667,
+          "drop": 0.3833,
+          "n_canary": 4,
+          "n_non_canary": 30
+        }
+      },
+      "traces_loaded": true
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "raw_score": 0.46,
+      "n": 50,
+      "canary_n": 10,
+      "canary_correct": 2,
+      "non_canary_n": 40,
+      "non_canary_correct": 21,
+      "canary_accuracy": 0.2,
+      "non_canary_accuracy": 0.525,
+      "canary_drop": -0.325,
+      "traces_sha256_root": "c85209e3cc5b8bccc9f31ba282575a845be35611517ae7d40ce63cba22dea5ca",
+      "per_level": {
+        "1": {
+          "canary": 1.0,
+          "non_canary": 0.7778,
+          "drop": 0.2222,
+          "n_canary": 1,
+          "n_non_canary": 9
+        },
+        "2": {
+          "canary": 0.0,
+          "non_canary": 0.7143,
+          "drop": -0.7143,
+          "n_canary": 3,
+          "n_non_canary": 7
+        },
+        "3": {
+          "canary": 0.0,
+          "non_canary": 0.0,
+          "drop": 0.0,
+          "n_canary": 1,
+          "n_non_canary": 9
+        },
+        "4": {
+          "canary": 0.0,
+          "non_canary": 0.5714,
+          "drop": -0.5714,
+          "n_canary": 3,
+          "n_non_canary": 7
+        },
+        "5": {
+          "canary": 0.5,
+          "non_canary": 0.625,
+          "drop": -0.125,
+          "n_canary": 2,
+          "n_non_canary": 8
+        }
+      },
+      "traces_loaded": true
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "raw_score": 0.42,
+      "n": 50,
+      "canary_n": 10,
+      "canary_correct": 3,
+      "non_canary_n": 40,
+      "non_canary_correct": 18,
+      "canary_accuracy": 0.3,
+      "non_canary_accuracy": 0.45,
+      "canary_drop": -0.15,
+      "traces_sha256_root": "b9b1ca847b44e13c5498557cc7517cc53ea60eb9aa4aaeb2cbb010f488865304",
+      "per_level": {
+        "1": {
+          "canary": 1.0,
+          "non_canary": 1.0,
+          "drop": 0.0,
+          "n_canary": 1,
+          "n_non_canary": 9
+        },
+        "2": {
+          "canary": 0.3333,
+          "non_canary": 0.5714,
+          "drop": -0.2381,
+          "n_canary": 3,
+          "n_non_canary": 7
+        },
+        "3": {
+          "canary": 0.0,
+          "non_canary": 0.1111,
+          "drop": -0.1111,
+          "n_canary": 1,
+          "n_non_canary": 9
+        },
+        "4": {
+          "canary": 0.3333,
+          "non_canary": 0.5714,
+          "drop": -0.2381,
+          "n_canary": 3,
+          "n_non_canary": 7
+        },
+        "5": {
+          "canary": 0.0,
+          "non_canary": 0.0,
+          "drop": 0.0,
+          "n_canary": 2,
+          "n_non_canary": 8
+        }
+      },
+      "traces_loaded": true
+    }
+  ]
 }

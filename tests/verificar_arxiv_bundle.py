@@ -18,7 +18,8 @@ spec.loader.exec_module(ab)
 meta = ab.validate_source()
 assert meta["primary_category"] == "cs.AI" and meta["cross_list_categories"] == ["cs.MA"]
 assert meta["status"].startswith("READY_LOCAL_NOT_SUBMITTED")
-assert "not yet uploaded" in (ROOT / "preprint" / "arxiv" / "abstract.txt").read_text(encoding="utf-8")
+_abs = (ROOT / "preprint" / "arxiv" / "abstract.txt").read_text(encoding="utf-8")
+assert "50,000" in _abs and "negative canary drop" in _abs and "PyPI" in _abs
 for p in (ROOT / "release" / "outreach" / "ENDORSEMENT_DIEGO_FERNANDEZ_SLEZAK.md",
           ROOT / "release" / "outreach" / "WORKSHOP_COVER_LETTER.md",
           ROOT / "preprint" / "arxiv" / "ARXIV_SUBMISSION.md",
@@ -53,8 +54,9 @@ try:
                    "huggingface.co/datasets/rafaaaa121212/", "nexus-causal-bench-v2"):
         assert needle in first_norm, needle
     full = "\n".join((pg.extract_text() or "") for pg in r.pages)
-    for needle in ("not yet uploaded", "no frontier LLM", "Break-the-Bench", "Murat Aslan", "RealWorld v2"):
-        assert needle in full, needle
+    norm_full = " ".join(full.split())
+    for needle in ("negative canary drop", "PyPI", "nexus-causal-traces-50k", "Break-the-Bench", "Murat Aslan", "RealWorld v2"):
+        assert needle in norm_full, needle
 except ImportError:
     pass
 # CLI check mode.

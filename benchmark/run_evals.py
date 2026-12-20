@@ -22,6 +22,7 @@ import random
 import re
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -98,8 +99,18 @@ def merge_answers(rows, key):
 # utilidades legadas (v1) y extraccion estricta
 
 
+def _choice_from_letter(s, choices):
+    s = (s or "").strip().strip("()[]{}.:;,*_`\'\" \n\t")
+    if len(s) == 1 and s.upper() in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+        idx = ord(s.upper()) - ord("A")
+        if 0 <= idx < len(choices):
+            return choices[idx]
+    return None
+
+
 def extract_answer(text, choices):
-    """Extracción estricta: \\boxed{A}, JSON {"answer": "A"} o letra/nombre exacto."""
+    """Strict extraction: \\boxed{A}, JSON {"answer": "A"}, exact letter/name,
+    or an explicit final answer marker ("Respuesta: D", "Answer: D", final standalone letter)."""
     if not text:
         return None
     m = re.search(r"\\boxed\{([^}]+)\}", text)
@@ -111,14 +122,28 @@ def extract_answer(text, choices):
             cand = str(j.get("answer", "")).strip()
         except Exception:
             cand = text.strip()
+    got = _choice_from_letter(cand, choices)
+    if got is not None:
+        return got
     cand_l = cand.lower()
-    if len(cand) == 1 and cand.upper() in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
-        idx = ord(cand.upper()) - ord("A")
-        if 0 <= idx < len(choices):
-            return choices[idx]
     for c in choices:
         if cand_l == str(c).lower():
             return c
+    # Explicit final-answer markers (take the last one in the response).
+    pat = re.compile(
+        r"(?:respuesta(?:\s+final)?|answer(?:\s+final)?|opci[o\u00f3]n|option|letra|letter|resultado)"
+        r"\s*(?:correcta\s*)?(?:es|is|:|=)?[\s*_`\"\'\(\[]*([A-D])(?![A-Za-z0-9])", re.I)
+    for mm in reversed(list(pat.finditer(cand))):
+        got = _choice_from_letter(mm.group(1), choices)
+        if got is not None:
+            return got
+    # A standalone final letter token, e.g. "... reasoning ...\n\nD".
+    tail = cand.rstrip()
+    m2 = re.search(r"(?<![A-Za-z0-9])([A-Z])(?![A-Za-z0-9])[.!)\]`\'\"*_\s]*$", tail)
+    if m2:
+        got = _choice_from_letter(m2.group(1), choices)
+        if got is not None:
+            return got
     for c in sorted(choices, key=lambda x: -len(str(x))):
         opt = re.escape(str(c))
         if re.search(r"(?<![A-Za-z0-9_])" + opt + r"(?![A-Za-z0-9_])", cand, flags=re.I):
@@ -177,8 +202,52 @@ def _http_post(url, payload, headers, timeout=60):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def call_provider(provider, model, prompt, max_retries=4):
-    """Llamada real sólo si existe la API key en el entorno (acción externa aprobada)."""
+_PACE_LOCK = threading.Lock()
+_PACE_NEXT = {}
+
+
+def _min_interval(provider, model):
+    env = os.environ.get("NEXUS_RATE_LIMIT_SECONDS")
+    if env:
+        try:
+            return float(env)
+        except ValueError:
+            pass
+    return {"gemini": 4.4, "groq": 5.2}.get(provider, 0.25)
+
+
+def _pace(provider, model):
+    iv = _min_interval(provider, model)
+    if iv <= 0:
+        return
+    key = (provider, str(model))
+    with _PACE_LOCK:
+        now = time.time()
+        slot = max(now, _PACE_NEXT.get(key, 0.0))
+        _PACE_NEXT[key] = slot + iv
+    delay = slot - now
+    if delay > 0:
+        time.sleep(delay)
+
+
+def _retry_after_seconds(err, attempt):
+    body = ""
+    try:
+        body = err.read().decode("utf-8", "replace")
+    except Exception:
+        pass
+    m = re.search(r"retry in ([0-9.]+)s", body, re.I)
+    if m:
+        return min(70.0, float(m.group(1)) + 1.5)
+    m = re.search(r'"retryDelay"\s*:\s*"([0-9.]+)s"', body)
+    if m:
+        return min(70.0, float(m.group(1)) + 1.5)
+    return min(70.0, max(2.0, 2.0 ** attempt + 1.0))
+
+
+def call_provider(provider, model, prompt, max_retries=8):
+    """Real call only if the API key is in the environment (external action approved).
+    Paces requests per (provider, model), honors HTTP 429 retry delays and retries transient errors."""
     key_var, endpoint = PROVIDERS[provider]
     key = os.environ.get(key_var)
     if not key:
@@ -186,35 +255,42 @@ def call_provider(provider, model, prompt, max_retries=4):
     if provider == "gemini":
         url = endpoint % model
         payload = {"contents": [{"parts": [{"text": prompt}]}],
-                   "generationConfig": {"temperature": 0.0}}
-        headers = {"Content-Type": "application/json", "x-goog-api-key": key}
+                   "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1536}}
+        headers = {"Content-Type": "application/json", "x-goog-api-key": key,
+                   "User-Agent": "NEXUS-CausalBench/1.0"}
         extract = lambda j: (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text", "")
     else:
         url = endpoint
+        mt = 768 if "qwen" in str(model).lower() else 1536
         payload = {"model": model, "temperature": 0.0,
-                   "messages": [{"role": "user", "content": prompt}]}
-        headers = {"Content-Type": "application/json", "Authorization": "Bearer " + key}
+                   "messages": [{"role": "user", "content": prompt}], "max_tokens": mt}
+        headers = {"Content-Type": "application/json", "Authorization": "Bearer " + key,
+                   "User-Agent": "NEXUS-CausalBench/1.0"}
         if provider == "openrouter":
             headers["X-Title"] = "NEXUS CausalBench"
         extract = lambda j: (((j.get("choices") or [{}])[0].get("message") or {}).get("content", ""))
-    delay = 1.0
     last = None
     for attempt in range(max_retries + 1):
+        _pace(provider, model)
         try:
             j = _http_post(url, payload, headers)
             return extract(j)
         except urllib.error.HTTPError as e:
             last = e
-            if e.code == 429 and attempt < max_retries:
-                time.sleep(delay)
-                delay *= 2.0
+            if e.code in (429, 500, 502, 503, 504) and attempt < max_retries:
+                wait = _retry_after_seconds(e, attempt) if e.code == 429 else min(65.0, 2.0 ** attempt + 1.0)
+                print("[rate-limit] %s %s HTTP %s -> sleeping %.1fs (attempt %d/%d)" % (
+                    provider, model, e.code, wait, attempt + 1, max_retries), flush=True)
+                with _PACE_LOCK:
+                    k = (provider, str(model))
+                    _PACE_NEXT[k] = max(_PACE_NEXT.get(k, 0.0), time.time() + wait)
+                time.sleep(wait)
                 continue
             raise
         except Exception as e:
             last = e
             if attempt < max_retries:
-                time.sleep(delay)
-                delay *= 2.0
+                time.sleep(min(30.0, 2.0 ** attempt + 1.0))
                 continue
             raise
     raise last
@@ -319,8 +395,40 @@ def evaluate_interactive(item: dict, call_fn, max_probes=None):
 # Evaluación v2, trazas SHA-256, leaderboard y tabla Markdown
 
 
-def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False, workers=2):
+def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False, workers=2,
+                progress_path=None, resume=False):
+    cache = {}
+    if resume and progress_path and Path(progress_path).exists():
+        try:
+            for line in Path(progress_path).read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                tr = json.loads(line)
+                if tr.get("provider") == provider and tr.get("model") == model:
+                    cache[tr.get("id")] = tr
+        except Exception:
+            cache = {}
+        print("[run_evals] resume %s: %d cached traces" % (Path(progress_path).name, len(cache)), flush=True)
+    if progress_path and not resume:
+        try:
+            Path(progress_path).unlink()
+        except FileNotFoundError:
+            pass
+    progress_lock = threading.Lock()
+
+    def _append(rec):
+        if not progress_path:
+            return
+        with progress_lock:
+            pp = Path(progress_path)
+            pp.parent.mkdir(parents=True, exist_ok=True)
+            with open(pp, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(canon(rec) + "\n")
+                fh.flush()
+
     def one(r):
+        if r["id"] in cache:
+            return cache[r["id"]]
         lvl = int(r.get("nivel", r.get("tarea", 0)) or 0)
         rec = {
             "id": r["id"], "nivel": lvl, "categoria": CATEGORIES.get(lvl, "?"),
@@ -348,6 +456,7 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
         rec["response_sha256"] = sha256_text(rec.get("raw_response") or "")
         body = {k: v for k, v in rec.items() if k != "trace_sha256"}
         rec["trace_sha256"] = sha256_text(canon(body))
+        _append(rec)
         return rec
 
     if workers and workers > 1:
@@ -453,31 +562,31 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
 
 def _render_leaderboard_md(modelos):
     lines = [
-        "# NEXUS-CausalBench v2, leaderboard (La Prueba Máxima)",
+        "# NEXUS-CausalBench v2, leaderboard (La Prueba M?xima)",
         "",
-        "Generated by `benchmark/run_evals.py`. Raw score = total correct / 500. "
-        "Canary accuracy (JSON key `score_ajustado_causalidad_pura`) = accuracy on the renamed-label canary items / total canaries: "
+        "Generated by `benchmark/run_evals.py`. Raw score = total correct / N. "
+        "Canary accuracy (JSON key `score_ajustado_causalidad_pura`) = accuracy on renamed-label canary items: "
         "an integrity check, not a capability correction. Chance with 4 options = 25%. "
-        "The 500-item public file is a development set; use the blind split + private key or a Live Seed private exam for held-out scoring.",
+        "The public file is a development set; use the blind split + private key or a Live Seed private exam for held-out scoring.",
         "",
-        "| Model | Provider | Raw score | Canary accuracy | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Model | Provider | N | Raw score | Canary accuracy | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     if not modelos:
-        lines.append("| (pendiente de aprobación y keys) | - | - | - | - | - | - | - | - | - |")
+        lines.append("| (pendiente de keys) | - | - | - | - | - | - | - | - | - | - |")
     for m in modelos:
         pl = m.get("por_nivel", {})
         cells = []
         for lvl in range(1, 6):
             v = pl.get(str(lvl))
             cells.append(("%.1f%%" % (100 * v["accuracy"])) if v else "-")
-        lines.append("| %s | %s | %.1f%% | %.1f%% | %s | %s |" % (
-            m["model"], m["provider"], 100 * m["score_bruto"],
+        n_total = (m.get("total") or {}).get("n", "-")
+        lines.append("| %s | %s | %s | %.1f%% | %.1f%% | %s | %s |" % (
+            m["model"], m["provider"], n_total, 100 * m["score_bruto"],
             100 * m["score_ajustado_canaries"], " | ".join(cells),
             m.get("traces_sha256_root", "")[:16]))
-    lines += ["", "Estado de modelos frontera: los modelos reales requieren aprobación explícita, "
-                  "keys y ejecución con `python benchmark/run_evals.py --run --provider ... --model ...`. "
-                  "No se ejecutó ninguna llamada externa al generar este archivo.", ""]
+    lines += ["", "N = 500 is the full public development battery (5 levels x 100). Rows with N < 500 are deterministic stratified pilot subsets (sampled evenly within each level) and must not be compared directly with full-500 rows. "
+                  "No LLM is called by this renderer; rows are written only by `benchmark/run_evals.py --run` under explicit approval.", ""]
     return "\n".join(lines)
 
 
@@ -652,6 +761,10 @@ def main():
     ap.add_argument("--md", default=str(LEADERBOARD_MD))
     ap.add_argument("--levels", default="1,2,3,4,5")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--per-level", type=int, default=0,
+                    help="muestra determinísticamente N items por nivel (estratificado; p.ej. pilots por rate-limit)")
+    ap.add_argument("--resume", action="store_true",
+                    help="reanuda desde el archivo .progress con trazas ya completadas del mismo provider/model")
     ap.add_argument("--answer-key", default="",
                     help="clave privada JSON (export_splits.py) para evaluar un split ciego")
     ap.add_argument("--blind-check", action="store_true",
@@ -672,19 +785,44 @@ def main():
         all_rows = merge_answers(all_rows, load_answer_key(a.answer_key))
     wanted = {int(x) for x in a.levels.split(",") if x.strip()}
     rows = [r for r in all_rows if int(r.get("nivel", 0)) in wanted]
+    if a.per_level and a.per_level > 0:
+        sampled = []
+        for lvl in sorted(wanted):
+            rs = [r for r in rows if int(r.get("nivel", 0)) == lvl]
+            k = min(int(a.per_level), len(rs))
+            if k <= 0:
+                continue
+            if k == 1:
+                idxs = [0]
+            else:
+                idxs = [int(round(i * (len(rs) - 1) / (k - 1))) for i in range(k)]
+            seen, clean = set(), []
+            for j in idxs:
+                while j in seen:
+                    j = (j + 1) % len(rs)
+                seen.add(j)
+                clean.append(j)
+            sampled += [rs[j] for j in sorted(clean)]
+        rows = sampled
     if a.limit:
         rows = rows[: a.limit]
+    safe_model = re.sub(r"[^A-Za-z0-9_.-]+", "_", a.model)
+    traces_out = Path(a.traces_out) if a.traces_out else (
+        TRACES_DIR / ("eval_traces_%s_%s.jsonl" % (a.provider, safe_model)))
+    progress_path = traces_out.with_name(traces_out.name + ".progress")
     traces = evaluate_v2(rows, lambda p: call_provider(a.provider, a.model, p),
-                         provider=a.provider, model=a.model, blind_check=a.blind_check)
+                         provider=a.provider, model=a.model, blind_check=a.blind_check,
+                         progress_path=progress_path, resume=a.resume)
     summary = summarize(traces)
     summary["provider"] = a.provider
     summary["model"] = a.model
     Path(a.out).write_text(json.dumps({"summary": summary, "n": len(traces)},
                                       ensure_ascii=False, indent=2), encoding="utf-8")
-    safe_model = re.sub(r"[^A-Za-z0-9_.-]+", "_", a.model)
-    traces_out = Path(a.traces_out) if a.traces_out else (
-        TRACES_DIR / ("eval_traces_%s_%s.jsonl" % (a.provider, safe_model)))
     save_traces(traces, traces_out, a.provider, a.model)
+    try:
+        progress_path.unlink()
+    except FileNotFoundError:
+        pass
     entry = update_leaderboard(summary, a.provider, a.model, all_rows, traces,
                                lb_path=Path(a.leaderboard), md_path=Path(a.md),
                                bench_path=Path(a.bench))

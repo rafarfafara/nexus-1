@@ -1,144 +1,115 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "generated_at": "2026-12-20T00:15:40Z",
+  "status": "ran_pilot_subsets",
+  "run_date": "2026-12-19",
   "benchmark": "causal_bench_v2_500.jsonl",
   "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
-  "keys_present": {
-    "GEMINI_API_KEY": false,
-    "GROQ_API_KEY": false,
-    "OPENROUTER_API_KEY": false
-  },
-  "status": "blocked_no_keys",
-  "generated_at": "2026-12-19T23:00:13Z",
-  "models": [
+  "scope": "public development set only (answers included); not held-out",
+  "original_requested_models_status": [
     {
       "name": "gemini-2.5-pro",
-      "label": "Gemini 2.5 Pro",
-      "status": "blocked_missing_key",
-      "missing_keys": [
-        "GEMINI_API_KEY"
-      ],
-      "chosen": null,
-      "options": [
-        {
-          "provider": "gemini",
-          "model": "gemini-2.5-pro",
-          "env": "GEMINI_API_KEY",
-          "key_present": false
-        }
-      ],
-      "command": null
+      "status": "retired_for_new_users_404",
+      "api_message": "This model models/gemini-2.5-pro is no longer available to new users."
     },
     {
       "name": "gemini-2.5-flash",
-      "label": "Gemini 2.5 Flash",
-      "status": "blocked_missing_key",
-      "missing_keys": [
-        "GEMINI_API_KEY"
-      ],
-      "chosen": null,
-      "options": [
-        {
-          "provider": "gemini",
-          "model": "gemini-2.5-flash",
-          "env": "GEMINI_API_KEY",
-          "key_present": false
-        }
-      ],
-      "command": null
+      "status": "retired_for_new_users_404",
+      "api_message": "This model models/gemini-2.5-flash is no longer available to new users."
     },
     {
       "name": "deepseek-r1",
-      "label": "DeepSeek-R1",
-      "status": "blocked_missing_key",
-      "missing_keys": [
-        "GROQ_API_KEY",
-        "OPENROUTER_API_KEY"
-      ],
-      "chosen": null,
-      "options": [
-        {
-          "provider": "openrouter",
-          "model": "deepseek/deepseek-r1:free",
-          "env": "OPENROUTER_API_KEY",
-          "key_present": false
-        },
-        {
-          "provider": "openrouter",
-          "model": "deepseek/deepseek-r1",
-          "env": "OPENROUTER_API_KEY",
-          "key_present": false
-        },
-        {
-          "provider": "groq",
-          "model": "deepseek-r1-distill-llama-70b",
-          "env": "GROQ_API_KEY",
-          "key_present": false
-        }
-      ],
-      "command": null
+      "status": "unavailable_on_supplied_keys",
+      "api_message": "Groq deepseek-r1-distill-llama-70b: decommissioned."
     },
     {
       "name": "qwen-qwq-32b",
-      "label": "Qwen QwQ-32B",
-      "status": "blocked_missing_key",
-      "missing_keys": [
-        "GROQ_API_KEY",
-        "OPENROUTER_API_KEY"
-      ],
-      "chosen": null,
-      "options": [
-        {
-          "provider": "openrouter",
-          "model": "qwen/qwq-32b:free",
-          "env": "OPENROUTER_API_KEY",
-          "key_present": false
-        },
-        {
-          "provider": "openrouter",
-          "model": "qwen/qwq-32b",
-          "env": "OPENROUTER_API_KEY",
-          "key_present": false
-        },
-        {
-          "provider": "groq",
-          "model": "qwen-qwq-32b",
-          "env": "GROQ_API_KEY",
-          "key_present": false
-        }
-      ],
-      "command": null
+      "status": "decommissioned_on_groq_400",
+      "api_message": "Groq qwen-qwq-32b: decommissioned."
     },
     {
       "name": "llama-3.3-70b",
-      "label": "Llama 3.3 70B",
-      "status": "blocked_missing_key",
-      "missing_keys": [
-        "GROQ_API_KEY",
-        "OPENROUTER_API_KEY"
-      ],
-      "chosen": null,
-      "options": [
-        {
-          "provider": "openrouter",
-          "model": "meta-llama/llama-3.3-70b-instruct:free",
-          "env": "OPENROUTER_API_KEY",
-          "key_present": false
-        },
-        {
-          "provider": "openrouter",
-          "model": "meta-llama/llama-3.3-70b-instruct",
-          "env": "OPENROUTER_API_KEY",
-          "key_present": false
-        },
-        {
-          "provider": "groq",
-          "model": "llama-3.3-70b-versatile",
-          "env": "GROQ_API_KEY",
-          "key_present": false
-        }
-      ],
-      "command": null
+      "status": "not_found_on_groq_404",
+      "api_message": "Groq llama-3.3-70b-versatile: does not exist or no access."
     }
   ],
-  "note": "No API call is made by --list/--dry-run. --run executes benchmark/run_evals.py only for presets whose provider key is present; failures are recorded, never hidden."
+  "quota_limits_observed": {
+    "gemini": "free tier 15 requests/minute/model (HTTP 429 message); requests paced at 4.4 s and 429 retries honored",
+    "groq": "free tier 100 requests/hour/model and 8000 tokens/minute; requests paced at 5.2 s; HTTP 429 retried; gpt-oss-20b hit an HTTP 400 tool_use_failed",
+    "consequence": "stratified pilot subsets (N=170 Gemini: 34 per level; N=50 Groq: 10 per level) instead of full N=500; pilot-subset rows flagged with N in leaderboard"
+  },
+  "models_run": [
+    {
+      "name": "gemini-3.1-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "n": 170,
+      "per_level": 34,
+      "raw_score": 0.5824,
+      "canary_accuracy": 0.4615,
+      "non_canary_accuracy": 0.6042,
+      "canary_drop": -0.1427,
+      "traces": "benchmark/traces/eval_traces_gemini_gemini-3.1-flash-lite.jsonl",
+      "traces_sha256_root": "d67c96ca64bc6e50791f7edf9cd50c3a31a7fcfdb86861328270c382a1759ec0"
+    },
+    {
+      "name": "gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "n": 170,
+      "per_level": 34,
+      "raw_score": 0.5529,
+      "canary_accuracy": 0.4615,
+      "non_canary_accuracy": 0.5694,
+      "canary_drop": -0.1079,
+      "traces": "benchmark/traces/eval_traces_gemini_gemini-3.5-flash-lite.jsonl",
+      "traces_sha256_root": "beaff34cf4b5639c80784d86847f043fd65627abaa14270bea43be80e9b04d02"
+    },
+    {
+      "name": "qwen/qwen3.8-27b",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "n": 50,
+      "per_level": 10,
+      "raw_score": 0.46,
+      "canary_accuracy": 0.2,
+      "non_canary_accuracy": 0.525,
+      "canary_drop": -0.325,
+      "traces": "benchmark/traces/eval_traces_groq_qwen3.8-27b.jsonl",
+      "traces_sha256_root": "c85209e3cc5b8bccc9f31ba282575a845be35611517ae7d40ce63cba22dea5ca"
+    },
+    {
+      "name": "openai/gpt-oss-120b",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "n": 50,
+      "per_level": 10,
+      "raw_score": 0.42,
+      "canary_accuracy": 0.3,
+      "non_canary_accuracy": 0.45,
+      "canary_drop": -0.15,
+      "traces": "benchmark/traces/eval_traces_groq_gpt-oss-120b.jsonl",
+      "traces_sha256_root": "b9b1ca847b44e13c5498557cc7517cc53ea60eb9aa4aaeb2cbb010f488865304"
+    }
+  ],
+  "models_failed_or_excluded": [
+    {
+      "name": "gpt-oss-20b",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "completed_items": 46,
+      "target_items": 50,
+      "error": "HTTP 400 tool_use_failed: 'Tool choice is none, but model called a tool' (repo_browser.open_file); excluded rather than patched"
+    }
+  ],
+  "artifacts": {
+    "leaderboard": "benchmark/leaderboard.json",
+    "leaderboard_md": "benchmark/LEADERBOARD_V2.md",
+    "canary_curve_json": "benchmark/canary_curve.json",
+    "canary_curve_md": "benchmark/CANARY_CURVE.md",
+    "canary_curve_svg": "docs/assets/canary_curve.svg",
+    "traces_dir": "benchmark/traces/"
+  },
+  "metric_note": "Raw score = correct/N; canary accuracy = renamed-label canary items accuracy (integrity check, not capability correction); negative canary drop means worse accuracy on renamed labels than on non-canary items. N=170/50 pilot subsets are not comparable to full N=500.",
+  "notes": "No scores were fabricated; all API actions were run with the user's keys under explicit approval. The exact originally requested legacy models were unavailable; available successors on the same keys were used and documented."
 }

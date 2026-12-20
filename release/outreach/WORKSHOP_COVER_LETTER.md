@@ -4,7 +4,7 @@
 
 ## Suggested target
 
-An ICML or NeurIPS workshop on causal representation/reasoning or on multi-agent systems and AI safety. Choose the workshop whose CFP explicitly welcomes **benchmark, dataset and position/artefact papers**, since the current paper reports a protocol + artifact and explicitly has no frontier LLM results yet. If the first real frontier leaderboard is run before the deadline, update the paper first (see `preprint/arxiv/ARXIV_SUBMISSION.md`).
+An ICML or NeurIPS workshop on causal representation/reasoning or on multi-agent systems and AI safety. Choose the workshop whose CFP explicitly welcomes **benchmark, dataset and position/artefact papers**, since the paper reports a protocol + artifact and now includes a first real leaderboard (2026-12-19) on available successors of the retired/unavailable legacy models, with stratified pilot subsets (N=170 Gemini / N=50 Groq) due to free-tier quotas. If the full N=500 battery is completed before the deadline, update the paper first (see `preprint/arxiv/ARXIV_SUBMISSION.md`).
 
 ## Cover letter template
 
@@ -16,7 +16,7 @@ We submit *NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Caus
 
 **Fit to the workshop.** The work speaks directly to [choose: reliable causal reasoning / evaluation integrity / multi-agent containment and observer effects / agentic safety]. It contributes (i) an exact, contamination-resistant evaluation design, (ii) reproducible artifacts with SHA-256 provenance, and (iii) an explicit negative/honest reporting of what is not yet established.
 
-**Limitations we state up front.** No frontier LLM evaluation is reported yet (the run plan is blocked on API keys); the benchmark's public split is a development set, not held-out; the narrow scope of each level is documented; the 50k-trace dataset and PyPI/crates.io packages are verified locally but not yet uploaded; m22_reflex and RealWorld v2 are simulator/stress-test constructions, not empirical claims.
+**Limitations we state up front.** The first real leaderboard (2026-12-19) evaluates available successors of the originally requested legacy models (retired/unavailable on the supplied keys) on stratified pilot subsets (N=170 Gemini / N=50 Groq) because of free-tier quotas; the public split is a development set, not held-out; the narrow scope of each level is documented; the 50k-trace dataset (Hugging Face) and nexus-causal 1.0.0 (PyPI) are published, while the nexus1-core crate is pending crates.io e-mail verification; m22_reflex and RealWorld v2 are simulator/stress-test constructions, not empirical claims.
 
 **Artifacts.** Code and data: https://github.com/rafarfafara/nexus-1 (Apache-2.0); DOI: https://doi.org/10.5281/zenodo.25423451; dataset: https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2. The paper is [6 pages], with a Break-the-Bench external-audit bounty described in `BOUNTY.md`.
 

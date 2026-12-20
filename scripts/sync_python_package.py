@@ -3,7 +3,8 @@
 The published Python package must work after `pip install nexus-causal` without
 cloning this repository. This script copies the minimal engine (`codigo/core` and
 `codigo/modules`), the smoke config, `benchmark/causal_worlds.py` and the public
-v2 datasets into `nexus-causal/nexus_causal/`.
+v2.0 / v2.1 datasets into `nexus-causal/nexus_causal/`. Legacy blind filename is
+removed (it is now explicitly `answer_masked`, NOT held-out).
 
 Usage:
   python scripts/sync_python_package.py
@@ -14,7 +15,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import shutil
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,7 +27,9 @@ COPIES = [
     (ROOT / "benchmark" / "causal_worlds.py", PKG / "worlds.py"),
     (ROOT / "codigo" / "tests" / "config_smoke_v3_999.toml", ENGINE_DST / "config_smoke_v3_999.toml"),
     (ROOT / "benchmark" / "causal_bench_v2_500.jsonl", DATA_DST / "causal_bench_v2_500.jsonl"),
-    (ROOT / "benchmark" / "causal_bench_v2_500_blind.jsonl", DATA_DST / "causal_bench_v2_500_blind.jsonl"),
+    (ROOT / "benchmark" / "causal_bench_v2_500_answer_masked.jsonl", DATA_DST / "causal_bench_v2_500_answer_masked.jsonl"),
+    (ROOT / "benchmark" / "causal_bench_v2_1_500.jsonl", DATA_DST / "causal_bench_v2_1_500.jsonl"),
+    (ROOT / "benchmark" / "causal_bench_v2_1_500_answer_masked.jsonl", DATA_DST / "causal_bench_v2_1_500_answer_masked.jsonl"),
     (ROOT / "benchmark" / "leaderboard.json", DATA_DST / "leaderboard.json"),
 ]
 
@@ -62,7 +64,10 @@ def main() -> int:
         else:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
+    old_blind = DATA_DST / "causal_bench_v2_500_blind.jsonl"
     if a.check:
+        if old_blind.exists():
+            stale.append("deprecated blind file still present: %s" % old_blind.relative_to(ROOT))
         if stale:
             print("PACKAGE SYNC: STALE (%d files)" % len(stale))
             for s in stale[:30]:
@@ -70,6 +75,8 @@ def main() -> int:
             return 1
         print("PACKAGE SYNC: OK (%d files)" % len(pairs))
         return 0
+    if old_blind.exists():
+        old_blind.unlink()
     print("PACKAGE SYNC: copied %d files into %s" % (len(pairs), PKG.relative_to(ROOT)))
     return 0
 

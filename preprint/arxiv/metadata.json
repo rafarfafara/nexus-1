@@ -1,9 +1,13 @@
 {
   "title": "NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Causal Benchmark, and a Living Evaluation Protocol",
-  "authors": ["Rafael Argentino Romera Cordo"],
+  "authors": [
+    "Rafael Argentino Romera Cordo"
+  ],
   "primary_category": "cs.AI",
-  "cross_list_categories": ["cs.MA"],
-  "comments": "Preprint v1.1 (7 pages). Artifact paper + protocol; includes first real leaderboard on available successors (stratified pilot subsets N=170/50 due to free-tier quotas). PyPI nexus-causal 1.0.0 and Hugging Face 50k traces published; nexus1-core crate pending crates.io e-mail verification; arXiv/workshop submission manual.",
+  "cross_list_categories": [
+    "cs.MA"
+  ],
+  "comments": "Preprint v1.1 (7 pages). Artifact + protocol; first real leaderboard on available successors (stratified pilot subsets N=170/50, v2.0 public dev). 2026-12-20 external audit: v2.0 Level-4 option shortcut (100/100) and Level-3 non-identifiability fixed in v2.1; answer-masked copies are NOT held-out. nexus-causal 1.1.0 on PyPI and 50k traces on Hugging Face; nexus1-core crate pending crates.io e-mail verification; arXiv/workshop submission manual.",
   "journal_reference": "",
   "doi": "10.5281/zenodo.25423451",
   "license": "Apache-2.0 (code/data); arXiv license to be selected by author (recommended: arXiv.org perpetual, non-exclusive license)",

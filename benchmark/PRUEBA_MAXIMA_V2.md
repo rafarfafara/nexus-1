@@ -11,7 +11,7 @@ v1.0.0: <https://doi.org/10.5281/zenodo.25423451>.
 | Split | Archivo | Respuestas | Uso |
 |---|---|---|---|
 | Público dev | `benchmark/causal_bench_v2_500.jsonl` | **incluidas** (`answer`, `ground_truth`, `is_canary`) | desarrollo, análisis, demo; **no es un test held-out ni "sin contaminar"** |
-| Test ciego | `benchmark/causal_bench_v2_500_blind.jsonl` | **ocultas** | evaluación held-out; la clave vive en `benchmark/private/v2_answer_key.json` (ignorado por git, generado con `python benchmark/export_splits.py`) |
+| Test ciego | `benchmark/causal_bench_v2_500_answer_masked.jsonl` | **ocultas** | evaluación held-out; la clave vive en `benchmark/private/v2_answer_key.json` (ignorado por git, generado con `python benchmark/export_splits.py`) |
 | Live Seed | `python benchmark/generar_split_privado.py --secret-seed N` | **ocultas** (nunca se publican) | examen privado fresco de 500 ítems (escrito en `benchmark/private/`) |
 
 El archivo ciego no incluye `answer`, `answer_letter`, `ground_truth`,
@@ -58,7 +58,7 @@ benchmark/private/v2_answer_key.json --run ...`.
 
 - `benchmark/generadores_niveles.py`: generador unificado de los 5 niveles.
 - `benchmark/export_splits.py`: separa dev público, test ciego sin respuestas y clave privada.
-- `benchmark/causal_bench_v2_500_blind.jsonl`: test ciego (500 filas, sin respuestas).
+- `benchmark/causal_bench_v2_500_answer_masked.jsonl`: copia answer-masked (500 filas, mismas preguntas que dev, sin respuestas; NO held-out). v2.1: `causal_bench_v2_1_500.jsonl` y su copia answer-masked.
 - `benchmark/nivel2_campana.py`: campaña de ramas reales del Nivel 2 y export del pool.
 - `benchmark/data/nivel2_ramas_pool.json`: pool de ramas reales (≥25 por desenlace).
 - `benchmark/data/stage2_meta_qsd_pool.json`: 200 eventos `META_QSD_MUTATED` reconstruidos.
@@ -79,12 +79,25 @@ benchmark/private/v2_answer_key.json --run ...`.
 ```bash
 python benchmark/generadores_niveles.py
 python benchmark/build_full_bench.py --v2
-python benchmark/export_splits.py
+python benchmark/export_splits.py --all          # v2.0 + v2.1 answer-masked copies + private keys
 python benchmark/run_evals.py --selftest
 python benchmark/generar_split_privado.py --secret-seed 20260101 --assert-fresh
 python benchmark/run_evals.py --run --provider gemini --model gemini-2.5-flash \
-  --bench benchmark/causal_bench_v2_500_blind.jsonl --answer-key benchmark/private/v2_answer_key.json   # requiere aprobación y key
+  --bench benchmark/causal_bench_v2_1_500_answer_masked.jsonl --answer-key benchmark/private/v21_answer_key.json   # copia answer-masked (NO held-out); requiere aprobación y key
 ```
+
+## Auditoría externa (2026-12-20): atajos v2.0 y correcciones v2.1
+
+Un revisor externo (vía el reviewer de IA de un comunicador) auditó los archivos públicos de Hugging Face y el repo. Hallazgos reproducidos localmente y estado:
+
+| Hallazgo | Verificación local | Estado |
+|---|---|---|
+| El archivo "blind" era la misma prueba que el dev público con respuestas tapadas | 500/500 ids, prompts y choices idénticos; respuestas recuperables del dev | **Corregido/documentado:** renombrado `causal_bench_v2_500_answer_masked.jsonl`, `split="public_answer_masked"`, avisos explícitos en README/card/paper; config HF `blind_test` eliminada. Held-out real = `generar_split_privado.py --secret-seed <privada>` o mundos v3. |
+| Nivel 4 v2.0 se resolvía mirando solo las opciones (año repetido + estrategia más repetida; opción sin fecha) | Regla reportada: **100/100** en v2.0 (incl. 15/15 canaries), reproducida en `benchmark/audit_shortcuts.py` | **Corregido en v2.1** (`causal_bench_v2_1_500.jsonl`, semilla 20261220): 4 opciones misma sintaxis, `sin_evento; none` presente en todos los ítems, años distintos, señuelos con las otras dos estrategias. Todos los heurísticos option-only probados ≤ 0.25. Regresión: `tests/verificar_ataques.py`. |
+| Nivel 3 v2.0 no garantiza identificabilidad y no ofrece abstención | Búsqueda de testigos: 16/100 ítems v2.1 tienen ley alternativa que reproduce todas las observaciones (6 decimales) y cambia el ganador | **Corregido en v2.1:** 3 escenarios + opción `no_alcanza_la_informacion`; testigos guardados en `ground_truth.ambiguity_witness`; tasa de ambigüedad reportada 16%. La búsqueda de testigos no prueba unicidad de los otros 84. |
+| Leaderboard piloto comparaba N=170 vs N=50 y las trazas no eran públicas | Confirmado en `benchmark/FRONTIER_PLAN.md` / `leaderboard.json` | **Mitigado:** trazas crudas públicas en `benchmark/traces/public_pilot_2026-12-19/`; leaderboard muestra N y aclara que no es un ranking entre subconjuntos; v2.0 queda legacy y v2.1 sin leaderboard frontera aún (cuotas gratuitas). |
+
+Evidencia reproducible: `python benchmark/audit_shortcuts.py --json benchmark/audit_v21_report.json` y `python tests/verificar_ataques.py`.
 
 ## Auditoría externa (2026): hallazgos y estado
 
@@ -127,11 +140,7 @@ Un revisor externo del repo público señaló, correctamente:
 
 ## Límites honestos
 
-- **No se corrió ningún modelo real** (Gemini, Groq, OpenRouter, Llama, DeepSeek,
-  Qwen): no hay aprobación de gasto ni keys. `leaderboard.json` sección v2 y
-  `benchmark/LEADERBOARD_V2.md` quedan pendientes de resultados reales; el
-  `--selftest` offline usa un científico simulado para validar el pipeline, no es
-  una medición de capacidad.
+- **Primer leaderboard real (2026-12-19, v2.0 público):** 4 modelos disponibles (sucesores de los pedidos, retirados/no disponibles) en subconjuntos piloto estratificados (N=170 Gemini / N=50 Groq) por cuotas gratuitas; los 4 muestran canary drop negativo. `leaderboard.json` y `LEADERBOARD_V2.md` tienen esos resultados reales; el piloto v2.0 es legacy tras la auditoría 2026-12-20 y v2.1 todavía no tiene leaderboard frontera. El `--selftest` offline sigue siendo un científico simulado.
 - **Blind baseline real:** el filtro ejecutado en generación es el evaluador
   léxico offline. La corrida del baseline ciego con un LLM real requiere keys y
   aprobación.

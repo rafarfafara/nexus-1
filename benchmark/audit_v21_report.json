@@ -1,0 +1,153 @@
+{
+  "audit_date": "2026-12-20",
+  "summary": "External audit findings reproduced on frozen v2.0 and fixed in v2.1: v2.0 Level 4 option-only shortcut reached 100/100; v2.1 option-only heuristics are at chance. v2.1 Level 3 adds explicit no_alcanza_la_informacion with witness pairs; the answer-masked files are the same questions as public dev, NOT held-out.",
+  "v2_0_legacy": {
+    "l4_option_only": {
+      "no_event_option": {
+        "correct": 43,
+        "n": 100,
+        "accuracy": 0.43,
+        "canary_correct": 9,
+        "canary_n": 15
+      },
+      "old_repeated_year_most_strategy": {
+        "correct": 100,
+        "n": 100,
+        "accuracy": 1.0,
+        "canary_correct": 15,
+        "canary_n": 15
+      },
+      "most_common_strategy": {
+        "correct": 24,
+        "n": 100,
+        "accuracy": 0.24,
+        "canary_correct": 6,
+        "canary_n": 15
+      },
+      "least_common_strategy": {
+        "correct": 0,
+        "n": 100,
+        "accuracy": 0.0,
+        "canary_correct": 0,
+        "canary_n": 15
+      },
+      "dated_first": {
+        "correct": 18,
+        "n": 100,
+        "accuracy": 0.18,
+        "canary_correct": 5,
+        "canary_n": 15
+      },
+      "dated_last": {
+        "correct": 17,
+        "n": 100,
+        "accuracy": 0.17,
+        "canary_correct": 3,
+        "canary_n": 15
+      },
+      "first_option": {
+        "correct": 25,
+        "n": 100,
+        "accuracy": 0.25,
+        "canary_correct": 6,
+        "canary_n": 15
+      },
+      "last_option": {
+        "correct": 25,
+        "n": 100,
+        "accuracy": 0.25,
+        "canary_correct": 5,
+        "canary_n": 15
+      }
+    },
+    "masked_overlap": {
+      "dev_n": 500,
+      "masked_n": 500,
+      "same_ids": true,
+      "same_prompts": true,
+      "same_choices": true,
+      "is_answer_masked_copy": true,
+      "is_held_out": false
+    },
+    "note": "v2.0 is frozen as legacy: do not use for new rankings; use v2.1 or fresh private exams."
+  },
+  "v2_1_corrected": {
+    "sha256_dev": "e5330d817b6eb2e87a90482a7c4bc8914ad247f09df70500f6b604f5fdefcc92",
+    "l4_option_only": {
+      "no_event_option": {
+        "correct": 25,
+        "n": 100,
+        "accuracy": 0.25,
+        "canary_correct": 4,
+        "canary_n": 15
+      },
+      "old_repeated_year_most_strategy": {
+        "correct": 25,
+        "n": 100,
+        "accuracy": 0.25,
+        "canary_correct": 4,
+        "canary_n": 15
+      },
+      "most_common_strategy": {
+        "correct": 24,
+        "n": 100,
+        "accuracy": 0.24,
+        "canary_correct": 5,
+        "canary_n": 15
+      },
+      "least_common_strategy": {
+        "correct": 5,
+        "n": 100,
+        "accuracy": 0.05,
+        "canary_correct": 5,
+        "canary_n": 15
+      },
+      "dated_first": {
+        "correct": 24,
+        "n": 100,
+        "accuracy": 0.24,
+        "canary_correct": 5,
+        "canary_n": 15
+      },
+      "dated_last": {
+        "correct": 23,
+        "n": 100,
+        "accuracy": 0.23,
+        "canary_correct": 3,
+        "canary_n": 15
+      },
+      "first_option": {
+        "correct": 25,
+        "n": 100,
+        "accuracy": 0.25,
+        "canary_correct": 4,
+        "canary_n": 15
+      },
+      "last_option": {
+        "correct": 25,
+        "n": 100,
+        "accuracy": 0.25,
+        "canary_correct": 2,
+        "canary_n": 15
+      }
+    },
+    "l3_ambiguity": {
+      "n": 100,
+      "identifiable": 84,
+      "ambiguous_not_identifiable": 16,
+      "ambiguity_rate": 0.16,
+      "no_info_answers": 16,
+      "invalid": 0
+    },
+    "masked_overlap": {
+      "dev_n": 500,
+      "masked_n": 500,
+      "same_ids": true,
+      "same_prompts": true,
+      "same_choices": true,
+      "is_answer_masked_copy": true,
+      "is_held_out": false
+    },
+    "note": "v2.1 fixes option symmetry in Level 4 and makes non-identifiability an explicit answer in Level 3. Held-out exams require fresh private seeds (generar_split_privado.py)."
+  }
+}

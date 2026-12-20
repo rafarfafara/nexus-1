@@ -73,7 +73,7 @@ python tests/verificar_generalization.py
   criterio gráfico y fórmulas de ajuste conocidas; no es un agente que aprenda la
   familia desde cero. Un baseline aprendido de familia queda como trabajo futuro.
 - El ground truth está en el ítem (para evaluación ciega con LLMs habría que separar
-  pregunta y clave, como en el split ciego de v2).
+  pregunta y clave, como en la copia answer-masked de v2, que NO es held-out; el held-out real usa semilla privada o mundos v3).
 - No está integrado a `run_evals.py`, al dataset de Hugging Face, ni a Live Seed;
   es un prototipo aislado y no altera el benchmark v2 publicado.
 

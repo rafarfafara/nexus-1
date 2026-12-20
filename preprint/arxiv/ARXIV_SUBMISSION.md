@@ -6,6 +6,7 @@
 
 - Primary category: **cs.AI**
 - Cross-list: **cs.MA**
+- Note: v2.1 (`causal_bench_v2_1_500.jsonl`) is the corrected benchmark after the 2026-12-20 external audit; v2.0 is frozen legacy. Answer-masked files are NOT held-out. `nexus-causal` 1.1.0 is published on PyPI.
 - Title: *NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Causal Benchmark, and a Living Evaluation Protocol*
 - Author: Rafael Argentino Romera Cordo
 - License recommendation: arXiv perpetual, non-exclusive license (author's choice)

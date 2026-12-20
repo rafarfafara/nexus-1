@@ -1,6 +1,6 @@
 # First real NEXUS-CausalBench v2 leaderboard — run report
 
-**Status: RAN on 2026-12-19 (real model calls, public development set, stratified pilot subsets).** All calls were made with the user's keys under explicit approval. No score was fabricated; raw traces are in `benchmark/traces/`, with SHA-256 roots in `benchmark/leaderboard.json`.
+**Status: RAN on 2026-12-19 on v2.0 (real model calls, public development set, stratified pilot subsets). v2.0 pilot is legacy/superseded by v2.1 (2026-12-20 audit fixes).** All calls were made with the user's keys under explicit approval. No score was fabricated; raw traces are in `benchmark/traces/`, with SHA-256 roots in `benchmark/leaderboard.json`.
 
 ## Important scope notes
 
@@ -29,7 +29,7 @@
 
 - `benchmark/leaderboard.json` (v2 section, 4 models), `benchmark/LEADERBOARD_V2.md`
 - `benchmark/canary_curve.json`, `benchmark/CANARY_CURVE.md`, `docs/assets/canary_curve.svg` (overall + per-level canary/non-canary table)
-- `benchmark/traces/eval_traces_<provider>_<slug>.jsonl` (real traces with SHA-256 chains; gitignored)
+- `benchmark/traces/public_pilot_2026-12-19/eval_traces_<provider>_<slug>.jsonl` (real traces with SHA-256 chains; now **public and tracked** so anyone can recompute scores)
 - `benchmark/frontier_run_plan.json` (run metadata, quota notes, retirement evidence)
 - `benchmark/frontier_models.json` (presets; v2)
 
@@ -52,5 +52,9 @@ The evaluator paces requests (`gemini` 4.4 s, `groq` 5.2 s per model), honours H
 
 - Small pilot N and canary counts (especially Groq N=50, 10 canaries) → wide uncertainty; not a scientific ranking.
 - Original target models could not be measured; successors/alternatives are not the same models.
-- Public dev set includes answers; contamination cannot be excluded. Blind split and Live Seed remain the held-out path and require organizer-run keys.
+- Public dev set includes answers; contamination cannot be excluded. The old `blind` file was an answer-masked copy of the same dev questions (NOT held-out); true held-out requires fresh private-seed exams (`generar_split_privado.py --secret-seed <private>`) or v3 exact SCM worlds. This v2.0 pilot is **legacy**: 2026-12-20 audit found a v2.0 Level-4 option-only shortcut and Level-3 non-identifiability; fixed in v2.1 (`causal_bench_v2_1_500.jsonl`), which has no frontier results yet.
 - `gpt-oss-20b` failure and a few 429 retries are provider/API behavior; traces are exact, no results were invented.
+
+## Post-run audit note (2026-12-20)
+
+An external reviewer's audit (relayed via a community reviewer) reproduced a v2.0 Level-4 option-only shortcut (100/100) and Level-3 non-identifiability; v2.1 fixes both (Level-4 heuristic max 0.25; Level-3 explicit abstention with 16/100 witnesses). The four pilot rows above are **not** comparable across N=170 vs N=50 and are not a single ranking; raw traces are now public in `benchmark/traces/public_pilot_2026-12-19/`. Because free-tier quotas blocked a re-run, **v2.1 has no frontier leaderboard yet**; do not present these v2.0 numbers as v2.1 scores.

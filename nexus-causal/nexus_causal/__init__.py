@@ -18,7 +18,7 @@ import os
 import sys
 from typing import Any
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = ["make", "Env", "__version__", "generate_items", "solver_causal", "solver_naive", "evaluate"]
 
 _PKG_DIR = os.path.dirname(os.path.abspath(__file__))

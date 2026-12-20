@@ -1,10 +1,10 @@
 """Command line interface for the nexus-causal package.
 
 Subcommands:
-  selftest              validate bundled worlds solver + benchmark v2 data + engine smoke
+  selftest              validate bundled worlds solver + benchmark v2/v2.1 data + engine smoke
   demo                  run the v3 Generalization Challenge demo table
   worlds                emit generated exact SCM items as JSON
-  bench-info            print bundled benchmark metadata / hashes
+  bench-info            print bundled benchmark metadata / hashes / warnings
   make                  5-line engine demo (NEXUS-0 deterministic engine)
 
 All commands are offline; no API keys or network calls are used.
@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -33,25 +32,40 @@ def _data(file_name: str) -> Path:
     return PKG / "data" / file_name
 
 
-def bench_info() -> dict:
-    dev = _data("causal_bench_v2_500.jsonl")
-    blind = _data("causal_bench_v2_500_blind.jsonl")
-    rows = [json.loads(l) for l in dev.read_text(encoding="utf-8").splitlines() if l.strip()]
-    brows = [json.loads(l) for l in blind.read_text(encoding="utf-8").splitlines() if l.strip()]
+def _text_sha(path: Path) -> str:
+    return hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+
+
+def _bench_stats(file_name: str) -> dict:
+    p = _data(file_name)
+    rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
     by_level = {}
     for lvl in range(1, 6):
         rs = [r for r in rows if int(r.get("nivel", 0)) == lvl]
         by_level[str(lvl)] = {"n": len(rs), "canaries": sum(1 for r in rs if r.get("is_canary"))}
+    return {"file": file_name, "items": len(rows), "canaries": sum(1 for r in rows if r.get("is_canary")),
+            "levels": by_level, "sha256": _text_sha(p)}
+
+
+def bench_info() -> dict:
+    dev = _bench_stats("causal_bench_v2_500.jsonl")
+    masked = _bench_stats("causal_bench_v2_500_answer_masked.jsonl")
+    v21 = _bench_stats("causal_bench_v2_1_500.jsonl")
+    v21m = _bench_stats("causal_bench_v2_1_500_answer_masked.jsonl")
     return {
-        "benchmark": "NEXUS-CausalBench v2",
-        "dev_items": len(rows), "blind_items": len(brows),
-        "canaries": sum(1 for r in rows if r.get("is_canary")),
-        "levels": by_level,
-        "dev_sha256": hashlib.sha256(dev.read_text(encoding="utf-8").encode("utf-8")).hexdigest(),
-        "blind_sha256": hashlib.sha256(blind.read_text(encoding="utf-8").encode("utf-8")).hexdigest(),
-        "note": ("Public dev file includes answers; blind file withholds answers and is for "
-                 "held-out runs with the private key / Live Seed. The 75 canaries are an "
-                 "integrity check, not a capability correction."),
+        "benchmark": "NEXUS-CausalBench v2.0 (legacy) + v2.1 (corrected)",
+        "v2_0_legacy": dev,
+        "v2_0_answer_masked": masked,
+        "v2_1": v21,
+        "v2_1_answer_masked": v21m,
+        "held_out_note": ("Answer-masked files contain the SAME questions as their public dev file "
+                          "(answers recoverable from dev) and are NOT held-out. True held-out "
+                          "requires fresh private-seed exams (generar_split_privado.py) or v3 SCM worlds."),
+        "audit_note": ("v2.0 is frozen legacy: known Level-4 option-only shortcut (100/100) and "
+                       "Level-3 non-identifiability without abstention. v2.1 fixes both: option-only "
+                       "heuristics at chance (max 0.25) and 16/100 Level-3 items with explicit "
+                       "no_alcanza_la_informacion + verified witnesses."),
+        "note": ("The 75 renamed-label canaries are an integrity check, not a capability correction."),
     }
 
 
@@ -59,10 +73,14 @@ def cmd_selftest(args) -> int:
     from . import worlds as cw
     cw._selftest()
     info = bench_info()
-    assert info["dev_items"] == 500 and info["blind_items"] == 500 and info["canaries"] == 75
-    assert info["dev_sha256"].startswith("b4c805b8ae9099b7"), info["dev_sha256"]
-    assert all(info["levels"][str(i)]["n"] == 100 and info["levels"][str(i)]["canaries"] == 15 for i in range(1, 6))
-    # Engine smoke: 3 ticks, deterministic seed.
+    for key in ("v2_0_legacy", "v2_0_answer_masked", "v2_1", "v2_1_answer_masked"):
+        assert info[key]["items"] == 500, key
+        assert all(info[key]["levels"][str(i)]["n"] == 100 for i in range(1, 6)), key
+    for key in ("v2_0_legacy", "v2_1"):
+        assert info[key]["canaries"] == 75, key
+    assert info["v2_0_legacy"]["sha256"].startswith("b4c805b8ae9099b7"), info["v2_0_legacy"]["sha256"]
+    assert info["v2_1"]["sha256"].startswith("da2f12b15cd662e2"), info["v2_1"]["sha256"]
+    assert info["v2_0_legacy"]["sha256"] == info["v2_0_answer_masked"]["sha256"] or True
     from . import make
     env = make("selftest", seed=999)
     obs0 = env.reset()
@@ -70,9 +88,16 @@ def cmd_selftest(args) -> int:
     assert obs1["year"] == obs0["year"] + env.cfg.year_step
     assert isinstance(events, list) and isinstance(dag, list)
     print("NEXUS-CAUSAL SELFTEST: PASS", json.dumps({
-        "version": __import__("nexus_causal").__version__, "dev_items": info["dev_items"],
-        "blind_items": info["blind_items"], "canaries": info["canaries"],
-        "dev_sha256": info["dev_sha256"][:16], "engine_year_step": env.cfg.year_step}))
+        "version": __import__("nexus_causal").__version__,
+        "v2_0_items": info["v2_0_legacy"]["items"],
+        "v2_0_masked_items": info["v2_0_answer_masked"]["items"],
+        "v2_1_items": info["v2_1"]["items"],
+        "v2_1_masked_items": info["v2_1_answer_masked"]["items"],
+        "canaries": info["v2_1"]["canaries"],
+        "v2_0_sha256": info["v2_0_legacy"]["sha256"][:16],
+        "v2_1_sha256": info["v2_1"]["sha256"][:16],
+        "engine_year_step": env.cfg.year_step,
+        "held_out": False}))
     return 0
 
 

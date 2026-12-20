@@ -4,8 +4,9 @@ Uso:
   python benchmark/generar_split_privado.py --secret-seed 20260101
   python benchmark/generar_split_privado.py --secret-seed 20260101 --out <ruta.jsonl>
 
-El examen privado usa el mismo esquema que el split publico (500 items, 5
-niveles) pero cambia, de forma determinista con la semilla secreta:
+Examen HELD-OUT real: el examen privado usa el mismo esquema que el split publico
+(500 items, 5 niveles) pero cambia, de forma determinista con la semilla secreta,
+las preguntas/opciones/respuestas (NO es una copia enmascarada del dev):
   - seleccion de eventos/ventanas candidatas,
   - ventanas de ruido y escenarios del Nivel 3,
   - anios y opciones señuelo del Nivel 4,
@@ -54,16 +55,18 @@ def main():
         print("  nivel %s: causas=%s letras=%s canaries=%d" % (
             lvl, r["por_causa"], r["por_letra"], r["canaries"]))
     if a.assert_fresh:
-        pub_path = BENCH / "causal_bench_v2_500.jsonl"
-        if pub_path.exists():
+        public_files = [BENCH / "causal_bench_v2_500.jsonl", BENCH / "causal_bench_v2_1_500.jsonl"]
+        for pub_path in public_files:
+            if not pub_path.exists():
+                continue
             pub = [json.loads(l) for l in pub_path.read_text(encoding="utf-8").splitlines() if l.strip()]
             pub_ids = {r["id"] for r in pub}
             pub_sha = {(r.get("nivel"), r.get("sha256")) for r in pub}
             overlap = [r["id"] for r in rows if r["id"] in pub_ids or (r.get("nivel"), r.get("sha256")) in pub_sha]
             if overlap:
-                print("ERROR: %d items privados coinciden con el split publico" % len(overlap))
+                print("ERROR: %d items privados coinciden con %s" % (len(overlap), pub_path.name))
                 return 3
-            print("frescura verificada: 0 ids/hashes compartidos con el split publico")
+        print("frescura verificada: 0 ids/hashes compartidos con los splits publicos v2.0 y v2.1 (preguntas nuevas; HELD-OUT real)")
     return 0
 
 

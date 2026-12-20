@@ -4,18 +4,18 @@
 
 | Artifact | Status | Link |
 |---|---|---|
-| Python `nexus-causal` 1.0.0 | ✅ **Published on PyPI** (sdist + wheel; isolated install from PyPI passed `nexus-causal selftest`) | <https://pypi.org/project/nexus-causal/1.0.0/> |
+| Python `nexus-causal` 1.1.0 (audit-corrected data: v2.1 + explicit answer-masked, no held-out claim) | ✅ **Published on PyPI** (sdist + wheel; isolated install from PyPI passed `nexus-causal selftest`) | <https://pypi.org/project/nexus-causal/1.1.0/> |
 | HF dataset 50k traces | ✅ **Published** (`sft` and `dpo` configs, datasets-server verified: 50,000 rows each) | <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-traces-50k> |
 | Rust crate `nexus1-core` 1.0.0 | ⚠️ **Packaged and token accepted; publication blocked by crates.io account e-mail verification** (HTTP 400: "A verified email address is required to publish crates") | verify e-mail at <https://crates.io/settings/profile>, then run the command below |
 | GitHub Pages / WASM | ✅ Live | <https://rafarfafara.github.io/nexus-1/> |
 
 No token is stored in the repository. Do not print or commit tokens.
 
-## 1. Python package — `nexus-causal` 1.0.0 (PyPI) — DONE
+## 1. Python package — `nexus-causal` 1.1.0 (PyPI) — DONE
 
 - Source: `nexus-causal/` (vendored `_engine/core`, `_engine/modules`, `worlds.py`, `data/*.jsonl`, CLI).
-- Published files: `nexus_causal-1.0.0-py3-none-any.whl`, `nexus_causal-1.0.0.tar.gz`.
-- Verified: `twine check` PASS; `pip install --no-deps --target <tmp> nexus-causal==1.0.0` from PyPI + `python -m nexus_causal.cli selftest` PASS.
+- Published versions: 1.0.0 (initial) and **1.1.0** (2026-12-20 audit corrections: v2.1 files, `answer_masked` naming, `held_out: false` warnings); published files include `nexus_causal-1.1.0-py3-none-any.whl` and `.tar.gz`.
+- Verified: `twine check` PASS; `pip install --no-deps --target <tmp> nexus-causal==1.1.0` from PyPI + `python -m nexus_causal.cli selftest` PASS.
 - To publish a future version: bump `nexus-causal/pyproject.toml`, run `python tests/verificar_packaging.py`, `python -m build`, `twine upload` (or configure Trusted Publishing with `release-packages.yml`).
 
 ## 2. Rust crate — `nexus1-core` 1.0.0 (crates.io) — PENDING VERIFIED E-MAIL
@@ -38,6 +38,7 @@ Alternative: store `CARGO_REGISTRY_TOKEN` as a repository secret and run `releas
 
 - Published at <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-traces-50k>.
 - Files: `sft.jsonl` (56,111,241 B), `dpo.jsonl` (78,515,140 B), `manifest.json`, `README.md` (YAML configs `sft` and `dpo`).
+- The benchmark dataset repo <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> was updated on 2026-12-20: added `causal_bench_v2_1_500.jsonl` and both `answer_masked` files, deleted the misnamed `causal_bench_v2_500_blind.jsonl`, and uploaded the four public pilot traces under `public_pilot_traces_2026-12-19/`. Its README explicitly states answer-masked copies are NOT held-out.
 - datasets-server `info` verified both configs: `sft` 50,000 examples, `dpo` 50,000 examples; `pending: []`, `failed: []`.
 - Local source files remain gitignored under `release/training/nexus_causal_50k/`; tracked manifest/preview/card are in `release/training/CAUSAL_50K_*`.
 

@@ -49,8 +49,11 @@
       "canary_accuracy": 0.4615,
       "non_canary_accuracy": 0.6042,
       "canary_drop": -0.1427,
-      "traces": "benchmark/traces/eval_traces_gemini_gemini-3.1-flash-lite.jsonl",
-      "traces_sha256_root": "d67c96ca64bc6e50791f7edf9cd50c3a31a7fcfdb86861328270c382a1759ec0"
+      "traces": "benchmark/traces/public_pilot_2026-12-19/eval_traces_gemini_gemini-3.1-flash-lite.jsonl",
+      "traces_sha256_root": "d67c96ca64bc6e50791f7edf9cd50c3a31a7fcfdb86861328270c382a1759ec0",
+      "leaderboard_version": "v2.0_public_dev_legacy",
+      "comparable_across_N": false,
+      "raw_traces_public": true
     },
     {
       "name": "gemini-3.5-flash-lite",
@@ -62,8 +65,11 @@
       "canary_accuracy": 0.4615,
       "non_canary_accuracy": 0.5694,
       "canary_drop": -0.1079,
-      "traces": "benchmark/traces/eval_traces_gemini_gemini-3.5-flash-lite.jsonl",
-      "traces_sha256_root": "beaff34cf4b5639c80784d86847f043fd65627abaa14270bea43be80e9b04d02"
+      "traces": "benchmark/traces/public_pilot_2026-12-19/eval_traces_gemini_gemini-3.5-flash-lite.jsonl",
+      "traces_sha256_root": "beaff34cf4b5639c80784d86847f043fd65627abaa14270bea43be80e9b04d02",
+      "leaderboard_version": "v2.0_public_dev_legacy",
+      "comparable_across_N": false,
+      "raw_traces_public": true
     },
     {
       "name": "qwen/qwen3.8-27b",
@@ -75,8 +81,11 @@
       "canary_accuracy": 0.2,
       "non_canary_accuracy": 0.525,
       "canary_drop": -0.325,
-      "traces": "benchmark/traces/eval_traces_groq_qwen3.8-27b.jsonl",
-      "traces_sha256_root": "c85209e3cc5b8bccc9f31ba282575a845be35611517ae7d40ce63cba22dea5ca"
+      "traces": "benchmark/traces/public_pilot_2026-12-19/eval_traces_groq_qwen3.8-27b.jsonl",
+      "traces_sha256_root": "c85209e3cc5b8bccc9f31ba282575a845be35611517ae7d40ce63cba22dea5ca",
+      "leaderboard_version": "v2.0_public_dev_legacy",
+      "comparable_across_N": false,
+      "raw_traces_public": true
     },
     {
       "name": "openai/gpt-oss-120b",
@@ -88,8 +97,11 @@
       "canary_accuracy": 0.3,
       "non_canary_accuracy": 0.45,
       "canary_drop": -0.15,
-      "traces": "benchmark/traces/eval_traces_groq_gpt-oss-120b.jsonl",
-      "traces_sha256_root": "b9b1ca847b44e13c5498557cc7517cc53ea60eb9aa4aaeb2cbb010f488865304"
+      "traces": "benchmark/traces/public_pilot_2026-12-19/eval_traces_groq_gpt-oss-120b.jsonl",
+      "traces_sha256_root": "b9b1ca847b44e13c5498557cc7517cc53ea60eb9aa4aaeb2cbb010f488865304",
+      "leaderboard_version": "v2.0_public_dev_legacy",
+      "comparable_across_N": false,
+      "raw_traces_public": true
     }
   ],
   "models_failed_or_excluded": [
@@ -111,5 +123,10 @@
     "traces_dir": "benchmark/traces/"
   },
   "metric_note": "Raw score = correct/N; canary accuracy = renamed-label canary items accuracy (integrity check, not capability correction); negative canary drop means worse accuracy on renamed labels than on non-canary items. N=170/50 pilot subsets are not comparable to full N=500.",
-  "notes": "No scores were fabricated; all API actions were run with the user's keys under explicit approval. The exact originally requested legacy models were unavailable; available successors on the same keys were used and documented."
+  "notes": "No scores were fabricated; all API actions were run with the user's keys under explicit approval. The exact originally requested legacy models were unavailable; available successors on the same keys were used and documented.",
+  "audit_2026_12_20": {
+    "summary": "External audit reproduced v2.0 Level-4 option-only shortcut (100/100), Level-3 non-identifiability without abstention, answer-masked copy = same public dev questions, and head-to-head comparison across different N. Fixed in v2.1 (benchmark/causal_bench_v2_1_500.jsonl) and documented; this v2.0 pilot is legacy, not a cross-N ranking and not v2.1 scores.",
+    "audit_report": "benchmark/audit_v21_report.json",
+    "v2_1_frontier_leaderboard": "not_run_free_tier_quota"
+  }
 }

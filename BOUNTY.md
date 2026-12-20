@@ -51,13 +51,16 @@ Please give maintainers a **30-day window** to fix a critical shortcut before pu
 
 | Date | Reporter | Target | Finding | Tier | Issue/PR |
 |---|---|---|---|---|---|
-| — | *No verified reports yet — be the first.* | — | — | — | — |
+| 2026-12-20 | External reviewer (anonymous; relayed by a community reviewer) | v2.0 L4, v2.0 L3, answer-masked copy | Reproduced: L4 option-only shortcut 100/100 (incl. 15/15 canaries); L3 non-identifiability without abstention option; answer-masked 'blind' copy = same 500 public dev questions. Fixed/documented in v2.1 (`audit_v21_report.json`, `tests/verificar_ataques.py`). | Strong | audit_v21_report.json |
+| — | *No other verified reports yet — try to break v2.1!* | — | — | — | — |
 
 ## Current mitigations already in place
 
 - 75 renamed-label canary items per 500-item v2 benchmark, reported separately as **canary accuracy** (an integrity check, not a capability correction).
 - Balanced 25 correct answers per letter A/B/C/D and 4 cause classes × 25 per level in v2; balanced 30/30/30/30 answer letters in m22_reflex.
-- Blind split with answers withheld + private key; public dev set explicitly labelled as a development set.
+- Public dev set explicitly labelled as a development set; the old `blind` file was renamed `*_answer_masked.jsonl` and is explicitly documented as **the same 500 questions as dev, NOT held-out**. True held-out exams are generated with a private seed (`generar_split_privado.py --secret-seed <private>`); v3 exact SCM worlds are the new-worlds path.
+- v2.1 external-audit fixes: Level-4 option symmetry (v2.0 shortcut 100/100 → all tested option-only heuristics at chance, max 0.25); Level-3 explicit `no_alcanza_la_informacion` with 16/100 verified ambiguity witnesses; regression tests in `tests/verificar_ataques.py` and `benchmark/audit_shortcuts.py`.
+- Pilot raw traces published in `benchmark/traces/public_pilot_2026-12-19/`; leaderboard shows N and does not treat mixed-N pilot subsets as a cross-model ranking.
 - Hidden-state leak checks in `tests/verificar_redteam.py`; numeric/answer checks in `tests/verificar_bench_v2.py`, `tests/verificar_traces_50k.py` and `tests/verificar_splits.py`.
 - The bot recomputes all metrics from traces and audits SHA-256 chains (`scripts/verify_leaderboard_submission.py`).
 - Public external audit response documented in `benchmark/PRUEBA_MAXIMA_V2.md` and the README limitations section.

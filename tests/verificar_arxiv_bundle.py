@@ -55,7 +55,7 @@ try:
         assert needle in first_norm, needle
     full = "\n".join((pg.extract_text() or "") for pg in r.pages)
     norm_full = " ".join(full.split())
-    for needle in ("negative canary drop", "PyPI", "nexus-causal-traces-50k", "Break-the-Bench", "Murat Aslan", "RealWorld v2"):
+    for needle in ("all four models show a negative", "PyPI", "nexus-causal-traces-50k", "Break-the-Bench", "Murat Aslan", "RealWorld v2", "v2.1"):
         assert needle in norm_full, needle
 except ImportError:
     pass

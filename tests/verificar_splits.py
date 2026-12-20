@@ -1,4 +1,10 @@
-"""Verifica la separación dev público / test ciego / clave privada (export_splits.py)."""
+"""Verify dev / answer-masked copy / private key export (export_splits.py).
+
+External audit 2026-12-20: the old "blind" file was the SAME 500 questions as
+the public dev set with answers removed. It is now explicitly named
+`answer_masked` and is NOT a held-out split; true held-out requires fresh
+private-seed questions (`generar_split_privado.py`) or new worlds (v3).
+"""
 import importlib.util
 import json
 import sys
@@ -23,36 +29,44 @@ def load(p):
     return [json.loads(l) for l in Path(p).read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
-dev = load(B / "causal_bench_v2_500.jsonl")
-blind = load(B / "causal_bench_v2_500_blind.jsonl")
-assert len(dev) == 500 and len(blind) == 500
-assert {r["id"] for r in dev} == {r["id"] for r in blind}
 SECRET = {"answer", "answer_letter", "ground_truth", "is_canary", "canary_alias",
           "item_sha256", "sha256"}
-for r in blind:
-    assert not (SECRET & set(r.keys())), (r["id"], SECRET & set(r.keys()))
-    assert r["split"] == "public_blind"
-    body = {k: v for k, v in r.items() if k != "blind_sha256"}
-    assert r["blind_sha256"] == es.sha256_text(es.canon(body)), r["id"]
-    assert "answer" not in r and "respuesta correcta" not in r["prompt"].lower()
 
-# re-export determinista a un directorio temporal + clave privada
-tmp = Path(tempfile.mkdtemp(prefix="nexus_splits_"))
-blind2, key2 = tmp / "blind.jsonl", tmp / "key.json"
-rep = es.export_splits(B / "causal_bench_v2_500.jsonl", blind2, key2)
-assert rep["blind"] == 500 and rep["key"] == 500
-assert blind2.read_text(encoding="utf-8") == (B / "causal_bench_v2_500_blind.jsonl").read_text(encoding="utf-8")
-key = json.loads(key2.read_text(encoding="utf-8"))
-assert key["total"] == 500 and len(key["items"]) == 500
-for r in dev:
-    k = key["items"][r["id"]]
-    assert k["answer"] == r["answer"] and k["answer_letter"] == r["answer_letter"]
-    assert k["ground_truth"] == r["ground_truth"]
-    assert k["is_canary"] == r["is_canary"]
+assert not (B / "causal_bench_v2_500_blind.jsonl").exists(), "old blind file must stay removed/renamed"
+for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500"):
+    dev = load(B / (stem + ".jsonl"))
+    masked = load(B / (stem + "_answer_masked.jsonl"))
+    assert len(dev) == 500 and len(masked) == 500
+    assert [r["id"] for r in dev] == [r["id"] for r in masked]
+    assert [r["prompt"] for r in dev] == [r["prompt"] for r in masked]
+    assert [r["choices"] for r in dev] == [r["choices"] for r in masked]
+    for r in masked:
+        assert not (SECRET & set(r.keys())), (r["id"], SECRET & set(r.keys()))
+        assert r["split"] == "public_answer_masked"
+        body = {k: v for k, v in r.items() if k != "masked_sha256"}
+        assert r["masked_sha256"] == es.sha256_text(es.canon(body)), r["id"]
+        assert "answer" not in r
+    # Re-export deterministically into a temp dir + private key matches dev.
+    tmp = Path(tempfile.mkdtemp(prefix="nexus_splits_"))
+    m2, key2 = tmp / "masked.jsonl", tmp / "key.json"
+    rep = es.export_splits(B / (stem + ".jsonl"), m2, key2)
+    assert rep["masked"] == 500 and rep["key"] == 500
+    assert m2.read_text(encoding="utf-8") == (B / (stem + "_answer_masked.jsonl")).read_text(encoding="utf-8")
+    key = json.loads(key2.read_text(encoding="utf-8"))
+    assert key["total"] == 500 and len(key["items"]) == 500
+    assert key.get("scope") == "answer_masked_copy_of_public_dev_NOT_held_out"
+    for r in dev:
+        k = key["items"][r["id"]]
+        assert k["answer"] == r["answer"] and k["answer_letter"] == r["answer_letter"]
+        assert k["ground_truth"] == r["ground_truth"]
+        assert k["is_canary"] == r["is_canary"]
 
-# run_evals puede evaluar el split ciego combinándolo con la clave privada
+# run_evals can merge answer-masked + private key for evaluation.
 re_mod = load_mod("run_evals", B / "run_evals.py")
-merged = re_mod.merge_answers(blind, key["items"])
+dev = load(B / "causal_bench_v2_500.jsonl")
+masked = load(B / "causal_bench_v2_500_answer_masked.jsonl")
+key_items = json.loads((B / "private" / "v2_answer_key.json").read_text(encoding="utf-8"))["items"]
+merged = re_mod.merge_answers(masked, key_items)
 assert len(merged) == 500 and all(r.get("answer") in r["choices"] for r in merged)
 assert sum(1 for r in merged if r["is_canary"]) == 75
 sample = [r for r in merged if r["nivel"] in (1, 3, 4)][:3]
@@ -60,10 +74,14 @@ by_prompt = {r["prompt"]: r for r in sample}
 res = re_mod.evaluate_v2(sample, lambda p: by_prompt[p]["choices"][by_prompt[p]["choices"].index(by_prompt[p]["answer"])],
                          provider="mock", model="mock", workers=1)
 assert all(x["correct"] for x in res)
-# el archivo ciego no contiene la clave privada ni el sha256 del dev completo
-raw_blind = (B / "causal_bench_v2_500_blind.jsonl").read_text(encoding="utf-8")
-assert rep["dev_sha256"] not in raw_blind
-# la clave privada vive fuera de git
+raw_masked = (B / "causal_bench_v2_500_answer_masked.jsonl").read_text(encoding="utf-8")
+assert json.loads((B / "private" / "v2_answer_key.json").read_text(encoding="utf-8"))["source_sha256"] not in raw_masked
 assert "benchmark/private/" in (ROOT / ".gitignore").read_text(encoding="utf-8")
-print("SPLITS: PASS", {"dev": len(dev), "blind": len(blind), "canaries": 75,
-                       "key_private": True, "blind_fields": sorted(blind[0].keys())})
+# v2.1 masked file also merges with its private key.
+m21 = load(B / "causal_bench_v2_1_500_answer_masked.jsonl")
+k21 = json.loads((B / "private" / "v21_answer_key.json").read_text(encoding="utf-8"))["items"]
+merged21 = re_mod.merge_answers(m21, k21)
+assert len(merged21) == 500 and sum(1 for r in merged21 if r["is_canary"]) == 75
+print("SPLITS: PASS", {"dev": 500, "answer_masked": 500, "same_questions_as_dev": True,
+                       "held_out": False, "old_blind_removed": True,
+                       "v21_masked": len(m21), "key_private": True})

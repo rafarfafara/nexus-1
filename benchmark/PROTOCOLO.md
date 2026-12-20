@@ -36,7 +36,7 @@ baselines; no hay resultados de modelos frontera todavía.
 ## Splits v2: dev, ciego y Live Seed
 
 - **Dev público:** `benchmark/causal_bench_v2_500.jsonl` (respuestas incluidas; dev/training).
-- **Test ciego:** `benchmark/causal_bench_v2_500_blind.jsonl` (sin respuestas ni ground truth;
+- **Copia answer-masked (NO held-out):** `benchmark/causal_bench_v2_500_answer_masked.jsonl` (mismas 500 preguntas que el dev, sin respuestas ni ground truth; las respuestas se recuperan del dev;
   clave privada en `benchmark/private/v2_answer_key.json`, ignorado por git) generado con
   `python benchmark/export_splits.py`. Evaluar con
   `run_evals.py --bench ..._blind.jsonl --answer-key benchmark/private/v2_answer_key.json --run ...`.

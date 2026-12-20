@@ -41,7 +41,7 @@ def _sha256_text(s: str) -> str:
 def _load_traces_for(provider: str, model: str, expected_n: int | None = None) -> list[dict]:
     cands = []
     if TRACES_DIR.exists():
-        cands += sorted(TRACES_DIR.glob("*.jsonl"))
+        cands += sorted(TRACES_DIR.rglob("*.jsonl"))
     if SUBMISSIONS.exists():
         cands += sorted(SUBMISSIONS.glob("**/traces.jsonl"))
         cands += sorted(SUBMISSIONS.glob("**/*.jsonl"))
@@ -118,7 +118,7 @@ def compute_curve(lb_path: Path = LEADERBOARD) -> dict:
         else:
             rec["traces_loaded"] = False
         models.append(rec)
-    models.sort(key=lambda x: (-x["raw_score"], x["provider"], x["model"]))
+    models.sort(key=lambda x: (-x["n"], -x["raw_score"], x["provider"], x["model"]))
     return {"benchmark": v2.get("benchmark"), "bench_sha256": v2.get("bench_sha256"),
             "note": ("Canary = integrity check on renamed-label items; drop = canary accuracy minus "
                      "non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Not a scientific capability correction."),

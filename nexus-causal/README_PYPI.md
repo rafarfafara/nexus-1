@@ -1,6 +1,6 @@
 # nexus-causal
 
-NEXUS-1 Python package: a self-contained deterministic causal engine interface, exact binary structural-causal-model (SCM) worlds, and the public NEXUS-CausalBench v2.0 (legacy), v2.1 (superseded) and v2.2 (corrected) benchmark files.
+NEXUS-1 Python package: a self-contained deterministic causal engine interface, exact binary structural-causal-model (SCM) worlds, and the public NEXUS-CausalBench v3 (five-track exact benchmark) plus v2.2/v2.1/v2.0 benchmark files.
 
 No Rust compilation, cloning or network access is required.
 
@@ -19,7 +19,7 @@ nexus-causal selftest
 ## CLI
 
 ```bash
-nexus-causal selftest        # worlds solver + v2.0/v2.1/v2.2 dev & answer-masked copies + engine smoke test
+nexus-causal selftest        # worlds solver + v2.0/v2.1/v2.2/v3 dev & answer-masked copies + engine smoke test
 nexus-causal demo            # exact solver vs naive conditioning on dev and held-out families
 nexus-causal worlds --n 8    # generated exact SCM items (answers hidden unless --with-answers)
 nexus-causal bench-info      # bundled benchmark counts, hashes, audit warnings and level breakdown
@@ -45,17 +45,17 @@ print(evaluate(items, solver_causal)["accuracy_tol"])
 - `nexus_causal._engine`: minimal deterministic engine (`core` + 23 `modules`, including `m22_reflex`), Apache-2.0, synced from the repository by `scripts/sync_python_package.py`.
 - `nexus_causal.worlds`: NEXUS Generalization Challenge v3 prototype (binary SCMs, enumeration-exact ground truth, backdoor/front-door adjustment or abstention).
 - `nexus_causal.data`:
-  - `causal_bench_v2_500.jsonl` — v2.0 **legacy** public dev (500 items, 75 canaries, SHA-256 `b4c805b8…`). Frozen legacy: known Level-4 option-only shortcut (100/100) and Level-3 non-identifiability without abstention.
-  - `causal_bench_v2_500_answer_masked.jsonl` — the **same 500 questions** as v2.0 dev with answers removed: **NOT held-out** (answers recoverable from dev).
-  - `causal_bench_v2_1_500.jsonl` — v2.1 (superseded): fixed Level-4 option symmetry and Level-3 abstention (16/100 witnesses), but its Level-5 token was publicly derivable from the hidden base (85/85 non-canary L5 items solved by token lookup).
-  - `causal_bench_v2_1_500_answer_masked.jsonl` — same v2.1 questions without answers: **NOT held-out**.
-  - `causal_bench_v2_2_500.jsonl` — **v2.2 corrected** public dev (500 items): v2.1 Levels 1–4 fixes + hardened Level 5 (unique law per universe with weights/anchor, opaque per-exam tokens not derived from the base, probe values restricted to `[0.15, 0.85]` so the old `value=0` shortcut is rejected, strict 3-probe budget and information-gain experiment-quality metrics).
+  - `causal_bench_v3_500.jsonl` — **v3 five-track exact benchmark** public dev (500 items = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; 75 canaries; SHA-256 `52128cbd…`). Fresh worlds/seed, held-out mechanism families in private exams and commit-reveal private exams live in the repository (`benchmark/nexus_v3.py`, `benchmark/generar_examen_v3_privado.py`, `benchmark/NEXUS_V3.md`).
+  - `causal_bench_v3_500_answer_masked.jsonl` — same 500 v3 questions without answers: **NOT held-out**.
+  - `causal_bench_v2_2_500.jsonl` — **v2.2 corrected** public dev (500 items): v2.1 Levels 1–4 fixes + hardened Level 5 (unique laws, opaque tokens, probes `[0.15, 0.85]`, experiment-quality metrics).
   - `causal_bench_v2_2_500_answer_masked.jsonl` — same v2.2 questions without answers: **NOT held-out**.
-  - `leaderboard.json` — sections `v2` (legacy v2.0 pilot), `v2_1` and `v2_2` (initialized, no fabricated frontier results yet).
+  - `causal_bench_v2_1_500.jsonl` / `_answer_masked.jsonl` — v2.1 (superseded: Level-5 token leak); **NOT held-out** masked copy.
+  - `causal_bench_v2_500.jsonl` / `_answer_masked.jsonl` — v2.0 frozen legacy; **NOT held-out** masked copy.
+  - `leaderboard.json` — sections `v3` (initialized, no fabricated results), `v2_2` (real 2026-12-21 pilot), `v2_1` and `v2` (legacy v2.0 pilot).
 
 ## Notes and limits
 
-- **Held-out:** none of the bundled files is a held-out test. True held-out requires fresh questions generated with a private seed (`benchmark/generar_split_privado.py --secret-seed <private>` in the repository, v2.2 Level 5 by default) or new exact SCM worlds (v3 prototype / `benchmark/generar_examen_scm_privado.py --secret-seed <private> --assert-fresh`).
+- **Held-out:** none of the bundled public files is a held-out test. True held-out requires fresh questions/worlds generated with a private seed (`benchmark/generar_split_privado.py --secret-seed <private>` for v2.2, `benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh` for v3 with commit-reveal) or new exact SCM worlds.
 - The 75 renamed-label canary items are an integrity diagnostic, not a scientific capability correction.
-- See the repository for full documentation, audit report (`benchmark/audit_v21_report.json`), dataset and DOI.
+- See the repository for full documentation (`benchmark/NEXUS_V3.md`, `benchmark/PRUEBA_MAXIMA_V2.md`, `benchmark/audit_v21_report.json`), dataset and DOI.
 - License: Apache-2.0.

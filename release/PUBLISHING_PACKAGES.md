@@ -4,7 +4,8 @@
 
 | Artifact | Status | Link |
 |---|---|---|
-| Python `nexus-causal` 1.2.0 (v2.2 datasets + audit notes; 1.1.0 also published) | ✅ **Published on PyPI** (sdist + wheel; isolated install from PyPI passed `nexus-causal selftest`) | <https://pypi.org/project/nexus-causal/1.1.0/> |
+| Python `nexus-causal` 2.0.0 (v3 + v2.2 datasets + audit notes; 1.2.0 and 1.1.0 also published) | ✅ **Published on PyPI** (sdist + wheel; isolated install from PyPI passed `nexus-causal selftest`) | <https://pypi.org/project/nexus-causal/2.0.0/> |
+| HF benchmark dataset (v3 + v2.2/v2.1/v2.0 configs + answer-masked copies + public pilot traces) | ✅ **Published** (datasets-server verified: `v3` and `v3_answer_masked` = 500 rows each) | <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> |
 | HF dataset 50k traces | ✅ **Published** (`sft` and `dpo` configs, datasets-server verified: 50,000 rows each) | <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-traces-50k> |
 | Rust crate `nexus1-core` 1.0.0 | ⚠️ **Packaged and token accepted; publication blocked by crates.io account e-mail verification** (HTTP 400: "A verified email address is required to publish crates") | verify e-mail at <https://crates.io/settings/profile>, then run the command below |
 | GitHub Pages / WASM | ✅ Live | <https://rafarfafara.github.io/nexus-1/> |
@@ -14,9 +15,11 @@ No token is stored in the repository. Do not print or commit tokens.
 ## 1. Python package — `nexus-causal` 1.1.0 (PyPI) — DONE
 
 > **2026-12-21:** `nexus-causal 1.2.0` (adds v2.2 dev/answer-masked datasets + `bench-info` v2.2 audit notes) was **published on PyPI** at https://pypi.org/project/nexus-causal/1.2.0/ (sdist + wheel; isolated wheel install + `selftest` PASS with v2.2 items). Benchmark dataset HF card/files also updated with v2.2 configs.
+>
+> **2026-12-21 (later):** `nexus-causal 2.0.0` (adds v3 dev/answer-masked datasets; 500 items = five 100-item tracks; sha256 `52128cbd...`) was **published on PyPI** at https://pypi.org/project/nexus-causal/2.0.0/ (sdist + wheel; verified from PyPI). The HF benchmark dataset was updated with `v3` and `v3_answer_masked` configs (500 rows each, datasets-server verified), `NEXUS_V3.md`, updated card and v2.2 public pilot traces.
 
 - Source: `nexus-causal/` (vendored `_engine/core`, `_engine/modules`, `worlds.py`, `data/*.jsonl`, CLI).
-- Published versions: 1.0.0 (initial) and **1.1.0** (2026-12-20 audit corrections: v2.1 files, `answer_masked` naming, `held_out: false` warnings); published files include `nexus_causal-1.1.0-py3-none-any.whl` and `.tar.gz`.
+- Published versions: 1.0.0 (initial), 1.1.0 (2026-12-20 audit corrections: v2.1 files, `answer_masked` naming, `held_out: false` warnings), 1.2.0 (v2.2 datasets) and **2.0.0** (v3 + v2.2 datasets); published files include `nexus_causal-2.0.0-py3-none-any.whl` and `.tar.gz`.
 - Verified: `twine check` PASS; `pip install --no-deps --target <tmp> nexus-causal==1.1.0` from PyPI + `python -m nexus_causal.cli selftest` PASS.
 - To publish a future version: bump `nexus-causal/pyproject.toml`, run `python tests/verificar_packaging.py`, `python -m build`, `twine upload` (or configure Trusted Publishing with `release-packages.yml`).
 

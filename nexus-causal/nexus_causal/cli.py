@@ -55,14 +55,19 @@ def bench_info() -> dict:
     v22p, v22mp = _data("causal_bench_v2_2_500.jsonl"), _data("causal_bench_v2_2_500_answer_masked.jsonl")
     v22 = _bench_stats("causal_bench_v2_2_500.jsonl") if v22p.exists() else None
     v22m = _bench_stats("causal_bench_v2_2_500_answer_masked.jsonl") if v22mp.exists() else None
+    v3p, v3mp = _data("causal_bench_v3_500.jsonl"), _data("causal_bench_v3_500_answer_masked.jsonl")
+    v3 = _bench_stats("causal_bench_v3_500.jsonl") if v3p.exists() else None
+    v3m = _bench_stats("causal_bench_v3_500_answer_masked.jsonl") if v3mp.exists() else None
     return {
-        "benchmark": "NEXUS-CausalBench v2.0 (legacy) + v2.1 (superseded) + v2.2 (corrected)",
+        "benchmark": "NEXUS-CausalBench v3 (five-track exact) + v2.2 (corrected) + v2.1 (superseded) + v2.0 (legacy)",
         "v2_0_legacy": dev,
         "v2_0_answer_masked": masked,
         "v2_1": v21,
         "v2_1_answer_masked": v21m,
         "v2_2": v22,
         "v2_2_answer_masked": v22m,
+        "v3": v3,
+        "v3_answer_masked": v3m,
         "held_out_note": ("Answer-masked files contain the SAME questions as their public dev file "
                           "(answers recoverable from dev) and are NOT held-out. True held-out "
                           "requires fresh private-seed exams (generar_split_privado.py) or v3 SCM worlds."),
@@ -82,18 +87,21 @@ def cmd_selftest(args) -> int:
     cw._selftest()
     info = bench_info()
     keys = [k for k in ("v2_0_legacy", "v2_0_answer_masked", "v2_1", "v2_1_answer_masked",
-                        "v2_2", "v2_2_answer_masked") if info.get(k)]
-    assert keys[:4] == ["v2_0_legacy", "v2_0_answer_masked", "v2_1", "v2_1_answer_masked"], keys
+                        "v2_2", "v2_2_answer_masked", "v3", "v3_answer_masked") if info.get(k)]
+    assert keys[:6] == ["v2_0_legacy", "v2_0_answer_masked", "v2_1", "v2_1_answer_masked",
+                        "v2_2", "v2_2_answer_masked"], keys
     for key in keys:
         assert info[key]["items"] == 500, key
         assert all(info[key]["levels"][str(i)]["n"] == 100 for i in range(1, 6)), key
-    for key in ("v2_0_legacy", "v2_1", "v2_2"):
+    for key in ("v2_0_legacy", "v2_1", "v2_2", "v3"):
         assert info[key]["canaries"] == 75, key
     assert info["v2_0_legacy"]["sha256"].startswith("b4c805b8ae9099b7"), info["v2_0_legacy"]["sha256"]
     assert info["v2_1"]["sha256"].startswith("da2f12b15cd662e2"), info["v2_1"]["sha256"]
     if info.get("v2_2"):
         assert info["v2_2"]["sha256"].startswith("1995865676e9f02f"), info["v2_2"]["sha256"]
-    assert info["v2_0_legacy"]["sha256"] == info["v2_0_legacy"]["sha256"]
+    if info.get("v3"):
+        assert info["v3"]["sha256"].startswith("52128cbd65989c71"), info["v3"]["sha256"]
+        assert info["v3_answer_masked"]["items"] == 500
     from . import make
     env = make("selftest", seed=999)
     obs0 = env.reset()
@@ -108,10 +116,13 @@ def cmd_selftest(args) -> int:
         "v2_1_masked_items": info["v2_1_answer_masked"]["items"],
         "v2_2_items": (info.get("v2_2") or {}).get("items"),
         "v2_2_masked_items": (info.get("v2_2_answer_masked") or {}).get("items"),
+        "v3_items": (info.get("v3") or {}).get("items"),
+        "v3_masked_items": (info.get("v3_answer_masked") or {}).get("items"),
         "canaries": info["v2_1"]["canaries"],
         "v2_0_sha256": info["v2_0_legacy"]["sha256"][:16],
         "v2_1_sha256": info["v2_1"]["sha256"][:16],
         "v2_2_sha256": ((info.get("v2_2") or {}).get("sha256") or "")[:16],
+        "v3_sha256": ((info.get("v3") or {}).get("sha256") or "")[:16],
         "engine_year_step": env.cfg.year_step,
         "held_out": False}))
     return 0

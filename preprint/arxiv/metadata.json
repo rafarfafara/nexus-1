@@ -7,7 +7,7 @@
   "cross_list_categories": [
     "cs.MA"
   ],
-  "comments": "Preprint v1.3 (9 pages). Artifact + protocol; NEXUS-CausalBench v3 five-track exact benchmark (qsd sensitivity, exact SCM ATE + abstention, backdoor adjustment sets, synthetic hidden-strategy observer, two-inhibitor opaque-token probes; commit-reveal private exams), v2.2 hardened Level 5, v2.1/v2.0 legacy audits, first real pilot leaderboard (v2.0 public dev, N=170/50 subsets), nexus-causal 1.2.0 on PyPI, 50k traces on Hugging Face; crates.io/arXiv pending manual steps.",
+  "comments": "Preprint v1.3 (9 pages). Artifact + protocol; NEXUS-CausalBench v3 five-track exact benchmark (qsd sensitivity, exact SCM ATE + abstention, backdoor adjustment sets, synthetic hidden-strategy observer, two-inhibitor opaque-token probes; commit-reveal private exams), v2.2 hardened Level 5, v2.1/v2.0 legacy audits, first real pilot leaderboard (v2.0 public dev, N=170/50 subsets), nexus-causal 2.0.0 on PyPI (v3 + v2.2 data), benchmark v3/v2.2 configs and 50k traces on Hugging Face; crates.io/arXiv pending manual steps.",
   "journal_reference": "",
   "doi": "10.5281/zenodo.25423451",
   "license": "Apache-2.0 (code/data); arXiv license to be selected by author (recommended: arXiv.org perpetual, non-exclusive license)",

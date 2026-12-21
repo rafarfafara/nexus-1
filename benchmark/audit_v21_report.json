@@ -249,6 +249,38 @@
       "legacy_token_formula_matches": 0,
       "non_symmetric_baselines": 0
     },
+    "option_baselines": {
+      "1": {
+        "first_option": 0.25,
+        "last_option": 0.25,
+        "longest_option": 0.27,
+        "shortest_option": 0.3
+      },
+      "2": {
+        "first_option": 0.25,
+        "last_option": 0.25,
+        "longest_option": 0.28,
+        "shortest_option": 0.28
+      },
+      "3": {
+        "first_option": 0.25,
+        "last_option": 0.25,
+        "longest_option": 0.16,
+        "shortest_option": 0.24
+      },
+      "4": {
+        "first_option": 0.25,
+        "last_option": 0.25,
+        "longest_option": 0.1,
+        "shortest_option": 0.05
+      },
+      "5": {
+        "first_option": 0.25,
+        "last_option": 0.25,
+        "longest_option": 0.29,
+        "shortest_option": 0.26
+      }
+    },
     "masked_overlap": {
       "dev_n": 500,
       "masked_n": 500,

@@ -66,6 +66,10 @@ assert rep["v2_1_corrected"]["l5_token_lookup"]["accuracy"] >= 0.85
 assert rep["v2_2_corrected"]["l5_token_lookup"]["accuracy"] <= 0.30
 assert rep["v2_2_corrected"]["l5_design"]["unique_laws"] == 100
 assert rep["v2_2_corrected"]["l5_design"]["legacy_token_formula_matches"] == 0
+# Simple option-only baselines across all levels stay near chance (<= 0.35).
+ob = rep["v2_2_corrected"]["option_baselines"]
+assert set(ob) == {"1", "2", "3", "4", "5"}
+assert max(v for lvl in ob.values() for v in lvl.values()) <= 0.35, {k: max(v.values()) for k, v in ob.items()}
 
 # Probe session: value=0 rejected without consuming budget; [0.15,0.85] allowed;
 # 3 valid probes identify the hidden base; 4th rejected.

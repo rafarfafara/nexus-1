@@ -145,6 +145,24 @@ def l3_ambiguity_report(rows):
             "invalid": bad}
 
 
+def option_baselines_report(rows):
+    """Simple option-only baselines per level (first/last/longest/shortest)."""
+    heur = {
+        "first_option": lambda r: r["choices"][0],
+        "last_option": lambda r: r["choices"][-1],
+        "longest_option": lambda r: max(r["choices"], key=lambda c: len(c)),
+        "shortest_option": lambda r: min(r["choices"], key=lambda c: len(c)),
+    }
+    out = {}
+    for lvl in range(1, 6):
+        rs = [r for r in rows if int(r.get("nivel", 0)) == lvl]
+        if not rs:
+            continue
+        out[str(lvl)] = {name: round(sum(1 for r in rs if fn(r) == r["answer"]) / len(rs), 4)
+                         for name, fn in heur.items()}
+    return out
+
+
 def l5_token_report(rows):
     """Attack: map prompt universe_id through the public legacy base->token function
     and answer the matching base (falling back to the first option)."""
@@ -240,6 +258,7 @@ def build_report():
             "l3_ambiguity": l3_ambiguity_report(v22),
             "l5_token_lookup": l5_token_report(v22),
             "l5_design": l5_design_stats(v22),
+            "option_baselines": option_baselines_report(v22),
             "masked_overlap": (masked_overlap_report(v22, load("causal_bench_v2_2_500_answer_masked.jsonl"))
                                if (BENCH / "causal_bench_v2_2_500_answer_masked.jsonl").exists() else {}),
             "note": ("v2.2 keeps the v2.1 Level-3/Level-4 fixes and hardens Level 5: unique laws, "

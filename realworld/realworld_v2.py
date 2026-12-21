@@ -375,9 +375,13 @@ def selftest() -> None:
     rep = build_report()
     snap = rep["snapshot"]
     st = rep["stress_tests"]
-    # deterministic
+    # deterministic (ignore the build wall-clock metadata, which can cross a second)
     rep2 = build_report()
-    assert json.dumps(rep, sort_keys=True) == json.dumps(rep2, sort_keys=True)
+    _a = json.loads(json.dumps(rep, sort_keys=True))
+    _b = json.loads(json.dumps(rep2, sort_keys=True))
+    _a.pop("built_at_utc", None)
+    _b.pop("built_at_utc", None)
+    assert _a == _b
     # WB provenance and latest values are internally consistent
     assert snap["ny_gdp_mktp_cd"]["latest"]["value"] > 0
     assert 2020 <= snap["ny_gdp_mktp_cd"]["latest"]["year"] <= 2026

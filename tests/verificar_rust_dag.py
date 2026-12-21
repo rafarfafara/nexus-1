@@ -128,6 +128,9 @@ r, node, scores = run_graph([0, 1, 2], [0, 1, 2], [1, 2, 0])
 assert r == -1 and node in (0, 1, 2), (r, node)
 r, node, _ = run_graph([0, 5, 1], [1], [2])
 assert r == -2 and node == 2, (r, node)
+# Semántica no estricta: aristas entre eventos del mismo año son válidas.
+r, node, sc = run_graph([0, 5, 5], [0, 1], [1, 2])
+assert r == 0 and sc == [3.0, 2.0, 0.0], (r, node, sc)
 r, node, sc = run_graph([0, 1, 2, 3], [0, 1, 0], [1, 2, 2])
 assert r == 0
 assert sc == [4.0, 2.0, 0.0, 0.0], sc  # outdeg + depth: 0:2+2, 1:1+1, 2:0, 3:0

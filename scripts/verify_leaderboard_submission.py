@@ -9,8 +9,9 @@ recomputes correctness from the public dev answers, recomputes all metrics and
 only then (with --apply) updates benchmark/leaderboard.json + LEADERBOARD_V2.md.
 
 Scope: automated verification covers the **public dev set only** (500 items with
-answers). Blind and Live Seed exams require the private key/organizer and are not
-accepted as PR submissions. This limit is enforced and reported in the output.
+answers). Answer-masked copies are the same questions (NOT held-out), and
+private-seed/Live Seed exams require the organizer; neither is accepted as a PR
+submission. This limit is enforced and reported in the output.
 
 Usage:
   python scripts/verify_leaderboard_submission.py --submission-dir leaderboard/submissions/x
@@ -64,7 +65,7 @@ def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None 
         fail("invalid provider")
     bench_name = str(sub.get("benchmark") or "")
     if bench_name != bench_path.name:
-        fail("benchmark must be '%s' (public dev set); blind/live submissions are organizer-run only" % bench_path.name)
+        fail("benchmark must be '%s' (public dev set); answer-masked/private-seed submissions are organizer-run only" % bench_path.name)
     bench_text = bench_path.read_text(encoding="utf-8")
     bench_sha = sha256_text(bench_text)
     if expected_sha and str(sub.get("bench_sha256") or "") != expected_sha:
@@ -211,6 +212,8 @@ def main() -> int:
         summary = res["summary"]
         line = {"dir": str(d), "provider": res["provider"], "model": res["model"],
                 "raw_score": summary["score_bruto"], "canary_accuracy": summary["canary_accuracy"],
+                "ambiguous_responses": summary.get("ambiguous_responses", 0),
+                "ambiguous_rate": summary.get("ambiguous_rate", 0.0),
                 "canary_n": summary["canary"]["n"], "traces_sha256_root": res["traces_sha256_root"],
                 "bench_scope": "public_dev_only", "n": 500}
         if a.apply:

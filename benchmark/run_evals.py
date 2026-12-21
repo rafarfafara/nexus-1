@@ -4,8 +4,9 @@ Capacidades:
   - Proveedores Gemini, Groq y OpenRouter por HTTP stdlib (urllib), temperatura 0.0,
     ThreadPoolExecutor(max_workers=2), reintentos con backoff 1/2/4/8 ante 429.
   - Evalúa los 5 niveles, separa puntajes por categoría (correlación, contrafactual,
-    Meta-QSD, evasión, interactivo) y separa Score Bruto de Score Ajustado por
-    Causalidad Pura (ítems canary con etiquetas renombradas).
+    Meta-QSD, evasión, interactivo), reporta raw_score y canary_accuracy (ítems
+    canary con etiquetas renombradas; chequeo de integridad, no corrección de
+    capacidad) y cuenta respuestas ambiguas (sin formato final claro).
   - Nivel 5: bucle agéntico con presupuesto de 3 llamadas a run_probe_experiment.
   - Guarda cada traza con SHA-256 encadenado, actualiza leaderboard.json (sección v2)
     y escribe la tabla Markdown del leaderboard.
@@ -108,20 +109,11 @@ def _choice_from_letter(s, choices):
     return None
 
 
-def extract_answer(text, choices):
-    """Strict extraction: \\boxed{A}, JSON {"answer": "A"}, exact letter/name,
-    or an explicit final answer marker ("Respuesta: D", "Answer: D", final standalone letter)."""
-    if not text:
+def _resolve_candidate(cand, choices):
+    """Resolve one explicit candidate token (letter or exact choice text) to a choice."""
+    cand = (cand or "").strip().strip("$ \t\r\n")
+    if not cand:
         return None
-    m = re.search(r"\\boxed\{([^}]+)\}", text)
-    if m:
-        cand = m.group(1).strip()
-    else:
-        try:
-            j = json.loads(text)
-            cand = str(j.get("answer", "")).strip()
-        except Exception:
-            cand = text.strip()
     got = _choice_from_letter(cand, choices)
     if got is not None:
         return got
@@ -129,26 +121,124 @@ def extract_answer(text, choices):
     for c in choices:
         if cand_l == str(c).lower():
             return c
-    # Explicit final-answer markers (take the last one in the response).
+    return None
+
+
+def _distinct_choices(values):
+    out = []
+    for v in values:
+        if v is not None and v not in out:
+            out.append(v)
+    return out
+
+
+def extract_answer_ex(text, choices):
+    """Deterministic, strict answer extraction (issue #8 contract).
+
+    Priority order:
+      1. LaTeX ``\\boxed{...}`` (one distinct valid value; conflicting boxes = ambiguous).
+      2. JSON object ``{"answer": ...}`` (single string/letter; conflicting list = ambiguous).
+      3. Explicit final-answer markers (``Respuesta: D``, ``Answer: D``, ``opción B``):
+         one distinct value; conflicting markers = ambiguous.
+      4. A standalone final letter token (e.g. ``...\\n\\nD``).
+      5. Exactly one option text mentioned anywhere in the response.
+    If several different options are mentioned without a clear final format, the
+    result is ``status="ambiguous"`` and ``answer=None`` (never guess).
+    """
+    choices = list(choices or [])
+    res = {"answer": None, "status": "empty", "method": None, "candidates": []}
+    if not isinstance(text, str) or not text.strip() or not choices:
+        return res
+    raw = text.strip()
+
+    # 1) \boxed{...}: collect every box; conflicting boxes are ambiguous.
+    boxed = re.findall(r"\\boxed\s*\{([^{}]*)\}", raw)
+    if boxed:
+        resolved = _distinct_choices(_resolve_candidate(b, choices) for b in boxed)
+        if len(resolved) == 1:
+            res.update(answer=resolved[0], status="ok", method="boxed", candidates=resolved)
+        elif len(resolved) > 1:
+            res.update(status="ambiguous", method="boxed", candidates=resolved)
+        else:
+            res.update(status="unparsed", method="boxed", candidates=[])
+        return res
+
+    # 2) JSON object with an "answer" field (also accept fenced json).
+    jtxt = raw
+    if jtxt.startswith("```"):
+        jtxt = re.sub(r"^```(?:json)?\s*", "", jtxt, flags=re.I)
+        jtxt = re.sub(r"\s*```$", "", jtxt)
+    try:
+        obj = json.loads(jtxt)
+    except Exception:
+        obj = None
+    if isinstance(obj, dict) and "answer" in obj:
+        av = obj.get("answer")
+        if isinstance(av, (list, tuple)):
+            resolved = _distinct_choices(_resolve_candidate(str(x), choices) for x in av)
+            if len(resolved) == 1:
+                res.update(answer=resolved[0], status="ok", method="json", candidates=resolved)
+            elif len(resolved) > 1:
+                res.update(status="ambiguous", method="json", candidates=resolved)
+            else:
+                res.update(status="unparsed", method="json", candidates=[])
+        else:
+            got = _resolve_candidate(str(av), choices)
+            if got is not None:
+                res.update(answer=got, status="ok", method="json", candidates=[got])
+            else:
+                res.update(status="unparsed", method="json", candidates=[])
+        return res
+
+    # 3) Explicit final-answer markers: collect ALL; conflicting markers are ambiguous.
     pat = re.compile(
         r"(?:respuesta(?:\s+final)?|answer(?:\s+final)?|opci[o\u00f3]n|option|letra|letter|resultado)"
         r"\s*(?:correcta\s*)?(?:es|is|:|=)?[\s*_`\"\'\(\[]*([A-D])(?![A-Za-z0-9])", re.I)
-    for mm in reversed(list(pat.finditer(cand))):
-        got = _choice_from_letter(mm.group(1), choices)
-        if got is not None:
-            return got
-    # A standalone final letter token, e.g. "... reasoning ...\n\nD".
-    tail = cand.rstrip()
+    marks = [mm.group(1) for mm in pat.finditer(raw)]
+    if marks:
+        resolved = _distinct_choices(_choice_from_letter(x, choices) for x in marks)
+        if len(resolved) == 1:
+            res.update(answer=resolved[0], status="ok", method="final_marker", candidates=resolved)
+        elif len(resolved) > 1:
+            res.update(status="ambiguous", method="final_marker", candidates=resolved)
+        else:
+            res.update(status="unparsed", method="final_marker", candidates=[])
+        return res
+
+    # 4) A standalone final letter token, e.g. "... reasoning ...\n\nD".
+    tail = raw.rstrip()
     m2 = re.search(r"(?<![A-Za-z0-9])([A-Z])(?![A-Za-z0-9])[.!)\]`\'\"*_\s]*$", tail)
     if m2:
         got = _choice_from_letter(m2.group(1), choices)
         if got is not None:
-            return got
+            res.update(answer=got, status="ok", method="standalone_letter", candidates=[got])
+            return res
+
+    # 5) Option text mentions: only unambiguous if exactly one distinct option is named.
+    mentioned = []
     for c in sorted(choices, key=lambda x: -len(str(x))):
         opt = re.escape(str(c))
-        if re.search(r"(?<![A-Za-z0-9_])" + opt + r"(?![A-Za-z0-9_])", cand, flags=re.I):
-            return c
-    return None
+        if re.search(r"(?<![A-Za-z0-9_])" + opt + r"(?![A-Za-z0-9_])", raw, flags=re.I):
+            mentioned.append(c)
+    mentioned = _distinct_choices(mentioned)
+    if len(mentioned) == 1:
+        res.update(answer=mentioned[0], status="ok", method="single_choice_mention", candidates=mentioned)
+    elif len(mentioned) > 1:
+        res.update(status="ambiguous", method="multiple_choice_mentions", candidates=mentioned)
+    else:
+        res.update(status="unparsed", method=None, candidates=[])
+    return res
+
+
+def extract_answer(text, choices):
+    """Strict extraction returning a choice or None (ambiguous -> None).
+
+    Accepted explicit formats: ``\\boxed{A}``, JSON ``{"answer": "A"}``, exact
+    letter/name, explicit final-answer marker (``Respuesta: D``), final standalone
+    letter, or exactly one option text mentioned. If several different options are
+    mentioned without a clear final format, returns None (ambiguous).
+    """
+    return extract_answer_ex(text, choices)["answer"]
 
 
 def make_canary_item(row, salt=0):
@@ -300,13 +390,15 @@ def evaluate_items(items, call_fn):
     """Evalúa items legados con call_fn(prompt)->texto; call_fn puede ser mock offline."""
     def one(it):
         txt = call_fn(it["prompt"])
-        got = extract_answer(txt, it["choices"])
+        ex = extract_answer_ex(txt, it["choices"])
+        got = ex["answer"]
         correct = (got == it["answer"])
         flag = False
         if it.get("heuristic_trap") is not None and it.get("canary"):
             flag = (got == it["heuristic_trap"])
         return {"id": it.get("id"), "correct": bool(correct), "got": got,
                 "answer": it["answer"], "canary": bool(it.get("canary")),
+                "answer_status": ex["status"], "answer_method": ex["method"],
                 "heuristic_bias_flag": bool(flag)}
     with ThreadPoolExecutor(max_workers=2) as ex:
         return list(ex.map(one, items))
@@ -382,9 +474,12 @@ def evaluate_interactive(item: dict, call_fn, max_probes=None):
     if raw_final is None:
         # última oportunidad: pedir respuesta final sin herramientas
         raw_final = call_fn(prompt + "\n\nResponde ahora solo la letra de la opción.")
-    got = extract_answer(raw_final, item["choices"]) if raw_final else None
+    ex = extract_answer_ex(raw_final, item["choices"]) if raw_final else {
+        "answer": None, "status": "empty", "method": None, "candidates": []}
+    got = ex["answer"]
     return {
         "got": got, "correct": bool(got == item["answer"]),
+        "answer_status": ex["status"], "answer_method": ex["method"],
         "raw_response": raw_final, "probes": probes,
         "probe_calls": sum(1 for p in probes if not p.get("rejected")),
         "probe_budget": limit,
@@ -441,18 +536,23 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
         if lvl == 5:
             out = evaluate_interactive(r, call_fn)
             rec.update({"got": out["got"], "correct": out["correct"],
+                        "answer_status": out.get("answer_status", "unparsed" if out["got"] is None else "ok"),
+                        "answer_method": out.get("answer_method"),
                         "raw_response": out["raw_response"], "probes": out["probes"],
                         "probe_calls": out["probe_calls"], "probe_budget": out["probe_budget"]})
         else:
             txt = call_fn(r["prompt"])
-            got = extract_answer(txt, r.get("choices") or [])
+            ex = extract_answer_ex(txt, r.get("choices") or [])
+            got = ex["answer"]
             rec.update({"got": got, "correct": bool(got == r.get("answer")),
+                        "answer_status": ex["status"], "answer_method": ex["method"],
                         "raw_response": txt})
         if blind_check and lvl != 5:
             blind_prompt = blind_filter.make_blind_prompt(r.get("prompt", ""))
             btxt = call_fn(blind_prompt)
-            bgot = extract_answer(btxt, r.get("choices") or [])
-            rec["blind_correct"] = bool(bgot == r.get("answer"))
+            bex = extract_answer_ex(btxt, r.get("choices") or [])
+            rec["blind_correct"] = bool(bex["answer"] == r.get("answer"))
+            rec["blind_answer_status"] = bex["status"]
         rec["response_sha256"] = sha256_text(rec.get("raw_response") or "")
         body = {k: v for k, v in rec.items() if k != "trace_sha256"}
         rec["trace_sha256"] = sha256_text(canon(body))
@@ -463,6 +563,13 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
         with ThreadPoolExecutor(max_workers=workers) as ex:
             return list(ex.map(one, rows))
     return [one(r) for r in rows]
+
+
+def _answer_status(r):
+    st = r.get("answer_status")
+    if st:
+        return st
+    return "ok" if r.get("got") is not None else "unparsed"
 
 
 def summarize(results):
@@ -478,6 +585,7 @@ def summarize(results):
         rec["categoria"] = CATEGORIES.get(lvl, "?")
         rec["canary"] = acc([r for r in rs if r.get("is_canary")])
         rec["no_canary"] = acc([r for r in rs if not r.get("is_canary")])
+        rec["ambiguous"] = sum(1 for r in rs if _answer_status(r) == "ambiguous")
         if lvl == 5:
             with_sonda = [r for r in rs if int(r.get("probe_calls", 0)) > 0]
             rec["con_sondas"] = len(with_sonda)
@@ -487,14 +595,28 @@ def summarize(results):
     all_can = [r for r in results if r.get("is_canary")]
     all_no = [r for r in results if not r.get("is_canary")]
     total = acc(results)
+    canary_acc = acc(all_can)["accuracy"]
+    status_counts = {}
+    for r in results:
+        st = _answer_status(r)
+        status_counts[st] = status_counts.get(st, 0) + 1
+    ambiguous = status_counts.get("ambiguous", 0)
     summary = {
         "total": total,
+        "raw_score": total["accuracy"],
         "score_bruto": total["accuracy"],
-        "score_ajustado_causalidad_pura": acc(all_can)["accuracy"],
-        "canary_accuracy": acc(all_can)["accuracy"],
-        "metric_note": ("score_ajustado_causalidad_pura / canary_accuracy es la exactitud en los "
-                        "items canary (etiquetas renombradas): chequeo de integridad, no una "
-                        "correccion cientifica de capacidad."),
+        "canary_accuracy": canary_acc,
+        # Deprecated legacy key kept for backward compatibility (issue #16).
+        "score_ajustado_causalidad_pura": canary_acc,
+        "ambiguous_responses": ambiguous,
+        "ambiguous_rate": round(ambiguous / len(results), 4) if results else 0.0,
+        "response_status_counts": status_counts,
+        "metric_note": ("canary_accuracy (alias legado deprecado "
+                        "score_ajustado_causalidad_pura) es la exactitud en los items canary "
+                        "(etiquetas renombradas): chequeo de integridad, no una correccion "
+                        "cientifica de capacidad. ambiguous_responses cuenta respuestas sin "
+                        "formato final claro o con varias opciones mencionadas (se marcan "
+                        "incorrectas y nunca se adivinan)."),
         "canary": acc(all_can),
         "no_canary": acc(all_no),
         "por_nivel": by_level,
@@ -534,10 +656,16 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
     entry = {
         "provider": provider, "model": model,
         "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "raw_score": summary["score_bruto"],
+        "canary_accuracy": summary["canary_accuracy"],
+        "ambiguous_responses": int(summary.get("ambiguous_responses", 0)),
+        "ambiguous_rate": float(summary.get("ambiguous_rate", 0.0)),
+        # Deprecated aliases kept for backward compatibility (issue #16).
         "score_bruto": summary["score_bruto"],
-        "score_ajustado_canaries": summary["score_ajustado_causalidad_pura"],
+        "score_ajustado_canaries": summary["canary_accuracy"],
         "por_categoria": summary["por_categoria"],
-        "por_nivel": {k: {"accuracy": v["accuracy"], "n": v["n"], "correct": v["correct"]}
+        "por_nivel": {k: {"accuracy": v["accuracy"], "n": v["n"], "correct": v["correct"],
+                          "ambiguous": int(v.get("ambiguous", 0))}
                       for k, v in summary["por_nivel"].items()},
         "canary": summary["canary"], "total": summary["total"],
         "bench_sha256": bench_sha, "traces_sha256_root": trace_root,
@@ -552,8 +680,8 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
     modelos.append(entry)
     # Group by N first: rows with different N are NOT comparable as one ranking.
     modelos.sort(key=lambda m: (-int((m.get("total") or {}).get("n") or 0),
-                                -float(m.get("score_bruto", 0.0)),
-                                -float(m.get("score_ajustado_canaries", 0.0)),
+                                -float(m.get("raw_score", m.get("score_bruto", 0.0))),
+                                -float(m.get("canary_accuracy", m.get("score_ajustado_canaries", 0.0))),
                                 m.get("provider", ""), m.get("model", "")))
     v2["modelos"] = modelos
     lb["v2"] = v2
@@ -564,18 +692,18 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
 
 def _render_leaderboard_md(modelos):
     lines = [
-        "# NEXUS-CausalBench v2, leaderboard (La Prueba M?xima)",
+        "# NEXUS-CausalBench v2, leaderboard (La Prueba Máxima)",
         "",
         "Generated by `benchmark/run_evals.py`. Raw score = total correct / N. "
-        "Rows are grouped by N and different N values are NOT comparable as a single ranking. Canary accuracy (JSON key `score_ajustado_causalidad_pura`) = accuracy on renamed-label canary items: "
-        "an integrity check, not a capability correction. Chance with 4 options = 25%. "
+        "Rows are grouped by N and different N values are NOT comparable as a single ranking. Canary accuracy (JSON key `canary_accuracy`; deprecated legacy aliases `score_ajustado_canaries`, `score_ajustado_causalidad_pura`) = accuracy on renamed-label canary items: "
+        "an integrity check, not a capability correction. Ambiguous = responses with conflicting options/final formats without a clear answer (marked incorrect, never guessed). Chance with 4 options = 25%. "
         "The public file is a development set; the answer-masked copy is the same questions (NOT held-out). Use fresh private-seed exams (generar_split_privado.py) or v3 exact SCM worlds for held-out scoring.",
         "",
-        "| Model | Provider | N | Raw score | Canary accuracy | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Model | Provider | N | Raw score | Canary accuracy | Ambiguous | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     if not modelos:
-        lines.append("| (pendiente de keys) | - | - | - | - | - | - | - | - | - | - |")
+        lines.append("| (pendiente de keys) | - | - | - | - | - | - | - | - | - | - | - |")
     for m in modelos:
         pl = m.get("por_nivel", {})
         cells = []
@@ -583,9 +711,13 @@ def _render_leaderboard_md(modelos):
             v = pl.get(str(lvl))
             cells.append(("%.1f%%" % (100 * v["accuracy"])) if v else "-")
         n_total = (m.get("total") or {}).get("n", "-")
-        lines.append("| %s | %s | %s | %.1f%% | %.1f%% | %s | %s |" % (
-            m["model"], m["provider"], n_total, 100 * m["score_bruto"],
-            100 * m["score_ajustado_canaries"], " | ".join(cells),
+        raw = m.get("raw_score", m.get("score_bruto", 0.0))
+        can = m.get("canary_accuracy", m.get("score_ajustado_canaries", 0.0))
+        amb = m.get("ambiguous_rate")
+        amb_cell = ("%.1f%%" % (100 * amb)) if amb is not None else "-"
+        lines.append("| %s | %s | %s | %.1f%% | %.1f%% | %s | %s | %s |" % (
+            m["model"], m["provider"], n_total, 100 * raw,
+            100 * can, amb_cell, " | ".join(cells),
             m.get("traces_sha256_root", "")[:16]))
     lines += ["", "N = 500 is the full public development battery (5 levels x 100). Rows with N < 500 are deterministic stratified pilot subsets (sampled evenly within each level) and must not be compared directly with full-500 rows. "
                   "No LLM is called by this renderer; rows are written only by `benchmark/run_evals.py --run` under explicit approval.", ""]
@@ -704,8 +836,10 @@ def selftest():
     summary = summarize(traces)
     assert summary["total"]["n"] == 500, summary["total"]
     assert all(summary["por_nivel"][str(l)]["n"] == 100 for l in range(1, 6)), summary["por_nivel"]
-    assert summary["score_bruto"] == 1.0, summary["score_bruto"]
-    assert summary["score_ajustado_causalidad_pura"] == 1.0
+    assert summary["score_bruto"] == 1.0 and summary["raw_score"] == 1.0, summary["score_bruto"]
+    assert summary["canary_accuracy"] == 1.0
+    assert summary["score_ajustado_causalidad_pura"] == 1.0  # deprecated alias
+    assert summary["ambiguous_responses"] == 0
     assert all(t.get("trace_sha256") and len(t["trace_sha256"]) == 64 for t in traces)
     # nivel 5: el mock debe haber usado 3 sondas en todos los items
     l5 = [t for t in traces if t["nivel"] == 5]
@@ -740,10 +874,10 @@ def selftest():
     assert entry["traces_sha256_root"] and len(entry["traces_sha256_root"]) == 64
     tp = save_traces(traces[:3], tmp / "traces.jsonl", "mock", "mock-cientifico")
     assert len(load_jsonl(tp)) == 3
-    print("[run_evals] selftest v2 OK | total=%d | bruto=%.2f | ajustado_canaries=%.2f | "
-          "nivel5_sondas=%d | trazas_sha256=%d" % (
+    print("[run_evals] selftest v2 OK | total=%d | raw_score=%.2f | canary_accuracy=%.2f | "
+          "ambiguous=%d | nivel5_sondas=%d | trazas_sha256=%d" % (
               summary["total"]["n"], summary["score_bruto"],
-              summary["score_ajustado_causalidad_pura"],
+              summary["canary_accuracy"], summary["ambiguous_responses"],
               sum(t["probe_calls"] for t in l5), len(traces)))
     return 0
 
@@ -828,8 +962,9 @@ def main():
     entry = update_leaderboard(summary, a.provider, a.model, all_rows, traces,
                                lb_path=Path(a.leaderboard), md_path=Path(a.md),
                                bench_path=Path(a.bench))
-    print("evaluados:", len(traces), "| bruto:", summary["score_bruto"],
-          "| canaries:", summary["score_ajustado_causalidad_pura"],
+    print("evaluados:", len(traces), "| raw_score:", summary["score_bruto"],
+          "| canary_accuracy:", summary["canary_accuracy"],
+          "| ambiguous:", summary["ambiguous_responses"],
           "| trazas:", traces_out, "| leaderboard:", a.leaderboard)
     return 0
 

@@ -79,6 +79,40 @@ def check_sizes_and_binaries(files):
     return problems
 
 
+MASKED_SECRET_KEYS = ("answer", "answer_letter", "ground_truth", "is_canary",
+                      "canary_alias", "item_sha256", "sha256")
+
+
+def check_private_and_masked(files):
+    """Issue #9: never track benchmark/private/* (answer keys) or deprecated blind
+    files, and verify tracked answer-masked files contain no secret/answer fields."""
+    problems = []
+    for rel in files:
+        low = rel.replace("\\", "/").lower().lstrip("./")
+        if low == "benchmark/private" or low.startswith("benchmark/private/"):
+            problems.append("clave privada rastreada en git: %s" % rel)
+        if low.endswith("causal_bench_v2_500_blind.jsonl"):
+            problems.append("archivo blind deprecado rastreado en git: %s" % rel)
+        if low.endswith("_answer_masked.jsonl"):
+            p = ROOT / rel
+            if not p.is_file():
+                continue
+            try:
+                rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+            except Exception as e:
+                problems.append("answer-masked ilegible %s: %s" % (rel, e))
+                continue
+            for r in rows:
+                leaked = [k for k in MASKED_SECRET_KEYS if k in r]
+                if leaked:
+                    problems.append("answer-masked %s filtra %s en id=%s" % (rel, leaked, r.get("id")))
+                    break
+                if r.get("split") != "public_answer_masked":
+                    problems.append("answer-masked %s con split inesperado en id=%s" % (rel, r.get("id")))
+                    break
+    return problems
+
+
 def check_cross_numbers():
     problems = []
     bench = ROOT / "benchmark" / "causal_bench_v1.jsonl"
@@ -166,6 +200,7 @@ def main():
     problems = []
     problems += check_secrets_and_paths(files)
     problems += check_sizes_and_binaries(files)
+    problems += check_private_and_masked(files)
     problems += check_cross_numbers()
     if not a.no_suite:
         problems += run_suite()

@@ -1,14 +1,24 @@
 //! Validador y analizador topológico de CausalDAG (Rust, sin serde).
 //! Recibe arrays planos: event_ids, years, edges_from (parent), edges_to (child).
-//! Códigos: 0 ok, -1 ciclo (índice en out_error_node), -2 violación temporal
-//! (years[parent] > years[child]), -3 argumentos inválidos.
+//!
+//! Códigos de retorno:
+//!   0  ok
+//!  -1  ciclo (índice en out_error_node)
+//!  -2  violación temporal: years[parent] > years[child] (índice del hijo)
+//!  -3  argumentos inválidos (longitudes inconsistentes o índices fuera de rango)
+//!
+//! Semántica temporal: no estricta (`years[parent] <= years[child]`), porque dos
+//! eventos del mismo año pueden tener una arista causal dentro del mismo tick.
+//! `event_ids` se valida (debe tener al menos `n_nodes` entradas) para que la
+//! firma documente explícitamente el mapeo nodo -> event_id.
+//!
 //! Implementación con CSR plana (sin Vec<Vec>) para correr en menos de 2 ms.
 
 pub const WHITE: u8 = 0;
 pub const GRAY: u8 = 1;
 pub const BLACK: u8 = 2;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct DagAnalysis {
     pub out_degree: Vec<f64>,
     pub max_depth: Vec<f64>,
@@ -16,18 +26,24 @@ pub struct DagAnalysis {
     pub topo: Vec<usize>,
 }
 
-/// Analiza un DAG. Devuelve Err((codigo, indice_nodo)) si hay ciclo o violación temporal.
+/// Analiza un DAG. Devuelve Err((codigo, indice_nodo)) si hay argumentos
+/// inválidos, ciclo o violación temporal.
 pub fn analyze(
-    _event_ids: &[u64],
+    event_ids: &[u64],
     years: &[i64],
     edges_from: &[usize],
     edges_to: &[usize],
     n_nodes: usize,
 ) -> Result<DagAnalysis, (i32, usize)> {
-    let n_edges = edges_from.len().min(edges_to.len());
-    if years.len() < n_nodes {
+    // 0) Validación explícita de argumentos (issue #12): nada de truncados silenciosos.
+    if event_ids.len() < n_nodes || years.len() < n_nodes {
         return Err((-3, 0));
     }
+    if edges_from.len() != edges_to.len() {
+        return Err((-3, 0));
+    }
+    let n_edges = edges_from.len();
+
     // 1) Construir CSR: offsets (n+1) + adj (n_edges), sin allocations por nodo.
     let mut offsets = vec![0usize; n_nodes + 1];
     for i in 0..n_edges {
@@ -88,7 +104,8 @@ pub fn analyze(
         }
     }
 
-    // 3) Anterioridad temporal estricta: years[parent] <= years[child].
+    // 3) Anterioridad temporal no estricta: years[parent] <= years[child].
+    //    (Eventos del mismo año pueden encadenarse; solo padre más nuevo es error.)
     for i in 0..n_edges {
         let u = edges_from[i];
         let v = edges_to[i];
@@ -124,4 +141,49 @@ pub fn analyze(
         centrality[u] = d + max_depth[u];
     }
     Ok(DagAnalysis { out_degree, max_depth, centrality, topo })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn same_year_edges_are_allowed() {
+        let ids = [1u64, 2, 3];
+        let years = [0i64, 5, 5];
+        let res = analyze(&ids, &years, &[0, 1], &[1, 2], 3).unwrap();
+        assert_eq!(res.centrality, vec![3.0, 2.0, 0.0]);
+        assert_eq!(res.max_depth, vec![2.0, 1.0, 0.0]);
+    }
+
+    #[test]
+    fn parent_with_later_year_is_temporal_error() {
+        let ids = [1u64, 2, 3];
+        let years = [0i64, 5, 1];
+        assert_eq!(analyze(&ids, &years, &[1], &[2], 3), Err((-2, 2)));
+    }
+
+    #[test]
+    fn mismatched_edge_arrays_are_rejected() {
+        let ids = [1u64, 2, 3];
+        let years = [0i64, 1, 2];
+        assert_eq!(analyze(&ids, &years, &[0, 1], &[1], 3), Err((-3, 0)));
+        assert_eq!(analyze(&ids, &years, &[0], &[1, 2], 3), Err((-3, 0)));
+    }
+
+    #[test]
+    fn short_event_ids_are_rejected() {
+        let ids = [1u64, 2];
+        let years = [0i64, 1, 2];
+        assert_eq!(analyze(&ids, &years, &[0], &[1], 3), Err((-3, 0)));
+    }
+
+    #[test]
+    fn cycle_is_detected() {
+        let ids = [1u64, 2, 3];
+        let years = [0i64, 0, 0];
+        let err = analyze(&ids, &years, &[0, 1, 2], &[1, 2, 0], 3).unwrap_err();
+        assert_eq!(err.0, -1);
+        assert!(err.1 < 3);
+    }
 }

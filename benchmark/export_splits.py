@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,6 +79,12 @@ def export_splits(dev_path: Path, masked_path: Path, key_path: Path):
     key_path = Path(key_path)
     key_path.parent.mkdir(parents=True, exist_ok=True)
     key_path.write_text(json.dumps(key, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    # Best-effort owner-only key file / private directory (POSIX; no-op on Windows).
+    try:
+        os.chmod(key_path, 0o600)
+        os.chmod(key_path.parent, 0o700)
+    except OSError:
+        pass
     # The masked file must not contain secret fields or leaked hashes.
     dev_ids = {r["id"] for r in rows}
     masked_ids = {r["id"] for r in masked_rows}

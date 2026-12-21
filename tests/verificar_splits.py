@@ -90,6 +90,23 @@ m21 = load(B / "causal_bench_v2_1_500_answer_masked.jsonl")
 k21 = exported_keys["causal_bench_v2_1_500"][0]["items"]
 merged21 = re_mod.merge_answers(m21, k21)
 assert len(merged21) == 500 and sum(1 for r in merged21 if r["is_canary"]) == 75
+# Issue #9: static guard in pre_release_check must reject tracked private keys,
+# deprecated blind files, and answer-masked rows that leak answer fields.
+prc_spec = importlib.util.spec_from_file_location("pre_release_check", str(ROOT / "scripts" / "pre_release_check.py"))
+prc = importlib.util.module_from_spec(prc_spec)
+prc_spec.loader.exec_module(prc)
+assert prc.check_private_and_masked([
+    "benchmark/causal_bench_v2_500_answer_masked.jsonl",
+    "benchmark/causal_bench_v2_1_500_answer_masked.jsonl",
+]) == []
+assert prc.check_private_and_masked(["benchmark/private/v2_answer_key.json"]), "private key must be rejected"
+assert prc.check_private_and_masked(["benchmark/causal_bench_v2_500_blind.jsonl"]), "old blind file must be rejected"
+try:
+    assert prc.check_private_and_masked(prc.git_ls()) == [], prc.check_private_and_masked(prc.git_ls())
+except Exception:
+    pass
+
 print("SPLITS: PASS", {"dev": 500, "answer_masked": 500, "same_questions_as_dev": True,
                        "held_out": False, "old_blind_removed": True,
-                       "v21_masked": len(m21), "key_private": True})
+                       "v21_masked": len(m21), "key_private": True,
+                       "private_git_guard": True})

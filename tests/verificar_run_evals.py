@@ -21,6 +21,38 @@ re_mod = load_mod("run_evals", ROOT / "benchmark" / "run_evals.py")
 assert re_mod.extract_answer("\\boxed{B}", ["a", "b"]) == "b"
 assert re_mod.extract_answer('{"answer": "a", "reasoning": "porque si"}', ["a", "b"]) == "a"
 assert re_mod.extract_answer("bla bla b", ["a", "b"]) == "b"
+# Extraccion estricta + contrato de ambiguedad (issue #8)
+_opts = ["a", "b", "c", "d"]
+# Varias opciones mencionadas sin formato final claro -> ambiguo, nunca adivinar.
+ex_amb = re_mod.extract_answer_ex("Podria ser A o B, pero no estoy seguro.", _opts)
+assert ex_amb["status"] == "ambiguous" and ex_amb["answer"] is None, ex_amb
+assert set(ex_amb["candidates"]) == {"a", "b"}, ex_amb
+assert re_mod.extract_answer("Podria ser A o B, pero no estoy seguro.", _opts) is None
+# Cajas contradictorias -> ambiguo; la misma caja repetida -> ok.
+assert re_mod.extract_answer_ex("\\boxed{A} o \\boxed{B}", _opts)["status"] == "ambiguous"
+assert re_mod.extract_answer("\\boxed{B} ... \\boxed{B}", _opts) == "b"
+# JSON con lista de opciones distintas -> ambiguo; un unico valor -> ok.
+assert re_mod.extract_answer_ex('{"answer": ["A", "B"]}', _opts)["status"] == "ambiguous"
+assert re_mod.extract_answer('```json\n{"answer": "C"}\n```', _opts) == "c"
+# Marcador final explicito que resuelve aunque antes mencione otra opcion.
+assert re_mod.extract_answer("Primero pense A, pero la respuesta correcta es B.", _opts) == "b"
+assert re_mod.extract_answer("Respuesta: A. Luego digo Answer: B.", _opts) is None
+# Una sola mencion de opcion en texto largo -> ok.
+ex_one = re_mod.extract_answer_ex("Tras analizar todo, creo que la unica opcion razonable es la opcion D.", _opts)
+assert ex_one["answer"] == "d" and ex_one["status"] == "ok", ex_one
+# Respuesta vacia / sin opciones -> unparsed/empty.
+assert re_mod.extract_answer_ex("", _opts)["status"] == "empty"
+assert re_mod.extract_answer_ex("no tengo idea", _opts)["status"] == "unparsed"
+# Metrica de respuestas ambiguas en summarize (issue #8 + #16).
+_s = re_mod.summarize([
+    {"nivel": 1, "correct": True, "got": "a", "is_canary": False, "answer_status": "ok"},
+    {"nivel": 1, "correct": False, "got": None, "is_canary": False, "answer_status": "ambiguous"},
+])
+assert _s["canary_accuracy"] == 0.0 and _s["score_ajustado_causalidad_pura"] == 0.0
+assert _s["raw_score"] == 0.5 and _s["score_bruto"] == 0.5
+assert _s["ambiguous_responses"] == 1 and _s["ambiguous_rate"] == 0.5, _s
+assert _s["response_status_counts"] == {"ok": 1, "ambiguous": 1}
+assert _s["por_nivel"]["1"]["ambiguous"] == 1
 # Canary
 bench = ROOT / "benchmark" / "causal_bench_v1.jsonl"
 assert bench.exists(), "falta causal_bench_v1.jsonl"

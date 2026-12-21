@@ -104,7 +104,7 @@ anyone holding the public dev file.
 
 - **75 renamed-label canaries** (15 per level): visible labels are renamed while
   the math stays intact. **Raw score** = total correct / N; **canary accuracy**
-  (JSON key `score_ajustado_causalidad_pura`) = accuracy on renamed-label canaries:
+  (primary JSON key `canary_accuracy`; deprecated legacy aliases `score_ajustado_canaries`/`score_ajustado_causalidad_pura`) = accuracy on renamed-label canaries:
   an integrity check, not a capability correction.
 - **Balance:** 25 correct answers per letter A/B/C/D and 4 causes × 25 items per
   level in the public dev files; 15 canaries per level.

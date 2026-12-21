@@ -23,6 +23,27 @@ held-out**. Para evaluarla: `run_evals.py --bench ..._answer_masked.jsonl
 (`causal_bench_v2_1_500.jsonl`) tiene su propia copia answer-masked y clave
 `benchmark/private/v21_answer_key.json`.
 
+### Custodia de claves privadas (issue #9)
+
+- Las claves de respuesta (`benchmark/private/v2_answer_key.json`,
+  `benchmark/private/v21_answer_key.json` y las de Live Seed) están ignoradas por
+  git y `scripts/pre_release_check.py` falla si detecta cualquier archivo rastreado
+  bajo `benchmark/private/` o el viejo `*_blind.jsonl`.
+- El mismo check verifica que toda copia `*_answer_masked.jsonl` rastreada tenga
+  `split=public_answer_masked` y ningún campo de respuesta (`answer`,
+  `answer_letter`, `ground_truth`, `is_canary`, `canary_alias`, `item_sha256`,
+  `sha256`).
+- `benchmark/export_splits.py` escribe la clave con permisos solo-propietario
+  (`0600` en el archivo y `0700` en el directorio en POSIX; no-op en Windows) y
+  permite separar las salidas con `--masked-out` y `--key-out`.
+- Custodia: el organizador es el único que conserva la clave privada y el examen
+  Live Seed; para evaluar un modelo externo se le entrega solo la copia
+  answer-masked (o el examen privado sin respuestas) y el evaluador aplica la
+  clave en su máquina. Publicar la clave o un archivo `benchmark/private/` invalida
+  el held-out. Recordá que la copia answer-masked **no es held-out** porque repite
+  las preguntas del dev público: el held-out real es el examen de semilla privada
+  fresca o los mundos SCM v3.
+
 ## Los 5 niveles: qué miden realmente
 
 | Nivel | Categoría | Qué mide (con honestidad) | 100 ítems (4 causas × 25) | Ground truth |
@@ -39,7 +60,7 @@ held-out**. Para evaluarla: `run_evals.py --bench ..._answer_masked.jsonl
    tiene `is_canary=true` y etiquetas visibles renombradas a nombres opacos
    manteniendo intacta la matemática. El evaluador publica **Raw score** (aciertos
    totales / 500) y **canary accuracy** (aciertos en canaries / 75). La clave JSON
-   `score_ajustado_causalidad_pura` **es** canary accuracy: es un chequeo de
+   `canary_accuracy` (clave primaria; alias legado deprecado `score_ajustado_causalidad_pura`) **es** canary accuracy: es un chequeo de
    integridad, no una corrección de capacidad. Los canaries renombran etiquetas,
    no crean mecanismos causales nuevos.
 2. **Filtro ≥3 factores/evidencias + balanceo:** Nivel 1 y 3 exigen ≥3 factores;
@@ -56,6 +77,32 @@ held-out**. Para evaluarla: `run_evals.py --bench ..._answer_masked.jsonl
    causales nuevos: los niveles 1–4 siguen usando los mismos pools reales
    históricos y no se re-simulan millones de años por semilla. Crea preguntas
    distintas, no realidades causales distintas.
+
+### Mejoras de código post-auditoría (issues #8, #9, #12, #16)
+
+- **#8 extractor estricto y métrica de ambigüedad:** `run_evals.extract_answer_ex`
+  define un contrato determinista (`\boxed{...}`, JSON `{"answer": ...}`, marcador
+  final explícito, letra final aislada o una única opción mencionada). Si hay cajas,
+  marcadores, JSON o menciones de opciones en conflicto, devuelve
+  `status="ambiguous"` y `answer=None` (nunca adivina). Cada traza guarda
+  `answer_status`/`answer_method`; `summarize()` reporta `ambiguous_responses`,
+  `ambiguous_rate` y `ambiguous` por nivel. Tests en `tests/verificar_run_evals.py`.
+- **#9 custodia de claves:** `scripts/pre_release_check.py` falla si se rastrea
+  `benchmark/private/*` o `*_blind.jsonl`, o si una copia `*_answer_masked.jsonl`
+  filtra campos de respuesta o no tiene `split=public_answer_masked`;
+  `export_splits.py` aplica permisos `0600/0700` best-effort. Protocolo arriba.
+- **#12 DAG Rust:** `nexus-core/src/dag.rs` valida longitudes (`edges_from` ==
+  `edges_to`, `event_ids`/`years` >= `n_nodes`; si no, código `-3`), documenta y
+  testea la semántica temporal **no estricta** (`years[parent] <= years[child]`;
+  permitido el mismo año: 7.516 de 17.529 aristas reales de seed 7 lo son) y
+  conserva `event_ids` validado. Tests Rust en `dag.rs` y
+  `tests/verificar_rust_dag.py`.
+- **#16 nombres de métrica:** la salida nueva usa `canary_accuracy` y `raw_score`
+  como claves primarias; `score_ajustado_canaries` y
+  `score_ajustado_causalidad_pura` quedan como alias legados deprecados para
+  compatibilidad con `leaderboard.json` y consumidores viejos. `LEADERBOARD_V2.md`,
+  `canary_curve.py` y el bot de submissions usan las claves primarias; la tabla
+  incluye además la columna `Ambiguous`.
 
 ## Archivos
 
@@ -133,7 +180,7 @@ Un revisor externo del repo público señaló, correctamente:
    N3 con prueba automática de identificabilidad y opción "no se puede
    determinar", N4 con agentes de objetivos ocultos y estrategias alternativas.
 5. **Evaluación:** `blind_filter.py` es léxico offline; los canaries solo
-   renombran etiquetas; `score_ajustado_causalidad_pura` es canary accuracy (se
+   renombran etiquetas; `canary_accuracy` (alias legado deprecado `score_ajustado_causalidad_pura`) es canary accuracy (se
    aclaró en la salida y el leaderboard); el extractor de respuestas puede ser
    ambiguo si el modelo menciona varias opciones. **Pendiente:** evaluación con
    modelos frontera reales, calibración, abstención y análisis de errores.

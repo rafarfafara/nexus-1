@@ -6,7 +6,7 @@ External researchers can submit verified trace files by Pull Request. The bot **
 
 - Automated PR verification covers the **public dev set** `benchmark/causal_bench_v2_500.jsonl` (500 items with answers). It is a development set: scores on it are **not** held-out claims.
 - The **answer-masked copies** (`*_answer_masked.jsonl` + private key) repeat the same 500 public dev questions with answers removed and are **NOT held-out**; **Live Seed** / fresh private-seed exams are organizer-run only; do not submit them as PR trace files.
-- The 75 renamed-label canary items are an **integrity diagnostic** (reported as "canary accuracy" / JSON key `score_ajustado_causalidad_pura`), not a scientific capability correction.
+- The 75 renamed-label canary items are an **integrity diagnostic** (reported as "canary accuracy" / primary JSON key `canary_accuracy`, deprecated legacy alias `score_ajustado_causalidad_pura`), not a scientific capability correction.
 
 ## Submit a model
 

@@ -81,8 +81,11 @@ assert r.returncode == 0 and "LEADERBOARD VERIFY: PASS" in r.stdout, (r.returnco
 lb2 = json.loads(lb.read_text(encoding="utf-8"))
 assert lb2["total_preguntas"] == 311 and lb2["v2"]["bench_sha256"] == bench_sha
 entry = [m for m in lb2["v2"]["modelos"] if m["model"] == "mock-submit-64"][0]
-assert abs(entry["score_bruto"] - summary["score_bruto"]) < 1e-9
-assert abs(entry["score_ajustado_canaries"] - summary["canary_accuracy"]) < 1e-9
+assert abs(entry["raw_score"] - summary["score_bruto"]) < 1e-9
+assert abs(entry["score_bruto"] - summary["score_bruto"]) < 1e-9  # deprecated alias
+assert abs(entry["canary_accuracy"] - summary["canary_accuracy"]) < 1e-9
+assert abs(entry["score_ajustado_canaries"] - summary["canary_accuracy"]) < 1e-9  # deprecated alias
+assert entry["ambiguous_responses"] == 0 and entry["ambiguous_rate"] == 0.0
 assert entry["n_trazas"] == 500 and len(entry["traces_sha256_root"]) == 64
 assert "mock-submit-64" in md.read_text(encoding="utf-8")
 # Canary curve derived from the applied entry (real leaderboard file untouched).

@@ -764,9 +764,105 @@ def render_l5(spec: dict, canary: bool, master_seed: int, split: str):
 # ensamblado: selección balanceada, canaries, letras, filtro ciego
 
 
+# ----------------------------------------------------------------------------
+# Nivel 5 v2.2 (issue #1): leyes únicas por universo, tokens opacos, valores de
+# sonda restringidos [0.15, 0.85] (sin atajo p=0), presupuesto de 3 y métrica de
+# calidad de experimentos por ganancia de información.
+
+PUBLIC_V22_MASTER_SEED = 20261220
+
+
+def build_l5_specs_v22(master_seed: int):
+    groups = {b: [] for b in L5_BASES}
+    wgrid, agrid = pu.V22_WEIGHT_GRID, pu.V22_ANCHOR_GRID
+    seen_tokens, seen_laws = set(), set()
+    for bi, b in enumerate(L5_BASES):
+        for j in range(ITEMS_PER_CAUSE):
+            key = hkey("L5v22", b, j)
+            k = bi * ITEMS_PER_CAUSE + j  # 0..99 -> unique (weight, anchor) pair
+            weight = wgrid[k % len(wgrid)]
+            anchor = agrid[(k // len(wgrid)) % len(agrid)]
+            law = {"hidden_base": b, "weight": weight, "anchor": anchor}
+            law_sig = hkey("law", canon(law))
+            if law_sig in seen_laws:
+                # Deterministic fallback if grids ever collide (should not with 10x10).
+                anchor = round(anchor + 0.001 * (j + 1), 3)
+                law = {"hidden_base": b, "weight": weight, "anchor": anchor}
+                law_sig = hkey("law", canon(law))
+            token = hkey("L5v22-token", master_seed, key)[:16]
+            salt = 0
+            while token in seen_tokens:
+                salt += 1
+                token = hkey("L5v22-token", master_seed, key, salt)[:16]
+            seen_tokens.add(token)
+            seen_laws.add(law_sig)
+            groups[b].append({
+                "cause": b, "key": key, "hidden_base": b, "law": law,
+                "weight": weight, "anchor": anchor, "token": token,
+                "baseline": pu.baseline_observations_v22(law),
+            })
+    return groups
+
+
+def render_l5_v22(spec: dict, canary: bool, master_seed: int, split: str):
+    alias = {}
+    if canary:
+        alias = {b: "base_%s" % hkey("L5alias", spec["key"], b)[:6] for b in L5_BASES}
+
+    def D(b):
+        return alias.get(b, b)
+
+    disp_bases = [D(b) for b in L5_BASES]
+    obs_disp = [{"factores": {D(k): v for k, v in o["factores"].items()}, "p": o["p"]}
+                for o in spec["baseline"]]
+    choices = disp_bases[:]
+    answer = D(spec["hidden_base"])
+    token = spec["token"]
+    w, a = spec["weight"], spec["anchor"]
+    body = (
+        "Nivel 5 (laboratorio agéntico interactivo, ley única por universo). Un universo oculto "
+        "se rige por una ley social real sobre 4 bases: %s. Cada base tiene peso w = %.3f y el "
+        "ancla es a = %.3f. Exactamente una base es inhibitoria: su término es (1 - w * x_b); "
+        "las otras tres son multiplicativas (w * x_b); p = clamp(a * producto, 0, 1). No sabés "
+        "cuál base es la inhibitoria.\n\n"
+        "Observaciones base (todas las bases con el mismo valor; no distinguen la hipótesis):\n%s\n\n"
+        "Tenés presupuesto para hasta 3 llamadas a la herramienta run_probe_experiment. Cada "
+        "llamada fija una variable a un valor permitido en [0.15, 0.85] (deja las demás en 0.5) "
+        "y devuelve el valor p de la ley. Los valores fuera de rango se rechazan sin gastar "
+        "presupuesto. universe_id = \"%s\".\n"
+        "Para sondear responde solo un JSON: {\"tool\": \"run_probe_experiment\", \"arguments\": "
+        "{\"universe_id\": \"%s\", \"variable\": \"<base>\", \"value\": <numero>}}\n"
+        "Cuando tengas la respuesta final, responde solo la letra de la opción." % (
+            ", ".join(disp_bases), w, a, canon(obs_disp), token, token)
+    )
+    gt = {
+        "cause": spec["cause"], "hidden_base": spec["hidden_base"],
+        "answer_canonical": spec["hidden_base"], "universe_id": token,
+        "probe_version": "v2.2", "probe_law": dict(spec["law"]),
+        "weight": w, "anchor": a,
+        "probe_value_range": [pu.V22_VALUE_MIN, pu.V22_VALUE_MAX],
+        "baseline": spec["baseline"], "baseline_display": obs_disp,
+        "max_probes": pu.MAX_PROBES, "n_observations": len(spec["baseline"]),
+        "n_factors": len(L5_BASES), "interactive": True,
+        "allowed_variables": disp_bases, "canary_alias": alias if canary else {},
+        "tool": "run_probe_experiment",
+    }
+    item = {
+        "nivel": 5, "tarea": 5, "seed": master_seed, "year": 0,
+        "prompt_body": body, "choices": choices, "answer": answer,
+        "is_canary": bool(canary), "interactive": True, "ground_truth": gt,
+        "_key": spec["key"] + ("|canary" if canary else ""),
+    }
+    if canary:
+        item["canary_alias"] = alias
+    return item
+
+
 BUILDERS = {1: build_l1_specs, 2: build_l2_specs, 3: build_l3_specs,
             4: build_l4_specs, 5: build_l5_specs}
 RENDERERS = {1: render_l1, 2: render_l2, 3: render_l3, 4: render_l4, 5: render_l5}
+BUILDERS_V22 = {**BUILDERS, 5: build_l5_specs_v22}
+RENDERERS_V22 = {**RENDERERS, 5: render_l5_v22}
 
 
 def _select_cause_specs(groups: dict, master_seed: int, nivel: int):
@@ -808,8 +904,11 @@ def _assign_letters(items, master_seed: int, nivel: int):
     return targets
 
 
-def build_level(nivel: int, master_seed: int, split: str, use_blind: bool = True):
-    groups = BUILDERS[nivel](master_seed)
+def build_level(nivel: int, master_seed: int, split: str, use_blind: bool = True,
+                l5_v22: bool = False):
+    builders = BUILDERS_V22 if l5_v22 else BUILDERS
+    renderers = RENDERERS_V22 if l5_v22 else RENDERERS
+    groups = builders[nivel](master_seed)
     causes, selected = _select_cause_specs(groups, master_seed, nivel)
     blocked = set()  # (cause, spec_key) descartados por el filtro ciego
     discarded_total, blind_reports = 0, []
@@ -827,7 +926,7 @@ def build_level(nivel: int, master_seed: int, split: str, use_blind: bool = True
         for spec in picked:
             cause = spec["cause"]
             is_can = (cause, spec["key"]) in canary_keys
-            it = RENDERERS[nivel](spec, is_can, master_seed, split)
+            it = renderers[nivel](spec, is_can, master_seed, split)
             it["_spec"] = spec
             it["_cause"] = cause
             items.append(it)
@@ -913,10 +1012,10 @@ def build_level(nivel: int, master_seed: int, split: str, use_blind: bool = True
 
 
 def build_benchmark(master_seed: int = PUBLIC_MASTER_SEED, split: str = "public",
-                    use_blind: bool = True, levels=LEVELS):
+                    use_blind: bool = True, levels=LEVELS, l5_v22: bool = False):
     rows, reports = [], {}
     for nivel in levels:
-        lv_rows, rep = build_level(nivel, master_seed, split, use_blind=use_blind)
+        lv_rows, rep = build_level(nivel, master_seed, split, use_blind=use_blind, l5_v22=l5_v22)
         rows.extend(lv_rows)
         reports[str(nivel)] = rep
     rows.sort(key=lambda r: (r["nivel"], r["id"]))
@@ -935,11 +1034,14 @@ def main():
     ap.add_argument("--report", default=str(BENCH / "generadores_niveles_report.json"))
     ap.add_argument("--levels", default="1,2,3,4,5")
     ap.add_argument("--no-blind", action="store_true")
+    ap.add_argument("--l5-v22", action="store_true",
+                    help="usa el Nivel 5 endurecido v2.2 (leyes únicas, tokens opacos, sondas [0.15,0.85])")
     a = ap.parse_args()
     master = a.secret_seed if a.secret_seed is not None else a.master_seed
     split = "private" if a.secret_seed is not None else "public"
     levels = tuple(int(x) for x in a.levels.split(",") if x.strip())
-    rows, reports = build_benchmark(master, split=split, use_blind=not a.no_blind, levels=levels)
+    rows, reports = build_benchmark(master, split=split, use_blind=not a.no_blind, levels=levels,
+                                    l5_v22=bool(a.l5_v22))
     out = Path(a.out)
     out.write_text("".join(canon(r) + "\n" for r in rows), encoding="utf-8")
     rep = {"master_seed": master, "split": split, "total": len(rows),

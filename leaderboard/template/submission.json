@@ -2,8 +2,8 @@
   "schema_version": 1,
   "model": "<model-id>",
   "provider": "<gemini|groq|openrouter>",
-  "benchmark": "causal_bench_v2_500.jsonl",
-  "bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
+  "benchmark": "causal_bench_v2_2_500.jsonl",
+  "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
   "traces_file": "traces.jsonl",
   "submitted_by": "<name or handle (optional)>",
   "claimed": {

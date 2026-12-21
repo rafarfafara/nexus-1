@@ -7,7 +7,7 @@
   "cross_list_categories": [
     "cs.MA"
   ],
-  "comments": "Preprint v1.1 (7 pages). Artifact + protocol; first real leaderboard on available successors (stratified pilot subsets N=170/50, v2.0 public dev). 2026-12-20 external audit: v2.0 Level-4 option shortcut (100/100) and Level-3 non-identifiability fixed in v2.1; answer-masked copies are NOT held-out. nexus-causal 1.1.0 on PyPI and 50k traces on Hugging Face; nexus1-core crate pending crates.io e-mail verification; arXiv/workshop submission manual.",
+  "comments": "Preprint v1.2 (8 pages). Artifact + protocol; first real leaderboard on available successors (stratified pilot subsets N=170/50, v2.0 public dev, legacy). 2026-12-20 external audit fixes (v2.1 Levels 3-4) + 2026-12-21 self-audit v2.2 Level-5 hardening (unique laws, opaque tokens, restricted probes [0.15,0.85], experiment quality); answer-masked copies are NOT held-out. v2.0/v2.1 frozen legacy/superseded. nexus-causal 1.1.0 on PyPI (1.2.0 local build with v2.2, pending publication) and 50k traces on Hugging Face; nexus1-core crate pending crates.io e-mail verification; arXiv/workshop submission manual.",
   "journal_reference": "",
   "doi": "10.5281/zenodo.25423451",
   "license": "Apache-2.0 (code/data); arXiv license to be selected by author (recommended: arXiv.org perpetual, non-exclusive license)",

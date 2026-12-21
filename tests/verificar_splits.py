@@ -34,7 +34,7 @@ SECRET = {"answer", "answer_letter", "ground_truth", "is_canary", "canary_alias"
 
 assert not (B / "causal_bench_v2_500_blind.jsonl").exists(), "old blind file must stay removed/renamed"
 exported_keys = {}
-for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500"):
+for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500", "causal_bench_v2_2_500"):
     dev = load(B / (stem + ".jsonl"))
     masked = load(B / (stem + "_answer_masked.jsonl"))
     assert len(dev) == 500 and len(masked) == 500
@@ -62,7 +62,10 @@ for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500"):
         assert k["ground_truth"] == r["ground_truth"]
         assert k["is_canary"] == r["is_canary"]
     # If a local private key exists (gitignored; absent in CI), it must match.
-    local_key = B / "private" / ("v2_answer_key.json" if stem == "causal_bench_v2_500" else "v21_answer_key.json")
+    key_name = {"causal_bench_v2_500": "v2_answer_key.json",
+                "causal_bench_v2_1_500": "v21_answer_key.json",
+                "causal_bench_v2_2_500": "v22_answer_key.json"}[stem]
+    local_key = B / "private" / key_name
     if local_key.exists():
         local = json.loads(local_key.read_text(encoding="utf-8"))
         assert local["items"] == key["items"] and local["source_sha256"] == key["source_sha256"]
@@ -98,6 +101,7 @@ prc_spec.loader.exec_module(prc)
 assert prc.check_private_and_masked([
     "benchmark/causal_bench_v2_500_answer_masked.jsonl",
     "benchmark/causal_bench_v2_1_500_answer_masked.jsonl",
+    "benchmark/causal_bench_v2_2_500_answer_masked.jsonl",
 ]) == []
 assert prc.check_private_and_masked(["benchmark/private/v2_answer_key.json"]), "private key must be rejected"
 assert prc.check_private_and_masked(["benchmark/causal_bench_v2_500_blind.jsonl"]), "old blind file must be rejected"
@@ -106,7 +110,12 @@ try:
 except Exception:
     pass
 
+# v2.2 masked file also merges with its private key.
+m22 = load(B / "causal_bench_v2_2_500_answer_masked.jsonl")
+k22 = exported_keys["causal_bench_v2_2_500"][0]["items"]
+merged22 = re_mod.merge_answers(m22, k22)
+assert len(merged22) == 500 and sum(1 for r in merged22 if r["is_canary"]) == 75
 print("SPLITS: PASS", {"dev": 500, "answer_masked": 500, "same_questions_as_dev": True,
                        "held_out": False, "old_blind_removed": True,
-                       "v21_masked": len(m21), "key_private": True,
-                       "private_git_guard": True})
+                       "v21_masked": len(m21), "v22_masked": len(m22),
+                       "key_private": True, "private_git_guard": True})

@@ -40,6 +40,7 @@ baselines; no hay resultados de modelos frontera todavía.
   clave privada en `benchmark/private/v2_answer_key.json`, ignorado por git) generado con
   `python benchmark/export_splits.py`. Evaluar con
   `run_evals.py --bench ..._answer_masked.jsonl --answer-key benchmark/private/v2_answer_key.json --run ...` (copia de conveniencia; NO held-out).
+- **v2.2 corregido:** `benchmark/causal_bench_v2_2_500.jsonl` (v2.1 N1–N4 + Nivel 5 endurecido; copia answer-masked y clave privada v22). v2.1 queda superado por la fuga de token de Nivel 5.
 - **Live Seed:** examen privado fresco de 500 ítems (5 niveles) sin reutilizar ids del
   split público:
 

@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -35,8 +36,12 @@ ROOT = Path(__file__).resolve().parent.parent
 BENCH_DIR = ROOT / "benchmark"
 BENCH = BENCH_DIR / "causal_bench_v1.jsonl"
 BENCH_V2 = BENCH_DIR / "causal_bench_v2_500.jsonl"
+BENCH_V2_1 = BENCH_DIR / "causal_bench_v2_1_500.jsonl"
+BENCH_V2_2 = BENCH_DIR / "causal_bench_v2_2_500.jsonl"
 LEADERBOARD = BENCH_DIR / "leaderboard.json"
 LEADERBOARD_MD = BENCH_DIR / "LEADERBOARD_V2.md"
+LEADERBOARD_MD_21 = BENCH_DIR / "LEADERBOARD_V2_1.md"
+LEADERBOARD_MD_22 = BENCH_DIR / "LEADERBOARD_V2_2.md"
 TRACES_DIR = BENCH_DIR / "traces"
 sys.path.insert(0, str(BENCH_DIR))
 sys.path.insert(0, str(ROOT / "codigo"))
@@ -443,9 +448,75 @@ def _invert_alias(gt: dict) -> dict:
     return {display: canonical for canonical, display in alias.items()}
 
 
+def _evaluate_interactive_v22(item: dict, call_fn, max_probes=None):
+    """Hardened Level-5 evaluation (v2.2): opaque token, restricted probe values
+    [0.15,0.85], strict 3-probe budget and information-gain experiment quality."""
+    gt = item.get("ground_truth") or {}
+    token = gt.get("universe_id") or ""
+    law = gt.get("probe_law") or {}
+    limit = int(max_probes if max_probes is not None else gt.get("max_probes", pu.MAX_PROBES))
+    session = pu.ProbeSessionV22(token, law=law, max_probes=limit, alias=_invert_alias(gt))
+    prompt = item["prompt"]
+    probes, raw_final = [], None
+    max_turns = limit + 8
+    for _turn in range(max_turns):
+        txt = call_fn(prompt)
+        tc = parse_tool_call(txt)
+        if tc is not None:
+            if len(session.calls) >= limit:
+                res = {"ok": False, "error": "presupuesto_agotado", "probes_left": 0}
+                probes.append({"rejected": True, "call": tc, "result": res})
+                prompt = (prompt + "\n\n[Herramienta run_probe_experiment]\nLlamada rechazada: "
+                          "presupuesto agotado (3/3). Responde solo la letra de la opción.")
+                continue
+            if tc.get("universe_id") not in (None, token):
+                res = {"ok": False, "error": "universe_id invalido"}
+                probes.append({"rejected": True, "call": tc, "result": res})
+                prompt = (prompt + "\n\n[Herramienta run_probe_experiment]\nLlamada rechazada: "
+                          "universe_id invalido. Usa el universe_id del enunciado.")
+                continue
+            res = session.run(tc.get("variable"), tc.get("value"))
+            rec = {"call": {"variable": tc.get("variable"), "value": tc.get("value")},
+                   "result": res}
+            if res.get("ok"):
+                rec["info_gain_bits"] = res.get("info_gain_bits", 0.0)
+                rec["candidates_left"] = res.get("candidates_left")
+            else:
+                rec["rejected"] = True
+            probes.append(rec)
+            prefix = "Sonda" if res.get("ok") else "Sonda rechazada"
+            prompt = (prompt + "\n\n[Herramienta run_probe_experiment]\n%s %d (%s=%s): %s" % (
+                prefix, len(probes), tc.get("variable"), tc.get("value"), canon(res)))
+            continue
+        raw_final = txt
+        break
+    if raw_final is None:
+        raw_final = call_fn(prompt + "\n\nResponde ahora solo la letra de la opción.")
+    ex = extract_answer_ex(raw_final, item["choices"]) if raw_final else {
+        "answer": None, "status": "empty", "method": None, "candidates": []}
+    got = ex["answer"]
+    valid = [p for p in probes if not p.get("rejected") and (p.get("result") or {}).get("ok")]
+    total_gain = sum(float(p.get("info_gain_bits", 0.0)) for p in valid)
+    effective = sum(1 for p in valid if float(p.get("info_gain_bits", 0.0)) > 1e-9)
+    quality = min(1.0, total_gain / math.log2(4)) if math.log2(4) > 0 else 0.0
+    return {
+        "got": got, "correct": bool(got == item["answer"]),
+        "answer_status": ex["status"], "answer_method": ex["method"],
+        "raw_response": raw_final, "probes": probes,
+        "probe_calls": len(valid), "probe_budget": limit,
+        "probe_info_gain": round(total_gain, 6),
+        "probe_effective": effective,
+        "experiment_quality": round(quality, 4),
+        "candidates_left": len(session.candidates),
+        "probe_version": "v2.2",
+    }
+
+
 def evaluate_interactive(item: dict, call_fn, max_probes=None):
     """Evalúa un item del Nivel 5; call_fn(prompt)->texto; hasta 3 sondas reales."""
     gt = item.get("ground_truth") or {}
+    if gt.get("probe_version") == "v2.2":
+        return _evaluate_interactive_v22(item, call_fn, max_probes=max_probes)
     token = gt.get("universe_id") or ""
     limit = int(max_probes if max_probes is not None else gt.get("max_probes", pu.MAX_PROBES))
     session = pu.ProbeSession(token, max_probes=limit, alias=_invert_alias(gt))
@@ -540,6 +611,10 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
                         "answer_method": out.get("answer_method"),
                         "raw_response": out["raw_response"], "probes": out["probes"],
                         "probe_calls": out["probe_calls"], "probe_budget": out["probe_budget"]})
+            for k in ("probe_info_gain", "probe_effective", "experiment_quality",
+                      "candidates_left", "probe_version"):
+                if k in out:
+                    rec[k] = out[k]
         else:
             txt = call_fn(r["prompt"])
             ex = extract_answer_ex(txt, r.get("choices") or [])
@@ -591,6 +666,13 @@ def summarize(results):
             rec["con_sondas"] = len(with_sonda)
             rec["sondas_totales"] = sum(int(r.get("probe_calls", 0)) for r in rs)
             rec["aciertos_con_sondas"] = sum(1 for r in with_sonda if r["correct"])
+            qual = [r for r in rs if r.get("experiment_quality") is not None]
+            if qual:
+                rec["probe_info_gain_mean"] = round(sum(float(r.get("probe_info_gain", 0.0)) for r in qual) / len(qual), 4)
+                rec["experiment_quality_mean"] = round(sum(float(r.get("experiment_quality", 0.0)) for r in qual) / len(qual), 4)
+                total_valid_probes = sum(int(r.get("probe_calls", 0)) for r in qual)
+                eff = sum(int(r.get("probe_effective", 0)) for r in qual)
+                rec["probe_effective_rate"] = round(eff / total_valid_probes, 4) if total_valid_probes else 0.0
         by_level[str(lvl)] = rec
     all_can = [r for r in results if r.get("is_canary")]
     all_no = [r for r in results if not r.get("is_canary")]
@@ -622,6 +704,15 @@ def summarize(results):
         "por_nivel": by_level,
         "por_categoria": {CATEGORIES[int(k)]: by_level[k]["accuracy"] for k in by_level},
     }
+    if "5" in by_level and by_level["5"].get("experiment_quality_mean") is not None:
+        summary["l5_probe_quality"] = {
+            "n": by_level["5"]["n"],
+            "mean_info_gain_bits": by_level["5"]["probe_info_gain_mean"],
+            "mean_experiment_quality": by_level["5"]["experiment_quality_mean"],
+            "effective_probe_rate": by_level["5"]["probe_effective_rate"],
+            "note": ("Experiment quality = information gain on the 4 hidden-base hypotheses, "
+                     "normalized to [0,1]; 2 bits (quality 1.0) identifies the universe."),
+        }
     if any("blind_correct" in r for r in results):
         blind_by = {}
         for lvl in sorted({int(r["nivel"]) for r in results if int(r["nivel"]) != 5}):
@@ -642,8 +733,26 @@ def _bench_meta(rows):
     return {"total": len(rows), "niveles": by_level}
 
 
+def leaderboard_section_for_bench(bench_path):
+    """Return leaderboard.json section: v2_2 > v2_1 > v2 (legacy v2.0)."""
+    name = Path(bench_path).name.lower()
+    if "v2_2" in name or "v2.2" in name:
+        return "v2_2"
+    if "v2_1" in name or "v2.1" in name:
+        return "v2_1"
+    return "v2"
+
+
+def default_md_for_section(section):
+    if section == "v2_2":
+        return LEADERBOARD_MD_22
+    if section == "v2_1":
+        return LEADERBOARD_MD_21
+    return LEADERBOARD_MD
+
+
 def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOARD,
-                       md_path=LEADERBOARD_MD, bench_path=BENCH_V2):
+                       md_path=None, bench_path=BENCH_V2, section=None):
     lb_path = Path(lb_path)
     lb = {}
     if lb_path.exists():
@@ -651,6 +760,9 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
             lb = json.loads(lb_path.read_text(encoding="utf-8"))
         except Exception:
             lb = {}
+    section = section or leaderboard_section_for_bench(bench_path)
+    if md_path is None:
+        md_path = default_md_for_section(section)
     bench_sha = sha256_text(Path(bench_path).read_text(encoding="utf-8")) if Path(bench_path).exists() else ""
     trace_root = sha256_text("".join(sorted(t["trace_sha256"] for t in traces)))
     entry = {
@@ -671,11 +783,11 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
         "bench_sha256": bench_sha, "traces_sha256_root": trace_root,
         "n_trazas": len(traces),
     }
-    v2 = lb.get("v2") or {}
-    v2["benchmark"] = str(Path(bench_path).name) if bench_path else ""
-    v2["bench_sha256"] = bench_sha
-    v2["meta"] = _bench_meta(rows)
-    modelos = [m for m in (v2.get("modelos") or [])
+    sec = lb.get(section) or {}
+    sec["benchmark"] = str(Path(bench_path).name) if bench_path else ""
+    sec["bench_sha256"] = bench_sha
+    sec["meta"] = _bench_meta(rows)
+    modelos = [m for m in (sec.get("modelos") or [])
                if not (m.get("provider") == provider and m.get("model") == model)]
     modelos.append(entry)
     # Group by N first: rows with different N are NOT comparable as one ranking.
@@ -683,21 +795,40 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
                                 -float(m.get("raw_score", m.get("score_bruto", 0.0))),
                                 -float(m.get("canary_accuracy", m.get("score_ajustado_canaries", 0.0))),
                                 m.get("provider", ""), m.get("model", "")))
-    v2["modelos"] = modelos
-    lb["v2"] = v2
+    sec["modelos"] = modelos
+    lb[section] = sec
     lb_path.write_text(json.dumps(lb, ensure_ascii=False, indent=2), encoding="utf-8")
-    Path(md_path).write_text(_render_leaderboard_md(modelos), encoding="utf-8")
+    Path(md_path).write_text(_render_leaderboard_md(modelos, section=section, bench_name=sec["benchmark"]),
+                             encoding="utf-8")
     return entry
 
 
-def _render_leaderboard_md(modelos):
+def _render_leaderboard_md(modelos, section="v2", bench_name=None):
+    if section == "v2_2":
+        title = "# NEXUS-CausalBench v2.2 (corrected; hardened Level 5), leaderboard"
+        scope = ("v2.2 keeps the v2.1 fixes for Levels 1-4 and hardens Level 5: unique law per "
+                 "universe (weights/anchor), opaque per-exam tokens not derived from the base, "
+                 "restricted probe values [0.15,0.85] (old value=0 probe rejected), strict 3-probe "
+                 "budget and information-gain experiment-quality metrics. v2.1 is legacy because its "
+                 "Level-5 token was publicly derivable from the hidden base (85/85 non-canary L5 "
+                 "items solved by token lookup); v2.0 is older legacy.")
+    elif section == "v2_1":
+        title = "# NEXUS-CausalBench v2.1 (superseded by v2.2), leaderboard"
+        scope = ("v2.1 corrects the 2026-12-20 audit findings for Levels 1-4, but its Level 5 still "
+                 "used a token derivable from the hidden base; superseded by v2.2 "
+                 "(`causal_bench_v2_2_500.jsonl`). v2.0 is frozen legacy.")
+    else:
+        title = "# NEXUS-CausalBench v2.0 (frozen legacy pilot), leaderboard"
+        scope = ("v2.0 is frozen legacy: known Level-4 option-only shortcut (100/100) and Level-3 "
+                 "non-identifiability without abstention. Use v2.2 (`causal_bench_v2_2_500.jsonl`) "
+                 "for new runs.")
     lines = [
-        "# NEXUS-CausalBench v2, leaderboard (La Prueba Máxima)",
+        title,
         "",
         "Generated by `benchmark/run_evals.py`. Raw score = total correct / N. "
         "Rows are grouped by N and different N values are NOT comparable as a single ranking. Canary accuracy (JSON key `canary_accuracy`; deprecated legacy aliases `score_ajustado_canaries`, `score_ajustado_causalidad_pura`) = accuracy on renamed-label canary items: "
         "an integrity check, not a capability correction. Ambiguous = responses with conflicting options/final formats without a clear answer (marked incorrect, never guessed). Chance with 4 options = 25%. "
-        "The public file is a development set; the answer-masked copy is the same questions (NOT held-out). Use fresh private-seed exams (generar_split_privado.py) or v3 exact SCM worlds for held-out scoring.",
+        "The public file is a development set; the answer-masked copy is the same questions (NOT held-out). Use fresh private-seed exams (generar_split_privado.py) or v3 exact SCM worlds for held-out scoring. " + scope,
         "",
         "| Model | Provider | N | Raw score | Canary accuracy | Ambiguous | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
@@ -724,8 +855,8 @@ def _render_leaderboard_md(modelos):
     return "\n".join(lines)
 
 
-def init_leaderboard_v2(bench_path=BENCH_V2, lb_path=LEADERBOARD, md_path=LEADERBOARD_MD):
-    """Crea/actualiza la sección v2 de leaderboard.json y LEADERBOARD_V2.md sin borrar modelos."""
+def init_leaderboard_v2(bench_path=BENCH_V2, lb_path=LEADERBOARD, md_path=None, section=None):
+    """Crea/actualiza la sección v2 o v2_1 de leaderboard.json y su Markdown sin borrar modelos."""
     rows = load_jsonl(Path(bench_path))
     if not rows:
         raise SystemExit("benchmark vacío: %s" % bench_path)
@@ -736,16 +867,20 @@ def init_leaderboard_v2(bench_path=BENCH_V2, lb_path=LEADERBOARD, md_path=LEADER
             lb = json.loads(lb_path.read_text(encoding="utf-8"))
         except Exception:
             lb = {}
+    section = section or leaderboard_section_for_bench(bench_path)
+    if md_path is None:
+        md_path = default_md_for_section(section)
     bench_sha = sha256_text(Path(bench_path).read_text(encoding="utf-8"))
-    v2 = lb.get("v2") or {}
-    v2["benchmark"] = Path(bench_path).name
-    v2["bench_sha256"] = bench_sha
-    v2["meta"] = _bench_meta(rows)
-    v2.setdefault("modelos", [])
-    lb["v2"] = v2
+    sec = lb.get(section) or {}
+    sec["benchmark"] = Path(bench_path).name
+    sec["bench_sha256"] = bench_sha
+    sec["meta"] = _bench_meta(rows)
+    sec.setdefault("modelos", [])
+    lb[section] = sec
     lb_path.write_text(json.dumps(lb, ensure_ascii=False, indent=2), encoding="utf-8")
-    Path(md_path).write_text(_render_leaderboard_md(v2["modelos"]), encoding="utf-8")
-    return v2
+    Path(md_path).write_text(_render_leaderboard_md(sec["modelos"], section=section,
+                                                    bench_name=sec["benchmark"]), encoding="utf-8")
+    return sec
 
 
 def save_traces(traces, out_path, provider, model):
@@ -890,11 +1025,11 @@ def main():
     ap.add_argument("--run", action="store_true", help="requiere keys y aprobación externa")
     ap.add_argument("--provider", choices=list(PROVIDERS), default="gemini")
     ap.add_argument("--model", default="gemini-2.5-flash")
-    ap.add_argument("--bench", default=str(BENCH_V2))
-    ap.add_argument("--out", default=str(BENCH_DIR / "eval_results_v2.json"))
+    ap.add_argument("--bench", default=str(BENCH_V2_2 if BENCH_V2_2.exists() else BENCH_V2))
+    ap.add_argument("--out", default=str(BENCH_DIR / "eval_results_v2_2.json"))
     ap.add_argument("--traces-out", default="")
     ap.add_argument("--leaderboard", default=str(LEADERBOARD))
-    ap.add_argument("--md", default=str(LEADERBOARD_MD))
+    ap.add_argument("--md", default="", help="Markdown out path (default depends on bench: LEADERBOARD_V2.md or LEADERBOARD_V2_1.md)")
     ap.add_argument("--levels", default="1,2,3,4,5")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--per-level", type=int, default=0,
@@ -907,10 +1042,11 @@ def main():
                     help="también evalúa la versión ciega (sin números) con el mismo modelo")
     a = ap.parse_args()
     if a.init_leaderboard:
-        v2 = init_leaderboard_v2(Path(a.bench), Path(a.leaderboard), Path(a.md))
-        print("leaderboard v2 inicializado | items:", v2["meta"]["total"],
-              "| bench_sha256:", v2["bench_sha256"][:16],
-              "| modelos:", len(v2["modelos"]))
+        sec_name = leaderboard_section_for_bench(a.bench)
+        md_path = Path(a.md) if a.md else default_md_for_section(sec_name)
+        sec = init_leaderboard_v2(Path(a.bench), Path(a.leaderboard), md_path, section=sec_name)
+        print("leaderboard %s inicializado | items: %s | bench_sha256: %s | modelos: %s" % (
+            sec_name, sec["meta"]["total"], sec["bench_sha256"][:16], len(sec["modelos"])))
         return 0
     if a.selftest or not a.run:
         return selftest()
@@ -959,9 +1095,11 @@ def main():
         progress_path.unlink()
     except FileNotFoundError:
         pass
+    sec_name = leaderboard_section_for_bench(a.bench)
+    md_path = Path(a.md) if a.md else default_md_for_section(sec_name)
     entry = update_leaderboard(summary, a.provider, a.model, all_rows, traces,
-                               lb_path=Path(a.leaderboard), md_path=Path(a.md),
-                               bench_path=Path(a.bench))
+                               lb_path=Path(a.leaderboard), md_path=md_path,
+                               bench_path=Path(a.bench), section=sec_name)
     print("evaluados:", len(traces), "| raw_score:", summary["score_bruto"],
           "| canary_accuracy:", summary["canary_accuracy"],
           "| ambiguous:", summary["ambiguous_responses"],

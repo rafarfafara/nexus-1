@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nexus-causal"
-version = "1.1.0"
-description = "NEXUS-1: deterministic causal worlds, exact SCM evaluation, v2/v2.1 benchmarks and Gymnasium-like engine interface"
+version = "1.2.0"
+description = "NEXUS-1: deterministic causal worlds, exact SCM evaluation, v2/v2.1/v2.2 benchmarks and Gymnasium-like engine interface"
 readme = "README_PYPI.md"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}

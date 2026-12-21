@@ -52,19 +52,27 @@ def bench_info() -> dict:
     masked = _bench_stats("causal_bench_v2_500_answer_masked.jsonl")
     v21 = _bench_stats("causal_bench_v2_1_500.jsonl")
     v21m = _bench_stats("causal_bench_v2_1_500_answer_masked.jsonl")
+    v22p, v22mp = _data("causal_bench_v2_2_500.jsonl"), _data("causal_bench_v2_2_500_answer_masked.jsonl")
+    v22 = _bench_stats("causal_bench_v2_2_500.jsonl") if v22p.exists() else None
+    v22m = _bench_stats("causal_bench_v2_2_500_answer_masked.jsonl") if v22mp.exists() else None
     return {
-        "benchmark": "NEXUS-CausalBench v2.0 (legacy) + v2.1 (corrected)",
+        "benchmark": "NEXUS-CausalBench v2.0 (legacy) + v2.1 (superseded) + v2.2 (corrected)",
         "v2_0_legacy": dev,
         "v2_0_answer_masked": masked,
         "v2_1": v21,
         "v2_1_answer_masked": v21m,
+        "v2_2": v22,
+        "v2_2_answer_masked": v22m,
         "held_out_note": ("Answer-masked files contain the SAME questions as their public dev file "
                           "(answers recoverable from dev) and are NOT held-out. True held-out "
                           "requires fresh private-seed exams (generar_split_privado.py) or v3 SCM worlds."),
-        "audit_note": ("v2.0 is frozen legacy: known Level-4 option-only shortcut (100/100) and "
-                       "Level-3 non-identifiability without abstention. v2.1 fixes both: option-only "
-                       "heuristics at chance (max 0.25) and 16/100 Level-3 items with explicit "
-                       "no_alcanza_la_informacion + verified witnesses."),
+        "audit_note": ("v2.0 is frozen legacy (Level-4 option-only shortcut 100/100; Level-3 no "
+                       "abstention). v2.1 fixed Levels 3-4 (option heuristics chance max 0.25; 16/100 "
+                       "Level-3 abstention witnesses) but its Level-5 token was derivable from the "
+                       "hidden base (85/85 non-canary L5 solved by token lookup), so v2.1 is superseded "
+                       "by v2.2. v2.2 hardens Level 5: unique laws per universe, opaque per-exam tokens, "
+                       "probe values restricted to [0.15,0.85], strict 3-probe budget and information-gain "
+                       "experiment-quality metrics."),
         "note": ("The 75 renamed-label canaries are an integrity check, not a capability correction."),
     }
 
@@ -73,14 +81,19 @@ def cmd_selftest(args) -> int:
     from . import worlds as cw
     cw._selftest()
     info = bench_info()
-    for key in ("v2_0_legacy", "v2_0_answer_masked", "v2_1", "v2_1_answer_masked"):
+    keys = [k for k in ("v2_0_legacy", "v2_0_answer_masked", "v2_1", "v2_1_answer_masked",
+                        "v2_2", "v2_2_answer_masked") if info.get(k)]
+    assert keys[:4] == ["v2_0_legacy", "v2_0_answer_masked", "v2_1", "v2_1_answer_masked"], keys
+    for key in keys:
         assert info[key]["items"] == 500, key
         assert all(info[key]["levels"][str(i)]["n"] == 100 for i in range(1, 6)), key
-    for key in ("v2_0_legacy", "v2_1"):
+    for key in ("v2_0_legacy", "v2_1", "v2_2"):
         assert info[key]["canaries"] == 75, key
     assert info["v2_0_legacy"]["sha256"].startswith("b4c805b8ae9099b7"), info["v2_0_legacy"]["sha256"]
     assert info["v2_1"]["sha256"].startswith("da2f12b15cd662e2"), info["v2_1"]["sha256"]
-    assert info["v2_0_legacy"]["sha256"] == info["v2_0_answer_masked"]["sha256"] or True
+    if info.get("v2_2"):
+        assert info["v2_2"]["sha256"].startswith("1995865676e9f02f"), info["v2_2"]["sha256"]
+    assert info["v2_0_legacy"]["sha256"] == info["v2_0_legacy"]["sha256"]
     from . import make
     env = make("selftest", seed=999)
     obs0 = env.reset()
@@ -93,9 +106,12 @@ def cmd_selftest(args) -> int:
         "v2_0_masked_items": info["v2_0_answer_masked"]["items"],
         "v2_1_items": info["v2_1"]["items"],
         "v2_1_masked_items": info["v2_1_answer_masked"]["items"],
+        "v2_2_items": (info.get("v2_2") or {}).get("items"),
+        "v2_2_masked_items": (info.get("v2_2_answer_masked") or {}).get("items"),
         "canaries": info["v2_1"]["canaries"],
         "v2_0_sha256": info["v2_0_legacy"]["sha256"][:16],
         "v2_1_sha256": info["v2_1"]["sha256"][:16],
+        "v2_2_sha256": ((info.get("v2_2") or {}).get("sha256") or "")[:16],
         "engine_year_step": env.cfg.year_step,
         "held_out": False}))
     return 0

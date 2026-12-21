@@ -125,6 +125,112 @@ submission["bench_sha256"] = bench_sha
 r = run_verify(["--submission-dir", str(sub)])
 assert r.returncode != 0 and ("expected exactly 500" in r.stdout or "cover all 500" in r.stdout), r.stdout[-400:]
 
+# v2.1 submission flow (corrected benchmark is first-class; v2.0 legacy untouched).
+BENCH21 = B / "causal_bench_v2_1_500.jsonl"
+rows21 = run_evals.load_jsonl(BENCH21)
+by_prompt21 = {r["prompt"]: r for r in rows21}
+bench_sha21 = lb_real["v2_1"]["bench_sha256"]
+
+def mock_model21(prompt):
+    r = by_prompt21.get(prompt)
+    if r is None:
+        r = next((x for x in rows21 if x["prompt"] in prompt), None)
+    if r is None:
+        return "\\boxed{A}"
+    h = int(hashlib.sha256(("mockv21|" + r["id"]).encode()).hexdigest(), 16) % 100
+    ans = r["answer"] if h < 60 else next(c for c in r["choices"] if c != r["answer"])
+    return "\\boxed{%s}" % "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[r["choices"].index(ans)]
+
+traces21 = run_evals.evaluate_v2(rows21, mock_model21, provider="mock-provider", model="mock-v21-60", workers=2)
+summary21 = run_evals.summarize(traces21)
+assert summary21["total"]["n"] == 500 and 0.52 < summary21["score_bruto"] < 0.70
+sub21 = tmp / "submissions" / "mock-v21-60"
+sub21.mkdir(parents=True)
+(sub21 / "traces.jsonl").write_text("".join(run_evals.canon(t) + "\n" for t in traces21), encoding="utf-8")
+submission21 = {
+    "schema_version": 1, "model": "mock-v21-60", "provider": "mock-provider",
+    "benchmark": BENCH21.name, "bench_sha256": bench_sha21, "traces_file": "traces.jsonl",
+    "submitted_by": "test", "claimed": {"raw_score": summary21["score_bruto"],
+                                         "canary_accuracy": summary21["canary_accuracy"]},
+}
+(sub21 / "submission.json").write_text(json.dumps(submission21, indent=2), encoding="utf-8")
+lb21 = tmp / "leaderboard_v21.json"
+shutil.copyfile(LB, lb21)
+md21 = tmp / "LEADERBOARD_V2_1.md"
+env = dict(os.environ, PYTHONIOENCODING="utf-8")
+r21 = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_leaderboard_submission.py"),
+                      "--bench", str(BENCH21), "--leaderboard", str(lb21), "--md", str(md21),
+                      "--curve-json", str(tmp / "curve21.json"), "--curve-md", str(tmp / "CURVE21.md"),
+                      "--curve-svg", str(tmp / "curve21.svg"),
+                      "--submission-dir", str(sub21), "--apply", "--update-curve"],
+                     cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+assert r21.returncode == 0 and "LEADERBOARD VERIFY: PASS" in r21.stdout, (r21.returncode, r21.stdout[-600:], r21.stderr[-600:])
+lb21_after = json.loads(lb21.read_text(encoding="utf-8"))
+assert lb21_after["v2_1"]["benchmark"] == BENCH21.name and lb21_after["v2_1"]["bench_sha256"] == bench_sha21
+e21 = lb21_after["v2_1"]["modelos"][0]
+assert e21["model"] == "mock-v21-60" and abs(e21["raw_score"] - summary21["score_bruto"]) < 1e-9
+assert abs(e21["canary_accuracy"] - summary21["canary_accuracy"]) < 1e-9
+assert lb21_after["v2"]["modelos"] == lb_real["v2"]["modelos"], "v2.1 apply must not touch legacy v2 pilot"
+assert "mock-v21-60" in md21.read_text(encoding="utf-8")
+curve21 = json.loads((tmp / "curve21.json").read_text(encoding="utf-8"))
+assert curve21["section"] == "v2_1" and curve21["n_models"] == 1
+assert curve21["models"][0]["model"] == "mock-v21-60"
+# Wrong hash for v2.1 mention section name.
+bad21 = dict(submission21, bench_sha256="0" * 64)
+(sub21 / "submission.json").write_text(json.dumps(bad21, indent=2), encoding="utf-8")
+rb21 = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_leaderboard_submission.py"),
+                       "--bench", str(BENCH21), "--leaderboard", str(lb21), "--md", str(md21),
+                       "--submission-dir", str(sub21)],
+                      cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+assert rb21.returncode != 0 and "v2_1.bench_sha256" in rb21.stdout, rb21.stdout[-400:]
+
+# v2.2 submission flow is the default target (no --bench flag).
+BENCH22 = B / "causal_bench_v2_2_500.jsonl"
+rows22 = run_evals.load_jsonl(BENCH22)
+by_prompt22 = {r["prompt"]: r for r in rows22}
+bench_sha22 = lb_real["v2_2"]["bench_sha256"]
+
+def mock_model22(prompt):
+    r = by_prompt22.get(prompt)
+    if r is None:
+        r = next((x for x in rows22 if x["prompt"] in prompt), None)
+    if r is None:
+        return "\\boxed{A}"
+    h = int(hashlib.sha256(("mockv22|" + r["id"]).encode()).hexdigest(), 16) % 100
+    ans = r["answer"] if h < 62 else next(c for c in r["choices"] if c != r["answer"])
+    return "\\boxed{%s}" % "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[r["choices"].index(ans)]
+
+traces22 = run_evals.evaluate_v2(rows22, mock_model22, provider="mock-provider", model="mock-v22-62", workers=4)
+summary22 = run_evals.summarize(traces22)
+assert summary22["total"]["n"] == 500 and 0.54 < summary22["score_bruto"] < 0.72
+assert "l5_probe_quality" in summary22
+sub22 = tmp / "submissions" / "mock-v22-62"
+sub22.mkdir(parents=True)
+(sub22 / "traces.jsonl").write_text("".join(run_evals.canon(t) + "\n" for t in traces22), encoding="utf-8")
+submission22 = {
+    "schema_version": 1, "model": "mock-v22-62", "provider": "mock-provider",
+    "benchmark": BENCH22.name, "bench_sha256": bench_sha22, "traces_file": "traces.jsonl",
+    "submitted_by": "test", "claimed": {"raw_score": summary22["score_bruto"],
+                                         "canary_accuracy": summary22["canary_accuracy"]},
+}
+(sub22 / "submission.json").write_text(json.dumps(submission22, indent=2), encoding="utf-8")
+lb22 = tmp / "leaderboard_v22.json"
+shutil.copyfile(LB, lb22)
+md22 = tmp / "LEADERBOARD_V2_2.md"
+r22 = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_leaderboard_submission.py"),
+                      "--leaderboard", str(lb22), "--md", str(md22),
+                      "--curve-json", str(tmp / "curve22.json"), "--curve-md", str(tmp / "CURVE22.md"),
+                      "--curve-svg", str(tmp / "curve22.svg"),
+                      "--submission-dir", str(sub22), "--apply", "--update-curve"],
+                     cwd=str(ROOT), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+assert r22.returncode == 0 and "LEADERBOARD VERIFY: PASS" in r22.stdout, (r22.returncode, r22.stdout[-600:], r22.stderr[-600:])
+lb22_after = json.loads(lb22.read_text(encoding="utf-8"))
+assert lb22_after["v2_2"]["modelos"][0]["model"] == "mock-v22-62"
+assert lb22_after["v2_1"]["modelos"] == [] and lb22_after["v2"]["modelos"] == lb_real["v2"]["modelos"]
+assert "mock-v22-62" in md22.read_text(encoding="utf-8")
+curve22 = json.loads((tmp / "curve22.json").read_text(encoding="utf-8"))
+assert curve22["section"] == "v2_2" and curve22["n_models"] == 1
+
 # Canary curve on an empty leaderboard is explicitly pending (no fabricated model).
 empty_lb = tmp / "empty_leaderboard.json"
 empty_lb.write_text(json.dumps({"v2": {"modelos": []}}), encoding="utf-8")
@@ -139,4 +245,6 @@ mock_curve = next(x for x in cc.compute_curve(lb)["models"] if x["model"] == "mo
 print("LEADERBOARD BOT + CANARY CURVE: PASS", {"mock_raw": summary["score_bruto"],
                                                "mock_canary": summary["canary_accuracy"],
                                                "real_models": real_curve["n_models"],
+                                               "v22_mock_raw": summary22["score_bruto"],
+                                               "v22_mock_canary": summary22["canary_accuracy"],
                                                "mock_drop": round(summary["canary_accuracy"] - mock_curve["non_canary_accuracy"], 4)})

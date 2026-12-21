@@ -1,6 +1,6 @@
 # nexus-causal
 
-NEXUS-1 Python package: a self-contained deterministic causal engine interface, exact binary structural-causal-model (SCM) worlds, and the public NEXUS-CausalBench v2.0 (legacy) and v2.1 (corrected) benchmark files.
+NEXUS-1 Python package: a self-contained deterministic causal engine interface, exact binary structural-causal-model (SCM) worlds, and the public NEXUS-CausalBench v2.0 (legacy), v2.1 (superseded) and v2.2 (corrected) benchmark files.
 
 No Rust compilation, cloning or network access is required.
 
@@ -19,7 +19,7 @@ nexus-causal selftest
 ## CLI
 
 ```bash
-nexus-causal selftest        # worlds solver + v2.0/v2.1 dev & answer-masked copies + engine smoke test
+nexus-causal selftest        # worlds solver + v2.0/v2.1/v2.2 dev & answer-masked copies + engine smoke test
 nexus-causal demo            # exact solver vs naive conditioning on dev and held-out families
 nexus-causal worlds --n 8    # generated exact SCM items (answers hidden unless --with-answers)
 nexus-causal bench-info      # bundled benchmark counts, hashes, audit warnings and level breakdown
@@ -47,13 +47,15 @@ print(evaluate(items, solver_causal)["accuracy_tol"])
 - `nexus_causal.data`:
   - `causal_bench_v2_500.jsonl` — v2.0 **legacy** public dev (500 items, 75 canaries, SHA-256 `b4c805b8…`). Frozen legacy: known Level-4 option-only shortcut (100/100) and Level-3 non-identifiability without abstention.
   - `causal_bench_v2_500_answer_masked.jsonl` — the **same 500 questions** as v2.0 dev with answers removed: **NOT held-out** (answers recoverable from dev).
-  - `causal_bench_v2_1_500.jsonl` — **v2.1 corrected** public dev (500 items, fresh master seed 20261220): Level-4 option symmetry fixed; Level-3 adds `no_alcanza_la_informacion` with 16/100 verified ambiguity witnesses.
+  - `causal_bench_v2_1_500.jsonl` — v2.1 (superseded): fixed Level-4 option symmetry and Level-3 abstention (16/100 witnesses), but its Level-5 token was publicly derivable from the hidden base (85/85 non-canary L5 items solved by token lookup).
   - `causal_bench_v2_1_500_answer_masked.jsonl` — same v2.1 questions without answers: **NOT held-out**.
-  - `leaderboard.json` — first real pilot (v2.0 public dev, N=170/50 stratified subsets; not a cross-N ranking).
+  - `causal_bench_v2_2_500.jsonl` — **v2.2 corrected** public dev (500 items): v2.1 Levels 1–4 fixes + hardened Level 5 (unique law per universe with weights/anchor, opaque per-exam tokens not derived from the base, probe values restricted to `[0.15, 0.85]` so the old `value=0` shortcut is rejected, strict 3-probe budget and information-gain experiment-quality metrics).
+  - `causal_bench_v2_2_500_answer_masked.jsonl` — same v2.2 questions without answers: **NOT held-out**.
+  - `leaderboard.json` — sections `v2` (legacy v2.0 pilot), `v2_1` and `v2_2` (initialized, no fabricated frontier results yet).
 
 ## Notes and limits
 
-- **Held-out:** none of the bundled files is a held-out test. True held-out requires fresh questions generated with a private seed (`benchmark/generar_split_privado.py --secret-seed <private>` in the repository) or new exact SCM worlds (v3 prototype).
+- **Held-out:** none of the bundled files is a held-out test. True held-out requires fresh questions generated with a private seed (`benchmark/generar_split_privado.py --secret-seed <private>` in the repository, v2.2 Level 5 by default) or new exact SCM worlds (v3 prototype / `benchmark/generar_examen_scm_privado.py --secret-seed <private> --assert-fresh`).
 - The 75 renamed-label canary items are an integrity diagnostic, not a scientific capability correction.
 - See the repository for full documentation, audit report (`benchmark/audit_v21_report.json`), dataset and DOI.
 - License: Apache-2.0.

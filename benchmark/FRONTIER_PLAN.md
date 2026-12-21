@@ -1,6 +1,6 @@
 # First real NEXUS-CausalBench v2 leaderboard — run report
 
-**Status: RAN on 2026-12-19 on v2.0 (real model calls, public development set, stratified pilot subsets). v2.0 pilot is legacy/superseded by v2.1 (2026-12-20 audit fixes).** All calls were made with the user's keys under explicit approval. No score was fabricated; raw traces are in `benchmark/traces/`, with SHA-256 roots in `benchmark/leaderboard.json`.
+**Status: RAN on 2026-12-19 on v2.0 (real model calls, public development set, stratified pilot subsets). v2.0 pilot is legacy/superseded by v2.2 (2026-12-20/21 audit fixes; v2.1 was superseded by the Level-5 token leak).** All calls were made with the user's keys under explicit approval. No score was fabricated; raw traces are in `benchmark/traces/`, with SHA-256 roots in `benchmark/leaderboard.json`.
 
 ## Important scope notes
 
@@ -27,11 +27,11 @@
 
 ## Artifacts
 
-- `benchmark/leaderboard.json` (v2 section, 4 models), `benchmark/LEADERBOARD_V2.md`
+- `benchmark/leaderboard.json` (`v2` section = this legacy v2.0 pilot with 4 models; `v2_1` section initialized empty for superseded v2.1, SHA-256 `da2f12b15cd662e2…`; `v2_2` section initialized empty for corrected v2.2, SHA-256 `1995865676e9f02f…`), `benchmark/LEADERBOARD_V2.md` (legacy pilot), `benchmark/LEADERBOARD_V2_1.md` (v2.1, pending) and `benchmark/LEADERBOARD_V2_2.md` (v2.2, pending real runs)
 - `benchmark/canary_curve.json`, `benchmark/CANARY_CURVE.md`, `docs/assets/canary_curve.svg` (overall + per-level canary/non-canary table)
 - `benchmark/traces/public_pilot_2026-12-19/eval_traces_<provider>_<slug>.jsonl` (real traces with SHA-256 chains; now **public and tracked** so anyone can recompute scores)
 - `benchmark/frontier_run_plan.json` (run metadata, quota notes, retirement evidence)
-- `benchmark/frontier_models.json` (presets; v2)
+- `benchmark/frontier_models.json` (presets; next runs target v2.2 `causal_bench_v2_2_500.jsonl`; v2.1 and legacy v2.0 hashes retained for reproducibility)
 
 ## How to reproduce / extend
 
@@ -57,4 +57,4 @@ The evaluator paces requests (`gemini` 4.4 s, `groq` 5.2 s per model), honours H
 
 ## Post-run audit note (2026-12-20)
 
-An external reviewer's audit (relayed via a community reviewer) reproduced a v2.0 Level-4 option-only shortcut (100/100) and Level-3 non-identifiability; v2.1 fixes both (Level-4 heuristic max 0.25; Level-3 explicit abstention with 16/100 witnesses). The four pilot rows above are **not** comparable across N=170 vs N=50 and are not a single ranking; raw traces are now public in `benchmark/traces/public_pilot_2026-12-19/`. Because free-tier quotas blocked a re-run, **v2.1 has no frontier leaderboard yet**; do not present these v2.0 numbers as v2.1 scores.
+An external reviewer's audit (relayed via a community reviewer) reproduced a v2.0 Level-4 option-only shortcut (100/100) and Level-3 non-identifiability; v2.1 fixes both (Level-4 heuristic max 0.25; Level-3 explicit abstention with 16/100 witnesses). The four pilot rows above are **not** comparable across N=170 vs N=50 and are not a single ranking; raw traces are now public in `benchmark/traces/public_pilot_2026-12-19/`. Because free-tier quotas blocked a re-run, **v2.1/v2.2 have no frontier leaderboard yet**; do not present these v2.0 numbers as v2.1/v2.2 scores. A 2026-12-21 self-audit found the v2.1 Level-5 token leak (85/85 non-canary L5 solved by token lookup); v2.2 fixes it (unique laws, opaque tokens, restricted probe values, experiment-quality metrics) and `frontier_models.json` now targets `causal_bench_v2_2_500.jsonl`.

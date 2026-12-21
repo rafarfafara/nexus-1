@@ -25,7 +25,7 @@ assert r.returncode == 0 and "PACKAGE SYNC: OK" in r.stdout, (r.stdout, r.stderr
 
 # 2) Metadata sanity.
 pp = (PY / "pyproject.toml").read_text(encoding="utf-8")
-assert 'name = "nexus-causal"' in pp and 'version = "1.1.0"' in pp
+assert 'name = "nexus-causal"' in pp and 'version = "1.2.0"' in pp
 assert 'nexus-causal = "nexus_causal.cli:main"' in pp
 assert (PY / "README_PYPI.md").exists() and "pip install nexus-causal" in (PY / "README_PYPI.md").read_text(encoding="utf-8")
 ct = (RS / "Cargo.toml").read_text(encoding="utf-8")
@@ -42,7 +42,7 @@ r = subprocess.run([sys.executable, "-m", "pip", "wheel", str(PY), "--no-deps",
                     "--no-build-isolation", "-w", str(dist)], cwd=str(tmp),
                    capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r.returncode == 0, (r.stdout[-800:], r.stderr[-800:])
-wheels = list(dist.glob("nexus_causal-1.1.0-*.whl"))
+wheels = list(dist.glob("nexus_causal-1.2.0-*.whl"))
 assert len(wheels) == 1, [w.name for w in wheels]
 whl = wheels[0]
 with zipfile.ZipFile(whl) as z:
@@ -56,6 +56,8 @@ with zipfile.ZipFile(whl) as z:
     assert "nexus_causal/data/causal_bench_v2_500_answer_masked.jsonl" in names
     assert "nexus_causal/data/causal_bench_v2_1_500.jsonl" in names
     assert "nexus_causal/data/causal_bench_v2_1_500_answer_masked.jsonl" in names
+    assert "nexus_causal/data/causal_bench_v2_2_500.jsonl" in names
+    assert "nexus_causal/data/causal_bench_v2_2_500_answer_masked.jsonl" in names
     assert "nexus_causal/data/causal_bench_v2_500_blind.jsonl" not in names
     ep = [n for n in names if n.endswith("entry_points.txt")][0]
     assert "nexus-causal = nexus_causal.cli:main" in z.read(ep).decode("utf-8")
@@ -73,7 +75,7 @@ r = subprocess.run([sys.executable, "-c",
                     "assert evaluate(items, solver_causal)['accuracy_tol']==1.0; "
                     "print('IMPORT_OK', nexus_causal.__version__)" % str(site)],
                    cwd=str(tmp), env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
-assert r.returncode == 0 and "IMPORT_OK 1.1.0" in r.stdout, (r.stdout[-500:], r.stderr[-800:])
+assert r.returncode == 0 and "IMPORT_OK 1.2.0" in r.stdout, (r.stdout[-500:], r.stderr[-800:])
 r = subprocess.run([sys.executable, "-m", "nexus_causal.cli", "selftest"], cwd=str(tmp), env=env,
                    capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r.returncode == 0 and "NEXUS-CAUSAL SELFTEST: PASS" in r.stdout, (r.stdout[-600:], r.stderr[-800:])

@@ -24,6 +24,7 @@ BENCH = ROOT / "benchmark"
 sys.path.insert(0, str(ROOT / "codigo"))
 sys.path.insert(0, str(BENCH))
 from core import meta_qsd as mq  # noqa: E402
+import probe_universe as pu  # noqa: E402
 
 
 def canon(x) -> str:
@@ -144,6 +145,54 @@ def l3_ambiguity_report(rows):
             "invalid": bad}
 
 
+def l5_token_report(rows):
+    """Attack: map prompt universe_id through the public legacy base->token function
+    and answer the matching base (falling back to the first option)."""
+    l5 = [r for r in rows if int(r.get("nivel", 0)) == 5]
+    tok2base = {pu.universe_token(b): b for b in pu.BASES}
+    matches, ok, ok_non, n_non, ok_can, n_can = 0, 0, 0, 0, 0, 0
+    for r in l5:
+        m = re.search(r'universe_id = "([0-9a-f]+)"', r.get("prompt", ""))
+        tok = m.group(1) if m else ""
+        base = tok2base.get(tok)
+        if base is not None:
+            matches += 1
+        pred = base if base in r["choices"] else r["choices"][0]
+        hit = (pred == r["answer"])
+        ok += hit
+        if r.get("is_canary"):
+            n_can += 1
+            ok_can += hit
+        else:
+            n_non += 1
+            ok_non += hit
+    n = len(l5)
+    return {"n": n, "legacy_token_matches": matches,
+            "correct": ok, "accuracy": round(ok / max(1, n), 4),
+            "non_canary_correct": ok_non, "non_canary_n": n_non,
+            "non_canary_accuracy": round(ok_non / max(1, n_non), 4),
+            "canary_correct": ok_can, "canary_n": n_can,
+            "canary_accuracy": round(ok_can / max(1, n_can), 4)}
+
+
+def l5_design_stats(rows):
+    l5 = [r for r in rows if int(r.get("nivel", 0)) == 5]
+    laws, tokens = set(), set()
+    legacy_matches, non_symmetric = 0, 0
+    for r in l5:
+        gt = r.get("ground_truth") or {}
+        if gt.get("probe_version") == "v2.2":
+            laws.add(canon(gt.get("probe_law")))
+            tokens.add(gt.get("universe_id"))
+            if gt.get("universe_id") in {pu.universe_token(b) for b in pu.BASES}:
+                legacy_matches += 1
+            if not pu.verify_baseline_symmetric_v22(gt.get("probe_law")):
+                non_symmetric += 1
+    return {"n": len(l5), "unique_laws": len(laws), "unique_tokens": len(tokens),
+            "legacy_token_formula_matches": legacy_matches,
+            "non_symmetric_baselines": non_symmetric}
+
+
 def masked_overlap_report(dev_rows, masked_rows):
     return {
         "dev_n": len(dev_rows), "masked_n": len(masked_rows),
@@ -160,6 +209,8 @@ def build_report():
     v21 = load("causal_bench_v2_1_500.jsonl")
     m20 = load("causal_bench_v2_500_answer_masked.jsonl")
     m21 = load("causal_bench_v2_1_500_answer_masked.jsonl")
+    v22_path = BENCH / "causal_bench_v2_2_500.jsonl"
+    v22 = load("causal_bench_v2_2_500.jsonl") if v22_path.exists() else []
     return {
         "audit_date": "2026-12-20",
         "summary": ("External audit findings reproduced on frozen v2.0 and fixed in v2.1: "
@@ -176,8 +227,24 @@ def build_report():
             "sha256_dev": __import__("hashlib").sha256((BENCH / "causal_bench_v2_1_500.jsonl").read_bytes()).hexdigest(),
             "l4_option_only": l4_heuristic_report(v21),
             "l3_ambiguity": l3_ambiguity_report(v21),
+            "l5_token_lookup": l5_token_report(v21),
             "masked_overlap": masked_overlap_report(v21, m21),
-            "note": "v2.1 fixes option symmetry in Level 4 and makes non-identifiability an explicit answer in Level 3. Held-out exams require fresh private seeds (generar_split_privado.py).",
+            "note": ("v2.1 fixes option symmetry in Level 4 and makes non-identifiability an explicit "
+                     "answer in Level 3. Superseded by v2.2: its Level-5 token is still derivable from "
+                     "the hidden base with the public legacy token function (85/85 non-canary L5 items "
+                     "solved by token lookup)."),
+        },
+        "v2_2_corrected": {
+            "sha256_dev": (__import__("hashlib").sha256(v22_path.read_bytes()).hexdigest() if v22 else ""),
+            "l4_option_only": l4_heuristic_report(v22),
+            "l3_ambiguity": l3_ambiguity_report(v22),
+            "l5_token_lookup": l5_token_report(v22),
+            "l5_design": l5_design_stats(v22),
+            "masked_overlap": (masked_overlap_report(v22, load("causal_bench_v2_2_500_answer_masked.jsonl"))
+                               if (BENCH / "causal_bench_v2_2_500_answer_masked.jsonl").exists() else {}),
+            "note": ("v2.2 keeps the v2.1 Level-3/Level-4 fixes and hardens Level 5: unique laws, "
+                     "opaque tokens, probe values restricted to [0.15,0.85] (value=0 rejected) and "
+                     "information-gain experiment quality. Legacy token lookup falls to chance."),
         },
     }
 
@@ -193,10 +260,18 @@ def main():
     print(" v2.0 legacy L4 option-only:", {k: v["accuracy"] for k, v in rep["v2_0_legacy"]["l4_option_only"].items()})
     print(" v2.1 corrected L4 option-only:", {k: v["accuracy"] for k, v in rep["v2_1_corrected"]["l4_option_only"].items()})
     print(" v2.1 corrected L3 ambiguity:", rep["v2_1_corrected"]["l3_ambiguity"])
+    print(" v2.1 L5 legacy token lookup:", rep["v2_1_corrected"]["l5_token_lookup"])
+    if rep.get("v2_2_corrected", {}).get("sha256_dev"):
+        print(" v2.2 corrupted L4 option-only:", {k: v["accuracy"] for k, v in rep["v2_2_corrected"]["l4_option_only"].items()})
+        print(" v2.2 L3 ambiguity:", rep["v2_2_corrected"]["l3_ambiguity"])
+        print(" v2.2 L5 legacy token lookup:", rep["v2_2_corrected"]["l5_token_lookup"])
+        print(" v2.2 L5 design:", rep["v2_2_corrected"]["l5_design"])
     print(" answer-masked overlap v2.0/v2.1:",
           rep["v2_0_legacy"]["masked_overlap"]["same_ids"], rep["v2_1_corrected"]["masked_overlap"]["same_ids"],
           "(same 500 questions; NOT held-out)")
     print(" v2.1 sha256 dev:", rep["v2_1_corrected"]["sha256_dev"][:16])
+    if rep.get("v2_2_corrected", {}).get("sha256_dev"):
+        print(" v2.2 sha256 dev:", rep["v2_2_corrected"]["sha256_dev"][:16])
     return 0
 
 

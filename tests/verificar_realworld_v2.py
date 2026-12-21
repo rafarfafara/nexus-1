@@ -49,7 +49,11 @@ assert grid["latest"]["intensity_gco2_kwh"] == (raw_uk["intensity"]["actual"] if
 # 3) Determinism, formulas and bands.
 rep = rw.build_report()
 rep2 = rw.build_report()
-assert json.dumps(rep, sort_keys=True) == json.dumps(rep2, sort_keys=True)
+_cmp1 = json.loads(json.dumps(rep, sort_keys=True))
+_cmp2 = json.loads(json.dumps(rep2, sort_keys=True))
+_cmp1.pop("built_at_utc", None)
+_cmp2.pop("built_at_utc", None)
+assert _cmp1 == _cmp2
 st = rep["stress_tests"]
 assert set(st) == {"scenario_1_energy", "scenario_2_semiconductors", "scenario_3_grid", "climate_guardrail"}
 s1 = st["scenario_1_energy"]

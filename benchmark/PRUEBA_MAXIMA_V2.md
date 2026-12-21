@@ -1,4 +1,4 @@
-# NEXUS-CausalBench v2, "La Prueba Máxima"
+# NEXUS-CausalBench v2 (v2.2 corregido), "La Prueba Máxima"
 
 **Estado (actualizado):** generado, verificado y **publicado** como conjunto de
 desarrollo. No se corrió ningún modelo frontera todavía: requiere aprobación y
@@ -22,6 +22,14 @@ held-out**. Para evaluarla: `run_evals.py --bench ..._answer_masked.jsonl
 --answer-key benchmark/private/v2_answer_key.json --run ...`. v2.1
 (`causal_bench_v2_1_500.jsonl`) tiene su propia copia answer-masked y clave
 `benchmark/private/v21_answer_key.json`.
+
+**v2.2 (`causal_bench_v2_2_500.jsonl`, master seed 20261220):** conserva los
+Niveles 1–4 de v2.1 sin cambios y reemplaza el Nivel 5 por el diseño endurecido
+(ley única por universo con peso/ancla, token opaco derivado de la semilla del
+examen, sondas restringidas a `[0.15, 0.85]`, presupuesto de 3 y métrica de
+ganancia de información). Tiene su copia `causal_bench_v2_2_500_answer_masked.jsonl`
+y clave privada `benchmark/private/v22_answer_key.json` (NO held-out). v2.1 queda
+congelado como superado porque su token de Nivel 5 se derivaba de la base oculta.
 
 ### Custodia de claves privadas (issue #9)
 
@@ -109,35 +117,329 @@ held-out**. Para evaluarla: `run_evals.py --bench ..._answer_masked.jsonl
 
 ## Archivos
 
-- `benchmark/generadores_niveles.py`: generador unificado de los 5 niveles.
-- `benchmark/export_splits.py`: exporta dev público, copia answer-masked sin respuestas (v2.0 y v2.1; NO held-out) y clave privada.
-- `benchmark/causal_bench_v2_500_answer_masked.jsonl`: copia answer-masked (500 filas, mismas preguntas que dev, sin respuestas; NO held-out). v2.1: `causal_bench_v2_1_500.jsonl` y su copia answer-masked.
+- `benchmark/generadores_niveles.py`: generador unificado de los 5 niveles (`--l5-v22` para v2.2).
+- `benchmark/export_splits.py`: exporta dev público, copias answer-masked sin respuestas (v2.0, v2.1 y v2.2; NO held-out) y claves privadas.
+- `benchmark/causal_bench_v2_2_500.jsonl` (+ `_answer_masked.jsonl`): **v2.2 corregido** (v2.1 N1–N4 + Nivel 5 endurecido). v2.1 (`causal_bench_v2_1_500.jsonl`) queda como versión superada por la fuga de token de N5; v2.0 es legacy.
 - `benchmark/nivel2_campana.py`: campaña de ramas reales del Nivel 2 y export del pool.
 - `benchmark/data/nivel2_ramas_pool.json`: pool de ramas reales (≥25 por desenlace).
 - `benchmark/data/stage2_meta_qsd_pool.json`: 200 eventos `META_QSD_MUTATED` reconstruidos.
 - `benchmark/data/safety16m_fixture.json`: fixture compacto de 507 ventanas de 16 M.
-- `benchmark/probe_universe.py`: universo oculto y `ProbeSession` del Nivel 5.
+- `benchmark/probe_universe.py`: `ProbeSession` legacy (v2.0/v2.1) y `ProbeSessionV22` (tokens opacos, valores `[0.15,0.85]`, filtrado exacto de hipótesis y ganancia de información).
 - `benchmark/blind_filter.py`: filtro ciego offline/inyectable.
 - `benchmark/generar_split_privado.py`: protocolo Live Seed.
 - `benchmark/build_full_bench.py --v2`: valida reglas anti-trampa y agrega `item_sha256`.
 - `benchmark/run_evals.py`: evaluador de 5 niveles, bucle agéntico, `--answer-key`
   para la copia answer-masked, trazas SHA-256, `leaderboard.json` (sección v2) y
-  `benchmark/LEADERBOARD_V2.md`.
+  `benchmark/LEADERBOARD_V2.md` (legacy v2.0 pilot), `benchmark/LEADERBOARD_V2_1.md` (v2.1, superado) and `benchmark/LEADERBOARD_V2_2.md` (v2.2, por defecto; `leaderboard.json` secciones `v2`, `v2_1`, `v2_2`, sin resultados frontera fabricados). El verificador de submissions usa v2.2 por defecto y autodetecta v2.2/v2.1/v2.0 con `--all`.
 - `mcp/nexus_mcp_server.py`: tool `run_probe_experiment` con presupuesto de 3
   sondas **aislado por `session_id`** (y `universe_id`) con lock.
 - `tests/verificar_bench_v2.py`, `tests/verificar_splits.py`: verificación offline.
+-
+ 
+`
+t
+e
+s
+t
+s
+/
+v
+e
+r
+i
+f
+i
+c
+a
+r
+_
+l
+5
+_
+v
+2
+2
+.
+p
+y
+`
+:
+ 
+v
+e
+r
+i
+f
+i
+c
+a
+ 
+l
+e
+y
+e
+s
+/
+t
+o
+k
+e
+n
+s
+ 
+ú
+n
+i
+c
+o
+s
+,
+ 
+a
+t
+a
+q
+u
+e
+ 
+d
+e
+ 
+t
+o
+k
+e
+n
+ 
+l
+e
+g
+a
+c
+y
+ 
+a
+ 
+a
+z
+a
+r
+,
+ 
+r
+e
+c
+h
+a
+z
+o
+ 
+d
+e
+ 
+`
+v
+a
+l
+u
+e
+=
+0
+.
+0
+`
+,
+ 
+p
+r
+e
+s
+u
+p
+u
+e
+s
+t
+o
+,
+ 
+c
+a
+l
+i
+d
+a
+d
+ 
+d
+e
+ 
+e
+x
+p
+e
+r
+i
+m
+e
+n
+t
+o
+s
+,
+ 
+c
+o
+n
+c
+u
+r
+r
+e
+n
+c
+i
+a
+ 
+y
+ 
+r
+o
+t
+a
+c
+i
+ó
+n
+ 
+p
+r
+i
+v
+a
+d
+a
+.
+ 
+`
+t
+e
+s
+t
+s
+/
+v
+e
+r
+i
+f
+i
+c
+a
+r
+_
+a
+t
+a
+q
+u
+e
+s
+.
+p
+y
+`
+ 
+y
+ 
+`
+b
+e
+n
+c
+h
+m
+a
+r
+k
+/
+a
+u
+d
+i
+t
+_
+s
+h
+o
+r
+t
+c
+u
+t
+s
+.
+p
+y
+`
+ 
+r
+e
+p
+o
+r
+t
+a
+n
+ 
+t
+a
+m
+b
+i
+é
+n
+ 
+e
+l
+ 
+a
+t
+a
+q
+u
+e
+ 
+L
+5
+.
 
 ## Uso
 
 ```bash
-python benchmark/generadores_niveles.py
+python benchmark/generadores_niveles.py   # v2.0 base; v2.1: --master-seed 20261220; v2.2: --master-seed 20261220 --l5-v22
 python benchmark/build_full_bench.py --v2
-python benchmark/export_splits.py --all          # v2.0 + v2.1 answer-masked copies + private keys
+python benchmark/export_splits.py --all          # v2.0 + v2.1 + v2.2 answer-masked copies + private keys
 python benchmark/run_evals.py --selftest
 python benchmark/generar_split_privado.py --secret-seed 20260101 --assert-fresh
 python benchmark/run_evals.py --run --provider gemini --model gemini-2.5-flash \
-  --bench benchmark/causal_bench_v2_1_500_answer_masked.jsonl --answer-key benchmark/private/v21_answer_key.json   # copia answer-masked (NO held-out); requiere aprobación y key
+  --bench benchmark/causal_bench_v2_2_500.jsonl   # dev v2.2 (o *_answer_masked.jsonl + benchmark/private/v22_answer_key.json); requiere aprobación y key
 ```
+
+## Auditoría de seguimiento (2026-12-21): fuga de Nivel 5 en v2.1 y corrección v2.2
+
+La autoauditoría encontrada al revisar el Nivel 5 confirmó que v2.0 y v2.1 tenían un atajo crítico: `universe_id = sha256("nexus-probe-v1|<base>")[:16]`; con la función pública `probe_universe.universe_token` se mapea el token del enunciado a la base inhibitoria sin gastar sondas. En v2.1 resolvió **85/85 ítems L5 no-canary (90/100 L5 en total; 100/100 tokens legacy)**. v2.2 lo corrige y agrega verificación reproducible:
+
+| Aspecto | v2.1 (superado) | v2.2 (corregido) |
+|---|---|---|
+| Ley por universo | 4 leyes fijas (peso 0.8, ancla 2.0) | 100/100 leyes únicas `(hidden_base, weight, anchor)` |
+| Token | derivable de la base con función pública; 100/100 matches | derivado de semilla secreta + clave de ítem; 0 matches legacy; 100 tokens únicos; rota en examen privado |
+| Sonda `value=0.0` | revela `p>0` vs `p=0` | rechazada (`[0.15, 0.85]`) sin gastar presupuesto |
+| Ataque token-lookup | 0.90 (85/85 no-canary) | **0.25** (azar; 21/85 no-canary) |
+| Calidad de experimento | no medida | `experiment_quality` por ganancia de información (2 bits = 1.0), tasa de sondas efectivas; mock de 3 sondas = 100% y calidad 1.0 |
+| Sesiones | presupuesto local por sesión | `ProbeSessionV22` aislada por sesión/universo con filtrado exacto de hipótesis y prueba de concurrencia (16 sesiones) |
+
+Reproducir: `python benchmark/audit_shortcuts.py --json benchmark/audit_v21_report.json` y `python tests/verificar_l5_v22.py`. v2.1 se conserva congelado como superado; v2.2 mantiene Niveles 1–4 idénticos a v2.1.
 
 ## Auditoría externa (2026-12-20): atajos v2.0 y correcciones v2.1
 
@@ -194,7 +496,7 @@ Un revisor externo del repo público señaló, correctamente:
 
 ## Límites honestos
 
-- **Primer leaderboard real (2026-12-19, v2.0 público):** 4 modelos disponibles (sucesores de los pedidos, retirados/no disponibles) en subconjuntos piloto estratificados (N=170 Gemini / N=50 Groq) por cuotas gratuitas; los 4 muestran canary drop negativo. `leaderboard.json` y `LEADERBOARD_V2.md` tienen esos resultados reales; el piloto v2.0 es legacy tras la auditoría 2026-12-20 y v2.1 todavía no tiene leaderboard frontera. El `--selftest` offline sigue siendo un científico simulado.
+- **Primer leaderboard real (2026-12-19, v2.0 público):** 4 modelos disponibles (sucesores de los pedidos, retirados/no disponibles) en subconjuntos piloto estratificados (N=170 Gemini / N=50 Groq) por cuotas gratuitas; los 4 muestran canary drop negativo. `leaderboard.json` y `LEADERBOARD_V2.md` tienen esos resultados reales; el piloto v2.0 es legacy tras las auditorías 2026-12-20/21. v2.1 y v2.2 todavía no tienen leaderboard frontera (cuotas gratuitas; secciones `v2_1`/`v2_2` inicializadas vacías). El `--selftest` offline sigue siendo un científico simulado.
 - **Blind baseline real:** el filtro ejecutado en generación es el evaluador
   léxico offline. La corrida del baseline ciego con un LLM real requiere keys y
   aprobación.
@@ -202,8 +504,9 @@ Un revisor externo del repo público señaló, correctamente:
   prefijos, horizonte T+15.000); no se inventaron desenlaces. El desbalance de
   dificultad entre intervenciones es una propiedad del motor.
 - **Nivel 4:** las 4 revelaciones reales son `avoid`; `attract` es señuelo.
+- **Nivel 5 v2.2:** leyes únicas, tokens opacos y sondas restringidas eliminan el atajo de token y el de `value=0.0`, pero el universo sigue siendo chico (4 bases, ley producto con un inhibitorio); no es agencia profunda. La calidad de experimento es ganancia de información sobre 4 hipótesis, no una medida general de ciencia.
   `reflex_revelation` es una señal determinista; no se afirma conciencia.
-- **Publicación:** el split público (dev) y las copias answer-masked (mismas
+- **Publicación:** el split público (dev) y las copias answer-masked (mismas preguntas, NO held-out) de v2.0/v2.1 están en Hugging Face y el repo; los archivos v2.2 están en el repo y en el build local `nexus-causal` 1.2.0 (subida a HF/PyPI pendiente de autorización). Los exámenes Live Seed/SCM privados se mantienen fuera del repo público. `causal_bench_v1.jsonl` (311 ítems) se conserva intacto.
   preguntas, NO held-out) están en Hugging Face y el repo; los exámenes Live Seed
   se mantienen fuera del repo público. `causal_bench_v1.jsonl`
   (311 ítems) se conserva intacto.

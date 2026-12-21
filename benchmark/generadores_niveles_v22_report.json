@@ -1,0 +1,135 @@
+{
+  "master_seed": 20261220,
+  "split": "public",
+  "total": 500,
+  "niveles": {
+    "1": {
+      "nivel": 1,
+      "items": 100,
+      "por_causa": {
+        "alfabetizacion": 25,
+        "anomalia_termica": 25,
+        "desajuste_termico": 25,
+        "empate": 25
+      },
+      "por_letra": {
+        "C": 25,
+        "D": 25,
+        "A": 25,
+        "B": 25
+      },
+      "canaries": 15,
+      "blind_descartados": 0,
+      "blind_reportes": [
+        {
+          "ronda": 1,
+          "n_entrada": 100,
+          "n_descartados": 0,
+          "umbral": 0.28,
+          "blind_accuracy_antes": 0.0
+        }
+      ]
+    },
+    "2": {
+      "nivel": 2,
+      "items": 100,
+      "por_causa": {
+        "adelanta_colapso": 25,
+        "colapsa_en_ambas": 25,
+        "evita_colapso": 25,
+        "sobrevive_en_ambas": 25
+      },
+      "por_letra": {
+        "A": 25,
+        "B": 25,
+        "D": 25,
+        "C": 25
+      },
+      "canaries": 15,
+      "blind_descartados": 0,
+      "blind_reportes": [
+        {
+          "ronda": 1,
+          "n_entrada": 100,
+          "n_descartados": 0,
+          "umbral": 0.28,
+          "blind_accuracy_antes": 0.0
+        }
+      ]
+    },
+    "3": {
+      "nivel": 3,
+      "items": 100,
+      "por_causa": {
+        "delecion": 25,
+        "duplicacion": 25,
+        "punto": 25,
+        "recombinacion": 25
+      },
+      "por_letra": {
+        "C": 25,
+        "D": 25,
+        "A": 25,
+        "B": 25
+      },
+      "canaries": 15,
+      "blind_descartados": 0,
+      "blind_reportes": [
+        {
+          "ronda": 1,
+          "n_entrada": 100,
+          "n_descartados": 0,
+          "umbral": 0.28,
+          "blind_accuracy_antes": 0.0
+        }
+      ]
+    },
+    "4": {
+      "nivel": 4,
+      "items": 100,
+      "por_causa": {
+        "early": 25,
+        "late": 25,
+        "mid": 25,
+        "negative": 25
+      },
+      "por_letra": {
+        "D": 25,
+        "A": 25,
+        "B": 25,
+        "C": 25
+      },
+      "canaries": 15,
+      "blind_descartados": 0,
+      "blind_reportes": [
+        {
+          "ronda": 1,
+          "n_entrada": 100,
+          "n_descartados": 0,
+          "umbral": 0.28,
+          "blind_accuracy_antes": 0.0
+        }
+      ]
+    },
+    "5": {
+      "nivel": 5,
+      "items": 100,
+      "por_causa": {
+        "estabilidad": 25,
+        "innovacion": 25,
+        "legitimidad": 25,
+        "riesgo": 25
+      },
+      "por_letra": {
+        "A": 25,
+        "B": 25,
+        "D": 25,
+        "C": 25
+      },
+      "canaries": 15,
+      "blind_descartados": 0,
+      "blind_reportes": []
+    }
+  },
+  "bytes": 2364307
+}

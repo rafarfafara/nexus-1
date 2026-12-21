@@ -347,5 +347,125 @@
         "ambiguous_rate": 0.0
       }
     ]
+  },
+  "v2_1": {
+    "benchmark": "causal_bench_v2_1_500.jsonl",
+    "bench_sha256": "da2f12b15cd662e2924ab2fbedfa79dd8f21b6c049189eb54f0dc09aaf9cb2e7",
+    "meta": {
+      "total": 500,
+      "niveles": {
+        "1": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "alfabetizacion",
+            "anomalia_termica",
+            "desajuste_termico",
+            "empate"
+          ]
+        },
+        "2": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "adelanta_colapso",
+            "colapsa_en_ambas",
+            "evita_colapso",
+            "sobrevive_en_ambas"
+          ]
+        },
+        "3": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "delecion",
+            "duplicacion",
+            "punto",
+            "recombinacion"
+          ]
+        },
+        "4": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "early",
+            "late",
+            "mid",
+            "negative"
+          ]
+        },
+        "5": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "estabilidad",
+            "innovacion",
+            "legitimidad",
+            "riesgo"
+          ]
+        }
+      }
+    },
+    "modelos": []
+  },
+  "v2_2": {
+    "benchmark": "causal_bench_v2_2_500.jsonl",
+    "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
+    "meta": {
+      "total": 500,
+      "niveles": {
+        "1": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "alfabetizacion",
+            "anomalia_termica",
+            "desajuste_termico",
+            "empate"
+          ]
+        },
+        "2": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "adelanta_colapso",
+            "colapsa_en_ambas",
+            "evita_colapso",
+            "sobrevive_en_ambas"
+          ]
+        },
+        "3": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "delecion",
+            "duplicacion",
+            "punto",
+            "recombinacion"
+          ]
+        },
+        "4": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "early",
+            "late",
+            "mid",
+            "negative"
+          ]
+        },
+        "5": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "estabilidad",
+            "innovacion",
+            "legitimidad",
+            "riesgo"
+          ]
+        }
+      }
+    },
+    "modelos": []
   }
 }

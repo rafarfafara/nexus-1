@@ -127,6 +127,11 @@
   "audit_2026_12_20": {
     "summary": "External audit reproduced v2.0 Level-4 option-only shortcut (100/100), Level-3 non-identifiability without abstention, answer-masked copy = same public dev questions, and head-to-head comparison across different N. Fixed in v2.1 (benchmark/causal_bench_v2_1_500.jsonl) and documented; this v2.0 pilot is legacy, not a cross-N ranking and not v2.1 scores.",
     "audit_report": "benchmark/audit_v21_report.json",
-    "v2_1_frontier_leaderboard": "not_run_free_tier_quota"
+    "v2_1_frontier_leaderboard": "not_run_free_tier_quota",
+    "audit_2026_12_21": {
+      "summary": "Self-audit found the v2.0/v2.1 Level-5 universe_id was publicly derivable from the hidden base (85/85 non-canary L5 solved by token lookup). v2.2 hardens Level 5: unique laws, opaque per-exam tokens, probe values restricted to [0.15,0.85], strict 3-probe budget and information-gain experiment-quality metrics. frontier_models.json now targets v2.2.",
+      "evidence": "benchmark/audit_v21_report.json; tests/verificar_l5_v22.py",
+      "v2_2_frontier_leaderboard": "not_run_free_tier_quota"
+    }
   }
 }

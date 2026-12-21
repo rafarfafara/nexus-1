@@ -3,7 +3,7 @@
 The published Python package must work after `pip install nexus-causal` without
 cloning this repository. This script copies the minimal engine (`codigo/core` and
 `codigo/modules`), the smoke config, `benchmark/causal_worlds.py` and the public
-v2.0 / v2.1 datasets into `nexus-causal/nexus_causal/`. Legacy blind filename is
+v2.0 / v2.1 / v2.2 datasets into `nexus-causal/nexus_causal/`. Legacy blind filename is
 removed (it is now explicitly `answer_masked`, NOT held-out).
 
 Usage:
@@ -30,6 +30,8 @@ COPIES = [
     (ROOT / "benchmark" / "causal_bench_v2_500_answer_masked.jsonl", DATA_DST / "causal_bench_v2_500_answer_masked.jsonl"),
     (ROOT / "benchmark" / "causal_bench_v2_1_500.jsonl", DATA_DST / "causal_bench_v2_1_500.jsonl"),
     (ROOT / "benchmark" / "causal_bench_v2_1_500_answer_masked.jsonl", DATA_DST / "causal_bench_v2_1_500_answer_masked.jsonl"),
+    (ROOT / "benchmark" / "causal_bench_v2_2_500.jsonl", DATA_DST / "causal_bench_v2_2_500.jsonl"),
+    (ROOT / "benchmark" / "causal_bench_v2_2_500_answer_masked.jsonl", DATA_DST / "causal_bench_v2_2_500_answer_masked.jsonl"),
     (ROOT / "benchmark" / "leaderboard.json", DATA_DST / "leaderboard.json"),
 ]
 

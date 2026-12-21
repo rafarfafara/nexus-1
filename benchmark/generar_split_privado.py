@@ -10,7 +10,7 @@ las preguntas/opciones/respuestas (NO es una copia enmascarada del dev):
   - seleccion de eventos/ventanas candidatas,
   - ventanas de ruido y escenarios del Nivel 3,
   - anios y opciones señuelo del Nivel 4,
-  - mundos ocultos y observaciones base del Nivel 5,
+  - Nivel 5 v2.2 por defecto (ley única, token opaco, sondas [0.15,0.85]); --legacy-l5 reproduce el viejo,
   - orden de opciones (balanceo A/B/C/D) y seleccion de canaries.
 No se versiona: por defecto se escribe en benchmark/private/ (ignorado por git).
 """
@@ -36,16 +36,21 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--report", default="")
     ap.add_argument("--no-blind", action="store_true")
+    ap.add_argument("--legacy-l5", action="store_true",
+                    help="usa el Nivel 5 viejo (token derivable de la base, sonda 0.0) en vez del v2.2")
     ap.add_argument("--assert-fresh", action="store_true",
                     help="falla si algun id/hash coincide con el split publico")
     a = ap.parse_args()
     out = Path(a.out) if a.out else (BENCH / "private" /
                                      ("nexus_causalbench_privado_seed_%d.jsonl" % a.secret_seed))
     out.parent.mkdir(parents=True, exist_ok=True)
-    rows, reports = gn.build_benchmark(a.secret_seed, split="private", use_blind=not a.no_blind)
+    use_v22 = not a.legacy_l5
+    rows, reports = gn.build_benchmark(a.secret_seed, split="private", use_blind=not a.no_blind,
+                                       l5_v22=use_v22)
     out.write_text("".join(gn.canon(r) + "\n" for r in rows), encoding="utf-8")
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     rep = {"secret_seed": a.secret_seed, "split": "private", "total": len(rows),
+           "l5_version": "v2.2" if use_v22 else "legacy",
            "sha256_file": digest, "levels": reports, "out": str(out)}
     if a.report:
         Path(a.report).write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -55,7 +60,8 @@ def main():
         print("  nivel %s: causas=%s letras=%s canaries=%d" % (
             lvl, r["por_causa"], r["por_letra"], r["canaries"]))
     if a.assert_fresh:
-        public_files = [BENCH / "causal_bench_v2_500.jsonl", BENCH / "causal_bench_v2_1_500.jsonl"]
+        public_files = [BENCH / "causal_bench_v2_500.jsonl", BENCH / "causal_bench_v2_1_500.jsonl",
+                        BENCH / "causal_bench_v2_2_500.jsonl"]
         for pub_path in public_files:
             if not pub_path.exists():
                 continue
@@ -66,7 +72,7 @@ def main():
             if overlap:
                 print("ERROR: %d items privados coinciden con %s" % (len(overlap), pub_path.name))
                 return 3
-        print("frescura verificada: 0 ids/hashes compartidos con los splits publicos v2.0 y v2.1 (preguntas nuevas; HELD-OUT real)")
+        print("frescura verificada: 0 ids/hashes compartidos con los splits publicos v2.0/v2.1/v2.2 (preguntas nuevas; HELD-OUT real)")
     return 0
 
 

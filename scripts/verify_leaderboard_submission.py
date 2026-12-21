@@ -9,9 +9,11 @@ recomputes correctness from the public dev answers, recomputes all metrics and
 only then (with --apply) updates benchmark/leaderboard.json + LEADERBOARD_V2.md.
 
 Scope: automated verification covers the **public dev set only** (500 items with
-answers). Answer-masked copies are the same questions (NOT held-out), and
-private-seed/Live Seed exams require the organizer; neither is accepted as a PR
-submission. This limit is enforced and reported in the output.
+answers): corrected v2.2 (default, section `v2_2`), superseded v2.1
+(section `v2_1`), or frozen v2.0 legacy (section `v2`; `--all` auto-selects from
+each submission's declared benchmark). Answer-masked copies are the same questions (NOT held-out),
+and private-seed/Live Seed exams require the organizer; neither is accepted as a
+PR submission. This limit is enforced and reported in the output.
 
 Usage:
   python scripts/verify_leaderboard_submission.py --submission-dir leaderboard/submissions/x
@@ -45,8 +47,10 @@ def fail(msg: str):
     raise ValueError(msg)
 
 
-def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None = None) -> dict:
+def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None = None,
+                      section: str | None = None) -> dict:
     sub_dir = Path(sub_dir)
+    section = section or run_evals.leaderboard_section_for_bench(bench_path)
     meta_path = sub_dir / "submission.json"
     if not meta_path.exists():
         fail("missing submission.json")
@@ -69,7 +73,7 @@ def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None 
     bench_text = bench_path.read_text(encoding="utf-8")
     bench_sha = sha256_text(bench_text)
     if expected_sha and str(sub.get("bench_sha256") or "") != expected_sha:
-        fail("bench_sha256 does not match leaderboard.json v2.bench_sha256")
+        fail("bench_sha256 does not match leaderboard.json %s.bench_sha256" % section)
     if str(sub.get("bench_sha256") or "") not in (bench_sha, ""):
         fail("submission bench_sha256 mismatch (expected %s)" % bench_sha[:16])
     if not sub.get("bench_sha256"):
@@ -142,15 +146,16 @@ def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None 
             fail("claimed canary_accuracy %.4f != recomputed %.4f" % (float(claims["canary_accuracy"]), summary["canary_accuracy"]))
     trace_root = sha256_text("".join(sorted(t["trace_sha256"] for t in verified)))
     return {"submission": sub, "provider": provider, "model": model, "summary": summary,
-            "rows": rows, "traces": verified, "bench_sha256": bench_sha,
+            "rows": rows, "traces": verified, "bench_sha256": bench_sha, "section": section,
             "traces_sha256_root": trace_root, "traces_file": str(traces_path)}
 
 
 def apply_verified(res: dict, lb_path: Path, md_path: Path, bench_path: Path, update_curve: bool = False,
-                   curve_outputs: dict | None = None) -> dict:
+                   curve_outputs: dict | None = None, section: str | None = None) -> dict:
+    section = section or res.get("section") or run_evals.leaderboard_section_for_bench(bench_path)
     entry = run_evals.update_leaderboard(res["summary"], res["provider"], res["model"], res["rows"], res["traces"],
-                                         lb_path=lb_path, md_path=md_path, bench_path=bench_path)
-    out = {"entry": entry, "applied_to": str(lb_path)}
+                                         lb_path=lb_path, md_path=md_path, bench_path=bench_path, section=section)
+    out = {"entry": entry, "applied_to": str(lb_path), "section": section}
     if update_curve:
         try:
             import canary_curve
@@ -158,7 +163,8 @@ def apply_verified(res: dict, lb_path: Path, md_path: Path, bench_path: Path, up
             canary_curve.write_outputs(lb_path=lb_path, md_path=md_path,
                                        json_out=Path(co.get("json_out") or (BENCH_DIR / "canary_curve.json")),
                                        md_out=Path(co.get("md_out") or (BENCH_DIR / "CANARY_CURVE.md")),
-                                       svg_out=Path(co.get("svg_out") or (ROOT / "docs" / "assets" / "canary_curve.svg")))
+                                       svg_out=Path(co.get("svg_out") or (ROOT / "docs" / "assets" / "canary_curve.svg")),
+                                       section=section)
             out["canary_curve"] = True
         except Exception as e:  # pragma: no cover - curve is optional helper
             out["canary_curve_error"] = str(e)
@@ -170,24 +176,31 @@ def main() -> int:
     ap.add_argument("--submission-dir", default="")
     ap.add_argument("--all", action="store_true", help="verify every leaderboard/submissions/*/submission.json")
     ap.add_argument("--submissions-root", default=str(ROOT / "leaderboard" / "submissions"))
-    ap.add_argument("--bench", default=str(BENCH_DIR / "causal_bench_v2_500.jsonl"))
+    ap.add_argument("--bench", default="",
+                    help="public dev benchmark file (single submission default: corrected v2.1; "
+                         "--all without --bench auto-selects the declared v2.0/v2.1 file)")
+    ap.add_argument("--section", default="", help="leaderboard.json section (auto from bench name: v2_1 or v2)")
     ap.add_argument("--leaderboard", default=str(BENCH_DIR / "leaderboard.json"))
-    ap.add_argument("--md", default=str(BENCH_DIR / "LEADERBOARD_V2.md"))
+    ap.add_argument("--md", default="", help="Markdown out (auto: LEADERBOARD_V2_1.md or LEADERBOARD_V2.md)")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--update-curve", action="store_true")
     ap.add_argument("--curve-json", default=str(BENCH_DIR / "canary_curve.json"))
     ap.add_argument("--curve-md", default=str(BENCH_DIR / "CANARY_CURVE.md"))
     ap.add_argument("--curve-svg", default=str(ROOT / "docs" / "assets" / "canary_curve.svg"))
     a = ap.parse_args()
-    bench_path = Path(a.bench)
     lb_path = Path(a.leaderboard)
-    md_path = Path(a.md)
-    expected_sha = None
-    if lb_path.exists():
+    allowed_benches = {p.name: p for p in (
+        BENCH_DIR / "causal_bench_v2_500.jsonl", BENCH_DIR / "causal_bench_v2_1_500.jsonl",
+        BENCH_DIR / "causal_bench_v2_2_500.jsonl") if p.exists()}
+
+    def expected_sha_for(section: str):
+        if not lb_path.exists():
+            return None
         try:
-            expected_sha = (json.loads(lb_path.read_text(encoding="utf-8")).get("v2") or {}).get("bench_sha256")
+            return (json.loads(lb_path.read_text(encoding="utf-8")).get(section) or {}).get("bench_sha256")
         except Exception:
-            expected_sha = None
+            return None
+
     dirs = []
     if a.all:
         root = Path(a.submissions_root)
@@ -204,7 +217,18 @@ def main() -> int:
     failed = 0
     for d in dirs:
         try:
-            res = verify_submission(d, bench_path, expected_sha)
+            if a.all and not a.bench:
+                meta = json.loads((d / "submission.json").read_text(encoding="utf-8"))
+                declared = str(meta.get("benchmark") or "")
+                if declared not in allowed_benches:
+                    fail("unknown benchmark %r (allowed: %s)" % (declared, ", ".join(sorted(allowed_benches))))
+                bench_path = allowed_benches[declared]
+            else:
+                bench_path = Path(a.bench) if a.bench else (BENCH_DIR / "causal_bench_v2_2_500.jsonl")
+            section = a.section or run_evals.leaderboard_section_for_bench(bench_path)
+            md_path = Path(a.md) if a.md else run_evals.default_md_for_section(section)
+            expected_sha = expected_sha_for(section)
+            res = verify_submission(d, bench_path, expected_sha, section=section)
         except Exception as e:
             failed += 1
             print("SUBMISSION INVALID", d, "->", e)
@@ -215,11 +239,11 @@ def main() -> int:
                 "ambiguous_responses": summary.get("ambiguous_responses", 0),
                 "ambiguous_rate": summary.get("ambiguous_rate", 0.0),
                 "canary_n": summary["canary"]["n"], "traces_sha256_root": res["traces_sha256_root"],
-                "bench_scope": "public_dev_only", "n": 500}
+                "section": section, "bench_scope": "public_dev_only", "n": 500}
         if a.apply:
             line["apply"] = apply_verified(res, lb_path, md_path, bench_path, update_curve=a.update_curve,
                                            curve_outputs={"json_out": a.curve_json, "md_out": a.curve_md,
-                                                          "svg_out": a.curve_svg})
+                                                          "svg_out": a.curve_svg}, section=section)
         print("SUBMISSION VERIFIED", json.dumps(line, ensure_ascii=False))
     if failed:
         print("LEADERBOARD VERIFY: FAIL (%d invalid)" % failed)

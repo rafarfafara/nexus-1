@@ -14,7 +14,10 @@ assert {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "qwen3.8-27b", "gpt-os
 labels = {m["label"] for m in CFG["models"]}
 for lab in ("Gemini 3.5 Flash Lite", "Gemini 3.1 Flash Lite", "Qwen3.8 27B", "GPT-OSS 120B", "GPT-OSS 20B"):
     assert any(lab in x for x in labels), lab
-assert CFG["benchmark"] == "causal_bench_v2_500.jsonl"
+assert CFG["benchmark"] == "causal_bench_v2_2_500.jsonl"
+assert CFG["legacy_pilot_benchmark"] == "causal_bench_v2_500.jsonl"
+assert CFG["v2_1_benchmark"] == "causal_bench_v2_1_500.jsonl"
+assert CFG["bench_sha256"] == "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101"
 orig = {m["name"] for m in CFG.get("requested_original_models", [])}
 assert {"gemini-2.5-pro", "gemini-2.5-flash", "deepseek-r1", "qwen-qwq-32b", "llama-3.3-70b"} <= orig
 for m in CFG["models"]:
@@ -64,7 +67,7 @@ assert p3["status"] == "ready" and p3["keys_present"]["GROQ_API_KEY"] is True
 ready = [x for x in p3["models"] if x["status"] == "ready"]
 assert len(ready) == 3 and all(x["chosen"]["provider"] == "groq" for x in ready)
 assert all(x["command"] and "--run" in x["command"] and "--resume" in x["command"]
-           and "--per-level" in x["command"] and "causal_bench_v2_500.jsonl" in " ".join(x["command"]) for x in ready)
+           and "--per-level" in x["command"] and "causal_bench_v2_2_500.jsonl" in " ".join(x["command"]) for x in ready)
 # Committed plan records the real run and its honest limits.
 committed = json.loads((B / "frontier_run_plan.json").read_text(encoding="utf-8"))
 assert committed["status"] == "ran_pilot_subsets"
@@ -84,7 +87,16 @@ for m in mods:
     assert m["n_trazas"] == m["total"]["n"] and len(m["traces_sha256_root"]) == 64
     assert 0.0 <= m["score_bruto"] <= 1.0
 assert not any(m.get("provider") == "mock" for m in mods)
-# Canary curve reflects the real runs and is not pending.
+# v2.2 and v2.1 are first-class sections with no fabricated models.
+assert "v2_1" in lb and "v2_2" in lb, "leaderboard.json must contain v2_1 and v2_2 sections"
+assert lb["v2_1"]["benchmark"] == "causal_bench_v2_1_500.jsonl"
+assert lb["v2_1"]["bench_sha256"] == CFG["v2_1_bench_sha256"]
+assert lb["v2_1"]["modelos"] == []
+assert lb["v2_2"]["benchmark"] == "causal_bench_v2_2_500.jsonl"
+assert lb["v2_2"]["bench_sha256"] == CFG["bench_sha256"]
+assert lb["v2_2"]["modelos"] == [], "v2.2 leaderboard must stay empty until real model runs exist"
+assert (B / "LEADERBOARD_V2_1.md").exists() and (B / "LEADERBOARD_V2_2.md").exists()
+# Canary curve still reflects the v2.0 legacy pilot because v2_1/v2_2 have no models yet.
 curve = json.loads((B / "canary_curve.json").read_text(encoding="utf-8"))
 assert curve["status"] == "ok" and curve["n_models"] == 4
 assert all(m["traces_loaded"] and m["per_level"] and m["canary_drop"] < 0 for m in curve["models"])

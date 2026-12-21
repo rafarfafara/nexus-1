@@ -74,9 +74,17 @@ def _acc(rows):
     return {"n": n, "correct": c, "accuracy": round(c / n, 4) if n else None}
 
 
-def compute_curve(lb_path: Path = LEADERBOARD) -> dict:
+def compute_curve(lb_path: Path = LEADERBOARD, section: str | None = None) -> dict:
     lb = json.loads(Path(lb_path).read_text(encoding="utf-8"))
-    v2 = lb.get("v2") or {}
+    if section in (None, "auto", ""):
+        # Prefer corrected v2.2, then v2.1, when they have models; otherwise keep v2.0 legacy pilot.
+        if (lb.get("v2_2") or {}).get("modelos"):
+            section = "v2_2"
+        elif (lb.get("v2_1") or {}).get("modelos"):
+            section = "v2_1"
+        else:
+            section = "v2"
+    v2 = lb.get(section) or {}
     entries = v2.get("modelos") or []
     models = []
     for m in entries:
@@ -119,7 +127,7 @@ def compute_curve(lb_path: Path = LEADERBOARD) -> dict:
             rec["traces_loaded"] = False
         models.append(rec)
     models.sort(key=lambda x: (-x["n"], -x["raw_score"], x["provider"], x["model"]))
-    return {"benchmark": v2.get("benchmark"), "bench_sha256": v2.get("bench_sha256"),
+    return {"section": section, "benchmark": v2.get("benchmark"), "bench_sha256": v2.get("bench_sha256"),
             "note": ("Canary = integrity check on renamed-label items; drop = canary accuracy minus "
                      "non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Not a scientific capability correction."),
             "status": "ok" if models else "pending_api_keys", "n_models": len(models), "models": models}
@@ -199,8 +207,9 @@ def render_md(curve: dict) -> str:
 
 
 def write_outputs(lb_path: Path = LEADERBOARD, md_path: Path | None = None,
-                  json_out: Path = JSON_OUT, md_out: Path = MD_OUT, svg_out: Path = SVG_OUT) -> dict:
-    curve = compute_curve(Path(lb_path))
+                  json_out: Path = JSON_OUT, md_out: Path = MD_OUT, svg_out: Path = SVG_OUT,
+                  section: str | None = None) -> dict:
+    curve = compute_curve(Path(lb_path), section=section)
     Path(json_out).parent.mkdir(parents=True, exist_ok=True)
     Path(json_out).write_text(json.dumps(curve, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     Path(md_out).write_text(render_md(curve) + "\n", encoding="utf-8")
@@ -214,17 +223,20 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--leaderboard", default=str(LEADERBOARD))
+    ap.add_argument("--section", default="auto", choices=["auto", "v2", "v2_1", "v2_2"],
+                    help="leaderboard.json section (auto: v2_2 then v2_1 if they have models, else v2 legacy pilot)")
     ap.add_argument("--json-out", default=str(JSON_OUT))
     ap.add_argument("--md-out", default=str(MD_OUT))
     ap.add_argument("--svg-out", default=str(SVG_OUT))
     a = ap.parse_args()
-    curve = compute_curve(Path(a.leaderboard))
-    print("CANARY CURVE:", curve["status"], "| models:", curve["n_models"])
+    curve = compute_curve(Path(a.leaderboard), section=a.section)
+    print("CANARY CURVE:", curve["status"], "| section:", curve.get("section"), "| models:", curve["n_models"])
     for m in curve["models"]:
         print("  %-28s raw=%.3f canary=%.3f non_canary=%.3f drop=%+.3f traces=%s" % (
             m["model"], m["raw_score"], m["canary_accuracy"], m["non_canary_accuracy"], m["canary_drop"], m["traces_loaded"]))
     if a.write:
-        curve = write_outputs(Path(a.leaderboard), None, Path(a.json_out), Path(a.md_out), Path(a.svg_out))
+        curve = write_outputs(Path(a.leaderboard), None, Path(a.json_out), Path(a.md_out), Path(a.svg_out),
+                              section=a.section)
         print("[canary] wrote", a.json_out, "|", a.md_out, "|", a.svg_out)
     return 0
 

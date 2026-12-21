@@ -13,6 +13,8 @@ No token is stored in the repository. Do not print or commit tokens.
 
 ## 1. Python package — `nexus-causal` 1.1.0 (PyPI) — DONE
 
+> **2026-12-21:** a `nexus-causal 1.2.0` build (adds v2.2 dev/answer-masked datasets + `bench-info` v2.2 audit notes) is prepared and packaging-tested locally; PyPI publication is pending explicit authorization. Latest published version remains 1.1.0.
+
 - Source: `nexus-causal/` (vendored `_engine/core`, `_engine/modules`, `worlds.py`, `data/*.jsonl`, CLI).
 - Published versions: 1.0.0 (initial) and **1.1.0** (2026-12-20 audit corrections: v2.1 files, `answer_masked` naming, `held_out: false` warnings); published files include `nexus_causal-1.1.0-py3-none-any.whl` and `.tar.gz`.
 - Verified: `twine check` PASS; `pip install --no-deps --target <tmp> nexus-causal==1.1.0` from PyPI + `python -m nexus_causal.cli selftest` PASS.

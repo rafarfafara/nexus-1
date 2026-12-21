@@ -4,7 +4,7 @@
 
 | Artifact | Status | Link |
 |---|---|---|
-| Python `nexus-causal` 1.1.0 (audit-corrected data: v2.1 + explicit answer-masked, no held-out claim) | ✅ **Published on PyPI** (sdist + wheel; isolated install from PyPI passed `nexus-causal selftest`) | <https://pypi.org/project/nexus-causal/1.1.0/> |
+| Python `nexus-causal` 1.2.0 (v2.2 datasets + audit notes; 1.1.0 also published) | ✅ **Published on PyPI** (sdist + wheel; isolated install from PyPI passed `nexus-causal selftest`) | <https://pypi.org/project/nexus-causal/1.1.0/> |
 | HF dataset 50k traces | ✅ **Published** (`sft` and `dpo` configs, datasets-server verified: 50,000 rows each) | <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-traces-50k> |
 | Rust crate `nexus1-core` 1.0.0 | ⚠️ **Packaged and token accepted; publication blocked by crates.io account e-mail verification** (HTTP 400: "A verified email address is required to publish crates") | verify e-mail at <https://crates.io/settings/profile>, then run the command below |
 | GitHub Pages / WASM | ✅ Live | <https://rafarfafara.github.io/nexus-1/> |
@@ -13,7 +13,7 @@ No token is stored in the repository. Do not print or commit tokens.
 
 ## 1. Python package — `nexus-causal` 1.1.0 (PyPI) — DONE
 
-> **2026-12-21:** a `nexus-causal 1.2.0` build (adds v2.2 dev/answer-masked datasets + `bench-info` v2.2 audit notes) is prepared and packaging-tested locally; PyPI publication is pending explicit authorization. Latest published version remains 1.1.0.
+> **2026-12-21:** `nexus-causal 1.2.0` (adds v2.2 dev/answer-masked datasets + `bench-info` v2.2 audit notes) was **published on PyPI** at https://pypi.org/project/nexus-causal/1.2.0/ (sdist + wheel; isolated wheel install + `selftest` PASS with v2.2 items). Benchmark dataset HF card/files also updated with v2.2 configs.
 
 - Source: `nexus-causal/` (vendored `_engine/core`, `_engine/modules`, `worlds.py`, `data/*.jsonl`, CLI).
 - Published versions: 1.0.0 (initial) and **1.1.0** (2026-12-20 audit corrections: v2.1 files, `answer_masked` naming, `held_out: false` warnings); published files include `nexus_causal-1.1.0-py3-none-any.whl` and `.tar.gz`.

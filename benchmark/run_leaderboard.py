@@ -1,9 +1,9 @@
 """NEXUS-CausalBench leaderboard runner (open/free models).
 
-Presets (benchmark/frontier_models.json) now target corrected v2.2 public dev
-(`causal_bench_v2_2_500.jsonl`; written to leaderboard.json section `v2_2`).
-The 2026-12-19 v2.0 pilot remains frozen in section `v2` and v2.1 (superseded
-Level-5 token leak) in `v2_1`. The runner is explicit about keys: without a
+Presets (benchmark/frontier_models.json) now target NEXUS-CausalBench v3
+(`causal_bench_v3_500.jsonl`; written to leaderboard.json section `v3`).
+Historical sections remain frozen: `v2_2` (2026-12-21 pilot), `v2_1` (superseded)
+and `v2` (2026-12-19 legacy). The runner is explicit about keys: without a
 provider key it only emits a plan and never fabricates a model score.
 
 Usage:

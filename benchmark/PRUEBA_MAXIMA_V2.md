@@ -1,7 +1,11 @@
 # NEXUS-CausalBench v2 (v2.2 corregido), "La Prueba Máxima"
 
-**Estado (actualizado 2026-12-21):** v2.2 generado y verificado offline (`tests/verificar_l5_v22.py`, `tests/verificar_ataques.py`, `tests/verificar_splits.py`, `tests/verificar_bench_v2.py`); v2.0 y v2.1 quedan congelados como legacy/superado. v2.2 está en el repo y en el build local `nexus-causal` 1.2.0; la subida a Hugging Face/PyPI está pendiente de autorización. El primer leaderboard real (2026-12-19) es un piloto sobre v2.0 público (N=170/50) y no es un ranking entre modelos; v2.1 y v2.2 aún no tienen resultados frontera. Repo: <https://github.com/rafarfafara/nexus-1> · Dataset:
+**Estado (actualizado 2026-12-21):** v2.2 generado, verificado, subido a Hugging Face y empaquetado en `nexus-causal 1.2.0` publicado en PyPI; **piloto v2.2 2026-12-21 completado** (4 modelos; ver `leaderboard.json` sección `v2_2`, `LEADERBOARD_V2_2.md`, `CANARY_CURVE.md` y trazas públicas en `benchmark/traces/public_pilot_2026-12-21/`; `gpt-oss-20b` falló HTTP 400 y quedó excluido). **v3** (`benchmark/causal_bench_v3_500.jsonl`) es el benchmark exacto de cinco tracks (ver [`NEXUS_V3.md`](NEXUS_V3.md)); v3 aún no tiene resultados frontera. Repo: <https://github.com/rafarfafara/nexus-1> · Dataset:
 <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> · DOI v1.0.0: <https://doi.org/10.5281/zenodo.25423451>.
+
+## NEXUS-CausalBench v3 (2026-12-21)
+
+v3 es un benchmark nuevo de 500 ítems (5 tracks × 100) con ground truth exacto, mundos frescos por semilla, familias de mecanismos held-out, abstención, tokens opacos, calidad de experimentos y examen privado commit-reveal. Tracks: `qsd_sensitivity` (interventional, reemplaza N1 readout), `scm_ate` (SCM exacto + abstención), `scm_adjustment` (conjuntos backdoor), `observer_strategy` (observador sintético con estrategia oculta), `probe_pair` (Nivel 5 con dos inhibidores). Especificación, límites y uso: [`NEXUS_V3.md`](NEXUS_V3.md); verificación: `tests/verificar_nexus_v3.py`. v2.2 permanece congelado; v3 es el destino por defecto del leaderboard (`leaderboard.json` sección `v3`).
 
 ## Splits: desarrollo, copia answer-masked y privado
 

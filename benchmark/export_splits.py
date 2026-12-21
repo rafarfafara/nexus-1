@@ -18,6 +18,9 @@ Outputs (defaults):
   - benchmark/causal_bench_v2_2_500.jsonl                (v2.2: v2.1 N1-N4 + hardened L5, if present)
   - benchmark/causal_bench_v2_2_500_answer_masked.jsonl  (v2.2 answer-masked dev copy, if present)
   - benchmark/private/v22_answer_key.json                (gitignored)
+  - benchmark/causal_bench_v3_500.jsonl                  (v3 five-track benchmark, if present)
+  - benchmark/causal_bench_v3_500_answer_masked.jsonl    (v3 answer-masked copy, if present)
+  - benchmark/private/v3_answer_key.json                 (gitignored)
 """
 from __future__ import annotations
 
@@ -121,6 +124,11 @@ def export_defaults():
         out["v22"] = export_splits(v22,
                                    BENCH / "causal_bench_v2_2_500_answer_masked.jsonl",
                                    BENCH / "private" / "v22_answer_key.json")
+    v3p = BENCH / "causal_bench_v3_500.jsonl"
+    if v3p.exists():
+        out["v3"] = export_splits(v3p,
+                                  BENCH / "causal_bench_v3_500_answer_masked.jsonl",
+                                  BENCH / "private" / "v3_answer_key.json")
     return out
 
 

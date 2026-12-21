@@ -216,9 +216,12 @@ submission22 = {
 (sub22 / "submission.json").write_text(json.dumps(submission22, indent=2), encoding="utf-8")
 lb22 = tmp / "leaderboard_v22.json"
 shutil.copyfile(LB, lb22)
+_lb22_reset = json.loads(lb22.read_text(encoding="utf-8"))
+_lb22_reset["v2_2"]["modelos"] = []  # isolate from live pilot results in the real leaderboard
+lb22.write_text(json.dumps(_lb22_reset, ensure_ascii=False, indent=2), encoding="utf-8")
 md22 = tmp / "LEADERBOARD_V2_2.md"
 r22 = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_leaderboard_submission.py"),
-                      "--leaderboard", str(lb22), "--md", str(md22),
+                      "--bench", str(BENCH22), "--leaderboard", str(lb22), "--md", str(md22),
                       "--curve-json", str(tmp / "curve22.json"), "--curve-md", str(tmp / "CURVE22.md"),
                       "--curve-svg", str(tmp / "curve22.svg"),
                       "--submission-dir", str(sub22), "--apply", "--update-curve"],
@@ -237,11 +240,13 @@ empty_lb.write_text(json.dumps({"v2": {"modelos": []}}), encoding="utf-8")
 empty_curve = cc.compute_curve(empty_lb)
 assert empty_curve["status"] == "pending_api_keys" and empty_curve["n_models"] == 0
 ET.fromstring(cc.render_svg(empty_curve))
-# The real, committed leaderboard now has real model results (at least four models).
+# The real leaderboard has real pilot results in v2 (legacy) and at least one in v2_2.
 real_curve = cc.compute_curve(LB)
-assert real_curve["status"] == "ok" and real_curve["n_models"] >= 4
+assert real_curve["status"] == "ok" and real_curve["n_models"] >= 1
 ET.fromstring(cc.render_svg(real_curve))
-mock_curve = next(x for x in cc.compute_curve(lb)["models"] if x["model"] == "mock-submit-64")
+real_curve_v2 = cc.compute_curve(LB, section="v2")
+assert real_curve_v2["status"] == "ok" and real_curve_v2["n_models"] >= 4
+mock_curve = next(x for x in cc.compute_curve(lb, section="v2")["models"] if x["model"] == "mock-submit-64")
 print("LEADERBOARD BOT + CANARY CURVE: PASS", {"mock_raw": summary["score_bruto"],
                                                "mock_canary": summary["canary_accuracy"],
                                                "real_models": real_curve["n_models"],

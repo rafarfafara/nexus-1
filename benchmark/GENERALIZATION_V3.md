@@ -1,3 +1,5 @@
+> **Actualización 2026-12-21:** este prototipo evolucionó al benchmark completo **NEXUS-CausalBench v3** (5 tracks × 100 ítems, SCM exactos, atenuación/abstención, ajuste backdoor, observador sintético, probe de dos inhibidores, examen privado commit-reveal). Ver [`NEXUS_V3.md`](NEXUS_V3.md) y `benchmark/nexus_v3.py`; este documento conserva la descripción del prototipo original y sus tests siguen pasando.
+
 # NEXUS Generalization Challenge — prototipo v3
 
 **Estado:** prototipo offline y experimental (no reemplaza a NEXUS-CausalBench v2 ni

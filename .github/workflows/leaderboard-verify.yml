@@ -69,7 +69,7 @@ jobs:
             echo '```';
             cat verify.log;
             echo '```';
-            echo "Verified scope: public dev set only (v2.2 default; superseded v2.1 or legacy v2.0 accepted if declared; 500 items). After merge the leaderboard is updated automatically.";
+            echo "Verified scope: public dev set only (v3 default; v2.2, superseded v2.1 or legacy v2.0 accepted if declared; 500 items). After merge the leaderboard is updated automatically.";
           } > comment.md
           gh pr comment "${{ github.event.pull_request.number }}" --body-file comment.md
 
@@ -94,7 +94,7 @@ jobs:
         run: |
           git config user.name "nexus-leaderboard-bot"
           git config user.email "rafarfafara@users.noreply.github.com"
-          git add benchmark/leaderboard.json benchmark/LEADERBOARD_V2.md benchmark/LEADERBOARD_V2_1.md benchmark/LEADERBOARD_V2_2.md benchmark/canary_curve.json benchmark/CANARY_CURVE.md docs/index.html docs/assets/canary_curve.svg
+          git add benchmark/leaderboard.json benchmark/LEADERBOARD_V2.md benchmark/LEADERBOARD_V2_1.md benchmark/LEADERBOARD_V2_2.md benchmark/LEADERBOARD_V3.md benchmark/canary_curve.json benchmark/CANARY_CURVE.md docs/index.html docs/assets/canary_curve.svg
           if git diff --cached --quiet; then
             echo "No leaderboard changes to commit."
           else

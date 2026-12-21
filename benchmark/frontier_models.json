@@ -1,8 +1,10 @@
 {
   "schema_version": 2,
-  "description": "Next leaderboard runner config: targets NEXUS-CausalBench v2.2 public dev (causal_bench_v2_2_500.jsonl = v2.1 N1-N4 fixes + hardened Level 5 with unique laws, opaque tokens, restricted probe values [0.15,0.85] and experiment-quality metrics). Frozen legacy sections in benchmark/leaderboard.json: 'v2' (2026-12-19 v2.0 pilot) and 'v2_1' (v2.1, superseded because its Level-5 token was publicly derivable from the hidden base). The originally requested legacy models (Gemini 2.5 Pro/Flash, DeepSeek-R1, Qwen QwQ-32B, Llama 3.3 70B) were verified unavailable on the supplied API keys on 2026-12-19; presets below are available open/free-tier successors/alternatives on the same keys. Free-tier limits are 15 requests/minute/model for Gemini and 100 requests/hour/model (8000 tokens/min) for Groq, so per_level stays at pilot sizes until quotas allow full 500; rows with different N are never comparable as one ranking. run_evals.py writes v2.2 results to leaderboard.json section 'v2_2'.",
-  "benchmark": "causal_bench_v2_2_500.jsonl",
-  "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
+  "description": "Next leaderboard runner config: targets NEXUS-CausalBench v3 (causal_bench_v3_500.jsonl: five 100-item tracks — qsd_sensitivity, scm_ate, scm_adjustment, observer_strategy, probe_pair — with fresh worlds per seed, held-out mechanism families in private exams, exact ground truth, explicit abstention, opaque tokens, experiment-quality metrics and commit-reveal private exams). Frozen historical sections in benchmark/leaderboard.json: 'v2_2' (v2.2 pilot 2026-12-21), 'v2_1' (superseded), 'v2' (v2.0 legacy pilot 2026-12-19). The originally requested legacy models were unavailable on supplied keys on 2026-12-19; presets below are available open/free-tier successors/alternatives on the same keys. Free-tier limits are 15 requests/minute/model for Gemini and 100 requests/hour/model (8000 tokens/min) for Groq, so per_level stays at pilot sizes until quotas allow full 500; rows with different N are never comparable as one ranking. run_evals.py writes v3 results to leaderboard.json section 'v3'.",
+  "benchmark": "causal_bench_v3_500.jsonl",
+  "bench_sha256": "52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f",
+  "v2_2_benchmark": "causal_bench_v2_2_500.jsonl",
+  "v2_2_bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
   "legacy_pilot_benchmark": "causal_bench_v2_500.jsonl",
   "legacy_pilot_bench_sha256": "b4c805b8ae9099b753d9d8dac5bd769d546185db87336a42fc1ffd0eae82a780",
   "v2_1_benchmark": "causal_bench_v2_1_500.jsonl",

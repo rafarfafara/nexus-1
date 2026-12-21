@@ -1,0 +1,61 @@
+{
+  "schema": "nexus-causalbench-v3",
+  "master_seed": 20261221,
+  "split": "public",
+  "total": 500,
+  "tracks": {
+    "qsd_sensitivity": {
+      "n": 100,
+      "causes": [
+        "rank_mayor",
+        "rank_menor",
+        "rank_segundo",
+        "rank_tercero"
+      ],
+      "canaries": 15
+    },
+    "scm_ate": {
+      "n": 100,
+      "causes": [
+        "confounder2",
+        "frontdoor",
+        "latent_confounder",
+        "mediator_cov"
+      ],
+      "canaries": 15
+    },
+    "scm_adjustment": {
+      "n": 100,
+      "causes": [
+        "confounder2",
+        "confounder_chain",
+        "latent_confounder",
+        "mediator_cov"
+      ],
+      "canaries": 15
+    },
+    "observer_strategy": {
+      "n": 100,
+      "causes": [
+        "analizar",
+        "atraer",
+        "evitar",
+        "oportunismo"
+      ],
+      "canaries": 15
+    },
+    "probe_pair": {
+      "n": 100,
+      "causes": [
+        "estabilidad + legitimidad",
+        "estabilidad + riesgo",
+        "legitimidad + innovacion",
+        "riesgo + innovacion"
+      ],
+      "canaries": 15
+    }
+  },
+  "sha256_text": "52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f",
+  "bytes": 1134717,
+  "sha256_file": "52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f"
+}

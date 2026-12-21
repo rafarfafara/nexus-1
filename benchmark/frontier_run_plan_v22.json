@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T06:54:23Z",
+  "status": "ran",
+  "results": [
+    {
+      "name": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "traces": "benchmark/traces/eval_traces_gemini_gemini-3.5-flash-lite.jsonl",
+      "stdout_tail": [
+        "evaluados: 170 | raw_score: 0.4412 | canary_accuracy: 0.3448 | ambiguous: 2 | trazas: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\traces\\eval_traces_gemini_gemini-3.5-flash-lite.jsonl | leaderboard: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\leaderboard.json"
+      ]
+    },
+    {
+      "name": "gemini-3.1-flash-lite",
+      "status": "ok",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "traces": "benchmark/traces/eval_traces_gemini_gemini-3.1-flash-lite.jsonl",
+      "stdout_tail": [
+        "evaluados: 170 | raw_score: 0.6118 | canary_accuracy: 0.5172 | ambiguous: 0 | trazas: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\traces\\eval_traces_gemini_gemini-3.1-flash-lite.jsonl | leaderboard: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\leaderboard.json"
+      ]
+    },
+    {
+      "name": "qwen3.8-27b",
+      "status": "ok",
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "traces": "benchmark/traces/eval_traces_groq_qwen_qwen3.8-27b.jsonl",
+      "stdout_tail": [
+        "evaluados: 50 | raw_score: 0.46 | canary_accuracy: 0.5714 | ambiguous: 0 | trazas: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\traces\\eval_traces_groq_qwen_qwen3.8-27b.jsonl | leaderboard: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\leaderboard.json"
+      ]
+    },
+    {
+      "name": "gpt-oss-120b",
+      "status": "ok",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "traces": "benchmark/traces/eval_traces_groq_openai_gpt-oss-120b.jsonl",
+      "stdout_tail": [
+        "evaluados: 50 | raw_score: 0.36 | canary_accuracy: 0.2857 | ambiguous: 0 | trazas: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\traces\\eval_traces_groq_openai_gpt-oss-120b.jsonl | leaderboard: C:\\Users\\29647\\Projects\\nexus1\\benchmark\\leaderboard.json"
+      ]
+    },
+    {
+      "name": "gpt-oss-20b",
+      "status": "failed",
+      "errors": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "returncode": 1,
+        "stderr_tail": "ll_chain(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\29647\\AppData\\Roaming\\kimi-desktop\\daimon-bundle\\runtime\\python\\cpython-3.12\\Lib\\urllib\\request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"C:\\Users\\29647\\AppData\\Roaming\\kimi-desktop\\daimon-bundle\\runtime\\python\\cpython-3.12\\Lib\\urllib\\request.py\", line 639, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 400: Bad Request"
+      }
+    }
+  ]
+}

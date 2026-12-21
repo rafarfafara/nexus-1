@@ -140,17 +140,11 @@ inhibitory base without probes (v2.1: 85/85 non-canary L5 items, 90/100 L5 overa
   years/options, Level-5 worlds/labels, option order and canaries. It does **not**
   re-simulate 8M years of NEXUS-0 per seed; v3 exact SCM worlds are the new-worlds path.
 
-## Leaderboard and public pilot traces (2026-12-19)
+## Leaderboard and public pilot traces
 
-The repository's `benchmark/leaderboard.json` contains the first real pilot on
-**v2.0 public dev**, with stratified pilot subsets because of free-tier quotas
-(N=170 Gemini: gemini-3.1-flash-lite 0.5824 raw / 0.4615 canary; gemini-3.5-flash-lite
-0.5529 / 0.4615; N=50 Groq: qwen/qwen3.8-27b 0.4600 / 0.2000; openai/gpt-oss-120b
-0.4200 / 0.3000). All four had negative canary drops. Raw traces are now public in
-`benchmark/traces/public_pilot_2026-12-19/` in the GitHub repo. **v2.0 pilot rows are
-not comparable across different N and are superseded by v2.2 for new rankings;
-v2.1/v2.2 have no frontier leaderboard yet because free-tier quotas blocked a re-run.
-v2.1 and v2.2 have no frontier leaderboard yet because free-tier quotas blocked a re-run.**
+- **2026-12-19, v2.0 public dev (legacy):** stratified pilot subsets (N=170 Gemini: gemini-3.1-flash-lite 0.5824 raw / 0.4615 canary; gemini-3.5-flash-lite 0.5529 / 0.4615; N=50 Groq: qwen/qwen3.8-27b 0.4600 / 0.2000; openai/gpt-oss-120b 0.4200 / 0.3000); all four negative canary drops; traces in `benchmark/traces/public_pilot_2026-12-19/`.
+- **2026-12-21, v2.2 public dev (corrected):** same keys/pilot sizes; N=170 Gemini: gemini-3.1-flash-lite 0.6118 raw / 0.5172 canary (−0.114 drop), gemini-3.5-flash-lite 0.4412 / 0.3448 (−0.116); N=50 Groq: qwen/qwen3.8-27b 0.4600 / 0.5714 (+0.130 on 7 canaries, noisy), openai/gpt-oss-120b 0.3600 / 0.2857 (−0.086); gpt-oss-20b failed HTTP 400 (excluded). Traces in `benchmark/traces/public_pilot_2026-12-21/` (also uploaded to this dataset repo under `public_pilot_traces_2026-12-21/`).
+- Rows with different N are **not** comparable as one ranking; canary counts are small (29 for N=170, 7 for N=50). Public-dev scores are not held-out. NEXUS-CausalBench **v3** (five-track exact benchmark) lives in the GitHub repository (`benchmark/causal_bench_v3_500.jsonl`, `benchmark/NEXUS_V3.md`) and has no frontier leaderboard yet.
 
 ## External audit (2026-12-20, relayed by a community reviewer's AI)
 
@@ -163,10 +157,10 @@ Findings reproduced and fixed/recorded:
 3. v2.0 Level 3 non-identifiability (v2.1 adds explicit `no_alcanza_la_informacion`
    with 16 witness pairs; 16% ambiguity rate under the search).
 4. Pilot leaderboard compared different N subsets and traces were not public
+   (traces now public; leaderboard shows N and is explicitly non-ranking across N).
 5. **Follow-up audit 2026-12-21:** v2.1 Level-5 token was derivable from the hidden base
    (85/85 non-canary solved by token lookup). Fixed in v2.2 (unique laws, opaque tokens,
    restricted probe values, experiment-quality metrics); v2.1 is superseded.
-   (traces now public; leaderboard shows N and is explicitly non-ranking across N).
 
 ## Usage
 

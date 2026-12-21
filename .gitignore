@@ -10,6 +10,8 @@ benchmark/private/
 benchmark/traces/*
 !benchmark/traces/public_pilot_2026-12-19/
 !benchmark/traces/public_pilot_2026-12-19/**
+!benchmark/traces/public_pilot_2026-12-21/
+!benchmark/traces/public_pilot_2026-12-21/**
 codigo/data/events.json
 documentacion/barrido_8m_v3_full/events_seed_*.json
 release/training/nexus_causal_50k/

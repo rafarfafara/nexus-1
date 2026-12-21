@@ -6,11 +6,11 @@
 
 - Primary category: **cs.AI**
 - Cross-list: **cs.MA**
-- Note: **v2.2** (`causal_bench_v2_2_500.jsonl`) is the corrected benchmark: v2.1 Levels 1-4 fixes plus hardened Level 5 (unique laws, opaque tokens, restricted probe values [0.15,0.85], experiment-quality metrics). v2.1 is superseded by the 2026-12-21 Level-5 token-leak self-audit; v2.0 is frozen legacy. Answer-masked files are NOT held-out. `nexus-causal` 1.1.0 is published on PyPI; a 1.2.0 local build adds v2.2 (upload pending authorization).
+- Note: **NEXUS-CausalBench v3** (`causal_bench_v3_500.jsonl`) is the five-track exact benchmark (qsd sensitivity, exact SCM ATE + abstention, backdoor adjustment sets, synthetic hidden-strategy observer, two-inhibitor opaque-token probes; commit-reveal private exams). **v2.2** is the corrected five-level benchmark (v2.1 Levels 1-4 fixes + hardened Level 5); v2.1 is superseded by the 2026-12-21 Level-5 token-leak self-audit; v2.0 is frozen legacy. Answer-masked files are NOT held-out. `nexus-causal` 1.2.0 is published on PyPI with v2.2 data; v3 files live in the repository.
 - Title: *NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Causal Benchmark, and a Living Evaluation Protocol*
 - Author: Rafael Argentino Romera Cordo
 - License recommendation: arXiv perpetual, non-exclusive license (author's choice)
-- Files: `nexus1.tex` (source), `NEXUS-1_Preprint.pdf` (compiled, 8 pages), `abstract.txt`, `metadata.json`
+- Files: `nexus1.tex` (source), `NEXUS-1_Preprint.pdf` (compiled, 9 pages), `abstract.txt`, `metadata.json`
 
 ## Steps (author)
 

@@ -1,10 +1,7 @@
 # NEXUS-CausalBench v2 (v2.2 corregido), "La Prueba Máxima"
 
-**Estado (actualizado):** generado, verificado y **publicado** como conjunto de
-desarrollo. No se corrió ningún modelo frontera todavía: requiere aprobación y
-keys. Repo: <https://github.com/rafarfafara/nexus-1> · Dataset:
-<https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> · DOI
-v1.0.0: <https://doi.org/10.5281/zenodo.25423451>.
+**Estado (actualizado 2026-12-21):** v2.2 generado y verificado offline (`tests/verificar_l5_v22.py`, `tests/verificar_ataques.py`, `tests/verificar_splits.py`, `tests/verificar_bench_v2.py`); v2.0 y v2.1 quedan congelados como legacy/superado. v2.2 está en el repo y en el build local `nexus-causal` 1.2.0; la subida a Hugging Face/PyPI está pendiente de autorización. El primer leaderboard real (2026-12-19) es un piloto sobre v2.0 público (N=170/50) y no es un ranking entre modelos; v2.1 y v2.2 aún no tienen resultados frontera. Repo: <https://github.com/rafarfafara/nexus-1> · Dataset:
+<https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> · DOI v1.0.0: <https://doi.org/10.5281/zenodo.25423451>.
 
 ## Splits: desarrollo, copia answer-masked y privado
 
@@ -188,10 +185,12 @@ Un revisor externo del repo público señaló, correctamente:
    privada solo si el administrador no publica `benchmark/private/`.
 2. **Nivel 5:** token derivado únicamente de la base oculta (4 tokens
    precomputables), estrategia trivial de sonda a 0, y sesiones MCP compartidas
-   por `universe_id`. **Mitigado parcialmente:** sesiones aisladas por
-   `session_id` con lock; documentada la limitación. **Pendiente de rediseño:**
-   leyes y parámetros independientes por universo, tokens opacos por sesión,
-   interacciones ocultas e hipótesis competidoras.
+   por `universe_id`. **Abordado en v2.2:** leyes únicas por universo,
+   tokens opacos derivados de la semilla del examen, sondas restringidas a
+   `[0.15, 0.85]` (sin atajo de 0), presupuesto estricto de 3, filtrado exacto
+   de hipótesis y métrica de ganancia de información; sesiones MCP legacy
+   siguen aisladas por `(session_id, universe_id)` con lock (store externo
+   multi-proceso queda como trabajo futuro).
 3. **Live Seed no crea mundos nuevos en los 5 niveles** → documentado
    explícitamente arriba y en README/dataset card. **Pendiente:** generador de
    mundos causales nuevos (grafos, ecuaciones, variables latentes, ruido,

@@ -52,14 +52,15 @@ Please give maintainers a **30-day window** to fix a critical shortcut before pu
 | Date | Reporter | Target | Finding | Tier | Issue/PR |
 |---|---|---|---|---|---|
 | 2026-12-20 | External reviewer (anonymous; relayed by a community reviewer) | v2.0 L4, v2.0 L3, answer-masked copy | Reproduced: L4 option-only shortcut 100/100 (incl. 15/15 canaries); L3 non-identifiability without abstention option; answer-masked 'blind' copy = same 500 public dev questions. Fixed/documented in v2.1 (`audit_v21_report.json`, `tests/verificar_ataques.py`). | Strong | audit_v21_report.json |
-| — | *No other verified reports yet — try to break v2.1!* | — | — | — | — |
+| - | *No other verified reports yet - try to break v2.2!* | - | - | - | - |
 
 ## Current mitigations already in place
 
 - 75 renamed-label canary items per 500-item v2 benchmark, reported separately as **canary accuracy** (an integrity check, not a capability correction).
 - Balanced 25 correct answers per letter A/B/C/D and 4 cause classes × 25 per level in v2; balanced 30/30/30/30 answer letters in m22_reflex.
-- Public dev set explicitly labelled as a development set; the old `blind` file was renamed `*_answer_masked.jsonl` and is explicitly documented as **the same 500 questions as dev, NOT held-out**. True held-out exams are generated with a private seed (`generar_split_privado.py --secret-seed <private>`); v3 exact SCM worlds are the new-worlds path.
+- Public dev set explicitly labelled as a development set; the old `blind` file was renamed `*_answer_masked.jsonl` and is explicitly documented as **the same 500 questions as dev, NOT held-out**. True held-out exams are generated with a private seed (`generar_split_privado.py --secret-seed <private>`, v2.2 Level 5 by default); v3 exact SCM worlds and the fresh private SCM exam are the new-worlds path.
 - v2.1 external-audit fixes: Level-4 option symmetry (v2.0 shortcut 100/100 → all tested option-only heuristics at chance, max 0.25); Level-3 explicit `no_alcanza_la_informacion` with 16/100 verified ambiguity witnesses; regression tests in `tests/verificar_ataques.py` and `benchmark/audit_shortcuts.py`.
+- v2.2 follow-up audit (2026-12-21): fixed a Level-5 token leak in v2.0/v2.1 (`universe_id` was publicly derivable from the hidden base; 85/85 non-canary L5 items solved by token lookup). v2.2 has 100/100 unique laws and opaque per-exam tokens, probe values restricted to [0.15, 0.85] (old `value=0` probe rejected), a strict 3-probe budget and information-gain experiment-quality metrics; legacy token lookup falls to chance (25/100). Regression: `tests/verificar_l5_v22.py`, `benchmark/audit_shortcuts.py`.
 - Pilot raw traces published in `benchmark/traces/public_pilot_2026-12-19/`; leaderboard shows N and does not treat mixed-N pilot subsets as a cross-model ranking.
 - Hidden-state leak checks in `tests/verificar_redteam.py`; numeric/answer checks in `tests/verificar_bench_v2.py`, `tests/verificar_traces_50k.py` and `tests/verificar_splits.py`.
 - The bot recomputes all metrics from traces and audits SHA-256 chains (`scripts/verify_leaderboard_submission.py`).

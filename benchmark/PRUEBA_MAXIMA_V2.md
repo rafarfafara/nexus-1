@@ -6,19 +6,22 @@ keys. Repo: <https://github.com/rafarfafara/nexus-1> · Dataset:
 <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> · DOI
 v1.0.0: <https://doi.org/10.5281/zenodo.25423451>.
 
-## Splits: desarrollo, ciego y privado
+## Splits: desarrollo, copia answer-masked y privado
 
 | Split | Archivo | Respuestas | Uso |
 |---|---|---|---|
 | Público dev | `benchmark/causal_bench_v2_500.jsonl` | **incluidas** (`answer`, `ground_truth`, `is_canary`) | desarrollo, análisis, demo; **no es un test held-out ni "sin contaminar"** |
-| Test ciego | `benchmark/causal_bench_v2_500_answer_masked.jsonl` | **ocultas** | evaluación held-out; la clave vive en `benchmark/private/v2_answer_key.json` (ignorado por git, generado con `python benchmark/export_splits.py`) |
+| Copia answer-masked (NO held-out) | `benchmark/causal_bench_v2_500_answer_masked.jsonl` | **ocultas en el archivo, pero recuperables del dev** | mismas 500 preguntas que el dev; la clave vive en `benchmark/private/v2_answer_key.json` (ignorado por git, generado con `python benchmark/export_splits.py`). Para held-out real usar Live Seed o mundos v3. |
 | Live Seed | `python benchmark/generar_split_privado.py --secret-seed N` | **ocultas** (nunca se publican) | examen privado fresco de 500 ítems (escrito en `benchmark/private/`) |
 
-El archivo ciego no incluye `answer`, `answer_letter`, `ground_truth`,
+La copia answer-masked no incluye `answer`, `answer_letter`, `ground_truth`,
 `is_canary`, `canary_alias` ni `item_sha256`/`sha256` (que comprometen la
-respuesta); cada fila lleva `blind_sha256` calculado solo sobre sus campos
-públicos. Para evaluar: `run_evals.py --bench ..._blind.jsonl --answer-key
-benchmark/private/v2_answer_key.json --run ...`.
+respuesta); cada fila lleva `masked_sha256` calculado solo sobre sus campos
+públicos. Repite las mismas preguntas que el dev público, así que **no es
+held-out**. Para evaluarla: `run_evals.py --bench ..._answer_masked.jsonl
+--answer-key benchmark/private/v2_answer_key.json --run ...`. v2.1
+(`causal_bench_v2_1_500.jsonl`) tiene su propia copia answer-masked y clave
+`benchmark/private/v21_answer_key.json`.
 
 ## Los 5 niveles: qué miden realmente
 
@@ -57,7 +60,7 @@ benchmark/private/v2_answer_key.json --run ...`.
 ## Archivos
 
 - `benchmark/generadores_niveles.py`: generador unificado de los 5 niveles.
-- `benchmark/export_splits.py`: separa dev público, test ciego sin respuestas y clave privada.
+- `benchmark/export_splits.py`: exporta dev público, copia answer-masked sin respuestas (v2.0 y v2.1; NO held-out) y clave privada.
 - `benchmark/causal_bench_v2_500_answer_masked.jsonl`: copia answer-masked (500 filas, mismas preguntas que dev, sin respuestas; NO held-out). v2.1: `causal_bench_v2_1_500.jsonl` y su copia answer-masked.
 - `benchmark/nivel2_campana.py`: campaña de ramas reales del Nivel 2 y export del pool.
 - `benchmark/data/nivel2_ramas_pool.json`: pool de ramas reales (≥25 por desenlace).
@@ -68,7 +71,7 @@ benchmark/private/v2_answer_key.json --run ...`.
 - `benchmark/generar_split_privado.py`: protocolo Live Seed.
 - `benchmark/build_full_bench.py --v2`: valida reglas anti-trampa y agrega `item_sha256`.
 - `benchmark/run_evals.py`: evaluador de 5 niveles, bucle agéntico, `--answer-key`
-  para el split ciego, trazas SHA-256, `leaderboard.json` (sección v2) y
+  para la copia answer-masked, trazas SHA-256, `leaderboard.json` (sección v2) y
   `benchmark/LEADERBOARD_V2.md`.
 - `mcp/nexus_mcp_server.py`: tool `run_probe_experiment` con presupuesto de 3
   sondas **aislado por `session_id`** (y `universe_id`) con lock.
@@ -105,8 +108,9 @@ Un revisor externo del repo público señaló, correctamente:
 
 1. **El split público revela respuestas** → el archivo público incluye `answer`,
    `ground_truth`, etc.; no puede llamarse "sin contaminar". **Mitigado:** se
-   renombró como conjunto de desarrollo, se agregó el split ciego sin respuestas
-   con clave privada y se actualizaron README/dataset card. La clave privada es
+   renombró como conjunto de desarrollo, se agregó una copia sin respuestas con
+   clave privada (renombrada `answer_masked` tras la auditoría 2026-12-20, porque
+   repite las preguntas del dev y NO es held-out) y se actualizaron README/dataset card. La clave privada es
    privada solo si el administrador no publica `benchmark/private/`.
 2. **Nivel 5:** token derivado únicamente de la base oculta (4 tokens
    precomputables), estrategia trivial de sonda a 0, y sesiones MCP compartidas
@@ -149,6 +153,7 @@ Un revisor externo del repo público señaló, correctamente:
   dificultad entre intervenciones es una propiedad del motor.
 - **Nivel 4:** las 4 revelaciones reales son `avoid`; `attract` es señuelo.
   `reflex_revelation` es una señal determinista; no se afirma conciencia.
-- **Publicación:** el split público (dev) está en Hugging Face; el split ciego y
-  los exámenes Live Seed se mantienen fuera del repo público. `causal_bench_v1.jsonl`
+- **Publicación:** el split público (dev) y las copias answer-masked (mismas
+  preguntas, NO held-out) están en Hugging Face y el repo; los exámenes Live Seed
+  se mantienen fuera del repo público. `causal_bench_v1.jsonl`
   (311 ítems) se conserva intacto.

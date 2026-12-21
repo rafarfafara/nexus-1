@@ -5,7 +5,7 @@ External researchers can submit verified trace files by Pull Request. The bot **
 ## Scope (important)
 
 - Automated PR verification covers the **public dev set** `benchmark/causal_bench_v2_500.jsonl` (500 items with answers). It is a development set: scores on it are **not** held-out claims.
-- The **blind split** (`causal_bench_v2_500_blind.jsonl` + private key) and **Live Seed** exams are organizer-run only; do not submit them as PR trace files.
+- The **answer-masked copies** (`*_answer_masked.jsonl` + private key) repeat the same 500 public dev questions with answers removed and are **NOT held-out**; **Live Seed** / fresh private-seed exams are organizer-run only; do not submit them as PR trace files.
 - The 75 renamed-label canary items are an **integrity diagnostic** (reported as "canary accuracy" / JSON key `score_ajustado_causalidad_pura`), not a scientific capability correction.
 
 ## Submit a model
@@ -55,5 +55,5 @@ python benchmark/canary_curve.py --write
 ## Honest limitations
 
 - A PR trace file proves "these are the traces whose hashes are in this file", not that a specific model produced them; reviewers should check `submitted_by`, provider/model naming and reproducibility. Organizers can re-run any submission at their discretion.
-- Public dev scores are not held-out and can reflect contamination. Use the blind split / Live Seed for held-out evaluation.
+- Public dev scores are not held-out and can reflect contamination. Use fresh private-seed exams (`benchmark/generar_split_privado.py --secret-seed <private>`) or v3 exact SCM worlds for held-out evaluation.
 - The bot is deterministic and offline: it makes no LLM calls and spends no API credits.

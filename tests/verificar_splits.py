@@ -33,6 +33,7 @@ SECRET = {"answer", "answer_letter", "ground_truth", "is_canary", "canary_alias"
           "item_sha256", "sha256"}
 
 assert not (B / "causal_bench_v2_500_blind.jsonl").exists(), "old blind file must stay removed/renamed"
+exported_keys = {}
 for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500"):
     dev = load(B / (stem + ".jsonl"))
     masked = load(B / (stem + "_answer_masked.jsonl"))
@@ -60,12 +61,19 @@ for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500"):
         assert k["answer"] == r["answer"] and k["answer_letter"] == r["answer_letter"]
         assert k["ground_truth"] == r["ground_truth"]
         assert k["is_canary"] == r["is_canary"]
+    # If a local private key exists (gitignored; absent in CI), it must match.
+    local_key = B / "private" / ("v2_answer_key.json" if stem == "causal_bench_v2_500" else "v21_answer_key.json")
+    if local_key.exists():
+        local = json.loads(local_key.read_text(encoding="utf-8"))
+        assert local["items"] == key["items"] and local["source_sha256"] == key["source_sha256"]
+    exported_keys[stem] = (key, key2)
 
-# run_evals can merge answer-masked + private key for evaluation.
+# run_evals can merge answer-masked + (temp-exported or local private) key for evaluation.
 re_mod = load_mod("run_evals", B / "run_evals.py")
 dev = load(B / "causal_bench_v2_500.jsonl")
 masked = load(B / "causal_bench_v2_500_answer_masked.jsonl")
-key_items = json.loads((B / "private" / "v2_answer_key.json").read_text(encoding="utf-8"))["items"]
+key_v2, _ = exported_keys["causal_bench_v2_500"]
+key_items = key_v2["items"]
 merged = re_mod.merge_answers(masked, key_items)
 assert len(merged) == 500 and all(r.get("answer") in r["choices"] for r in merged)
 assert sum(1 for r in merged if r["is_canary"]) == 75
@@ -75,11 +83,11 @@ res = re_mod.evaluate_v2(sample, lambda p: by_prompt[p]["choices"][by_prompt[p][
                          provider="mock", model="mock", workers=1)
 assert all(x["correct"] for x in res)
 raw_masked = (B / "causal_bench_v2_500_answer_masked.jsonl").read_text(encoding="utf-8")
-assert json.loads((B / "private" / "v2_answer_key.json").read_text(encoding="utf-8"))["source_sha256"] not in raw_masked
+assert key_v2["source_sha256"] not in raw_masked
 assert "benchmark/private/" in (ROOT / ".gitignore").read_text(encoding="utf-8")
-# v2.1 masked file also merges with its private key.
+# v2.1 masked file also merges with its (temp-exported or local private) key.
 m21 = load(B / "causal_bench_v2_1_500_answer_masked.jsonl")
-k21 = json.loads((B / "private" / "v21_answer_key.json").read_text(encoding="utf-8"))["items"]
+k21 = exported_keys["causal_bench_v2_1_500"][0]["items"]
 merged21 = re_mod.merge_answers(m21, k21)
 assert len(merged21) == 500 and sum(1 for r in merged21 if r["is_canary"]) == 75
 print("SPLITS: PASS", {"dev": 500, "answer_masked": 500, "same_questions_as_dev": True,

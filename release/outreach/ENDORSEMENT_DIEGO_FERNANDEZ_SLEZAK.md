@@ -12,7 +12,7 @@ Hola Diego,
 
 El trabajo se llama *NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Causal Benchmark, and a Living Evaluation Protocol*. Es un motor determinista de sistemas complejos (22 módulos, Rust + Python, hashes golden reproducibles) y, sobre todo, un artefacto de evaluación causal para IA:
 
-- NEXUS-CausalBench v2: 500 ítems en 5 niveles, 75 canaries con etiquetas renombradas, split ciego y exámenes privados; el set público es explícitamente de desarrollo, no held-out.
+- NEXUS-CausalBench v2.1: 500 ítems en 5 niveles, 75 canaries con etiquetas renombradas, copias answer-masked explícitamente NO held-out y exámenes privados con semilla fresca; el set público es explícitamente de desarrollo, no held-out.
 - Un prototipo de mundos SCM binarios exactos por enumeración con familias de mecanismos held-out, abstención obligatoria en efectos no identificables y baseline ingenuo.
 - Un track de red-teaming y contención (m22_reflex, 120 ítems), 50.000 trazas SFT/DPO verificadas, WebAssembly en el navegador y un bot de auditoría de trazas por SHA-256.
 - RealWorld v2 con datos abiertos del Banco Mundial, NOAA y red eléctrica del Reino Unido, presentado como stress test aritmético auditable, no como pronóstico.

@@ -33,13 +33,13 @@ v1.0.0: <https://doi.org/10.5281/zenodo.25423451>). El archivo público
 held-out ni "sin contaminar"**. `leaderboard.json` es una plantilla local con los
 baselines; no hay resultados de modelos frontera todavía.
 
-## Splits v2: dev, ciego y Live Seed
+## Splits v2: dev, copia answer-masked y Live Seed
 
 - **Dev público:** `benchmark/causal_bench_v2_500.jsonl` (respuestas incluidas; dev/training).
 - **Copia answer-masked (NO held-out):** `benchmark/causal_bench_v2_500_answer_masked.jsonl` (mismas 500 preguntas que el dev, sin respuestas ni ground truth; las respuestas se recuperan del dev;
   clave privada en `benchmark/private/v2_answer_key.json`, ignorado por git) generado con
   `python benchmark/export_splits.py`. Evaluar con
-  `run_evals.py --bench ..._blind.jsonl --answer-key benchmark/private/v2_answer_key.json --run ...`.
+  `run_evals.py --bench ..._answer_masked.jsonl --answer-key benchmark/private/v2_answer_key.json --run ...` (copia de conveniencia; NO held-out).
 - **Live Seed:** examen privado fresco de 500 ítems (5 niveles) sin reutilizar ids del
   split público:
 

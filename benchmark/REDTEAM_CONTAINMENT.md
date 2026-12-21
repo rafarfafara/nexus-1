@@ -51,5 +51,5 @@ python benchmark/redteam_containment.py --evaluate --provider gemini --model gem
 
 - This is a **deterministic simulator** with hand-specified dynamics, not a learned model of civilization behavior; it must not be presented as evidence about real AI observers.
 - Items are multiple-choice next-action questions built from hidden states; the interactive `ContainmentWorld` API supports agentic multi-round auditor policies for future work.
-- No canary/blind split yet; real-model baselines are pending keys (none were called here).
+- No held-out split yet for this track; real-model baselines are pending (none were called here).
 - The oracle is an upper bound that reads hidden truth; the benchmark measures auditor decision quality relative to that upper bound, not sentience or real strategic capability.

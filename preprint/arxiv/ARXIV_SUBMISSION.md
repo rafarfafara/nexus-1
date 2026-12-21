@@ -1,6 +1,6 @@
 # arXiv submission checklist — NEXUS-1 v1.1
 
-**Status: READY_LOCAL_NOT_SUBMITTED.** No arXiv account login, endorsement request or email was sent; these steps require the author. The PDF now includes the **first real leaderboard** (2026-12-19) on available successors of the requested legacy models, with deterministic stratified pilot subsets (N=170 Gemini, N=50 Groq) and the free-tier quota limits explained; the original legacy models were verified retired/unavailable. It also records that `nexus-causal` 1.0.0 and the 50k-trace dataset are published on PyPI and Hugging Face, while the `nexus1-core` crate is pending crates.io e-mail verification. If the full N=500 battery is completed before submission, update the results table/abstract first (see below). No mock or fabricated scores may be inserted.
+**Status: READY_LOCAL_NOT_SUBMITTED.** No arXiv account login, endorsement request or email was sent; these steps require the author. The PDF now includes the **first real leaderboard** (2026-12-19) on available successors of the requested legacy models, with deterministic stratified pilot subsets (N=170 Gemini, N=50 Groq) and the free-tier quota limits explained; the original legacy models were verified retired/unavailable. It also records that `nexus-causal` 1.1.0 and the 50k-trace dataset are published on PyPI and Hugging Face, while the `nexus1-core` crate is pending crates.io e-mail verification. If the full N=500 battery is completed before submission, update the results table/abstract first (see below). No mock or fabricated scores may be inserted.
 
 ## Target
 
@@ -10,7 +10,7 @@
 - Title: *NEXUS-1: Bit-Exact Deterministic Counterfactual Worlds, an Exact Causal Benchmark, and a Living Evaluation Protocol*
 - Author: Rafael Argentino Romera Cordo
 - License recommendation: arXiv perpetual, non-exclusive license (author's choice)
-- Files: `nexus1.tex` (source), `NEXUS-1_Preprint.pdf` (compiled, 6 pages), `abstract.txt`, `metadata.json`
+- Files: `nexus1.tex` (source), `NEXUS-1_Preprint.pdf` (compiled, 7 pages), `abstract.txt`, `metadata.json`
 
 ## Steps (author)
 
@@ -34,7 +34,7 @@ The verifier checks: metadata fields, abstract length, PDF first page contains D
 
 ## Honest content checks (already reflected in the PDF)
 
-- Public dev benchmark is labelled a development set; blind/Live Seed limits are stated.
+- Public dev benchmark is labelled a development set; answer-masked copies are explicitly NOT held-out and fresh private-seed exam limits are stated; v2.0 is frozen legacy after the 2026-12-20 audit and v2.1 fixes the Level-4 option shortcut and Level-3 abstention.
 - The real leaderboard is explicitly a public-dev pilot (N=170/50, not full 500) on available successors, with the retirement evidence for Gemini 2.5 Pro/Flash, DeepSeek-R1, QwQ-32B and Llama 3.3 70B and the failed GPT-OSS 20B run documented.
 - 50k traces and the `nexus-causal` PyPI package are published; the Rust crate package is built/verified, its token accepted, but crates.io publication is pending account e-mail verification.
 - m22_reflex and RealWorld v2 are labelled simulator/stress-test artifacts, not empirical claims.

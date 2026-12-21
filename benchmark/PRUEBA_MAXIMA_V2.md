@@ -42,7 +42,10 @@ held-out**. Para evaluarla: `run_evals.py --bench ..._answer_masked.jsonl
   clave en su máquina. Publicar la clave o un archivo `benchmark/private/` invalida
   el held-out. Recordá que la copia answer-masked **no es held-out** porque repite
   las preguntas del dev público: el held-out real es el examen de semilla privada
-  fresca o los mundos SCM v3.
+  fresca (`generar_split_privado.py`) o el examen de mundos SCM v3 nuevos
+  (`benchmark/generar_examen_scm_privado.py --secret-seed <privada> --n 60
+  --assert-fresh`, que emite preguntas sin respuestas y clave privada separada; ver
+  `tests/verificar_scm_privado.py`).
 
 ## Los 5 niveles: qué miden realmente
 

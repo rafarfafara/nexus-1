@@ -45,7 +45,7 @@ baselines; no hay resultados de modelos frontera todavía.
   split público:
 
 ```bash
-python benchmark/generar_split_privado.py --secret-seed <N> --assert-fresh
+python benchmark/generar_split_privado.py --assert-fresh
 ```
 
 El archivo queda en `benchmark/private/` (ignorado por git). Live Seed cambia selección,

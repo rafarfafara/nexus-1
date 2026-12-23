@@ -55,7 +55,7 @@ print(evaluate(items, solver_causal)["accuracy_tol"])
 
 ## Notes and limits
 
-- **Held-out:** none of the bundled public files is a held-out test. True held-out requires fresh questions/worlds generated with a private seed (`benchmark/generar_split_privado.py --secret-seed <private>` for v2.2, `benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh` for v3 with commit-reveal) or new exact SCM worlds.
+- **Held-out:** none of the bundled public files is a held-out test. True held-out requires fresh questions/worlds generated with a private seed (`benchmark/generar_split_privado.py` for v2.2, `benchmark/generar_examen_v3_privado.py --assert-fresh` for v3 with commit-reveal) or new exact SCM worlds.
 - The 75 renamed-label canary items are an integrity diagnostic, not a scientific capability correction.
 - See the repository for full documentation (`benchmark/NEXUS_V3.md`, `benchmark/PRUEBA_MAXIMA_V2.md`, `benchmark/audit_v21_report.json`), dataset and DOI.
 - License: Apache-2.0.

@@ -79,7 +79,7 @@ for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500"):
 import subprocess, tempfile
 tmp = Path(tempfile.mkdtemp(prefix="nexus_attack_private_"))
 out, repj = tmp / "priv.jsonl", tmp / "priv.json"
-r = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--secret-seed", "20261220",
+r = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--allow-weak-seed", "--secret-seed", "20261220",
                     "--out", str(out), "--report", str(repj), "--assert-fresh"], cwd=str(ROOT),
                    capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r.returncode == 0 and "frescura verificada" in r.stdout, (r.returncode, r.stdout[-500:], r.stderr[-500:])

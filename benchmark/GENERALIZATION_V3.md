@@ -63,7 +63,7 @@ frontdoor y responde con sobreconfianza en los 6 ítems no identificables.)
 python benchmark/causal_worlds.py --selftest
 python benchmark/causal_worlds.py --demo --n 24 --out /tmp/generalization_demo.json
 python tests/verificar_generalization.py
-python benchmark/generar_examen_scm_privado.py --secret-seed <privada> --n 60 --assert-fresh
+python benchmark/generar_examen_scm_privado.py --n 60 --assert-fresh
 python tests/verificar_scm_privado.py
 
 ```
@@ -81,7 +81,7 @@ python tests/verificar_scm_privado.py
   pregunta y clave, como en la copia answer-masked de v2, que NO es held-out; el held-out real usa semilla privada o mundos v3).
 - No está integrado a `run_evals.py` ni al benchmark v2 publicado, pero sí tiene un
   generador privado propio de examen held-out con mundos SCM nuevos
-  (`benchmark/generar_examen_scm_privado.py --secret-seed <privada> --assert-fresh`;
+  (`benchmark/generar_examen_scm_privado.py --assert-fresh`;
   ver `tests/verificar_scm_privado.py`). El Live Seed v2 sigue variando preguntas
   sobre pools fijos; este examen SCM v3 es la ruta de mundos nuevos.
 

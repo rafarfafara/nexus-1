@@ -13,7 +13,7 @@ v3 es un benchmark nuevo de 500 ítems (5 tracks × 100) con ground truth exacto
 |---|---|---|---|
 | Público dev | `benchmark/causal_bench_v2_500.jsonl` | **incluidas** (`answer`, `ground_truth`, `is_canary`) | desarrollo, análisis, demo; **no es un test held-out ni "sin contaminar"** |
 | Copia answer-masked (NO held-out) | `benchmark/causal_bench_v2_500_answer_masked.jsonl` | **ocultas en el archivo, pero recuperables del dev** | mismas 500 preguntas que el dev; la clave vive en `benchmark/private/v2_answer_key.json` (ignorado por git, generado con `python benchmark/export_splits.py`). Para held-out real usar Live Seed o mundos v3. |
-| Live Seed | `python benchmark/generar_split_privado.py --secret-seed N` | **ocultas** (nunca se publican) | examen privado fresco de 500 ítems (escrito en `benchmark/private/`) |
+| Live Seed | `python benchmark/generar_split_privado.py` | **ocultas** (nunca se publican) | examen privado fresco de 500 ítems (escrito en `benchmark/private/`) |
 
 La copia answer-masked no incluye `answer`, `answer_letter`, `ground_truth`,
 `is_canary`, `canary_alias` ni `item_sha256`/`sha256` (que comprometen la
@@ -52,7 +52,7 @@ congelado como superado porque su token de Nivel 5 se derivaba de la base oculta
   el held-out. Recordá que la copia answer-masked **no es held-out** porque repite
   las preguntas del dev público: el held-out real es el examen de semilla privada
   fresca (`generar_split_privado.py`) o el examen de mundos SCM v3 nuevos
-  (`benchmark/generar_examen_scm_privado.py --secret-seed <privada> --n 60
+  (`benchmark/generar_examen_scm_privado.py --n 60
   --assert-fresh`, que emite preguntas sin respuestas y clave privada separada; ver
   `tests/verificar_scm_privado.py`).
 
@@ -83,7 +83,7 @@ congelado como superado porque su token de Nivel 5 se derivaba de la base oculta
    evalúa con un evaluador léxico offline determinista (no es un LLM; no llama a
    APIs). Sirve para detectar pistas lingüísticas obvias; **no** certifica
    inmunidad frente a modelos entrenados. Umbral 28%.
-4. **Live Seed (`benchmark/generar_split_privado.py --secret-seed N`):** cambia
+4. **Live Seed (`benchmark/generar_split_privado.py`):** cambia
    selección de eventos/ventanas, escenarios del N3, señuelos y años del N4,
    mundos/etiquetas del N5, orden de opciones y canaries. **No** crea cinco mundos
    causales nuevos: los niveles 1–4 siguen usando los mismos pools reales
@@ -170,7 +170,7 @@ Un revisor externo (vía el reviewer de IA de un comunicador) auditó los archiv
 
 | Hallazgo | Verificación local | Estado |
 |---|---|---|
-| El archivo "blind" era la misma prueba que el dev público con respuestas tapadas | 500/500 ids, prompts y choices idénticos; respuestas recuperables del dev | **Corregido/documentado:** renombrado `causal_bench_v2_500_answer_masked.jsonl`, `split="public_answer_masked"`, avisos explícitos en README/card/paper; config HF `blind_test` eliminada. Held-out real = `generar_split_privado.py --secret-seed <privada>` o mundos v3. |
+| El archivo "blind" era la misma prueba que el dev público con respuestas tapadas | 500/500 ids, prompts y choices idénticos; respuestas recuperables del dev | **Corregido/documentado:** renombrado `causal_bench_v2_500_answer_masked.jsonl`, `split="public_answer_masked"`, avisos explícitos en README/card/paper; config HF `blind_test` eliminada. Held-out real = `generar_split_privado.py` o mundos v3. |
 | Nivel 4 v2.0 se resolvía mirando solo las opciones (año repetido + estrategia más repetida; opción sin fecha) | Regla reportada: **100/100** en v2.0 (incl. 15/15 canaries), reproducida en `benchmark/audit_shortcuts.py` | **Corregido en v2.1** (`causal_bench_v2_1_500.jsonl`, semilla 20261220): 4 opciones misma sintaxis, `sin_evento; none` presente en todos los ítems, años distintos, señuelos con las otras dos estrategias. Todos los heurísticos option-only probados ≤ 0.25. Regresión: `tests/verificar_ataques.py`. |
 | Nivel 3 v2.0 no garantiza identificabilidad y no ofrece abstención | Búsqueda de testigos: 16/100 ítems v2.1 tienen ley alternativa que reproduce todas las observaciones (6 decimales) y cambia el ganador | **Corregido en v2.1:** 3 escenarios + opción `no_alcanza_la_informacion`; testigos guardados en `ground_truth.ambiguity_witness`; tasa de ambigüedad reportada 16%. La búsqueda de testigos no prueba unicidad de los otros 84. |
 | Leaderboard piloto comparaba N=170 vs N=50 y las trazas no eran públicas | Confirmado en `benchmark/FRONTIER_PLAN.md` / `leaderboard.json` | **Mitigado:** trazas crudas públicas en `benchmark/traces/public_pilot_2026-12-19/`; leaderboard muestra N y aclara que no es un ranking entre subconjuntos; v2.0 queda legacy y v2.1 sin leaderboard frontera aún (cuotas gratuitas). |

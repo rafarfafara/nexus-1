@@ -52,7 +52,7 @@ The evaluator paces requests (`gemini` 4.4 s, `groq` 5.2 s per model), honours H
 
 - Small pilot N and canary counts (especially Groq N=50, 10 canaries) → wide uncertainty; not a scientific ranking.
 - Original target models could not be measured; successors/alternatives are not the same models.
-- Public dev set includes answers; contamination cannot be excluded. The old `blind` file was an answer-masked copy of the same dev questions (NOT held-out); true held-out requires fresh private-seed exams (`generar_split_privado.py --secret-seed <private>`) or v3 exact SCM worlds. This v2.0 pilot is **legacy**: 2026-12-20 audit found a v2.0 Level-4 option-only shortcut and Level-3 non-identifiability; fixed in v2.1 (`causal_bench_v2_1_500.jsonl`), which has no frontier results yet.
+- Public dev set includes answers; contamination cannot be excluded. The old `blind` file was an answer-masked copy of the same dev questions (NOT held-out); true held-out requires fresh private-seed exams (`generar_split_privado.py`) or v3 exact SCM worlds. This v2.0 pilot is **legacy**: 2026-12-20 audit found a v2.0 Level-4 option-only shortcut and Level-3 non-identifiability; fixed in v2.1 (`causal_bench_v2_1_500.jsonl`), which has no frontier results yet.
 - `gpt-oss-20b` failure and a few 429 retries are provider/API behavior; traces are exact, no results were invented.
 
 ## Post-run audit note (2026-12-20)

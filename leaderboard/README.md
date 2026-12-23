@@ -6,7 +6,7 @@ External researchers can submit verified trace files by Pull Request. The bot **
 
 - Automated PR verification covers the **public dev set only** (500 items with answers). The default is the **v3 five-track benchmark** `benchmark/causal_bench_v3_500.jsonl` (section `v3` in `leaderboard.json`, rendered in `benchmark/LEADERBOARD_V3.md`). Historical files are still accepted if a submission declares them: v2.2 (`causal_bench_v2_2_500.jsonl`, section `v2_2`), superseded v2.1 (`v2_1`; Level-5 token leak) and frozen legacy v2.0 (`v2`; Level-4 option shortcut).
 - Scores on public dev are **not** held-out claims and may reflect contamination.
-- The **answer-masked copies** (`*_answer_masked.jsonl` + private key) repeat the same 500 public dev questions with answers removed and are **NOT held-out**. **Live Seed** / fresh private-seed exams, the v3 commit-reveal private exam (`benchmark/generar_examen_v3_privado.py --secret-seed <private>`) and the private SCM exam are organizer-run only; do not submit them as PR trace files.
+- The **answer-masked copies** (`*_answer_masked.jsonl` + private key) repeat the same 500 public dev questions with answers removed and are **NOT held-out**. **Live Seed** / fresh private-seed exams, the v3 commit-reveal private exam (`benchmark/generar_examen_v3_privado.py`) and the private SCM exam are organizer-run only; do not submit them as PR trace files.
 - The 75 renamed-label canary items are an **integrity diagnostic** (reported as "canary accuracy" / primary JSON key `canary_accuracy`, deprecated legacy alias `score_ajustado_causalidad_pura`), not a scientific capability correction. Ambiguous responses (conflicting options/final formats) are marked incorrect and counted in `ambiguous_responses`/`ambiguous_rate`.
 
 ## Submit a model
@@ -67,5 +67,5 @@ python benchmark/canary_curve.py --write   # auto-selects v3, then v2_2, v2_1, e
 ## Honest limitations
 
 - A PR trace file proves "these are the traces whose hashes are in this file", not that a specific model produced them; reviewers should check `submitted_by`, provider/model naming and reproducibility. Organizers can re-run any submission at their discretion.
-- Public dev scores are not held-out and can reflect contamination. Use fresh private-seed exams (`benchmark/generar_split_privado.py --secret-seed <private>`), the v3 commit-reveal private exam (`benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh`) or v3 exact SCM worlds for held-out evaluation.
+- Public dev scores are not held-out and can reflect contamination. Use fresh private-seed exams (`benchmark/generar_split_privado.py`), the v3 commit-reveal private exam (`benchmark/generar_examen_v3_privado.py --assert-fresh`) or v3 exact SCM worlds for held-out evaluation.
 - The bot is deterministic and offline: it makes no LLM calls and spends no API credits.

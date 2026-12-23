@@ -63,9 +63,9 @@ Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:
 >    any answer can be recovered from the public dev file. The old `blind_test`
 >    name has been removed.
 > 2. **True held-out** requires fresh questions/worlds generated with a private seed:
->    `python benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh`
+>    `python benchmark/generar_examen_v3_privado.py --assert-fresh`
 >    (v3, with commit-reveal; never publish the seed/key before evaluation) or
->    `python benchmark/generar_split_privado.py --secret-seed <private>` (v2.2).
+>    `python benchmark/generar_split_privado.py` (v2.2).
 > 3. **v2.0 is frozen legacy** (Level-4 option-only shortcut 100/100; Level-3 no abstention). **v2.1 is superseded:** its Level-5 token was publicly derivable from the hidden base (85/85 non-canary L5 solved by token lookup). **v2.2** fixes the Level-5 token/zero-probe shortcuts; **v3** is the new five-track exact benchmark (recommended for new work).
 
 ## Files / configs
@@ -153,7 +153,7 @@ inhibitory base without probes (v2.1: 85/85 non-canary L5 items, 90/100 L5 overa
 - **Lexical blind filter** (`benchmark/blind_filter.py`): deterministic offline
   lexical check (not an LLM), threshold 28%; it does not certify immunity to
   trained models or other strategies (see the Level-4 audit).
-- **Live Seed / private exams:** `generar_split_privado.py --secret-seed N` changes
+- **Live Seed / private exams:** `generar_split_privado.py` changes
   candidate selection, windows, Level-3 scenarios/abstention witnesses, Level-4
   years/options, Level-5 worlds/labels, option order and canaries. It does **not**
   re-simulate 8M years of NEXUS-0 per seed; v3 exact SCM worlds are the new-worlds path.
@@ -188,7 +188,7 @@ python benchmark/run_evals.py --selftest
 python benchmark/run_evals.py --run --provider gemini --model <model> \
   --bench benchmark/causal_bench_v3_500.jsonl
 # v3 commit-reveal private exam (TRUE held-out; never publish key before run):
-python benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh
+python benchmark/generar_examen_v3_privado.py --assert-fresh
 # v2.2 public dev (for development; answers included):
 python benchmark/run_evals.py --run --provider gemini --model <model> \
   --bench benchmark/causal_bench_v2_2_500.jsonl
@@ -197,7 +197,7 @@ python benchmark/run_evals.py --run --provider gemini --model <model> \
   --bench benchmark/causal_bench_v2_2_500_answer_masked.jsonl \
   --answer-key benchmark/private/v22_answer_key.json
 # TRUE held-out: fresh private-seed exam (do not publish seed/exam/key):
-python benchmark/generar_split_privado.py --secret-seed <private> --assert-fresh
+python benchmark/generar_split_privado.py --assert-fresh
 ```
 
 ## Honest limitations

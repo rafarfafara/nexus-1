@@ -1,4 +1,10 @@
-"""Fresh private NEXUS-CausalBench v3 exam + commit-reveal commitments.
+"""Fresh private NEXUS-CausalBench v3.1 exam + commit-reveal commitments.
+
+Exams use `nexus_v31.py`: private v3.0 exams repeated the public Track 3 and leaked
+through the options (see `audit_v3.py`). The seed must be unguessable, because the
+exam itself is enough to test candidate seeds offline; omit --secret-seed to get 256
+random bits (stored only in the key file). Exams already committed with v3.0 can still
+be checked with --verify-reveal.
 
 Generates a new 500-item v3 exam from a secret seed (new SCM worlds with held-out
 mechanism families for tracks 2-3, new qsd/observer universes, new probe laws and
@@ -13,7 +19,7 @@ After the evaluation, reveal exam+key and verify with:
       --exam <exam.jsonl> --key <key.json> --commitment <commitment.json>
 
 Usage:
-  python benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh
+  python benchmark/generar_examen_v3_privado.py --assert-fresh
 """
 from __future__ import annotations
 
@@ -28,8 +34,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
 sys.path.insert(0, str(BENCH))
 import nexus_v3 as v3  # noqa: E402
+import nexus_v31 as v31  # noqa: E402
+import secret_seed as ss  # noqa: E402
 
-GENERATOR = "nexus-v3.0"
+GENERATOR = "nexus-v3.1"
 EXAM_KEYS = ("id", "nivel", "tarea", "track", "split", "year", "prompt", "choices", "interactive")
 
 
@@ -37,15 +45,17 @@ def sha_text(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
-def commitment_for(exam_sha: str, key_sha: str, n: int, split: str = "private_v3") -> str:
+def commitment_for(exam_sha: str, key_sha: str, n: int, split: str = "private_v3",
+                   generator: str = GENERATOR) -> str:
     return sha_text(v3.canon({
-        "generator": GENERATOR, "split": split, "n": int(n),
+        "generator": generator, "split": split, "n": int(n),
         "exam_sha256": exam_sha, "key_sha256": key_sha,
     }))
 
 
 def build_private_exam(secret_seed: int):
-    rows = v3.build_benchmark(int(secret_seed), split="private")
+    rows = v31.build_benchmark(int(secret_seed), split="private")
+    v31.check_ground_truth(rows)
     exam_rows, key_items = [], {}
     for r in rows:
         exam_rows.append({k: r[k] for k in EXAM_KEYS if k in r} | {"split": "private_v3"})
@@ -94,7 +104,8 @@ def verify_reveal(exam_path: Path, key_path: Path, commitment_path: Path) -> lis
     if key_sha != commit_obj.get("key_sha256"):
         problems.append("key_sha256 no coincide con commitment.json")
     recomputed = commitment_for(exam_sha, key_sha, int(commit_obj.get("n", 0)),
-                                commit_obj.get("split", "private_v3"))
+                                commit_obj.get("split", "private_v3"),
+                                commit_obj.get("generator", GENERATOR))
     if recomputed != commit_obj.get("commitment"):
         problems.append("commitment recalculado no coincide")
     rows = [json.loads(l) for l in exam_bytes.decode("utf-8").splitlines() if l.strip()]
@@ -128,7 +139,12 @@ def check_fresh(exam_rows, exam_text, secret_seed):
     if ids & pub_ids:
         problems.append("%d ids privados coinciden con el benchmark público v3" % len(ids & pub_ids))
     # Inspect private probe tokens/laws from the seed directly (exam rows are masked).
-    priv_full = v3.build_benchmark(int(secret_seed), split="private")
+    priv_full = v31.build_benchmark(int(secret_seed), split="private")
+    # Compare questions, not ids: ids hash the seed, so they differ even for repeated questions.
+    pub_bodies = {v31.prompt_body(r) for mod in (v3, v31) for r in mod.build_benchmark()}
+    repeated = sum(v31.prompt_body(r) in pub_bodies for r in exam_rows)
+    if repeated:
+        problems.append("%d preguntas privadas ya tienen respuesta publica" % repeated)
     p5 = [r for r in priv_full if r["nivel"] == 5]
     ptokens = {r["ground_truth"]["universe_id"] for r in p5}
     plaws = {v3.canon(r["ground_truth"]["probe_law"]) for r in p5}
@@ -150,7 +166,7 @@ def check_fresh(exam_rows, exam_text, secret_seed):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--secret-seed", type=int, default=None)
+    ss.add_seed_arguments(ap)
     ap.add_argument("--out", default="")
     ap.add_argument("--key-out", default="")
     ap.add_argument("--commitment-out", default="")
@@ -169,12 +185,12 @@ def main() -> int:
             return 3
         print("COMMIT-REVEAL VERIFY: PASS (exam+key match commitment; no answers in exam)")
         return 0
-    if a.secret_seed is None:
-        raise SystemExit("--secret-seed requerido (o usar --verify-reveal)")
+    a.secret_seed = ss.resolve_secret_seed(a.secret_seed, a.allow_weak_seed)
+    tag = ss.seed_tag(a.secret_seed)
     exam_text, key_text, commit_obj, report = build_private_exam(a.secret_seed)
-    out = Path(a.out) if a.out else BENCH / "private" / ("nexus_v3_privado_seed_%d.jsonl" % a.secret_seed)
-    key_out = Path(a.key_out) if a.key_out else BENCH / "private" / ("nexus_v3_privado_seed_%d_key.json" % a.secret_seed)
-    commit_out = Path(a.commitment_out) if a.commitment_out else BENCH / "private" / ("nexus_v3_privado_seed_%d_commitment.json" % a.secret_seed)
+    out = Path(a.out) if a.out else BENCH / "private" / ("nexus_v31_privado_%s.jsonl" % tag)
+    key_out = Path(a.key_out) if a.key_out else BENCH / "private" / ("nexus_v31_privado_%s_key.json" % tag)
+    commit_out = Path(a.commitment_out) if a.commitment_out else BENCH / "private" / ("nexus_v31_privado_%s_commitment.json" % tag)
     for p in (out, key_out, commit_out):
         p.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(exam_text, encoding="utf-8", newline="\n")
@@ -189,7 +205,7 @@ def main() -> int:
     report = dict(report, out=str(out), key_out=str(key_out), commitment_out=str(commit_out))
     if a.report:
         Path(a.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("examen v3 privado fresco:", report["n"], "items | commitment:", report["commitment"][:16],
+    print("examen v3.1 privado fresco:", report["n"], "items | commitment:", report["commitment"][:16],
           "| exam_sha256:", report["exam_sha256"][:16])
     print("clave privada:", key_out, "| commitment:", commit_out)
     print("SCM held-out families:", report["scm_families"],

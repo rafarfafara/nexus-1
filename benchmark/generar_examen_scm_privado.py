@@ -12,8 +12,8 @@ public dev/eval_heldout splits, and balances all four structural templates and
 all four mechanism families. All outputs default to gitignored benchmark/private/.
 
 Usage:
-  python benchmark/generar_examen_scm_privado.py --secret-seed <private>
-  python benchmark/generar_examen_scm_privado.py --secret-seed <private> --n 60 --assert-fresh
+  python benchmark/generar_examen_scm_privado.py
+  python benchmark/generar_examen_scm_privado.py --n 60 --assert-fresh
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ if str(BENCH) not in sys.path:
     sys.path.insert(0, str(BENCH))
 
 import causal_worlds as cw  # noqa: E402
+import secret_seed as ss  # noqa: E402
 
 PRIVATE_SPLIT = "private_scm_heldout"
 PUBLIC_DEMO_SEED = 2026
@@ -137,7 +138,7 @@ def check_fresh(exam_rows: list[dict], split: str = PRIVATE_SPLIT) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--secret-seed", type=int, required=True)
+    ss.add_seed_arguments(ap)
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--out", default="")
     ap.add_argument("--key-out", default="")
@@ -145,11 +146,13 @@ def main() -> int:
     ap.add_argument("--assert-fresh", action="store_true",
                     help="falla si ids/mundos SCM coinciden con el split publico o se filtran respuestas")
     a = ap.parse_args()
+    a.secret_seed = ss.resolve_secret_seed(a.secret_seed, a.allow_weak_seed)
+    tag = ss.seed_tag(a.secret_seed)
     exam_rows, key, report = build_exam(a.secret_seed, a.n)
     out = Path(a.out) if a.out else (
-        BENCH / "private" / ("nexus_gen3_privado_seed_%d.jsonl" % a.secret_seed))
+        BENCH / "private" / ("nexus_gen3_privado_%s.jsonl" % tag))
     key_out = Path(a.key_out) if a.key_out else (
-        BENCH / "private" / ("nexus_gen3_privado_seed_%d_key.json" % a.secret_seed))
+        BENCH / "private" / ("nexus_gen3_privado_%s_key.json" % tag))
     out.parent.mkdir(parents=True, exist_ok=True)
     key_out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("".join(canon(r) + "\n" for r in exam_rows), encoding="utf-8", newline="\n")

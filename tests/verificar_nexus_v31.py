@@ -1,0 +1,79 @@
+"""Verify v3.1: exact answers, no v3 shortcuts, unguessable seeds, honest submissions."""
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+B = ROOT / "benchmark"
+sys.path.insert(0, str(B))
+import audit_v3 as audit  # noqa: E402
+import nexus_v31 as v31  # noqa: E402
+import run_evals  # noqa: E402
+import secret_seed as ss  # noqa: E402
+
+
+def run(*args):
+    return subprocess.run([sys.executable, *map(str, args)], cwd=str(ROOT), capture_output=True,
+                          text=True, encoding="utf-8", errors="replace")
+
+
+# 1) Every answer recomputed independently, in public and private exams; deterministic.
+for seed, split in ((v31.PUBLIC_MASTER_SEED, "public"), (1 << 200, "private"), ((1 << 200) + 1, "private")):
+    rows = v31.build_benchmark(seed, split)
+    v31.check_ground_truth(rows)
+    assert len(rows) == 500 and rows == v31.build_benchmark(seed, split)
+
+# 2) Identifiability oracle on textbook graphs.
+bow = [("U", "X"), ("U", "Y"), ("X", "Y")]
+assert not v31.is_identifiable(["U", "X", "Y"], ["U"], bow)
+assert v31.is_identifiable(["U", "X", "Y"], [], bow)
+front = [("U", "X"), ("U", "Y"), ("X", "M"), ("M", "Y")]
+assert v31.is_identifiable(["U", "X", "M", "Y"], ["U"], front)
+assert not v31.is_identifiable(["U", "X", "M", "Y"], ["U"], front + [("X", "Y")])
+
+# 3) The audit still detects v3's flaws (so it is a real test) and v3.1 does not have them.
+res = audit.run(n_seeds=6)
+old, new = res["v3"], res["v3.1"]
+assert old["public_overlap"]["T3"] == 100 and not any(new["public_overlap"].values()), res
+assert old["attacks"]["T2 options only: decoy arithmetic"] > 70
+for name, acc in new["attacks"].items():
+    limit = 35 if "options only" in name or "first option" in name else 66
+    assert acc <= limit, (name, acc)
+
+# 4) Guessable seeds are recovered from the exam, hence refused; random ones are long.
+demo = audit.crack_demo()
+assert demo["recovered"] == demo["secret_like_a_date"]
+for script in ("generar_examen_v3_privado.py", "generar_split_privado.py", "generar_examen_scm_privado.py"):
+    r = run(B / script, "--secret-seed", "20260101")
+    assert r.returncode != 0 and "fuerza bruta" in r.stderr, (script, r.stderr[-300:])
+assert ss.resolve_secret_seed(None).bit_length() == 256
+
+# 5) Default private exam: random seed, fresh, and the seed appears in no public output.
+tmp = Path(tempfile.mkdtemp(prefix="nexus_v31_"))
+exam, key, commit = tmp / "exam.jsonl", tmp / "key.json", tmp / "commit.json"
+r = run(B / "generar_examen_v3_privado.py", "--out", exam, "--key-out", key,
+        "--commitment-out", commit, "--assert-fresh")
+assert r.returncode == 0, (r.stdout[-500:], r.stderr[-500:])
+seed = str(json.loads(key.read_text(encoding="utf-8"))["secret_seed"])
+for text in (exam.read_text(encoding="utf-8"), commit.read_text(encoding="utf-8"), r.stdout, r.stderr):
+    assert seed not in text
+
+# 6) A submission whose `got` does not follow from its raw responses is rejected.
+bench = B / "causal_bench_v3_500.jsonl"
+items = run_evals.load_jsonl(bench)
+traces = run_evals.evaluate_v2(items, lambda _p: "No tengo idea.", provider="test", model="forged")
+for t, item in zip(traces, items):
+    t.pop("trace_sha256")
+    t.update(got=item["answer"], correct=True)
+    t["trace_sha256"] = run_evals.sha256_text(run_evals.canon(t))
+(tmp / "traces.jsonl").write_text("".join(run_evals.canon(t) + "\n" for t in traces), encoding="utf-8")
+lb = json.loads((B / "leaderboard.json").read_text(encoding="utf-8"))
+(tmp / "submission.json").write_text(json.dumps({
+    "schema_version": 1, "model": "forged", "provider": "test", "benchmark": bench.name,
+    "bench_sha256": lb["v3"]["bench_sha256"]}), encoding="utf-8")
+r = run(ROOT / "scripts" / "verify_leaderboard_submission.py", "--submission-dir", tmp)
+assert r.returncode != 0 and "does not follow from raw_response" in r.stdout, r.stdout[-400:]
+
+print("NEXUS V3.1: PASS", new)

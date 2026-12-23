@@ -85,7 +85,7 @@ Hardened hidden-universe identification with **two inhibitory bases**:
 ## Private exam and commit-reveal
 
 ```bash
-python benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh
+python benchmark/generar_examen_v3_privado.py --assert-fresh
 # outputs exam JSONL (no answers/ground_truth), private key JSON and commitment.json
 # after the run:
 python benchmark/generar_examen_v3_privado.py --verify-reveal \
@@ -106,6 +106,36 @@ python tests/verificar_nexus_v3.py
 python benchmark/run_evals.py --run --provider gemini --model gemini-3.5-flash-lite \
   --bench benchmark/causal_bench_v3_500.jsonl
 ```
+
+## v3.1 (2026-12-23): private exams
+
+`audit_v3.py` answers without the intended reasoning. Mean accuracy over 10 private exams per version, 25% is chance:
+
+| Attack | v3 | v3.1 |
+|---|---:|---:|
+| T1 first option | 25.0% | 25.0% |
+| T2 options only: decoy arithmetic | 81.7% | 25.9% |
+| T2 options only: smallest magnitude | 22.1% | 26.9% |
+| T2 options only: middle magnitude | 31.0% | 25.1% |
+| T2 options only: largest magnitude | 21.9% | 23.0% |
+| T2 confounded estimate + 'U' rule | 73.0% | 42.0% |
+| T3 options only: largest set | 27.2% | 25.0% |
+| T3 drop descendants, take largest | 75.0% | 59.3% |
+| T4 copy action seen at same risk | 59.6% | 0.0% |
+| T4 copy last visible action | 56.8% | 34.8% |
+| T5 first option (no probes) | 25.0% | 25.0% |
+| T3 questions already public | 100.0% | 0.0% |
+| T4 questions already public | 2.8% | 0.0% |
+
+What changed in `nexus_v31.py`:
+
+- **Track 2:** nine graphs instead of four, and a latent variable no longer implies abstention. Each item offers the confounded estimate, the true effect of the same world and the true effect of a second world with the same confounded estimate, so options do not reveal the case.
+- **Track 3:** a random DAG per item. Options are always `{}`, one singleton, one pair and "none".
+- **Track 4:** the final risk varies and its action was never visible.
+- **Seeds:** at least 128 bits are required; by default 256 random bits are generated. Level-5 tokens are hashes of the seed, so an exam holder can test guesses offline. This applies to all three private generators.
+- **`--assert-fresh`** compares questions. It used to compare ids, which hash the seed and therefore always differed.
+
+Still open: discarding descendants of X and taking the largest remaining set solves more than half of Track 3; Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The public dev file is still v3.0, and so are its shortcuts.
 
 ## Honest limits
 

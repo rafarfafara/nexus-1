@@ -188,7 +188,7 @@ assert len({uid for uid, _, _ in results}) == 16
 # Private exam default rotates to v2.2 L5 with tokens disjoint from public v2.2.
 tmp = Path(tempfile.mkdtemp(prefix="nexus_v22_private_"))
 outp = tmp / "priv.jsonl"
-r = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--secret-seed", "424242",
+r = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--allow-weak-seed", "--secret-seed", "424242",
                     "--out", str(outp), "--assert-fresh"], cwd=str(ROOT), capture_output=True,
                    text=True, encoding="utf-8", errors="replace")
 assert r.returncode == 0 and "frescura verificada" in r.stdout, (r.stdout[-600:], r.stderr[-600:])
@@ -199,12 +199,12 @@ assert not ({x["ground_truth"]["universe_id"] for x in p5} & tokens)
 assert all(pu.verify_baseline_symmetric_v22(x["ground_truth"]["probe_law"]) for x in p5)
 # Same seed is deterministic; different seed rotates tokens/laws.
 outp2 = tmp / "priv2.jsonl"
-r2 = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--secret-seed", "424242",
+r2 = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--allow-weak-seed", "--secret-seed", "424242",
                      "--out", str(outp2)], cwd=str(ROOT), capture_output=True, text=True,
                     encoding="utf-8", errors="replace")
 assert r2.returncode == 0 and outp2.read_bytes() == outp.read_bytes()
 outp3 = tmp / "priv3.jsonl"
-r3 = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--secret-seed", "424243",
+r3 = subprocess.run([sys.executable, str(B / "generar_split_privado.py"), "--allow-weak-seed", "--secret-seed", "424243",
                      "--out", str(outp3)], cwd=str(ROOT), capture_output=True, text=True,
                     encoding="utf-8", errors="replace")
 assert r3.returncode == 0

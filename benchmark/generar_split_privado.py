@@ -1,8 +1,8 @@
-"""Protocolo Live Seed: genera un examen privado fresco con --secret-seed N.
+"""Protocolo Live Seed: genera un examen privado fresco con una semilla secreta.
 
 Uso:
-  python benchmark/generar_split_privado.py --secret-seed 20260101
-  python benchmark/generar_split_privado.py --secret-seed 20260101 --out <ruta.jsonl>
+  python benchmark/generar_split_privado.py                    # semilla aleatoria de 256 bits
+  python benchmark/generar_split_privado.py --out <ruta.jsonl>
 
 Examen HELD-OUT real: el examen privado usa el mismo esquema que el split publico
 (500 items, 5 niveles) pero cambia, de forma determinista con la semilla secreta,
@@ -28,11 +28,12 @@ if str(BENCH) not in sys.path:
     sys.path.insert(0, str(BENCH))
 
 import generadores_niveles as gn  # noqa: E402
+import secret_seed as ss  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--secret-seed", type=int, required=True)
+    ss.add_seed_arguments(ap)
     ap.add_argument("--out", default="")
     ap.add_argument("--report", default="")
     ap.add_argument("--no-blind", action="store_true")
@@ -41,8 +42,9 @@ def main():
     ap.add_argument("--assert-fresh", action="store_true",
                     help="falla si algun id/hash coincide con el split publico")
     a = ap.parse_args()
+    a.secret_seed = ss.resolve_secret_seed(a.secret_seed, a.allow_weak_seed)
     out = Path(a.out) if a.out else (BENCH / "private" /
-                                     ("nexus_causalbench_privado_seed_%d.jsonl" % a.secret_seed))
+                                     ("nexus_causalbench_privado_%s.jsonl" % ss.seed_tag(a.secret_seed)))
     out.parent.mkdir(parents=True, exist_ok=True)
     use_v22 = not a.legacy_l5
     rows, reports = gn.build_benchmark(a.secret_seed, split="private", use_blind=not a.no_blind,

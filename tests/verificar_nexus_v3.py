@@ -15,6 +15,7 @@ B = ROOT / "benchmark"
 sys.path.insert(0, str(B))
 sys.path.insert(0, str(ROOT / "codigo"))
 import nexus_v3 as v3  # noqa: E402
+import nexus_v31 as v31  # noqa: E402
 import probe_universe as pu  # noqa: E402
 from core import meta_qsd as mq  # noqa: E402
 
@@ -214,7 +215,7 @@ assert len({uid for uid, _, _ in res}) == 16
 # ---------- Private v3 exam + commit-reveal ----------
 tmp = Path(tempfile.mkdtemp(prefix="nexus_v3_priv_"))
 exam, keyf, commitf, repf = tmp / "exam.jsonl", tmp / "key.json", tmp / "commitment.json", tmp / "report.json"
-r = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--secret-seed", "555444",
+r = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--allow-weak-seed", "--secret-seed", "555444",
                     "--out", str(exam), "--key-out", str(keyf), "--commitment-out", str(commitf),
                     "--report", str(repf), "--assert-fresh"], cwd=str(ROOT), capture_output=True,
                    text=True, encoding="utf-8", errors="replace")
@@ -231,7 +232,7 @@ for row in exam_rows:
     assert row["split"] == "private_v3" and row["id"] in key["items"]
     assert key["items"][row["id"]]["ground_truth"]
 # Key matches regenerated private benchmark.
-ref = v3.build_benchmark(555444, "private")
+ref = v31.build_benchmark(555444, "private")
 ref_by = {x["id"]: x for x in ref}
 for row in exam_rows:
     assert row["prompt"] == ref_by[row["id"]]["prompt"]
@@ -249,7 +250,7 @@ r = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--
                    cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r.returncode != 0 and "ERROR" in r.stdout, r.stdout[-400:]
 # Same seed deterministic; different seed rotates exam/tokens/laws.
-r2 = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--secret-seed", "555444",
+r2 = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--allow-weak-seed", "--secret-seed", "555444",
                      "--out", str(tmp / "exam2.jsonl"), "--key-out", str(tmp / "key2.json"),
                      "--commitment-out", str(tmp / "commit2.json")], cwd=str(ROOT), capture_output=True,
                     text=True, encoding="utf-8", errors="replace")

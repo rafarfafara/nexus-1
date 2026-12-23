@@ -132,6 +132,10 @@ def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None 
             fail("correct field mismatch for %s (got=%r expected=%r)" % (tid, got, r.get("answer")))
         if got is not None and got not in (r.get("choices") or []):
             fail("got is not one of the item choices for %s" % tid)
+        # `got` is written by the submitter: it must follow from the raw response.
+        parsed = run_evals.extract_answer_ex(t.get("raw_response"), r.get("choices") or [])["answer"]
+        if parsed != got:
+            fail("got does not follow from raw_response for %s (got=%r parsed=%r)" % (tid, got, parsed))
         tt = dict(t)
         tt["correct"] = correct
         verified.append(tt)

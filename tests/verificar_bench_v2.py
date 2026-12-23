@@ -195,7 +195,7 @@ print("V2 BLIND FILTER: PASS | 0 items contaminados | <=28% ciego en niveles 1-4
 tmp = Path(tempfile.mkdtemp(prefix="nexus_v2_private_"))
 out = tmp / "privado_777.jsonl"
 rep = tmp / "privado_777.json"
-cmd = [sys.executable, str(B / "generar_split_privado.py"), "--secret-seed", "777",
+cmd = [sys.executable, str(B / "generar_split_privado.py"), "--allow-weak-seed", "--secret-seed", "777",
        "--out", str(out), "--report", str(rep), "--assert-fresh"]
 r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r.returncode == 0, (r.returncode, r.stdout[-800:], r.stderr[-800:])

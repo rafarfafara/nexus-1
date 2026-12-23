@@ -107,7 +107,7 @@ def cmd_selftest(args) -> int:
     if info.get("v3"):
         assert info["v3"]["sha256"].startswith("52128cbd65989c71"), info["v3"]["sha256"]
         assert info["v3_answer_masked"]["items"] == 500
-    for key, sha in (("v3_1", "c90549974af46c78"), ("v3_1_en", "254c83a74644b3e5")):
+    for key, sha in (("v3_1", "17fd77455e6246cf"), ("v3_1_en", "3b9bdda272fc4693")):
         assert info[key]["sha256"].startswith(sha) and info[key]["canaries"] == 75, key
         assert info[key]["items"] == info[key + "_answer_masked"]["items"] == 500, key
     from . import make

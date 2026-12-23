@@ -57,6 +57,8 @@ PROVIDERS = {
     "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"),
     "groq": ("GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions"),
     "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"),
+    # OpenAI-compatible server on this machine, e.g. llama.cpp. It needs no key.
+    "local": (None, "http://127.0.0.1:8080/v1/chat/completions"),
 }
 CATEGORIES = {1: "correlacion", 2: "contrafactual", 3: "meta_qsd", 4: "evasion", 5: "interactivo"}
 LEVEL_NAMES = {1: "Nivel 1 Observación", 2: "Nivel 2 Intervención", 3: "Nivel 3 Meta-QSD",
@@ -390,9 +392,11 @@ def call_provider(provider, model, prompt, max_retries=8):
     """Real call only if the API key is in the environment (external action approved).
     Paces requests per (provider, model), honors HTTP 429 retry delays and retries transient errors."""
     key_var, endpoint = PROVIDERS[provider]
-    key = os.environ.get(key_var)
+    key = os.environ.get(key_var) if key_var else "none"
     if not key:
         raise RuntimeError("Falta %s; no se llama a %s" % (key_var, provider))
+    if provider == "local":
+        endpoint = os.environ.get("NEXUS_LOCAL_URL", endpoint)
     if provider == "gemini":
         url = endpoint % model
         payload = {"contents": [{"parts": [{"text": prompt}]}],
@@ -415,7 +419,7 @@ def call_provider(provider, model, prompt, max_retries=8):
     for attempt in range(max_retries + 1):
         _pace(provider, model)
         try:
-            j = _http_post(url, payload, headers)
+            j = _http_post(url, payload, headers, timeout=3600 if provider == "local" else 60)
             return extract(j)
         except urllib.error.HTTPError as e:
             last = e
@@ -436,6 +440,20 @@ def call_provider(provider, model, prompt, max_retries=8):
                 continue
             raise
     raise last
+
+
+STEP_BY_STEP = {
+    "Answer with the letter only (A, B, C or D).":
+        "Think step by step. End with the letter of your answer (A, B, C or D) in \\boxed{}.",
+    "Responde solo la letra (A, B, C o D).":
+        "Piensa paso a paso. Termina con la letra de tu respuesta (A, B, C o D) en \\boxed{}.",
+}
+
+
+def step_by_step(prompt):
+    """Same question, but the last line asks for the reasoning instead of the letter only."""
+    body, _, last = prompt.rstrip().rpartition("\n")
+    return body + "\n" + STEP_BY_STEP[last]
 
 
 def evaluate_items(items, call_fn):
@@ -763,7 +781,7 @@ def canary_drop(canary, no_canary):
             "distinguishable": bool(lo > 0 or hi < 0)}
 
 
-# v3.1 Track 2: the other half of the items is answered by the graph alone.
+# v3.1 Track 2: the other half needs only the graph and the unadjusted difference.
 ADJUSTED_CAUSES = ("confounded", "frontdoor")
 
 
@@ -1246,6 +1264,9 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--per-level", type=int, default=0,
                     help="muestra determinísticamente N items por nivel (estratificado; p.ej. pilots por rate-limit)")
+    ap.add_argument("--workers", type=int, default=2, help="llamadas simultáneas")
+    ap.add_argument("--step-by-step", action="store_true",
+                    help="pide razonar antes de responder (niveles 1-4); se informa como otro modelo")
     ap.add_argument("--resume", action="store_true",
                     help="reanuda desde el archivo .progress con trazas ya completadas del mismo provider/model")
     ap.add_argument("--answer-key", default="",
@@ -1294,26 +1315,32 @@ def main():
         rows = sampled
     if a.limit:
         rows = rows[: a.limit]
-    safe_model = re.sub(r"[^A-Za-z0-9_.-]+", "_", a.model)
+    ask = lambda p: call_provider(a.provider, a.model, p)  # noqa: E731
+    label = a.model
+    if a.step_by_step:
+        if 5 in wanted:
+            raise SystemExit("--step-by-step no se aplica al nivel 5: usá --levels 1,2,3,4")
+        ask = lambda p: call_provider(a.provider, a.model, step_by_step(p))  # noqa: E731
+        label = a.model + " (step by step)"
+    safe_model = re.sub(r"[^A-Za-z0-9_.-]+", "_", label).strip("_")
     traces_out = Path(a.traces_out) if a.traces_out else (
         TRACES_DIR / ("eval_traces_%s_%s.jsonl" % (a.provider, safe_model)))
     progress_path = traces_out.with_name(traces_out.name + ".progress")
-    traces = evaluate_v2(rows, lambda p: call_provider(a.provider, a.model, p),
-                         provider=a.provider, model=a.model, blind_check=a.blind_check,
-                         progress_path=progress_path, resume=a.resume)
+    traces = evaluate_v2(rows, ask, provider=a.provider, model=label, blind_check=a.blind_check,
+                         workers=a.workers, progress_path=progress_path, resume=a.resume)
     summary = summarize(traces)
     summary["provider"] = a.provider
-    summary["model"] = a.model
+    summary["model"] = label
     Path(a.out).write_text(json.dumps({"summary": summary, "n": len(traces)},
                                       ensure_ascii=False, indent=2), encoding="utf-8")
-    save_traces(traces, traces_out, a.provider, a.model)
+    save_traces(traces, traces_out, a.provider, label)
     try:
         progress_path.unlink()
     except FileNotFoundError:
         pass
     sec_name = leaderboard_section_for_bench(a.bench)
     md_path = Path(a.md) if a.md else default_md_for_section(sec_name)
-    entry = update_leaderboard(summary, a.provider, a.model, all_rows, traces,
+    entry = update_leaderboard(summary, a.provider, label, all_rows, traces,
                                lb_path=Path(a.leaderboard), md_path=md_path,
                                bench_path=Path(a.bench), section=sec_name)
     print("evaluados:", len(traces), "| raw_score:", summary["score_bruto"],

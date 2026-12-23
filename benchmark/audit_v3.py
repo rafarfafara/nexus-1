@@ -12,8 +12,12 @@ from __future__ import annotations
 
 import argparse
 import collections
+import concurrent.futures
+import functools
 import hashlib
 import json
+import multiprocessing
+import os
 import random
 import sys
 import time
@@ -85,6 +89,20 @@ def adj_common_causes(r):
     return next((t for t, s in sets.items() if s == pick), v3.NONE_OPTION)
 
 
+def adj_ignore_colliders(r):
+    """Smallest offered set that cuts every path into X, as if colliders did not block.
+
+    Unlike the rules above it follows whole paths: it lacks one idea, not the graph.
+    """
+    gt = r["ground_truth"]
+    edges, hidden = [tuple(e) for e in gt["edges"]], set(gt["latent_nodes"])
+    bad = v3.graph_descendants(edges, "X")
+    paths = [set(p[1:-1]) for p in v3._simple_paths(edges, "X", "Y") if (p[1], "X") in edges]
+    good = [t for t, s in gt["option_sets_canonical"].items() if s is not None
+            and not set(s) & (bad | hidden) and all(p & set(s) for p in paths)]
+    return min(good, key=lambda t: len(gt["option_sets_canonical"][t])) if good else v3.NONE_OPTION
+
+
 # --- Track 4 ----------------------------------------------------------------
 def obs_same_risk(r):
     """Copy the action already seen at the final risk (no strategy inference)."""
@@ -112,7 +130,8 @@ ATTACKS = {
         "confounded estimate + 'U' rule": ate_naive},
     3: {"options only: largest set": adj_largest,
         "drop descendants, take largest": adj_no_descendants,
-        "adjust for direct common causes": adj_common_causes},
+        "adjust for direct common causes": adj_common_causes,
+        "block every path, ignoring colliders": adj_ignore_colliders},
     4: {"copy action seen at same risk": obs_same_risk,
         "copy last visible action": obs_last},
     1: {"first option": always_first},
@@ -170,37 +189,68 @@ def surface(r):
     return _canonical(r)
 
 
+def _local_view(edges, latent, nodes):
+    """Role of each variable around X and Y, plus the graph size; no other arrow is seen."""
+    edges, latent = {tuple(e) for e in edges}, set(latent)
+    below = v3.graph_descendants(list(edges), "X")
+    roles = {v: (v in latent, (v, "X") in edges, (v, "Y") in edges, ("X", v) in edges, ("Y", v) in edges, v in below)
+             for v in nodes if v not in ("X", "Y")}
+    return roles, str((sorted(roles.values()), ("X", "Y") in edges, len(edges)))
+
+
+def local_view(r):
+    """Everything the matched groups of v3.1 hold constant (matched_graphs.py)."""
+    gt = r["ground_truth"]
+    if r["nivel"] == 2:
+        dag = gt["full_dag"]
+        _roles, view = _local_view(dag["edges"], dag["latent"], dag["nodes"])
+        return [(view, k) for k in _ranks(r, lambda c: abs(float(c) - gt["naive_ate"]))]
+    if r["nivel"] == 3:
+        roles, view = _local_view(gt["edges"], gt["latent_nodes"], gt["nodes"])
+        sets = [gt["option_sets_canonical"][c] for c in r["choices"]]
+        shown = [None if s is None else sorted(str(roles.get(v, v)) for v in s) for s in sets]
+        return [(view, str(sorted(map(str, shown))), str(s)) for s in shown]
+    return surface(r)
+
+
 def learned_table(exams, features):
-    """Leave-one-exam-out accuracy per track of a lookup table over `features`."""
+    """Leave-one-exam-out accuracy per track of a lookup table over the features of each option."""
     counts = []
-    for rows in exams:
+    for rows, feats in zip(exams, features):
         c = collections.Counter()
-        for r in rows:
-            for f, choice in zip(features(r), r["choices"]):
+        for r, fs in zip(rows, feats):
+            for f, choice in zip(fs, r["choices"]):
                 c[(r["nivel"], f, "n")] += 1
                 c[(r["nivel"], f, "ok")] += choice == r["answer"]
         counts.append(c)
     total, hits = sum(counts, collections.Counter()), collections.Counter()
-    for rows, own in zip(exams, counts):
-        for r in rows:
-            def rate(f, key=r["nivel"], own=own):
-                ok, n = (total[(key, f, k)] - own[(key, f, k)] for k in ("ok", "n"))
-                return (ok + 1) / (n + 4)
-            fs = features(r)
-            best = max(range(len(fs)), key=lambda i: rate(fs[i]))
-            hits[r["nivel"]] += r["choices"][best] == r["answer"]
+    for rows, feats, own in zip(exams, features, counts):
+        for r, fs in zip(rows, feats):
+            rates = []
+            for f in fs:
+                ok, n = (total[(r["nivel"], f, k)] - own[(r["nivel"], f, k)] for k in ("ok", "n"))
+                rates.append((ok + 1) / (n + 4))
+            hits[r["nivel"]] += r["choices"][rates.index(max(rates))] == r["answer"]
     return {t: round(hits[t] / len(exams), 1) for t in range(1, 6)}
 
 
+@functools.lru_cache(maxsize=None)
+def _public_questions(name):
+    return {(r["nivel"], _neutral(r)) for r in VERSIONS[name].build_benchmark()}
+
+
+def _neutral(r):
+    """Question text with canary names undone."""
+    text = v31.prompt_body(r)
+    for canonical, shown in (r["ground_truth"].get("canary_alias") or {}).items():
+        text = text.replace(shown, canonical)
+    return text
+
+
 def public_overlap(mod, rows):
-    """Items per track whose question already has a public answer (canary names undone)."""
-    def norm(r):
-        text = v31.prompt_body(r)
-        for canonical, shown in (r["ground_truth"].get("canary_alias") or {}).items():
-            text = text.replace(shown, canonical)
-        return text
-    public = {(r["nivel"], norm(r)) for r in mod.build_benchmark()}
-    return {t: sum((t, norm(r)) in public for r in rows if r["nivel"] == t) for t in range(1, 6)}
+    """Items per track whose question already has a public answer."""
+    public = _public_questions(next(k for k, m in VERSIONS.items() if m is mod))
+    return {t: sum((t, _neutral(r)) in public for r in rows if r["nivel"] == t) for t in range(1, 6)}
 
 
 def crack_seed(exam_prompts, candidates):
@@ -213,23 +263,39 @@ def crack_seed(exam_prompts, candidates):
     return None
 
 
-def run(n_seeds=10, base=0):
+TABLES = {"options only: learned table": options_only, "surface features: learned table": surface,
+          "local view: learned table": local_view}
+
+
+def _exam(job):
+    """One exam reduced to what the audit needs: (rule hits, overlap, features per table)."""
+    name, base, i = job
+    # Fixed 256-bit seeds: reproducible, and never used for a real exam.
+    rows = VERSIONS[name].build_benchmark(int(v3.hkey("audit", base, i), 16), "private")
+    hits = {(t, label): sum(fn(r) == r["answer"] for r in rows if r["nivel"] == t)
+            for t in ATTACKS for label, fn in ATTACKS[t].items()}
+    slim = [{"nivel": r["nivel"], "choices": r["choices"], "answer": r["answer"]} for r in rows]
+    return hits, public_overlap(VERSIONS[name], rows), slim, {k: [fn(r) for r in rows] for k, fn in TABLES.items()}
+
+
+def run(n_seeds=10, base=0, workers=None):
+    jobs = [(name, base, i) for name in VERSIONS for i in range(n_seeds)]
+    if "fork" in multiprocessing.get_all_start_methods():
+        with concurrent.futures.ProcessPoolExecutor(
+                workers or min(4, os.cpu_count() or 1), multiprocessing.get_context("fork")) as pool:
+            done = list(pool.map(_exam, jobs))
+    else:                                       # Windows would import the calling script again
+        done = [_exam(job) for job in jobs]
     out = {}
-    for name, mod in VERSIONS.items():
-        # Fixed 256-bit seeds: reproducible, and never used for a real exam.
-        exams = [mod.build_benchmark(int(v3.hkey("audit", base, i), 16), "private") for i in range(n_seeds)]
-        res = {"attacks": {}, "public_overlap": {}}
-        for track in sorted(ATTACKS):
-            for label, fn in ATTACKS[track].items():
-                hits = [sum(fn(r) == r["answer"] for r in rows if r["nivel"] == track) for rows in exams]
-                res["attacks"]["T%d %s" % (track, label)] = round(sum(hits) / len(hits), 1)
-        for label, fn in (("options only: learned table", options_only), ("surface features: learned table", surface)):
-            for track, pct in learned_table(exams, fn).items():
-                res["attacks"]["T%d %s" % (track, label)] = pct
-        overlaps = [public_overlap(mod, rows) for rows in exams]
-        for t in range(1, 6):
-            res["public_overlap"]["T%d" % t] = round(sum(o[t] for o in overlaps) / n_seeds, 1)
-        out[name] = res
+    for v, name in enumerate(VERSIONS):
+        part = done[v * n_seeds:(v + 1) * n_seeds]
+        attacks = {"T%d %s" % k: round(sum(p[0][k] for p in part) / n_seeds, 1) for k in part[0][0]}
+        for label in TABLES:
+            for track, pct in learned_table([p[2] for p in part], [p[3][label] for p in part]).items():
+                if track in (2, 3) or not label.startswith("local view"):
+                    attacks["T%d %s" % (track, label)] = pct
+        out[name] = {"attacks": attacks, "public_overlap": {
+            "T%d" % t: round(sum(p[1][t] for p in part) / n_seeds, 1) for t in range(1, 6)}}
     return out
 
 

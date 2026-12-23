@@ -1,6 +1,6 @@
 # NEXUS-CausalBench v3 — five-track exact benchmark ("con esteroides")
 
-> **Superseded by v3.1 (2026-12-23), the default benchmark.** Files: `causal_bench_v3_1_500.jsonl` (Spanish, SHA-256 `c90549974af46c78c263e444225892aca389dd1dbc226e82e32474d3b3106cb9`) and `causal_bench_v3_1_en_500.jsonl` (English, `254c83a74644b3e5ad90f7cb665a1196ab0350c89b728d623101e844ae1b3a6e`), written by `python benchmark/nexus_v31.py --write-public`. See the v3.1 section below. v3.0 stays frozen.
+> **Superseded by v3.1 (2026-12-23), the default benchmark.** Files: `causal_bench_v3_1_500.jsonl` (Spanish, SHA-256 `17fd77455e6246cfce25727be164917d997ade4f393dcecdb4ed0431798e2769`) and `causal_bench_v3_1_en_500.jsonl` (English, `3b9bdda272fc46933932daef23db1c117025669d6bdbf24787cb34073d8e2f3c`), written by `python benchmark/nexus_v31.py --write-public`. See the v3.1 section below. v3.0 stays frozen.
 
 **Status of v3.0 (2026-12-21):** generated, verified offline and integrated with `run_evals.py` / leaderboard sections (`v3`). Files:
 
@@ -118,18 +118,21 @@ python benchmark/run_evals.py --run --provider gemini --model gemini-3.5-flash-l
 | T1 first option | 25.0% | 25.0% |
 | T1 options only: learned table | 23.6% | 23.6% |
 | T1 surface features: learned table | 25.0% | 25.0% |
-| T2 confounded estimate + 'U' rule | 73.0% | 42.0% |
+| T2 confounded estimate + 'U' rule | 73.0% | 25.0% |
+| T2 local view: learned table | 72.0% | 44.9% |
 | T2 options only: decoy arithmetic | 81.7% | 25.9% |
-| T2 options only: largest magnitude | 21.9% | 23.0% |
-| T2 options only: learned table | 44.3% | 28.4% |
-| T2 options only: middle magnitude | 31.0% | 25.1% |
-| T2 options only: smallest magnitude | 22.1% | 26.9% |
-| T2 surface features: learned table | 72.0% | 78.0% |
-| T3 adjust for direct common causes | 100.0% | 40.0% |
-| T3 drop descendants, take largest | 75.0% | 35.0% |
+| T2 options only: largest magnitude | 21.9% | 25.2% |
+| T2 options only: learned table | 44.3% | 25.0% |
+| T2 options only: middle magnitude | 31.0% | 24.6% |
+| T2 options only: smallest magnitude | 22.1% | 25.2% |
+| T2 surface features: learned table | 72.0% | 49.4% |
+| T3 adjust for direct common causes | 100.0% | 31.0% |
+| T3 block every path, ignoring colliders | 100.0% | 58.3% |
+| T3 drop descendants, take largest | 75.0% | 31.0% |
+| T3 local view: learned table | 100.0% | 28.6% |
 | T3 options only: largest set | 27.2% | 25.0% |
 | T3 options only: learned table | 25.0% | 25.0% |
-| T3 surface features: learned table | 100.0% | 69.2% |
+| T3 surface features: learned table | 100.0% | 31.0% |
 | T4 copy action seen at same risk | 59.6% | 0.0% |
 | T4 copy last visible action | 56.8% | 34.8% |
 | T4 options only: learned table | 25.0% | 26.5% |
@@ -140,20 +143,21 @@ python benchmark/run_evals.py --run --provider gemini --model gemini-3.5-flash-l
 | T3 questions already public | 100.0% | 0.0% |
 | T4 questions already public | 2.8% | 0.0% |
 
-The learned tables count, in nine exams, how often an option with given features is correct, and answer the tenth. "Options only" sees the options; "surface features" adds which graph it is and closeness to the confounded estimate (Track 2), the descendants of X and the arrows into X and Y (Track 3), and the counts of visible actions (Track 4). Numbers: `benchmark/audit_v3_report.json`.
+The learned tables count, in nine exams, how often an option with given features is correct, and answer the tenth. "Options only" sees the options; "surface features" adds which graph it is and closeness to the confounded estimate (Track 2), the descendants of X and the arrows into X and Y (Track 3), and the counts of visible actions (Track 4). "Local view" adds every arrow that touches X or Y, the descendants of X, the latent flags and the size of the graph. "Block every path, ignoring colliders" follows whole paths and lacks only that idea. Numbers: `benchmark/audit_v3_report.json`.
 
 What changed in `nexus_v31.py`:
 
-- **Track 2:** nine graphs instead of four, and a latent variable no longer implies abstention. Each item offers the confounded estimate, the true effect of the same world and the true effect of a second world with the same confounded estimate, so options do not reveal the case.
-- **Track 3:** a random DAG per item. Options are always `{}`, one singleton, one pair and "none". In v3, picking the smallest offered set with the direct common causes of X and Y solved all 100 items. Now every cause has the same mix of decoys that contain a descendant of X and decoys that fail only because of the paths, and the common-cause rule gives the answer in one of five items when `{}` is not valid (it cannot fail when it is).
+- **Matched groups (Tracks 2 and 3, `matched_graphs.py`):** items come in groups whose graphs look the same around X and Y (arrows that touch X or Y, descendants of X, latent flags, number of arrows) and whose answers differ. What separates them is an arrow between other variables, so a solver limited to that view is right at most once per group. `ground_truth.matched_group` names the group.
+- **Track 2:** 50 pairs of random graphs: 25 pairs confounded/unconfounded and 25 pairs front-door/not identifiable. A latent variable no longer implies abstention. Each item offers the confounded estimate, the true effect of the same world and the true effect of a second world with the same confounded estimate, so options do not reveal the case.
+- **Track 3:** 31 groups of two to four random graphs that also share the offered sets. Options are always `{}`, one singleton, one pair and "none". In v3, picking the smallest offered set with the direct common causes of X and Y solved all 100 items.
 - **Track 4:** the final risk varies and its action was never visible.
 - **Seeds:** at least 128 bits are required; by default 256 random bits are generated. Level-5 tokens are hashes of the seed, so an exam holder can test guesses offline. This applies to all three private generators.
 - **`--assert-fresh`** compares questions. It used to compare ids, which hash the seed and therefore always differed.
 
 Still open:
 
-- **Track 2: reading the graph is worth 75%.** The 25 abstentions and the 25 unconfounded items need no computation, and in the other 50 two options remain (in 50 exams their order predicts the answer in at most 54% of any graph's items). v3 has the same problem, so v3.1 does not improve on it. The leaderboard therefore shows accuracy on those 50 items next to the Level 2 score: 50% is what the graph alone gives.
-- **Track 3: local arrows are worth 69%.** Knowing only the arrows into X and Y and the descendants of X, without following any path, gives 69%. Scores below that do not show path reasoning.
+- **Track 3: local arrows are worth at most 31%** (31 groups in 100 items, chance is 25%). Following every path but forgetting colliders gives 58.3%: that solver does most of the intended work, so read scores near 58 as "paths without colliders".
+- **Track 2: local arrows are worth about 50%** (50 pairs). A solver that reads the whole graph and computes only the unadjusted difference E[Y|X=1] - E[Y|X=0] still gets 75%: 25 abstentions, 25 unconfounded items, and a guess between two options in the other 50. The leaderboard therefore shows accuracy on those 50 items next to the Level 2 score; there, 50% is what that solver gets.
 - Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The v3.0 public file is frozen and keeps its shortcuts.
 
 ## Honest limits

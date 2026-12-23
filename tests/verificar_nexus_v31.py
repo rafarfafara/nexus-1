@@ -1,4 +1,5 @@
 """Verify v3.1: exact answers, no v3 shortcuts, unguessable seeds, honest submissions."""
+import itertools
 import json
 import subprocess
 import sys
@@ -81,10 +82,46 @@ front = [("U", "X"), ("U", "Y"), ("X", "M"), ("M", "Y")]
 assert v31.is_identifiable(["U", "X", "M", "Y"], ["U"], front)
 assert not v31.is_identifiable(["U", "X", "M", "Y"], ["U"], front + [("X", "Y")])
 
-for cause, graphs in v31.ATE_GRAPHS.items():
-    for nodes, latent, edges, _ in graphs:
-        confounded_arrow = ("X", "Y") in edges and any({(u, "X"), (u, "Y")} <= set(edges) for u in latent)
-        assert v31.is_identifiable(nodes, latent, edges) == (cause != "not_identifiable") == (not confounded_arrow)
+# The criterion is sufficient, not necessary: the napkin graph is identifiable.
+napkin = [("U1", "W1"), ("U1", "X"), ("U2", "W1"), ("U2", "Y"), ("W1", "W2"), ("W2", "X"), ("X", "Y")]
+nodes, hidden = ["W1", "W2", "X", "Y", "U1", "U2"], ["U1", "U2"]
+assert not v31.is_identifiable(nodes, hidden, napkin) and not v31.never_identifiable(nodes, hidden, napkin)
+assert v31.never_identifiable(["U", "X", "Y"], ["U"], bow) and not v31.never_identifiable(["U", "X", "M", "Y"], ["U"], front)
+# One pass over the worlds gives what the frozen v3 functions give.
+graph = (["U", "X", "M", "Y"], ["U"], front)
+for family in v31.cw.ALL_FAMILIES:
+    w = v31._ate_world(graph, family, 5, False)
+    observed, joint = v31.v3.scm_observational_joint(w["scm"])
+    assert observed == w["observed"] and all(abs(joint[k] - p) < 1e-12 for k, p in w["joint"].items())
+    assert abs(v31.v3.scm_true_effects(w["scm"])["ate"] - w["te"]["ate"]) < 1e-12
+
+
+# Matched groups: the same local view inside each group, a different answer in every item.
+# This, and not a measured score, is what bounds solvers limited to the local view.
+def around(edges, latent, nodes, options=()):
+    """Arrows that touch X or Y, descendants of X, latents and options, up to renaming."""
+    below, edges = v31.v3.graph_descendants(edges, "X"), set(edges)
+    return min(json.dumps([
+        sorted((name.get(a, a), name.get(b, b)) for a, b in edges if {a, b} & {"X", "Y"}),
+        sorted(name[v] for v in below - {"Y"}), sorted(name[v] for v in latent), len(edges),
+        [sorted(name[v] for v in s) for s in options]])
+        for p in itertools.permutations(range(len(nodes) - 2))
+        for name in [dict(zip([n for n in nodes if n not in ("X", "Y")], map(str, p)))])
+
+
+for rows in (v31.build_benchmark(), v31.build_benchmark(2 ** 200 + 7, "private")):
+    for track, n_groups in ((2, 50), (3, 31)):
+        groups = {}
+        for r in (x for x in rows if x["nivel"] == track):
+            gt = r["ground_truth"]
+            dag = gt["full_dag"] if track == 2 else {"nodes": gt["nodes"], "latent": gt["latent_nodes"], "edges": gt["edges"]}
+            sets = [] if track == 2 else [s for s in gt["option_sets_canonical"].values() if s is not None]
+            groups.setdefault(gt["matched_group"], []).append(
+                (gt["cause"], around([tuple(e) for e in dag["edges"]], dag["latent"], dag["nodes"], sorted(sets, key=len))))
+        assert len(groups) == n_groups, (track, len(groups))
+        for members in groups.values():
+            causes, views = zip(*members)
+            assert len(set(causes)) == len(causes) >= 2 and len(set(views)) == 1, (track, members)
 
 # 3) The audit still detects v3's flaws (so it is a real test) and v3.1 does not have them.
 res = audit.run(n_seeds=6)
@@ -92,10 +129,12 @@ old, new = res["v3"], res["v3.1"]
 assert old["public_overlap"]["T3"] == 100 and not any(new["public_overlap"].values()), res
 assert old["attacks"]["T2 options only: decoy arithmetic"] > 70
 assert old["attacks"]["T3 surface features: learned table"] > 95
-# Published ceilings: half of Track 2 needs only the graph, and Track 3 leaks through local arrows.
-known = {"T2 surface features: learned table": 82, "T3 surface features: learned table": 74}
+assert old["attacks"]["T3 local view: learned table"] > 95 and old["attacks"]["T2 local view: learned table"] > 65
+# Limits: the guaranteed ceiling plus sampling noise. The last rule follows whole paths.
+known = {"T2 surface features: learned table": 54, "T2 local view: learned table": 54,
+         "T3 block every path, ignoring colliders": 65}
 for name, acc in new["attacks"].items():
-    limit = known[name] if name in known else 35 if "options only" in name or "first option" in name else 45
+    limit = known.get(name, 41 if name.startswith("T4") else 35)
     assert acc <= limit, (name, acc)
 
 # 4) Guessable seeds are recovered from the exam, hence refused; random ones are long.

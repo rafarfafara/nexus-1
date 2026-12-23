@@ -3,7 +3,7 @@
   "model": "<model-id>",
   "provider": "<gemini|groq|openrouter>",
   "benchmark": "causal_bench_v3_1_500.jsonl",
-  "bench_sha256": "c90549974af46c78c263e444225892aca389dd1dbc226e82e32474d3b3106cb9",
+  "bench_sha256": "17fd77455e6246cfce25727be164917d997ade4f393dcecdb4ed0431798e2769",
   "traces_file": "traces.jsonl",
   "submitted_by": "<name or handle (optional)>",
   "claimed": {

@@ -1,7 +1,6 @@
 {
   "v3": {
     "attacks": {
-      "T1 first option": 25.0,
       "T2 options only: decoy arithmetic": 81.7,
       "T2 options only: smallest magnitude": 22.1,
       "T2 options only: middle magnitude": 31.0,
@@ -10,8 +9,10 @@
       "T3 options only: largest set": 27.2,
       "T3 drop descendants, take largest": 75.0,
       "T3 adjust for direct common causes": 100.0,
+      "T3 block every path, ignoring colliders": 100.0,
       "T4 copy action seen at same risk": 59.6,
       "T4 copy last visible action": 56.8,
+      "T1 first option": 25.0,
       "T5 first option (no probes)": 25.0,
       "T1 options only: learned table": 23.6,
       "T2 options only: learned table": 44.3,
@@ -22,7 +23,9 @@
       "T2 surface features: learned table": 72.0,
       "T3 surface features: learned table": 100.0,
       "T4 surface features: learned table": 63.6,
-      "T5 surface features: learned table": 25.0
+      "T5 surface features: learned table": 25.0,
+      "T2 local view: learned table": 72.0,
+      "T3 local view: learned table": 100.0
     },
     "public_overlap": {
       "T1": 0.0,
@@ -34,28 +37,31 @@
   },
   "v3.1": {
     "attacks": {
-      "T1 first option": 25.0,
       "T2 options only: decoy arithmetic": 25.9,
-      "T2 options only: smallest magnitude": 26.9,
-      "T2 options only: middle magnitude": 25.1,
-      "T2 options only: largest magnitude": 23.0,
-      "T2 confounded estimate + 'U' rule": 42.0,
+      "T2 options only: smallest magnitude": 25.2,
+      "T2 options only: middle magnitude": 24.6,
+      "T2 options only: largest magnitude": 25.2,
+      "T2 confounded estimate + 'U' rule": 25.0,
       "T3 options only: largest set": 25.0,
-      "T3 drop descendants, take largest": 35.0,
-      "T3 adjust for direct common causes": 40.0,
+      "T3 drop descendants, take largest": 31.0,
+      "T3 adjust for direct common causes": 31.0,
+      "T3 block every path, ignoring colliders": 58.3,
       "T4 copy action seen at same risk": 0.0,
       "T4 copy last visible action": 34.8,
+      "T1 first option": 25.0,
       "T5 first option (no probes)": 25.0,
       "T1 options only: learned table": 23.6,
-      "T2 options only: learned table": 28.4,
+      "T2 options only: learned table": 25.0,
       "T3 options only: learned table": 25.0,
       "T4 options only: learned table": 26.5,
       "T5 options only: learned table": 25.0,
       "T1 surface features: learned table": 25.0,
-      "T2 surface features: learned table": 78.0,
-      "T3 surface features: learned table": 69.2,
+      "T2 surface features: learned table": 49.4,
+      "T3 surface features: learned table": 31.0,
       "T4 surface features: learned table": 37.8,
-      "T5 surface features: learned table": 25.0
+      "T5 surface features: learned table": 25.0,
+      "T2 local view: learned table": 44.9,
+      "T3 local view: learned table": 28.6
     },
     "public_overlap": {
       "T1": 0.0,

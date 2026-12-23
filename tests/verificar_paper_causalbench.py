@@ -18,8 +18,10 @@ assert (ROOT / "preprint" / "NEXUS-CausalBench_Paper.pdf").stat().st_size > 50_0
 ROWS = ["T1 options only: learned table", "T1 surface features: learned table",
         "T2 options only: decoy arithmetic", "T2 options only: learned table",
         "T2 confounded estimate + 'U' rule", "T2 surface features: learned table",
+        "T2 local view: learned table",
         "T3 options only: largest set", "T3 drop descendants, take largest",
         "T3 adjust for direct common causes", "T3 surface features: learned table",
+        "T3 local view: learned table", "T3 block every path, ignoring colliders",
         "T4 copy action seen at same risk", "T4 copy last visible action",
         "T4 surface features: learned table", "T5 options only: learned table"]
 table = TEX[TEX.index(r"\label{tab:audit}"):]

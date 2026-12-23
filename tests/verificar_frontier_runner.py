@@ -19,7 +19,7 @@ assert CFG["v3_benchmark"] == "causal_bench_v3_500.jsonl"
 assert CFG["v2_2_benchmark"] == "causal_bench_v2_2_500.jsonl"
 assert CFG["legacy_pilot_benchmark"] == "causal_bench_v2_500.jsonl"
 assert CFG["v2_1_benchmark"] == "causal_bench_v2_1_500.jsonl"
-assert CFG["bench_sha256"] == "c90549974af46c78c263e444225892aca389dd1dbc226e82e32474d3b3106cb9"
+assert CFG["bench_sha256"] == "17fd77455e6246cfce25727be164917d997ade4f393dcecdb4ed0431798e2769"
 assert CFG["v3_bench_sha256"] == "52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f"
 orig = {m["name"] for m in CFG.get("requested_original_models", [])}
 assert {"gemini-2.5-pro", "gemini-2.5-flash", "deepseek-r1", "qwen-qwq-32b", "llama-3.3-70b"} <= orig

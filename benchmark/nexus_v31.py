@@ -5,14 +5,15 @@ audit in `audit_v3.py` measured these problems in v3 and this module fixes them:
 
   T2 scm_ate            Decoys were arithmetic transforms of the truth (-t, t/2,
                         t+0.18...) or, on non-identifiable items, of zero, so options
-                        alone gave most answers; "any latent -> abstain" was exact and
-                        the confounded estimate was rarely offered. Now: nine graphs,
-                        latents on both sides, the confounded estimate is always an
-                        option, and every item shows the same kind of option triple.
+                        alone gave most answers, and "any latent -> abstain" was exact.
+                        Now: every item shows the same kind of option triple, and items
+                        come in pairs whose graphs look the same around X and Y but
+                        have different answers (`matched_graphs.py`).
   T3 scm_adjustment     Graphs and options did not depend on the seed at all, so a
-                        "private" exam repeated the public one. Now: random DAGs. Every
-                        item offers {}, one singleton, one pair and "none", hence the
-                        shape of the options carries no information.
+                        "private" exam repeated the public one, and four templates made
+                        "adjust for the direct common causes" always right. Now: random
+                        graphs in matched groups of two to four. Every item offers {},
+                        one singleton, one pair and "none".
   T4 observer_strategy  The last risk was always 1 and its action was usually already
                         visible. Now: any risk, never one with a visible action.
   T1/T4/T5 canaries     Aliases were identical in every exam. Now they are seeded.
@@ -29,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import itertools
 import random
 import sys
 from pathlib import Path
@@ -36,6 +38,7 @@ from pathlib import Path
 BENCH = Path(__file__).resolve().parent
 sys.path.insert(0, str(BENCH))
 import causal_worlds as cw  # noqa: E402
+import matched_graphs as mg  # noqa: E402
 import nexus_v3 as v3  # noqa: E402
 
 VERSION = "3.1"
@@ -58,48 +61,13 @@ def _specs(track_idx, tag, causes, master_seed):
 # ===========================================================================
 # Track 2: exact ATE
 # ===========================================================================
-# Per cause: (nodes, latent, edges, adjustment set | "frontdoor" | None).
-ATE_GRAPHS = {
-    "confounded": [
-        (["Z1", "Z2", "X", "Y"], [],
-         [("Z1", "X"), ("Z1", "Y"), ("Z2", "X"), ("Z2", "Y"), ("X", "Y")], ["Z1", "Z2"]),
-        (["U", "Z", "X", "Y"], ["U"],
-         [("U", "X"), ("Z", "X"), ("Z", "Y"), ("X", "Y")], ["Z"]),
-    ],
-    "frontdoor": [
-        (["U", "X", "M", "Y"], ["U"],
-         [("U", "X"), ("U", "Y"), ("X", "M"), ("M", "Y")], "frontdoor"),
-        (["U", "W", "X", "M", "Y"], ["U"],
-         [("U", "X"), ("U", "Y"), ("W", "X"), ("X", "M"), ("M", "Y")], "frontdoor"),
-    ],
-    "unconfounded": [
-        (["W", "X", "M", "Y"], [],
-         [("W", "X"), ("X", "M"), ("X", "Y"), ("M", "Y")], []),
-        (["U", "X", "M", "Y"], ["U"],
-         [("X", "M"), ("U", "M"), ("U", "Y"), ("X", "Y"), ("M", "Y")], []),
-    ],
-    "not_identifiable": [
-        (["U", "X", "Y"], ["U"], [("U", "X"), ("U", "Y"), ("X", "Y")], None),
-        (["U", "X", "M", "Y"], ["U"],
-         [("U", "X"), ("U", "Y"), ("X", "M"), ("M", "Y"), ("X", "Y")], None),
-        (["U", "Z", "X", "Y"], ["U"],
-         [("U", "X"), ("U", "Y"), ("Z", "X"), ("Z", "Y"), ("X", "Y")], None),
-    ],
-}
 MIN_OPTION_GAP = 0.02
 MATCH_TOL = 0.01
-POOL_SIZE = 400
+WORLDS_PER_TRY = 60
 
 
-def is_identifiable(nodes, latent, edges, X="X", Y="Y") -> bool:
-    """Tian-Pearl criterion for one treatment, on the ancestors of Y.
-
-    True is a proof: if no child of X shares a c-component with X, P(y|do(x)) is
-    identifiable. False is not: the napkin graph returns False and is identifiable.
-    The three graphs of ATE_GRAPHS that return False contain X -> Y with a latent common
-    cause of both, which is never identifiable (tests/verificar_nexus_v31.py checks it).
-    Used as an oracle independent from the per-graph formulas above.
-    """
+def _components(nodes, latent, edges, Y):
+    """Ancestors of Y (itself included) and the c-component of each observed one."""
     anc = {n for n in nodes if n == Y or Y in v3.graph_descendants(edges, n)}
     comp = {n: {n} for n in anc if n not in latent}
     for u in latent:
@@ -107,130 +75,202 @@ def is_identifiable(nodes, latent, edges, X="X", Y="Y") -> bool:
         merged = set().union(*(comp[k] for k in kids)) if kids else set()
         for n in merged:
             comp[n] = merged
-    if X not in comp:
-        return True
-    return not any(b in comp[X] for a, b in edges if a == X and b in comp)
+    return anc, comp
 
 
-def solve_ate(observed, joint, estimand):
-    """ATE from the observational joint only (backdoor or front-door formula)."""
-    if estimand is None:
+def is_identifiable(nodes, latent, edges, X="X", Y="Y") -> bool:
+    """Tian-Pearl criterion for one treatment, on the ancestors of Y.
+
+    True is a proof: if no child of X shares a c-component with X, P(y|do(x)) is
+    identifiable, and `solve_ate` computes it. False is not a proof: the napkin graph
+    returns False and is identifiable. `never_identifiable` is the proof of the opposite.
+    """
+    _anc, comp = _components(nodes, latent, edges, Y)
+    return X not in comp or not any(b in comp[X] for a, b in edges if a == X and b in comp)
+
+
+def never_identifiable(nodes, latent, edges, X="X", Y="Y") -> bool:
+    """True is a proof: X and one of its children on the way to Y share a latent cause.
+
+    Those two variables form a hedge for P(y|do(x)) (Shpitser and Pearl, 2006).
+    """
+    anc, _comp = _components(nodes, latent, edges, Y)
+    on_the_way = {b for a, b in edges if a == X and b in anc}
+    return any((u, X) in edges and any((u, c) in edges for c in on_the_way) for u in latent)
+
+
+def solve_ate(observed, joint, latent, edges, X="X", Y="Y"):
+    """ATE from the graph and the observational joint only, or None if not proved identifiable.
+
+    Tian-Pearl: with S the c-component of X among the ancestors of Y,
+    P(y|do(x)) = sum over the rest of [prod_{i not in S} P(v_i|before)] * [sum_x' prod_{i in S} P(v_i|before)].
+    """
+    nodes = [*observed, *latent]
+    if not is_identifiable(nodes, latent, edges, X, Y):
         return None
+    anc, comp = _components(nodes, latent, edges, Y)
+    order = [n for n in observed if n in anc]
+    order.sort(key=lambda n: sum(n in v3.graph_descendants(edges, m) for m in observed))
+    assert all(order.index(a) < order.index(b) for a, b in edges if a in order and b in order)
 
-    def p(**event):
-        return v3.joint_prob(joint, observed, event)
+    def product(values, inside):
+        out = 1.0
+        for i, n in enumerate(order):
+            if (n in comp[X]) == inside:
+                before = {m: values[m] for m in order[:i]}
+                out *= v3.joint_cond(joint, observed, before, n, values[n])
+        return out
 
-    def y_given(**given):
-        return v3.joint_cond(joint, observed, given, "Y", 1)
+    def p_y(x):
+        total, rest = 0.0, [n for n in order if n not in (X, Y)]
+        for bits in range(1 << len(rest)):
+            values = {n: bits >> i & 1 for i, n in enumerate(rest)} | {X: x, Y: 1}
+            total += product(values, False) * sum(product(values | {X: t}, True) for t in (0, 1))
+        return total
+    return p_y(1) - p_y(0)
 
-    if estimand == "frontdoor":
-        def edo(x):
-            return sum(p(X=x, M=m) / p(X=x) * sum(p(X=t) * y_given(X=t, M=m) for t in (0, 1))
-                       for m in (0, 1))
-    else:
-        def edo(x):
-            tot = 0.0
-            for bits in range(1 << len(estimand)):
-                z = {n: (bits >> i) & 1 for i, n in enumerate(estimand)}
-                tot += v3.joint_prob(joint, observed, z) * y_given(X=x, **z)
-            return tot
-    return edo(1) - edo(0)
+
+def solve_ate_by_adjustment(observed, joint, adjust):
+    """Backdoor formula: sum_z P(z) [P(y|x=1,z) - P(y|x=0,z)]."""
+    total = 0.0
+    for bits in range(1 << len(adjust)):
+        z = {n: bits >> i & 1 for i, n in enumerate(adjust)}
+        total += v3.joint_prob(joint, observed, z) * (
+            v3.joint_cond(joint, observed, {"X": 1, **z}, "Y", 1)
+            - v3.joint_cond(joint, observed, {"X": 0, **z}, "Y", 1))
+    return total
+
+
+def _solve_world(scm):
+    """`v3.scm_observational_joint` and `v3.scm_true_effects` in one pass over the worlds."""
+    nodes, bit = scm["nodes"], {n: i for i, n in enumerate(scm["nodes"])}
+    tables = []                                 # node -> P(node = 1 | parents) by parent bits
+    for n in nodes:
+        pa = scm["parents"][n]
+        tables.append((bit[n], [bit[a] for a in pa], [
+            cw._mech_prob(scm["family"], scm["params"][n], [k >> i & 1 for i in range(len(pa))])
+            for k in range(1 << len(pa))]))
+    x, y = bit["X"], bit["Y"]
+    observed = [n for n in nodes if n not in scm["latent"]]
+    shown = [bit[n] for n in observed]
+    joint, e_do = {}, [0.0, 0.0]
+    for world in range(1 << len(nodes)):
+        rest = p_x = 1.0
+        for i, pa, table in tables:
+            row = 0
+            for k, a in enumerate(pa):
+                row |= (world >> a & 1) << k
+            p = table[row] if world >> i & 1 else 1.0 - table[row]
+            if i == x:
+                p_x = p
+            else:
+                rest *= p
+        key = tuple([world >> i & 1 for i in shown])
+        joint[key] = joint.get(key, 0.0) + rest * p_x
+        if world >> y & 1:
+            e_do[world >> x & 1] += rest        # do(X = x) drops the factor of X
+    return observed, joint, {"e_do0": e_do[0], "e_do1": e_do[1], "ate": e_do[1] - e_do[0]}
 
 
 def _ate_world(graph, family, seed, flip_y):
-    nodes, latent, edges, _ = graph
+    nodes, latent, edges = graph
     parents = {n: [a for a, b in edges if b == n] for n in nodes}
     rng = random.Random(v3.hseed("nexus-v31-scm", seed))
     scm = {"nodes": list(nodes), "latent": sorted(latent), "parents": parents, "family": family,
            "params": {n: cw._draw_params(family, len(parents[n]), rng) for n in nodes},
            "edges": [list(e) for e in edges]}
-    observed, joint = v3.scm_observational_joint(scm)
-    te = v3.scm_true_effects(scm)
+    observed, joint, te = _solve_world(scm)
     if flip_y:
         # Mechanism weights are mostly positive; recoding Y=0/1 makes the sign uninformative.
         iy = observed.index("Y")
         joint = {k[:iy] + (1 - k[iy],) + k[iy + 1:]: p for k, p in joint.items()}
         te = {"e_do0": 1 - te["e_do0"], "e_do1": 1 - te["e_do1"], "ate": -te["ate"]}
-    return scm, observed, joint, te
-
-
-class _WorldPool:
-    """Worlds of one graph, looked up by their naive estimate."""
-
-    def __init__(self, graph, families, *key):
-        self.worlds = []
-        for i in range(POOL_SIZE):
-            seed = v3.hseed("v31pool", *key, i)
-            family = families[i % len(families)]
-            scm, observed, joint, te = _ate_world(graph, family, seed, bool(seed >> 9 & 1))
-            self.worlds.append({"seed": seed, "family": family, "scm": scm, "observed": observed,
-                                "joint": joint, "te": te, "naive": v3.solve_naive_ate(observed, joint)})
-        self.used = set()
-
-    def near(self, naive, rng, exclude=()):
-        """Unused world whose naive estimate is within MATCH_TOL of `naive`, or None."""
-        fits = [w for w in self.worlds if abs(w["naive"] - naive) <= MATCH_TOL
-                and w["seed"] not in self.used and w["seed"] not in exclude]
-        return rng.choice(fits) if fits else None
+    return {"seed": seed, "family": family, "scm": scm, "observed": observed, "joint": joint,
+            "te": te, "naive": v3.solve_naive_ate(observed, joint)}
 
 
 def _separated(vals):
     return min(abs(a - b) for i, a in enumerate(vals) for b in vals[:i]) >= MIN_OPTION_GAP
 
 
-def _ate_question(cause, pool, biased_pool, rng):
-    """World and its three numeric options (truth first when it is identifiable).
+def _ate_worlds(biased, plain, families, key):
+    """Worlds and options for one pair of items: (biased world, other world, n, t, d).
 
-    Every item shows the same kind of triple: the naive estimate n of a biased world, its
-    true effect t, and the true effect d of a second biased world with the same n. Biased
-    items are answered by t (exchangeable with d given n), unconfounded ones by a world
-    whose truth is n, and non-identifiable ones by none. So the options do not tell which
-    case applies, nor which of t and d is right.
+    n and t are the confounded estimate and the true effect of a world of the biased graph,
+    and d is the true effect of a second world of that graph with the same n. The biased item
+    is answered by t, which is exchangeable with d given n. The other item shows the same kind
+    of triple, taken from other worlds, next to a world of its own graph whose confounded
+    estimate is n: it is the answer if that graph is unconfounded, and wrong if the effect is
+    not identifiable. So the options tell neither the case nor which of t and d is right.
     """
-    base = rng.choice(biased_pool.worlds)
-    if base["seed"] in biased_pool.used:
-        return None
-    twin = biased_pool.near(base["naive"], rng, exclude=(base["seed"],))
-    if twin is None:
-        return None
-    n, t, d = base["naive"], base["te"]["ate"], twin["te"]["ate"]
-    if cause in ("confounded", "frontdoor"):
-        world, vals = base, [t, n, d]
-    else:
-        world = pool.near(n, rng)
-        if world is None:
-            return None
-        vals = [world["naive"], t, d]
-    if not _separated([round(v, 4) for v in vals]):
-        return None
-    pool.used.add(world["seed"])
-    return world, vals
+    rng, pools, triples = random.Random(v3.hseed(*key, "rng")), ([], []), []
+    for block in range(50):
+        for which, graph in enumerate((biased, plain)):
+            for i in range(WORLDS_PER_TRY):
+                seed = v3.hseed(*key, which, block, i)
+                family = families[(block * WORLDS_PER_TRY + i) % len(families)]
+                pools[which].append(_ate_world(graph, family, seed, bool(seed >> 9 & 1)))
+        ordered = sorted(pools[0], key=lambda w: w["naive"])
+        triples = []
+        for i, w in enumerate(ordered):
+            for other in ordered[i + 1:]:
+                if other["naive"] - w["naive"] > MATCH_TOL:
+                    break
+                base, twin = (w, other) if rng.random() < 0.5 else (other, w)
+                if _separated([round(v, 4) for v in (base["naive"], base["te"]["ate"], twin["te"]["ate"])]):
+                    triples.append((base, twin))
+        rng.shuffle(triples)
+        for base, twin in triples:              # triple of the other item
+            fits = [w for w in pools[1] if abs(w["naive"] - base["naive"]) <= MATCH_TOL and _separated(
+                [round(v, 4) for v in (w["naive"], base["te"]["ate"], twin["te"]["ate"])])]
+            mine = next((t for t in triples if not {t[0]["seed"], t[1]["seed"]} & {base["seed"], twin["seed"]}), None)
+            if fits and mine:
+                own, second = mine
+                world = rng.choice(fits)
+                return ((own, [own["te"]["ate"], own["naive"], second["te"]["ate"]]),
+                        (world, [world["naive"], base["te"]["ate"], twin["te"]["ate"]]))
+    raise RuntimeError("no worlds with matching estimates for %r" % (key,))
+
+
+def _name_graph(edges, n_observed, n_latent, rng):
+    """Give random names and order to the variables of a matched_graphs graph."""
+    vs, us = (["%s%d" % (c, i + 1) for i in range(n)] for c, n in (("V", n_observed), ("U", n_latent)))
+    rng.shuffle(vs)
+    rng.shuffle(us)
+    names = dict(enumerate(vs)) | {2 + i: u for i, u in enumerate(us)} | {mg.ATE_X: "X", mg.ATE_Y: "Y"}
+    edges = [(names[a], names[b]) for a, b in edges]
+    rng.shuffle(edges)
+    return [*sorted(us), *sorted(vs), "X", "Y"], sorted(us), edges
+
+
+def _ate_plan(master_seed, split, families):
+    """cause -> [(world, numeric options, matched group)], 25 per cause."""
+    rng = random.Random(v3.hseed(master_seed, "v31ate", split))
+    plan = {c: [] for c in mg.ATE_CAUSES}
+    for g, (_kind, graphs, n_obs, n_lat) in enumerate(mg.ate_groups(rng)):
+        biased, plain = graphs                  # causes, in the order of ATE_KINDS
+        named = {c: _name_graph(e, n_obs, n_lat, rng) for c, e in graphs.items()}
+        worlds = _ate_worlds(named[biased], named[plain], families, ("v31pool", master_seed, split, g))
+        for cause, (world, nums) in zip((biased, plain), worlds):
+            plan[cause].append((world, nums, g))
+    for rows in plan.values():
+        rng.shuffle(rows)
+    return plan
 
 
 def build_ate_items(master_seed, split):
     families = v3.DEV_FAMILIES if split == "public" else v3.EVAL_FAMILIES
-    specs, canaries = _specs(2, "ate", ATE_GRAPHS, master_seed)
-    pools = {(c, g): _WorldPool(graph, families, master_seed, split, c, g)
-             for c, graphs in ATE_GRAPHS.items() for g, graph in enumerate(graphs)}
-    biased_keys = [k for k in pools if k[0] in ("confounded", "frontdoor")]
+    specs, canaries = _specs(2, "ate", mg.ATE_CAUSES, master_seed)
+    plan = _ate_plan(master_seed, split, families)
     items = []
     for sp in specs:
-        cause, j = sp["cause"], sp["j"]
-        key = (cause, j % len(ATE_GRAPHS[cause]))
-        nodes, latent, edges, estimand = ATE_GRAPHS[cause][key[1]]
-        biased_key = key if key in biased_keys else biased_keys[j % len(biased_keys)]
-        rng = random.Random(v3.hseed(master_seed, "v31ate", split, cause, j))
-        for _attempt in range(MAX_ATTEMPTS):
-            q = _ate_question(cause, pools[key], pools[biased_key], rng)
-            if q is not None:
-                break
-        else:
-            raise RuntimeError("no se pudo generar el item %s/%d" % (cause, j))
-        world, nums = q
+        cause = sp["cause"]
+        world, nums, group = plan[cause][sp["j"]]
         scm, observed, joint, te = (world[k] for k in ("scm", "observed", "joint", "te"))
         naive, family, wseed = world["naive"], world["family"], world["seed"]
+        nodes, latent, edges = scm["nodes"], scm["latent"], scm["edges"]
         choices = ["%+.4f" % v for v in nums] + [v3.ABSTAIN]
-        identifiable = estimand is not None
+        identifiable = cause != "not_identifiable"
         answer = choices[0] if identifiable else v3.ABSTAIN
         is_canary = sp["key"] in canaries
         alias = v3._alias_map(observed, sp["key"], "var") if is_canary else {}
@@ -252,7 +292,7 @@ def build_ate_items(master_seed, split):
             "cause": cause, "track": "scm_ate", "template": cause, "family": family,
             "seed_world": wseed, "observed_nodes": observed, "latent_nodes": list(latent),
             "full_dag": {"nodes": list(nodes), "edges": scm["edges"], "latent": list(latent)},
-            "estimand": estimand,
+            "matched_group": group,
             "obs_joint": [{"bits": list(k), "p": round(joint[k], 12)} for k in sorted(joint)],
             "identifiable": identifiable, "e_do0_true": round(te["e_do0"], 12),
             "e_do1_true": round(te["e_do1"], 12), "ate_true": round(te["ate"], 12),
@@ -273,13 +313,6 @@ def build_ate_items(master_seed, split):
 # Track 3: backdoor adjustment on random DAGs
 # ===========================================================================
 ADJ_CAUSES = ("valid_empty", "valid_single", "valid_pair", "none_valid")
-# Does the (singleton, pair) decoy contain a descendant of X? Same 25 cases in every cause, so
-# discarding descendants never identifies the answer (best rule on this alone: 35%). The other
-# decoys fail only because of the paths.
-ADJ_DECOYS = ([(False, False)] * 14 + [(False, True)] * 4 + [(True, False)] * 4 + [(True, True)] * 3)
-# "Adjust for the direct common causes" misses indirect paths and colliders: it gives the
-# answer in one of every 5 items (always when {} is valid, where it cannot fail).
-ADJ_RULE_RIGHT_EVERY = 5
 
 
 def common_cause_rule(edges, latent, offered):
@@ -289,78 +322,34 @@ def common_cause_rule(edges, latent, offered):
     return min(fits, key=len) if fits else None
 
 
-def _random_dag(rng):
-    """Random DAG where X causes Y, with 4-5 further nodes, one or two of them latent."""
-    others = ["V%d" % i for i in range(1, rng.choice((4, 5)) + 1)]
-    order = others + ["X", "Y"]
-    rng.shuffle(order)
-    if order.index("X") > order.index("Y"):
-        i, k = order.index("X"), order.index("Y")
-        order[i], order[k] = order[k], order[i]
-    edges = [(a, b) for i, a in enumerate(order) for b in order[i + 1:] if rng.random() < 0.42]
-    if ("X", "Y") not in edges:
-        edges.append(("X", "Y"))
-    # Latents are roots with two or more children, the only kind that affects adjustment.
-    roots = [n for n in others if not any(b == n for _, b in edges)
-             and sum(a == n for a, _ in edges) >= 2]
-    latent = sorted(rng.sample(roots, min(len(roots), rng.choice((0, 1, 1, 2)))))
-    linked = {n for e in edges for n in e}
-    if any(n not in linked for n in others):
-        return None
-    rng.shuffle(edges)
-    return sorted(others) + ["X", "Y"], latent, edges
-
-
-def _adjustment_question(cause, rng, decoys, rule_right):
-    dag = _random_dag(rng)
-    if dag is None:
-        return None
-    nodes, latent, edges = dag
-    observed = [n for n in nodes if n not in latent]
-    usable = [n for n in observed if n not in ("X", "Y")]
-    if len(usable) < 3:
-        return None
-
-    def ok(s):
-        return v3.is_valid_backdoor(edges, latent, observed, "X", "Y", s)
-
-    singles = [[n] for n in usable]
-    pairs = [[a, b] for i, a in enumerate(usable) for b in usable[i + 1:]]
-    groups = {"valid_empty": ([[]], False), "valid_single": (singles, decoys[0]), "valid_pair": (pairs, decoys[1])}
-    below_x = v3.graph_descendants(edges, "X")
-    chosen = []
-    for kind, (sets, with_descendant) in groups.items():
-        if kind == cause:
-            fits = [s for s in sets if ok(s)]
-        else:
-            fits = [s for s in sets if bool(below_x & set(s)) == with_descendant and not ok(s)]
-        if not fits:
-            return None
-        chosen.append(rng.choice(fits))
-    truth = None if cause == "none_valid" else chosen[ADJ_CAUSES.index(cause)]
-    if cause != "valid_empty" and (common_cause_rule(edges, latent, chosen) == truth) != rule_right:
-        return None
-    return nodes, latent, edges, observed, chosen, any(ok(s) for s in [[]] + singles + pairs)
+def _adjustment_plan(master_seed, split):
+    """cause -> [(nodes, latent, edges, observed, option sets, matched group)], 25 per cause."""
+    rng = random.Random(v3.hseed(master_seed, "v31adj", split))
+    plan = {c: [] for c in ADJ_CAUSES}
+    for g, (_kind, answers, latent, single, pair) in enumerate(mg.adjustment_groups(rng)):
+        for answer, arrows in answers.items():
+            names = ["V%d" % (i + 1) for i in range(mg.ADJ_VARS)]
+            rng.shuffle(names)
+            names += ["X", "Y"]
+            edges = [(names[a], names[b]) for a, b in arrows]
+            rng.shuffle(edges)
+            hidden = sorted(names[v] for v in mg.bits(latent))
+            nodes = sorted(names[:mg.ADJ_VARS]) + ["X", "Y"]
+            options = [sorted(names[v] for v in mg.bits(s)) for s in (0, single, pair)]
+            plan[ADJ_CAUSES[answer]].append(
+                (nodes, hidden, edges, [n for n in nodes if n not in hidden], options, g))
+    for rows in plan.values():
+        rng.shuffle(rows)
+    return plan
 
 
 def build_adjustment_items(master_seed, split):
     specs, canaries = _specs(3, "adj", ADJ_CAUSES, master_seed)
-    items, seen = [], set()
+    plan = _adjustment_plan(master_seed, split)
+    items = []
     for sp in specs:
         cause = sp["cause"]
-        for attempt in range(MAX_ATTEMPTS):
-            q = _adjustment_question(cause, random.Random(
-                v3.hseed(master_seed, "v31adj", split, cause, sp["j"], attempt)),
-                ADJ_DECOYS[sp["j"]], sp["j"] % ADJ_RULE_RIGHT_EVERY == 0)
-            if q is None:
-                continue
-            sig = v3.canon([q[1], sorted(q[2])])
-            if sig not in seen:
-                seen.add(sig)
-                break
-        else:
-            raise RuntimeError("no se pudo generar el item %s/%d" % (cause, sp["j"]))
-        nodes, latent, edges, observed, chosen, exists = q
+        nodes, latent, edges, observed, chosen, group = plan[cause][sp["j"]]
         is_canary = sp["key"] in canaries
         alias = v3._alias_map(observed, sp["key"], "var") if is_canary else {}
         name = lambda n: alias.get(n, n)  # noqa: E731
@@ -381,7 +370,7 @@ def build_adjustment_items(master_seed, split):
         gt = {
             "cause": cause, "track": "scm_adjustment", "template": "random_dag",
             "nodes": nodes, "latent_nodes": latent, "observed_nodes": observed,
-            "edges": [list(e) for e in edges], "small_valid_set_exists": exists,
+            "edges": [list(e) for e in edges], "matched_group": group,
             "option_sets_canonical": dict(zip(texts, chosen)) | {v3.NONE_OPTION: None},
             "answer_canonical": answer, "canary_alias": alias,
             "n_factors": len(nodes), "n_evidence": len(edges),
@@ -486,15 +475,21 @@ def check_ground_truth(rows):
         abstain, none = (ABSTAIN_EN, NONE_EN) if r.get("lang") == "en" else (v3.ABSTAIN, v3.NONE_OPTION)
         if r["nivel"] == 2:
             dag = gt["full_dag"]
-            edges = [tuple(e) for e in dag["edges"]]
-            assert is_identifiable(dag["nodes"], dag["latent"], edges) == gt["identifiable"], r["id"]
-            joint = {tuple(o["bits"]): o["p"] for o in gt["obs_joint"]}
+            nodes, latent, edges = dag["nodes"], dag["latent"], [tuple(e) for e in dag["edges"]]
+            observed, joint = gt["observed_nodes"], {tuple(o["bits"]): o["p"] for o in gt["obs_joint"]}
             assert abs(sum(joint.values()) - 1) < 1e-9, r["id"]
-            est = solve_ate(gt["observed_nodes"], joint, gt["estimand"])
+            est = solve_ate(observed, joint, latent, edges)
+            assert (est is not None) == gt["identifiable"] != never_identifiable(nodes, latent, edges), r["id"]
+            extras = [n for n in observed if n not in ("X", "Y")]
+            sets = [s for k in range(len(extras) + 1) for s in itertools.combinations(extras, k)
+                    if v3.is_valid_backdoor(edges, latent, observed, "X", "Y", s)]
+            assert gt["cause"] == ("not_identifiable" if est is None else "frontdoor" if not sets
+                                   else "unconfounded" if () in sets else "confounded"), r["id"]
             if est is None:
                 assert r["answer"] == abstain, r["id"]
             else:
                 assert abs(est - gt["ate_true"]) < 1e-6, (r["id"], est, gt["ate_true"])
+                assert all(abs(solve_ate_by_adjustment(observed, joint, s) - est) < 1e-6 for s in sets), r["id"]
                 nums = [c for c in choices if c != abstain]
                 assert min(nums, key=lambda c: abs(float(c) - est)) == r["answer"], r["id"]
         elif r["nivel"] == 3:

@@ -68,7 +68,7 @@ size_categories:
 
 # NEXUS-CausalBench v3.1 (default), v3 (superseded), v2.2 (corrected), v2.1 (superseded) and v2.0 (legacy)
 
-> **Use `v3_1` (Spanish) or `v3_1_en` (English).** Same 500 worlds, letters and answers in both. They replace `v3`, whose Track 3 is solved 100/100 by a naive rule (adjust for the direct common causes of X and Y); that rule scores 40% in v3.1, where chance is 25%. v3.1 is not shortcut-free: seeing only the arrows into X and Y is worth 69% on Track 3, and reading the graph without computing is worth 75% on Track 2 (see `NEXUS_V3.md`). Report each language separately. The `default` config is still v2.0 so that existing code keeps loading the same rows.
+> **Use `v3_1` (Spanish) or `v3_1_en` (English).** Same 500 worlds, letters and answers in both. They replace `v3`, whose Track 3 is solved 100/100 by a naive rule (adjust for the direct common causes of X and Y); that rule scores 31% in v3.1, where chance is 25%. Tracks 2 and 3 of v3.1 use matched groups of graphs that look the same around X and Y and have different answers. Two ceilings remain: following paths but forgetting colliders gives 58% on Track 3, and reading the whole graph but computing only the unadjusted difference gives 75% on Track 2 (see `NEXUS_V3.md`). Report each language separately. The `default` config is still v2.0 so that existing code keeps loading the same rows.
 
 Reproducible **500-item benchmarks** for causal reasoning: **v3** (five tracks x 100 items with exact/deterministic ground truth: qsd interventional sensitivity, exact binary-SCM ATE with abstention, backdoor adjustment-set selection, synthetic hidden-strategy observer, two-inhibitor probe universe) and **v2.2** (five levels x 100, corrected audit benchmark; v2.1/v2.0 frozen legacy).
 Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:
@@ -96,8 +96,8 @@ Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:
 | `v2_1_answer_masked` | `causal_bench_v2_1_500_answer_masked.jsonl` | v2.1 **answer-masked copy of the same questions** (NOT held-out). |
 | `v2_2` | `causal_bench_v2_2_500.jsonl` | **v2.2 corrected public dev** (v2.1 Levels 1–4 + hardened Level 5: 100 unique laws, opaque tokens, probe values [0.15,0.85], experiment-quality metrics; answers included). |
 | `v2_2_answer_masked` | `causal_bench_v2_2_500_answer_masked.jsonl` | v2.2 **answer-masked copy of the same questions** (NOT held-out). |
-| `v3_1` | `causal_bench_v3_1_500.jsonl` | **v3.1 public dev, default benchmark**, Spanish (500 items; answers included; sha256 `c9054997...`). |
-| `v3_1_en` | `causal_bench_v3_1_en_500.jsonl` | The same v3.1 items in English (`ground_truth.source_id` = Spanish id; sha256 `254c83a7...`). |
+| `v3_1` | `causal_bench_v3_1_500.jsonl` | **v3.1 public dev, default benchmark**, Spanish (500 items; answers included; sha256 `17fd7745...`). |
+| `v3_1_en` | `causal_bench_v3_1_en_500.jsonl` | The same v3.1 items in English (`ground_truth.source_id` = Spanish id; sha256 `3b9bdda2...`). |
 | `v3_1_answer_masked`, `v3_1_en_answer_masked` | `causal_bench_v3_1[_en]_500_answer_masked.jsonl` | v3.1 **answer-masked copies of the same questions** (NOT held-out). |
 | `v3` | `causal_bench_v3_500.jsonl` | v3 public dev, superseded by v3.1 (500 items = 5 tracks x 100; 75 canaries; answers included; sha256 `52128cbd...`). |
 | `v3_answer_masked` | `causal_bench_v3_500_answer_masked.jsonl` | v3 **answer-masked copy of the same questions** (NOT held-out). |

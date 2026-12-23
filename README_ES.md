@@ -42,10 +42,10 @@ Evaluar un modelo frontera: `python benchmark/run_evals.py --run --provider gemi
 
 | Archivo | Idioma | SHA-256 |
 |---|---|---|
-| [`benchmark/causal_bench_v3_1_500.jsonl`](benchmark/causal_bench_v3_1_500.jsonl) | Español (por defecto) | `c9054997…` |
-| [`benchmark/causal_bench_v3_1_en_500.jsonl`](benchmark/causal_bench_v3_1_en_500.jsonl) | Inglés (`ground_truth.source_id` = ítem en español) | `254c83a7…` |
+| [`benchmark/causal_bench_v3_1_500.jsonl`](benchmark/causal_bench_v3_1_500.jsonl) | Español (por defecto) | `17fd7745…` |
+| [`benchmark/causal_bench_v3_1_en_500.jsonl`](benchmark/causal_bench_v3_1_en_500.jsonl) | Inglés (`ground_truth.source_id` = ítem en español) | `3b9bdda2…` |
 
-Reemplaza a v3, cuyo Track 3 (ajuste backdoor) se resuelve **100/100** con una regla que ignora los caminos: elegir el conjunto ofrecido más chico que tenga las causas comunes directas de X e Y. La misma regla acierta 40% en v3.1 (el azar es 25%), pero v3.1 no está libre de atajos: una tabla que ve solo las flechas que entran a X y a Y acierta 69% en el Track 3, y leer el grafo sin calcular nada vale 75% en el Track 2. `python benchmark/audit_v3.py` reproduce la auditoría sin llamar a ningún modelo.
+Reemplaza a v3, cuyo Track 3 (ajuste backdoor) se resuelve **100/100** con una regla que ignora los caminos: elegir el conjunto ofrecido más chico que tenga las causas comunes directas de X e Y. En v3.1 los grafos de los Tracks 2 y 3 vienen en grupos emparejados que se ven iguales alrededor de X e Y y tienen respuestas distintas, así que quien mira solo esas flechas acierta como máximo 31% en el Track 3 (el azar es 25%) y cerca de 50% en el Track 2. Quedan dos techos: seguir los caminos olvidando los colisionadores da 58% en el Track 3, y leer el grafo entero pero calcular solo la diferencia sin ajustar da 75% en el Track 2. `python benchmark/audit_v3.py` reproduce la auditoría sin llamar a ningún modelo.
 
 - **Correr un modelo:** `python benchmark/run_evals.py --run --provider <p> --model <m>` (para inglés, agregar `--bench benchmark/causal_bench_v3_1_en_500.jsonl`).
 - **Examen held-out:** `python benchmark/generar_examen_v3_privado.py --assert-fresh [--lang en]`, con semilla aleatoria de 256 bits y commit-reveal.

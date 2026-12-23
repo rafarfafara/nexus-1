@@ -116,19 +116,31 @@ python benchmark/run_evals.py --run --provider gemini --model gemini-3.5-flash-l
 | Attack | v3 | v3.1 |
 |---|---:|---:|
 | T1 first option | 25.0% | 25.0% |
-| T2 options only: decoy arithmetic | 81.7% | 25.9% |
-| T2 options only: smallest magnitude | 22.1% | 26.9% |
-| T2 options only: middle magnitude | 31.0% | 25.1% |
-| T2 options only: largest magnitude | 21.9% | 23.0% |
+| T1 options only: learned table | 23.6% | 23.6% |
+| T1 surface features: learned table | 25.0% | 25.0% |
 | T2 confounded estimate + 'U' rule | 73.0% | 42.0% |
-| T3 options only: largest set | 27.2% | 25.0% |
-| T3 drop descendants, take largest | 75.0% | 35.0% |
+| T2 options only: decoy arithmetic | 81.7% | 25.9% |
+| T2 options only: largest magnitude | 21.9% | 23.0% |
+| T2 options only: learned table | 44.3% | 28.4% |
+| T2 options only: middle magnitude | 31.0% | 25.1% |
+| T2 options only: smallest magnitude | 22.1% | 26.9% |
+| T2 surface features: learned table | 72.0% | 78.0% |
 | T3 adjust for direct common causes | 100.0% | 40.0% |
+| T3 drop descendants, take largest | 75.0% | 35.0% |
+| T3 options only: largest set | 27.2% | 25.0% |
+| T3 options only: learned table | 25.0% | 25.0% |
+| T3 surface features: learned table | 100.0% | 69.2% |
 | T4 copy action seen at same risk | 59.6% | 0.0% |
 | T4 copy last visible action | 56.8% | 34.8% |
+| T4 options only: learned table | 25.0% | 26.5% |
+| T4 surface features: learned table | 63.6% | 37.8% |
 | T5 first option (no probes) | 25.0% | 25.0% |
+| T5 options only: learned table | 25.0% | 25.0% |
+| T5 surface features: learned table | 25.0% | 25.0% |
 | T3 questions already public | 100.0% | 0.0% |
 | T4 questions already public | 2.8% | 0.0% |
+
+The learned tables count, in nine exams, how often an option with given features is correct, and answer the tenth. "Options only" sees the options; "surface features" adds which graph it is and closeness to the confounded estimate (Track 2), the descendants of X and the arrows into X and Y (Track 3), and the counts of visible actions (Track 4). Numbers: `benchmark/audit_v3_report.json`.
 
 What changed in `nexus_v31.py`:
 
@@ -138,7 +150,11 @@ What changed in `nexus_v31.py`:
 - **Seeds:** at least 128 bits are required; by default 256 random bits are generated. Level-5 tokens are hashes of the seed, so an exam holder can test guesses offline. This applies to all three private generators.
 - **`--assert-fresh`** compares questions. It used to compare ids, which hash the seed and therefore always differed.
 
-Still open: Track 3 rules that combine several of these features do better than either rule alone (up to 65% for a lookup table trained on nine exams); Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The v3.0 public file is frozen and keeps its shortcuts.
+Still open:
+
+- **Track 2: reading the graph is worth 75%.** The 25 abstentions and the 25 unconfounded items need no computation, and in the other 50 two options remain (in 50 exams their order predicts the answer in at most 54% of any graph's items). v3 has the same problem, so v3.1 does not improve on it. The leaderboard therefore shows accuracy on those 50 items next to the Level 2 score: 50% is what the graph alone gives.
+- **Track 3: local arrows are worth 69%.** Knowing only the arrows into X and Y and the descendants of X, without following any path, gives 69%. Scores below that do not show path reasoning.
+- Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The v3.0 public file is frozen and keeps its shortcuts.
 
 ## Honest limits
 

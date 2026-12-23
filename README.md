@@ -45,7 +45,7 @@ Evaluate a frontier model: `python benchmark/run_evals.py --run --provider gemin
 | [`benchmark/causal_bench_v3_1_500.jsonl`](benchmark/causal_bench_v3_1_500.jsonl) | Spanish (default) | `c9054997…` |
 | [`benchmark/causal_bench_v3_1_en_500.jsonl`](benchmark/causal_bench_v3_1_en_500.jsonl) | English (`ground_truth.source_id` = Spanish item) | `254c83a7…` |
 
-It replaces v3, whose Track 3 (backdoor adjustment) is solved **100/100** by a rule that ignores the paths: pick the smallest offered set with the direct common causes of X and Y. The same rule scores 40% in v3.1 (chance is 25%). `python benchmark/audit_v3.py` reproduces both numbers without calling any model.
+It replaces v3, whose Track 3 (backdoor adjustment) is solved **100/100** by a rule that ignores the paths: pick the smallest offered set with the direct common causes of X and Y. The same rule scores 40% in v3.1 (chance is 25%), but v3.1 is not shortcut-free: a table that sees only the arrows into X and Y scores 69% on Track 3, and reading the graph without computing anything is worth 75% on Track 2. `python benchmark/audit_v3.py` reproduces the audit without calling any model.
 
 - **Run a model:** `python benchmark/run_evals.py --run --provider <p> --model <m>` (add `--bench benchmark/causal_bench_v3_1_en_500.jsonl` for English).
 - **Held-out exam:** `python benchmark/generar_examen_v3_privado.py --assert-fresh [--lang en]`, with a random 256-bit seed and commit-reveal.

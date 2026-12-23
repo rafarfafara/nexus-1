@@ -141,6 +141,7 @@ def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None 
         tt["correct"] = correct
         # Statuses and probe metrics reach the leaderboard: recompute them too.
         tt["answer_status"] = "truncated" if t.get("answer_status") == "truncated" and got is None else parsed_ex["status"]
+        tt.update(run_evals.item_cause(r))
         if int(r.get("nivel", 0)) == 5:
             try:
                 run_evals.replay_probes(r, t)

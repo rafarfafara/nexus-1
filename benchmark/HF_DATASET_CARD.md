@@ -68,7 +68,7 @@ size_categories:
 
 # NEXUS-CausalBench v3.1 (default), v3 (superseded), v2.2 (corrected), v2.1 (superseded) and v2.0 (legacy)
 
-> **Use `v3_1` (Spanish) or `v3_1_en` (English).** Same 500 worlds, letters and answers in both. They replace `v3`, whose Track 3 is solved 100/100 by a naive rule (adjust for the direct common causes of X and Y); that rule scores 40% in v3.1, where chance is 25%. Report each language separately. The `default` config is still v2.0 so that existing code keeps loading the same rows.
+> **Use `v3_1` (Spanish) or `v3_1_en` (English).** Same 500 worlds, letters and answers in both. They replace `v3`, whose Track 3 is solved 100/100 by a naive rule (adjust for the direct common causes of X and Y); that rule scores 40% in v3.1, where chance is 25%. v3.1 is not shortcut-free: seeing only the arrows into X and Y is worth 69% on Track 3, and reading the graph without computing is worth 75% on Track 2 (see `NEXUS_V3.md`). Report each language separately. The `default` config is still v2.0 so that existing code keeps loading the same rows.
 
 Reproducible **500-item benchmarks** for causal reasoning: **v3** (five tracks x 100 items with exact/deterministic ground truth: qsd interventional sensitivity, exact binary-SCM ATE with abstention, backdoor adjustment-set selection, synthetic hidden-strategy observer, two-inhibitor probe universe) and **v2.2** (five levels x 100, corrected audit benchmark; v2.1/v2.0 frozen legacy).
 Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:

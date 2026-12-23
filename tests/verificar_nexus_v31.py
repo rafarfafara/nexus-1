@@ -86,8 +86,11 @@ res = audit.run(n_seeds=6)
 old, new = res["v3"], res["v3.1"]
 assert old["public_overlap"]["T3"] == 100 and not any(new["public_overlap"].values()), res
 assert old["attacks"]["T2 options only: decoy arithmetic"] > 70
+assert old["attacks"]["T3 surface features: learned table"] > 95
+# Published ceilings: half of Track 2 needs only the graph, and Track 3 leaks through local arrows.
+known = {"T2 surface features: learned table": 82, "T3 surface features: learned table": 74}
 for name, acc in new["attacks"].items():
-    limit = 35 if "options only" in name or "first option" in name else 45
+    limit = known[name] if name in known else 35 if "options only" in name or "first option" in name else 45
     assert acc <= limit, (name, acc)
 
 # 4) Guessable seeds are recovered from the exam, hence refused; random ones are long.
@@ -129,6 +132,8 @@ for lang, bench in v31.PUBLIC_FILES.items():
             "bench_sha256": lb[section]["bench_sha256"]}), encoding="utf-8")
         extra = [] if lang == "es" else ["--bench", bench]  # Spanish is the default
         r = run(ROOT / "scripts" / "verify_leaderboard_submission.py", "--submission-dir", tmp, *extra)
+        by_cause = run_evals.summarize(traces)["por_nivel"]["2"]
+        assert by_cause["needs_adjustment"]["n"] == 50 and by_cause["por_causa"]["confounded"]["n"] == 25
         if forged:
             assert r.returncode != 0 and "does not follow from raw_response" in r.stdout, r.stdout[-400:]
         else:

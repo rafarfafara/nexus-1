@@ -1,7 +1,9 @@
 """Shortcut and leakage audit for NEXUS-CausalBench v3 and v3.1 private exams.
 
 Each attack answers without doing the intended reasoning. Scores are averaged over
-several random secret seeds, because one exam has only 100 items per track.
+several random secret seeds, because one exam has only 100 items per track. The learned
+tables count, on all exams but one, how often an option with given surface features is
+correct, and answer the held-out exam with the most frequent one.
 
   python benchmark/audit_v3.py            # table for both versions
   python benchmark/audit_v3.py --json F   # also write the numbers
@@ -9,6 +11,7 @@ several random secret seeds, because one exam has only 100 items per track.
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import json
 import random
@@ -117,6 +120,78 @@ ATTACKS = {
 }
 
 
+# --- Learned tables: features of every option, never the answer -----------------
+def _canonical(r):
+    shown = {s: c for c, s in (r["ground_truth"].get("canary_alias") or {}).items()}
+    return [" + ".join(shown.get(p, p) for p in c.split(" + ")) for c in r["choices"]]
+
+
+def _ranks(r, key):
+    """Position of each number when sorted by `key`; the abstention option gets 'none'."""
+    order = sorted(_nums(r), key=key)
+    return [order.index(c) if c in order else "none" for c in r["choices"]]
+
+
+def options_only(r):
+    """Everything here is visible without reading the question."""
+    if r["nivel"] == 1 or r["nivel"] >= 4:
+        return _canonical(r)
+    if r["nivel"] == 3:
+        return [c if c == v3.NONE_OPTION else c.count(",") + (c != "{}") for c in r["choices"]]
+    signs = sum(c.startswith("-") for c in _nums(r))
+    return [(signs, a, b) for a, b in zip(_ranks(r, float), _ranks(r, lambda c: abs(float(c))))]
+
+
+def surface(r):
+    """Adds cheap features of the question, short of the intended reasoning."""
+    gt = r["ground_truth"]
+    if r["nivel"] == 1:     # rank of the recorded value
+        values = [gt["factors_canonical"][c] for c in _canonical(r)]
+        return [sorted(values).index(v) for v in values]
+    if r["nivel"] == 2:     # which graph it is, and closeness to the confounded estimate
+        graph = str(sorted(map(tuple, gt["full_dag"]["edges"])))
+        return [(graph, k) for k in _ranks(r, lambda c: abs(float(c) - gt["naive_ate"]))]
+    if r["nivel"] == 3:     # descendants of X, and the arrows into X and Y; no path is followed
+        edges, hidden = [tuple(e) for e in gt["edges"]], set(gt["latent_nodes"])
+        bad = v3.graph_descendants(edges, "X")
+        into_x = {a for a, b in edges if b == "X"}
+        into_y = {a for a, b in edges if b == "Y"} - {"X"}
+
+        def flags(s):
+            return s is not None and (
+                len(s), bool(bad & s), into_x & into_y <= s, len(into_x - hidden - s),
+                bool(s & into_x), bool(s & into_y))
+        context = (bool(into_x & into_y & hidden), bool(into_x & hidden), flags(set()))
+        sets = [gt["option_sets_canonical"][c] for c in r["choices"]]
+        return [(context, flags(s if s is None else set(s))) for s in sets]
+    if r["nivel"] == 4:     # how often each action was seen, and whether it was the last one
+        seen = [o["action"] for o in gt["visible_rounds"]]
+        return [(len(set(seen)), seen.count(c), c == seen[-1]) for c in _canonical(r)]
+    return _canonical(r)
+
+
+def learned_table(exams, features):
+    """Leave-one-exam-out accuracy per track of a lookup table over `features`."""
+    counts = []
+    for rows in exams:
+        c = collections.Counter()
+        for r in rows:
+            for f, choice in zip(features(r), r["choices"]):
+                c[(r["nivel"], f, "n")] += 1
+                c[(r["nivel"], f, "ok")] += choice == r["answer"]
+        counts.append(c)
+    total, hits = sum(counts, collections.Counter()), collections.Counter()
+    for rows, own in zip(exams, counts):
+        for r in rows:
+            def rate(f, key=r["nivel"], own=own):
+                ok, n = (total[(key, f, k)] - own[(key, f, k)] for k in ("ok", "n"))
+                return (ok + 1) / (n + 4)
+            fs = features(r)
+            best = max(range(len(fs)), key=lambda i: rate(fs[i]))
+            hits[r["nivel"]] += r["choices"][best] == r["answer"]
+    return {t: round(hits[t] / len(exams), 1) for t in range(1, 6)}
+
+
 def public_overlap(mod, rows):
     """Items per track whose question already has a public answer (canary names undone)."""
     def norm(r):
@@ -148,6 +223,9 @@ def run(n_seeds=10, base=0):
             for label, fn in ATTACKS[track].items():
                 hits = [sum(fn(r) == r["answer"] for r in rows if r["nivel"] == track) for rows in exams]
                 res["attacks"]["T%d %s" % (track, label)] = round(sum(hits) / len(hits), 1)
+        for label, fn in (("options only: learned table", options_only), ("surface features: learned table", surface)):
+            for track, pct in learned_table(exams, fn).items():
+                res["attacks"]["T%d %s" % (track, label)] = pct
         overlaps = [public_overlap(mod, rows) for rows in exams]
         for t in range(1, 6):
             res["public_overlap"]["T%d" % t] = round(sum(o[t] for o in overlaps) / n_seeds, 1)
@@ -170,7 +248,7 @@ def main():
     a = ap.parse_args()
     res = run(a.seeds)
     print("%-44s %8s %8s   (%% correct, 25 = chance)" % ("attack", "v3", "v3.1"))
-    for k in res["v3"]["attacks"]:
+    for k in sorted(res["v3"]["attacks"]):
         print("%-44s %8.1f %8.1f" % (k, res["v3"]["attacks"][k], res["v3.1"]["attacks"][k]))
     for t in res["v3"]["public_overlap"]:
         print("%-44s %8.1f %8.1f" % (t + " questions already public", res["v3"]["public_overlap"][t],

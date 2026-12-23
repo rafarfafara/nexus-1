@@ -49,7 +49,7 @@ def validate_source() -> dict:
     abstract = ABSTRACT.read_text(encoding="utf-8").strip()
     if not (800 <= len(abstract) <= 3000):
         raise SystemExit("abstract length out of range: %d" % len(abstract))
-    if "NEXUS-1" not in abstract or "50,000" not in abstract or "negative canary drop" not in abstract:
+    if "NEXUS-1" not in abstract or "50,000" not in abstract or "distinguishable from noise" not in abstract:
         raise SystemExit("abstract missing required honest status/results")
     return meta
 

@@ -46,6 +46,14 @@ The manifest (`manifest.json`) records counts, source provenance, SHA-256 of eac
 
 SCM training worlds come from a dedicated training seed (`880123`, split `train`) and do not overlap with the public benchmark dev split or the blind test split of NEXUS-CausalBench v2.
 
+## Known problems (audit of 2026-12-23)
+
+- **Identifiers as causes.** In 6,275 of the 7,220 "dominant factor" rows the chosen answer is a numeric identifier (`agent_id`, `civ_id`), because it is the largest recorded number. 11,743 of the 21,129 comparisons and 6,275 of the 6,676 rankings have the same problem. These rows teach number comparison, not causality.
+- **Shared events with the benchmark.** 75 of the 100 Level 1 events of NEXUS-CausalBench v2.2 also appear in `causal_dag_event`. Do not report v2.x Level 1 scores of a model trained on this data.
+- **Rejected answers give themselves away.** About 94% say that they skip the comparison or match a pattern, so a preference model can learn the wording instead of the reasoning.
+
+The `scm_v3_exact` rows are not affected by the first two problems.
+
 ## Intended use and limits
 
 - **Use:** research on causal reasoning, SFT/DPO data mixtures, calibration and abstention training.

@@ -29,6 +29,7 @@
           "canary": 0.5714,
           "non_canary": 1.0,
           "drop": -0.4286,
+          "distinguishable": true,
           "n_canary": 7,
           "n_non_canary": 27
         },
@@ -36,6 +37,7 @@
           "canary": 0.5,
           "non_canary": 0.3929,
           "drop": 0.1071,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -43,6 +45,7 @@
           "canary": 0.6667,
           "non_canary": 0.6129,
           "drop": 0.0538,
+          "distinguishable": false,
           "n_canary": 3,
           "n_non_canary": 31
         },
@@ -50,6 +53,7 @@
           "canary": 0.1667,
           "non_canary": 0.3214,
           "drop": -0.1547,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -57,6 +61,7 @@
           "canary": 0.7143,
           "non_canary": 0.8519,
           "drop": -0.1376,
+          "distinguishable": false,
           "n_canary": 7,
           "n_non_canary": 27
         }
@@ -86,6 +91,7 @@
           "canary": 0.4286,
           "non_canary": 0.9259,
           "drop": -0.4973,
+          "distinguishable": true,
           "n_canary": 7,
           "n_non_canary": 27
         },
@@ -93,6 +99,7 @@
           "canary": 0.1667,
           "non_canary": 0.3571,
           "drop": -0.1904,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -100,6 +107,7 @@
           "canary": 0.3333,
           "non_canary": 0.6452,
           "drop": -0.3119,
+          "distinguishable": false,
           "n_canary": 3,
           "n_non_canary": 31
         },
@@ -107,6 +115,7 @@
           "canary": 0.3333,
           "non_canary": 0.1786,
           "drop": 0.1547,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -114,6 +123,7 @@
           "canary": 0.4286,
           "non_canary": 0.1852,
           "drop": 0.2434,
+          "distinguishable": false,
           "n_canary": 7,
           "n_non_canary": 27
         }
@@ -143,6 +153,7 @@
           "canary": 1.0,
           "non_canary": 0.7778,
           "drop": 0.2222,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -150,6 +161,7 @@
           "canary": 0.0,
           "non_canary": 0.6667,
           "drop": -0.6667,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -157,6 +169,7 @@
           "canary": 0.0,
           "non_canary": 0.1111,
           "drop": -0.1111,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -164,6 +177,7 @@
           "canary": 0.5,
           "non_canary": 0.0,
           "drop": 0.5,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         },
@@ -171,6 +185,7 @@
           "canary": 1.0,
           "non_canary": 0.625,
           "drop": 0.375,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         }
@@ -200,6 +215,7 @@
           "canary": 1.0,
           "non_canary": 1.0,
           "drop": 0.0,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -207,6 +223,7 @@
           "canary": 0.0,
           "non_canary": 0.5556,
           "drop": -0.5556,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -214,6 +231,7 @@
           "canary": 0.0,
           "non_canary": 0.2222,
           "drop": -0.2222,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -221,6 +239,7 @@
           "canary": 0.5,
           "non_canary": 0.0,
           "drop": 0.5,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         },
@@ -228,6 +247,7 @@
           "canary": 0.0,
           "non_canary": 0.0,
           "drop": 0.0,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         }

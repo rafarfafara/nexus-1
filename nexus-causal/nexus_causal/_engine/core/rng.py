@@ -40,8 +40,9 @@ El fix real esta en dos partes:
    tirar del `state.rng` global compartido. Esto es lo que realmente
    multiplica el espacio de historias posibles por poblacion x
    generaciones: cada agente evento es una rama con su propia semilla
-   derivada por SHA 256 (256 bits de entropia en la derivacion), no un
-   paso mas de un unico stream secuencial. Sin este cambio en los
+   derivada por SHA 256 (se conservan los primeros 64 bits del digest,
+   que son todo el estado de la rama), no un paso mas de un unico stream
+   secuencial. No es un generador criptografico. Sin este cambio en los
    modulos, cambiar solo el algoritmo de aca no hubiera resuelto nada.
 
 Sigue siendo 100% determinista: mismo seed -> mismo arbol de forks -> misma

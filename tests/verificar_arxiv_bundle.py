@@ -19,7 +19,7 @@ meta = ab.validate_source()
 assert meta["primary_category"] == "cs.AI" and meta["cross_list_categories"] == ["cs.MA"]
 assert meta["status"].startswith("READY_LOCAL_NOT_SUBMITTED")
 _abs = (ROOT / "preprint" / "arxiv" / "abstract.txt").read_text(encoding="utf-8")
-assert "50,000" in _abs and "negative canary drop" in _abs and "PyPI" in _abs
+assert "50,000" in _abs and "distinguishable from noise" in _abs and "PyPI" in _abs
 for p in (ROOT / "release" / "outreach" / "ENDORSEMENT_DIEGO_FERNANDEZ_SLEZAK.md",
           ROOT / "release" / "outreach" / "WORKSHOP_COVER_LETTER.md",
           ROOT / "preprint" / "arxiv" / "ARXIV_SUBMISSION.md",

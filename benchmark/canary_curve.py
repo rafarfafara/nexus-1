@@ -117,6 +117,7 @@ def compute_curve(lb_path: Path = LEADERBOARD, section: str | None = None) -> di
                 a_c, a_nc = _acc(c), _acc(nc)
                 per[str(lvl)] = {"canary": a_c["accuracy"], "non_canary": a_nc["accuracy"],
                                  "drop": round((a_c["accuracy"] or 0.0) - (a_nc["accuracy"] or 0.0), 4),
+                                 "distinguishable": bool((canary_drop(a_c, a_nc) or {}).get("distinguishable")),
                                  "n_canary": a_c["n"], "n_non_canary": a_nc["n"]}
             rec["per_level"] = per
             rec["traces_loaded"] = True
@@ -195,14 +196,16 @@ def render_md(curve: dict) -> str:
     with_levels = [m for m in curve["models"] if m.get("per_level")]
     if with_levels:
         lines += ["", "## Per-level canary vs non-canary accuracy", "",
-                  "Each cell has 1 to 7 canaries in the pilots: read this table as raw data, not as a result.", "",
+                  "The pilots have only 1 to 7 canaries per cell. `*` marks drops whose 95% interval excludes 0, "
+                  "without correcting for the number of comparisons.", "",
                   "| Model | Level | Canary | Non-canary | Drop |", "|---|---:|---:|---:|---:|"]
         for m in with_levels:
             for lvl in range(1, 6):
                 p = m["per_level"][str(lvl)]
-                lines.append("| %s | %d | %s | %s | %+.3f |" % (
+                lines.append("| %s | %d | %s | %s | %+.3f%s |" % (
                     m["model"], lvl, "%.3f" % p["canary"] if p["canary"] is not None else "-",
-                    "%.3f" % p["non_canary"] if p["non_canary"] is not None else "-", p["drop"]))
+                    "%.3f" % p["non_canary"] if p["non_canary"] is not None else "-", p["drop"],
+                    " *" if p["distinguishable"] else ""))
     lines += ["", "Canary accuracy is an integrity check (renamed labels), not a scientific capability correction.", ""]
     return "\n".join(lines)
 

@@ -1,7 +1,7 @@
 """Bindings Python (ctypes) sobre la C ABI de nexus core.
 
-PENDIENTE DE ENLACE: necesita un .dll/.so compilado (bloqueado por falta de linker MSVC).
-La API ya está definida; cuando se compile, esto misma código la consume sin cambios.
+Necesita la librería compilada con `cargo build --release` en nexus-core
+(nexus_core.dll, libnexus_core.so o libnexus_core.dylib) y su ruta en NEXUS_CORE_DLL.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ class NexusCoreFFI:
         if not p or not os.path.exists(p):
             raise FileNotFoundError(
                 "Falta la librería de nexus-core (NEXUS_CORE_DLL). "
-                "Compilar con `cargo build --release` tras instalar el linker MSVC."
+                "Compilar con `cargo build --release`."
             )
         self.lib = ctypes.CDLL(p)
         self.lib.nexus_rng_new.argtypes = [ctypes.c_uint64]

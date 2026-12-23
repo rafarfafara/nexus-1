@@ -19,7 +19,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DLL = os.environ.get("NEXUS_CORE_DLL", str(ROOT / "nexus-core" / "target" / "release" / "nexus_core.dll"))
+LIB = {"win32": "nexus_core.dll", "darwin": "libnexus_core.dylib"}.get(sys.platform, "libnexus_core.so")
+DLL = os.environ.get("NEXUS_CORE_DLL", str(ROOT / "nexus-core" / "target" / "release" / LIB))
 
 
 class BatchSeedResult(ctypes.Structure):

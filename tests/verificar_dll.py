@@ -2,7 +2,8 @@
 import json, os, sys
 
 ROOT = r"."
-DLL = os.path.join(ROOT, "nexus-core", "target", "release", "nexus_core.dll")
+LIB = {"win32": "nexus_core.dll", "darwin": "libnexus_core.dylib"}.get(sys.platform, "libnexus_core.so")
+DLL = os.path.join(ROOT, "nexus-core", "target", "release", LIB)
 sys.path.insert(0, os.path.join(ROOT, "nexus-causal"))
 os.environ["NEXUS_CORE_DLL"] = DLL
 

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import ctypes
 import os
+import sys
 
+LIB_NAME = {"win32": "nexus_core.dll", "darwin": "libnexus_core.dylib"}.get(sys.platform, "libnexus_core.so")
 GRAPH_BYTES = 32
 
 
@@ -16,7 +18,7 @@ def default_dll_path() -> str:
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     return os.environ.get(
         "NEXUS_CORE_DLL",
-        os.path.join(root, "nexus-core", "target", "release", "nexus_core.dll"),
+        os.path.join(root, "nexus-core", "target", "release", LIB_NAME),
     )
 
 
@@ -36,7 +38,7 @@ class RustBridge:
         self.path = dll_path or default_dll_path()
         if not os.path.exists(self.path):
             raise FileNotFoundError(
-                f"Falta nexus_core.dll en {self.path}; compilar con "
+                f"Falta {LIB_NAME} en {self.path}; compilar con "
                 "`cargo build --release --lib` en nexus-core."
             )
         self.lib = ctypes.CDLL(self.path)

@@ -37,6 +37,11 @@ assert re_mod.extract_answer('```json\n{"answer": "C"}\n```', _opts) == "c"
 # Marcador final explicito que resuelve aunque antes mencione otra opcion.
 assert re_mod.extract_answer("Primero pense A, pero la respuesta correcta es B.", _opts) == "b"
 assert re_mod.extract_answer("Respuesta: A. Luego digo Answer: B.", _opts) is None
+# Recorrer las opciones no es responderlas: manda el cierre explicito.
+_walk = "Option A: 0.9\n### Option B: 0.4\n- Option C: 0.2\nOption D: 0.7\n**Option C** is closest.\n\nAnswer: **C**"
+assert re_mod.extract_answer(_walk, _opts) == "c"
+assert re_mod.extract_answer_ex(_walk.replace("Answer: **C**", ""), _opts)["status"] == "ambiguous"
+assert re_mod.extract_answer(_walk + "\nAnswer: D", _opts) is None
 # Una sola mencion de opcion en texto largo -> ok.
 ex_one = re_mod.extract_answer_ex("Tras analizar todo, creo que la unica opcion razonable es la opcion D.", _opts)
 assert ex_one["answer"] == "d" and ex_one["status"] == "ok", ex_one

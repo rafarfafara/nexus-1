@@ -150,8 +150,8 @@ def extract_answer_ex(text, choices):
     Priority order:
       1. LaTeX ``\\boxed{...}`` (one distinct valid value; conflicting boxes = ambiguous).
       2. JSON object ``{"answer": ...}`` (single string/letter; conflicting list = ambiguous).
-      3. Explicit final-answer markers (``Respuesta: D``, ``Answer: D``, ``opción B``):
-         one distinct value; conflicting markers = ambiguous.
+      3. Explicit final-answer markers (``Respuesta: D``, ``Answer: D``); without any,
+         ``opción B``. One distinct value; conflicting markers = ambiguous.
       4. A standalone final letter token (e.g. ``...\\n\\nD``).
       5. Exactly one option text mentioned anywhere in the response.
     If several different options are mentioned without a clear final format, the
@@ -203,12 +203,15 @@ def extract_answer_ex(text, choices):
         return res
 
     # 3) Explicit final-answer markers: collect ALL; conflicting markers are ambiguous.
-    pat = re.compile(
-        r"(?:respuesta(?:\s+final)?|answer(?:\s+final)?|opci[o\u00f3]n|option|letra|letter|resultado)"
-        r"\s*(?:correcta\s*)?(?:es|is|:|=)?[\s*_`\"\'\(\[]*([A-D])(?![A-Za-z0-9])", re.I)
-    # A lowercase letter followed by another word is prose ("answer a question"), not an option.
-    marks = [mm.group(1) for mm in pat.finditer(raw)
-             if mm.group(1).isupper() or not re.match(r"[ \t]+[^\W\d_]", raw[mm.end():])]
+    # "Option A" is also how a response names the options it goes through, so it only
+    # counts when no "Answer: X" is present.
+    marks = []
+    for word in (r"respuesta(?:\s+final)?|answer(?:\s+final)?|resultado", r"opci[o\u00f3]n|option|letra|letter"):
+        pat = re.compile(r"(?:" + word + r")\s*(?:correcta\s*)?(?:es|is|:|=)?"
+                         r"[\s*_`\"\'\(\[]*([A-D])(?![A-Za-z0-9])", re.I)
+        # A lowercase letter followed by another word is prose ("answer a question"), not an option.
+        marks = marks or [mm.group(1) for mm in pat.finditer(raw)
+                          if mm.group(1).isupper() or not re.match(r"[ \t]+[^\W\d_]", raw[mm.end():])]
     if marks:
         resolved = _distinct_choices(_choice_from_letter(x, choices) for x in marks)
         if len(resolved) == 1:

@@ -94,7 +94,10 @@ POOL_SIZE = 400
 def is_identifiable(nodes, latent, edges, X="X", Y="Y") -> bool:
     """Tian-Pearl criterion for one treatment, on the ancestors of Y.
 
-    P(y|do(x)) is identifiable iff no child of X shares a c-component with X.
+    True is a proof: if no child of X shares a c-component with X, P(y|do(x)) is
+    identifiable. False is not: the napkin graph returns False and is identifiable.
+    The three graphs of ATE_GRAPHS that return False contain X -> Y with a latent common
+    cause of both, which is never identifiable (tests/verificar_nexus_v31.py checks it).
     Used as an oracle independent from the per-graph formulas above.
     """
     anc = {n for n in nodes if n == Y or Y in v3.graph_descendants(edges, n)}

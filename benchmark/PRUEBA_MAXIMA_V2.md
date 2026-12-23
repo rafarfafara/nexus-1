@@ -1,5 +1,7 @@
 # NEXUS-CausalBench v2 (v2.2 corregido), "La Prueba Máxima"
 
+**2026-12-23:** el benchmark por defecto es v3.1, en español y en inglés; ver [`NEXUS_V3.md`](NEXUS_V3.md). Este documento describe v2.
+
 **Estado (actualizado 2026-12-21):** v2.2 y v3 generados, verificados, subidos a Hugging Face (`v2_2`/`v2_2_answer_masked`/`v3`/`v3_answer_masked`, 500 filas cada uno) y empaquetados en `nexus-causal 2.0.0` publicado en PyPI; **piloto v2.2 2026-12-21 completado** (4 modelos; ver `leaderboard.json` sección `v2_2`, `LEADERBOARD_V2_2.md`, `CANARY_CURVE.md` y trazas públicas en `benchmark/traces/public_pilot_2026-12-21/`; `gpt-oss-20b` falló HTTP 400 y quedó excluido). **v3** (`benchmark/causal_bench_v3_500.jsonl`) es el benchmark exacto de cinco tracks (ver [`NEXUS_V3.md`](NEXUS_V3.md)); v3 aún no tiene resultados frontera. Repo: <https://github.com/rafarfafara/nexus-1> · Dataset:
 <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> · DOI v1.0.0: <https://doi.org/10.5281/zenodo.25423451>.
 

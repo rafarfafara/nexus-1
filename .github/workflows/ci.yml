@@ -30,7 +30,7 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - name: Install Python dependencies
-        run: python -m pip install --upgrade pip setuptools wheel numpy
+        run: python -m pip install --upgrade pip setuptools wheel numpy pypdf
       - name: Build nexus-core native library
         run: cargo build --release --manifest-path nexus-core/Cargo.toml
       - name: Pre-release static audit

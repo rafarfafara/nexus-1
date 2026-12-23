@@ -55,10 +55,10 @@ try:
         assert needle in first_norm, needle
     full = "\n".join((pg.extract_text() or "") for pg in r.pages)
     norm_full = " ".join(full.split())
-    for needle in ("all four models show a negative", "PyPI", "nexus-causal-traces-50k", "Break-the-Bench", "Murat Aslan", "RealWorld v2", "v2.1"):
+    for needle in ("All four models scored lower", "Superseded by v3.1", "PyPI", "nexus-causal-traces-50k", "Break-the-Bench", "Murat Aslan", "RealWorld v2", "v2.1"):
         assert needle in norm_full, needle
 except ImportError:
-    pass
+    print("ARXIV BUNDLE: PDF text not checked (pypdf is not installed)")
 # CLI check mode.
 r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_arxiv_bundle.py"), "--check"],
                    cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")

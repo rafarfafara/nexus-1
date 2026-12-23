@@ -1,5 +1,14 @@
 # arXiv submission checklist — NEXUS-1 v1.1
 
+**Two manuscripts (2026-12-23).**
+
+| Manuscript | Source | Use |
+|---|---|---|
+| *Exact Answers Are Not Enough: Auditing Shortcuts in a Causal Reasoning Benchmark* (6 pages) | `preprint/causalbench.tex`, `preprint/NEXUS-CausalBench_Paper.pdf`, abstract in `causalbench_abstract.txt` | **Recommended submission.** One claim, reproducible without any model. Upload the single `.tex`. Suggested category cs.CL, cross-list cs.AI and cs.LG. `tests/verificar_paper_causalbench.py` ties its numbers to the audit |
+| *NEXUS-1* technical report | `preprint/nexus1.tex` | Describes the whole project. The rest of this file is about it |
+
+Before submitting, the author should read the whole text, check that the statement on the use of AI tools is accurate, and confirm that every reference supports the sentence that cites it.
+
 **Status: READY_LOCAL_NOT_SUBMITTED.** No arXiv account login, endorsement request or email was sent; these steps require the author. The PDF includes the first real leaderboard on v2.0 public dev (legacy; stratified pilot subsets N=170/50) and documents the 2026-12-20 external audit fixes (v2.1 Levels 3–4) plus the 2026-12-21 self-audit v2.2 Level-5 hardening (85/85 non-canary L5 items solved by token lookup in v2.1 → chance in v2.2). It records that `nexus-causal` 2.0.0 is published on PyPI (bundling v3 and v2.2 dev/answer-masked datasets), the benchmark dataset (v3/v2.2/v2.1/v2.0 configs) and the 50k-trace dataset are published on Hugging Face, while the `nexus1-core` crate is pending crates.io e-mail verification. If the full N=500 v2.2 battery is completed before submission, update the results table/abstract first (see below). No mock or fabricated scores may be inserted.
 
 ## Target

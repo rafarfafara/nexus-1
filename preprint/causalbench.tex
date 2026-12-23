@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[skip=6pt]{caption}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+\newcommand{\doop}{\mathrm{do}}
+
+\title{Exact Answers Are Not Enough:\\Auditing Shortcuts in a Causal Reasoning Benchmark}
+\author{Rafael Argentino Romera Cordo}
+\date{Draft, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Benchmarks of causal reasoning are often generated from structural causal models, so that every answer is exact. We show that exact answers do not make a benchmark measure causal reasoning. We audit NEXUS-CausalBench, a public benchmark of 500 multiple-choice items in five tracks, with solvers that see only part of the information that the intended reasoning needs: single rules, and lookup tables that learn on nine exams and answer a tenth. In version 3, whose answers are all correct, a rule that adjusts for the direct common causes of treatment and outcome solves 100\% of the backdoor adjustment track, and arithmetic on the options alone gives 81.7\% on the average-effect track (chance is 25\%). Private exams repeated every adjustment question of the public set, and date-like seeds could be recovered from the exam in under a millisecond. Version 3.1, which we release in Spanish and English, lowers these figures to 40.0\%, 25.9\% and zero repeated questions. It is not free of shortcuts: a learned table that sees only the arrows into treatment and outcome still reaches 69.2\% on adjustment, and reading the graph without computing any effect is worth 75\% on average effects. We report these ceilings with the benchmark, so that a score can be compared with what partial information gives. The audit runs in under a minute on one CPU core and calls no language model.
+\end{abstract}
+
+\section{Introduction}
+
+A benchmark of causal reasoning built from structural causal models has an attractive property: the answer to each question can be computed, so there is no annotator to disagree with. CLadder~\cite{cladder} and Corr2Cause~\cite{corr2cause} follow this design, and so does the benchmark studied here. The property is easily read as more than it is. A correct answer key says that the right option is right. It says nothing about how much of the question a solver has to use to find it.
+
+This gap is well known in natural language inference, where classifiers that never see the premise label a large share of the examples correctly~\cite{gururangan,poliak}, and it is an instance of shortcut learning~\cite{geirhos}. Synthetic benchmarks are not protected from it. Their generators choose which wrong options to show and which graphs to draw, and those choices leave traces.
+
+We report what happened when we attacked our own benchmark. The contributions are:
+\begin{enumerate}\itemsep0pt
+\item An audit method for synthetic multiple-choice benchmarks, based on solvers with a stated information limit (Section~\ref{sec:audit}). It needs no model and no training budget.
+\item The results on two versions of NEXUS-CausalBench whose answer keys are both correct (Section~\ref{sec:results}). One of them fails on three of its five tracks, and its private exams were not private.
+\item A corrected version, v3.1, in Spanish and English, with the generation rules that removed the shortcuts (Section~\ref{sec:fix}) and with the ceilings that remain.
+\end{enumerate}
+
+We have not evaluated language models on v3 or v3.1. The paper is about the instrument, and Section~\ref{sec:pilots} explains why we do not draw conclusions from the pilots we ran on earlier versions.
+
+\section{Related work}
+
+\paragraph{Causal benchmarks for language models.} CLadder~\cite{cladder} generates questions on the three rungs of the causal ladder from causal graphs and answers them with an inference engine. Corr2Cause~\cite{corr2cause} asks whether a causal claim follows from correlational statements, and finds that models tuned on it fail when the queries are perturbed. CausalFlip~\cite{causalflip} pairs similar questions that have opposite answers, to separate causal judgment from semantic matching. CausalDS~\cite{causalds} evaluates data-science agents on generated causal structures. Our benchmark is much smaller than the first two. What we add is a measurement of how much of the score is available without the intended reasoning.
+
+\paragraph{Partial-input baselines.} Hypothesis-only classifiers~\cite{gururangan,poliak} are the model for our options-only solvers. Feng et al.~\cite{feng} warn that a partial-input baseline at chance does not prove that a dataset is clean, because a trivial pattern may need both parts of the input. Our results are an example: on the v3 adjustment track the options alone give 27.2\%, and the options plus one glance at the graph give 100\%. This is why we use several information limits and not only one.
+
+\section{The benchmark}
+
+NEXUS-CausalBench has five tracks of 100 items with four options each. Table~\ref{tab:tracks} describes them. Every track has four answer categories with 25 items each, and the correct letter is uniform. In each track, 15 items rename the variables with arbitrary labels. The first three tracks are about causal models. The last two test inference about a hidden rule, and we do not claim that they measure causal reasoning in Pearl's sense~\cite{pearl}.
+
+\begin{table}[t]
+\centering\small
+\caption{The five tracks. In v3.1, the graphs of Track 2 have at most one latent variable and those of Track 3 at most two.}
+\label{tab:tracks}
+\begin{tabular}{@{}llp{8.6cm}@{}}
+\toprule
+& Track & Question \\
+\midrule
+1 & Sensitivity & Which factor $f_i$ of a product law, under $\doop(f_i := 1)$, brings $p$ closest to a target? \\
+2 & Average effect & What is $E[Y\mid\doop(X{=}1)]-E[Y\mid\doop(X{=}0)]$, given the graph and the exact observational distribution? One option is ``not enough information''. \\
+3 & Adjustment & Which of the offered sets satisfies the backdoor criterion? One option is ``none is valid''. \\
+4 & Observer & Which action will an agent take next, given its past actions and four possible strategies? \\
+5 & Probing & Which two of four variables are inhibitory? The solver may run up to three experiments. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ground truth.} In Tracks 2, 3 and 4, a second implementation recomputes each answer. For Track 2 it proves that the effect is identifiable with the c-component criterion of Tian and Pearl~\cite{tianpearl}. The graphs where the right answer is to abstain all contain the arrow $X\rightarrow Y$ and a latent common cause of $X$ and $Y$, a case that is never identifiable~\cite{shpitser}. It then computes the effect from the observational distribution with the backdoor or front-door formula~\cite{pearl95}. The result must match the effect obtained by intervening in the model. For Track 3 it checks that exactly one option is valid.
+
+\paragraph{Private exams.} The public file includes the answers and is a development set. For evaluation, the generator accepts a secret seed and produces a new exam. The organizer publishes a hash of the seed beforehand and reveals the seed afterwards.
+
+\section{Audit method}\label{sec:audit}
+
+An attack is a solver that receives less information than the question requires. If it scores well above chance, the track can be passed without the reasoning that it claims to test. We use three information limits.
+
+\begin{description}\itemsep2pt
+\item[Options only.] The solver sees the four options and not the question.
+\item[Single rules.] The solver applies one plausible but wrong procedure, such as ``adjust for every variable that points at both $X$ and $Y$''.
+\item[Surface features.] The solver sees cheap features of the question. For Track 2: which graph it is, and how close each option is to the confounded estimate $E[Y\mid X{=}1]-E[Y\mid X{=}0]$. For Track 3: the arrows into $X$ and into $Y$ and the descendants of $X$, but no path between other variables. For Track 4: how often each action was seen.
+\end{description}
+
+For the first and third limits we also fit a learned table. We generate ten exams with different 256-bit seeds. For each held-out exam, the table counts in the other nine how often an option with given features is the correct one, and picks the option with the highest rate. This is the simplest learner that can use interactions between features, and it needs no tuning. A learned table is an honest opponent for the designer, because it finds combinations that nobody thought of writing as a rule.
+
+We also test two kinds of leakage. The first is overlap: how many questions of a private exam already appear, with their answers, in the public file. The second is seed recovery: whether the seed can be found from the text of the exam by trying candidates.
+
+Each figure is the mean of ten exams, that is, 1{,}000 items per track. The 95\% Wilson interval is at most $\pm3.1$ percentage points.
+
+\section{Results}\label{sec:results}
+
+\begin{table}[t]
+\centering\small
+\caption{Accuracy (\%) of solvers that lack the information the track requires. Chance is 25. Bold marks figures at least 20 points above chance.}
+\label{tab:audit}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Track & Attack & v3 & v3.1 \\
+\midrule
+1 Sensitivity & learned table, options only & 23.6 & 23.6 \\
+ & learned table, surface features & 25.0 & 25.0 \\
+\addlinespace
+2 Average effect & arithmetic on the options & \textbf{81.7} & 25.9 \\
+ & learned table, options only & 44.3 & 28.4 \\
+ & confounded estimate, abstain if $X\leftarrow U\rightarrow Y$ & \textbf{73.0} & 42.0 \\
+ & learned table, surface features & \textbf{72.0} & \textbf{78.0} \\
+\addlinespace
+3 Adjustment & largest offered set & 27.2 & 25.0 \\
+ & drop descendants of $X$, take the largest & \textbf{75.0} & 35.0 \\
+ & adjust for direct common causes & \textbf{100.0} & 40.0 \\
+ & learned table, surface features & \textbf{100.0} & \textbf{69.2} \\
+\addlinespace
+4 Observer & copy the action seen at the same risk & \textbf{59.6} & 0.0 \\
+ & copy the last visible action & \textbf{56.8} & 34.8 \\
+ & learned table, surface features & \textbf{63.6} & 37.8 \\
+\addlinespace
+5 Probing & learned table, no experiments & 25.0 & 25.0 \\
+\midrule
+\multicolumn{2}{@{}l}{Private adjustment questions already public} & \textbf{100.0} & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:audit} shows both versions. All answers of v3 are correct, and its public description listed defenses against shortcuts: balanced letters, renamed variables and an abstention option. Four problems survived them.
+
+\paragraph{The adjustment track did not need the backdoor criterion.} Every graph of v3 came from four templates, and in all of them the valid set was the smallest offered set with the direct common causes of $X$ and $Y$. A solver with that rule never looks at a path. Figure~\ref{fig:dag} shows an item of v3.1 where the rule fails.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, every node/.style={circle,draw,minimum size=8.5mm,inner sep=0pt}, node distance=16mm]
+\node[dashed] (v1) at (0,1.6) {$V_1$};
+\node (x) at (0,0) {$X$};
+\node (y) at (4.2,0) {$Y$};
+\node (v3) at (2.8,1.6) {$V_3$};
+\node (v2) at (5.0,1.6) {$V_2$};
+\node (v4) at (-2.0,1.6) {$V_4$};
+\draw[->] (v1) -- (x); \draw[->] (v1) -- (v3); \draw[->] (v1) -- (v4);
+\draw[->] (v2) -- (v3); \draw[->] (v3) -- (y); \draw[->] (x) -- (y);
+\end{tikzpicture}
+\caption{A public item of v3.1 ($V_1$ is latent). The options are $\{\}$, $\{V_3\}$, $\{V_2,V_4\}$ and ``none is valid''. No variable points at both $X$ and $Y$, so the common-cause rule answers $\{\}$. The path $X\leftarrow V_1\rightarrow V_3\rightarrow Y$ is open, and the valid set is $\{V_3\}$.}
+\label{fig:dag}
+\end{figure}
+
+\paragraph{The options revealed the effect.} Wrong options in Track 2 were computed from the right one: its negative, its half, and the value plus a constant. The option that generates the others is the answer, and 81.7\% of the items fall to that arithmetic without reading the question.
+
+\paragraph{The observer track repeated its own evidence.} The last round often had a risk level that had already appeared with its action, so copying that action gave 59.6\% without inferring the strategy.
+
+\paragraph{Private exams were not private.} The adjustment track ignored the secret seed, so every private exam repeated questions whose answers were public. The freshness check did not notice, because it compared identifiers, and identifiers are hashes that include the seed. In addition, the probing track shows a token derived from the seed. Anyone who holds the exam can test guesses offline: a seed that looked like a date was recovered in under one millisecond, by trying 1{,}130 candidates in order.
+
+\subsection{What remains in v3.1}
+
+The single rules drop to 42\% or less, and options-only solvers to 28.4\% or less. The learned tables find two ceilings that the single rules did not show.
+
+\paragraph{Average effect: 75\% from the graph alone.} The answer to 25 items is to abstain, and in 25 more there is no confounding, so the confounded estimate is right. Both groups are settled by the graph. In the other 50 items the graph rules out two options and a guess between the remaining two gives half. In 50 exams, the rank of those two options predicted the answer in at most 54\% of the items of any graph. This ceiling is a consequence of the mix of cases, and v3.1 does not improve on v3 here. We therefore report accuracy on the 50 items that need an adjustment next to the track score. On those, 50\% is the level of a solver that reads the graph and computes nothing.
+
+\paragraph{Adjustment: 69.2\% from local arrows.} Knowing which variables point at $X$ and at $Y$ is often enough to decide, because blocking all the parents of $X$ is sufficient when they are observed. A model has to exceed 69\% before its score says anything about following paths.
+
+\section{Generation rules that worked}\label{sec:fix}
+
+Five changes account for the differences in Table~\ref{tab:audit}.
+
+\begin{enumerate}\itemsep2pt
+\item \emph{Build wrong options from other worlds, not from the right answer.} Each item of Track 2 offers three numbers: the confounded estimate of a world, its true effect, and the true effect of a second world with nearly the same confounded estimate. All cases offer the same kind of triple, so the options do not say which case applies.
+\item \emph{Balance the wrong options against the known wrong rules.} In Track 3 each answer category has the same proportion of wrong sets that contain a descendant of $X$ and of wrong sets that fail only because of a path. The common-cause rule is right in one of five items where it could fail.
+\item \emph{Draw a random graph for each item}, instead of choosing among templates.
+\item \emph{Ask about something the solver has not been shown.} In Track 4 the final risk level never appears with a visible action.
+\item \emph{Check freshness on the question, not on its identifier}, and require seeds of at least 128 random bits.
+\end{enumerate}
+
+These rules follow from specific attacks, and there is no reason to think that the list is complete. Earlier versions of the benchmark support this view (Table~\ref{tab:history}). Each release fixed the flaw that was known, and the next audit found another.
+
+\begin{table}[t]
+\centering\small
+\caption{Flaws found in each release. All of them are reproduced by scripts in the repository.}
+\label{tab:history}
+\begin{tabular}{@{}lp{7.0cm}p{5.6cm}@{}}
+\toprule
+Release & Flaw & Effect \\
+\midrule
+v2.0 & In the event track, one year appeared in several options & 100/100 correct from the options only \\
+v2.0 & Some hidden laws were not determined by the observations, with no option to abstain & at least 19 of 100 items \\
+v2.1 & The probing token was a hash of the hidden variable's name & 85/85 items without renamed labels \\
+v3 & Adjustment templates; options computed from the answer; observer evidence repeated; private seed ignored & See Table~\ref{tab:audit} \\
+v3.1 & Local arrows; items settled by the graph & 69.2\% and 75\% ceilings \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Why we do not report a ranking}\label{sec:pilots}
+
+We ran small pilots on v2.0 and v2.2 with four models available on free tiers (170 items for two of them, 50 for the other two). They are public with their raw responses. We do not use them to compare models, for three reasons.
+
+First, the intervals are wide. The effect of renaming the variables ranges from $-32.5$ to $+13.0$ percentage points over the eight runs, and all eight 95\% intervals include zero. Second, one model returned no usable answer in 18 of 50 items in one pilot and 15 of 50 in the other, so its score mixes reasoning with a failure of the evaluation. Third, the versions contain the flaws listed above.
+
+One observation is still useful. The event track of v2.0 could be solved completely from its options, and the four models together scored 34 of 88. A shortcut that exists is not necessarily used by a model that has not been trained on the task. The audit therefore bounds what a score can prove. It does not show that a given model took the shortcut.
+
+\section{Limitations}
+
+\begin{itemize}\itemsep1pt
+\item No language model has been evaluated on v3 or v3.1. We do not know how hard v3.1 is for current models.
+\item The audit finds only what its features can express. A low score does not prove that no shortcut exists~\cite{feng}.
+\item Graphs have at most seven variables, and the models of Track 2 are binary. There is no estimation from finite samples and no discovery of the graph.
+\item Track 4 is the lookup of a stated rule. Track 5 offers four of the six possible pairs, and two well-chosen experiments are enough to decide.
+\item The same person designed the benchmark and the attacks. An independent audit would be more convincing, and the scripts are public to make it cheap.
+\end{itemize}
+
+\section{Conclusion}
+
+An exact answer key is a property of the answers, and the validity of a benchmark is a property of the questions. In our case a benchmark with no wrong answers gave full marks to a rule that ignores the concept being tested. Solvers with a stated information limit found this in seconds and without a model. We suggest reporting their scores next to those of the models, as the level from which a result starts to mean something.
+
+\section*{Reproducibility}
+
+Code and data: \url{https://github.com/rafarfafara/nexus-1}, DOI \href{https://doi.org/10.5281/zenodo.25423451}{10.5281/zenodo.25423451}. Table~\ref{tab:audit} is the output of \texttt{python benchmark/audit\_v3.py}, which uses only the Python standard library; the v2 rows of Table~\ref{tab:history} are the output of \texttt{python benchmark/audit\_shortcuts.py}. The public files of v3.1 have SHA-256 prefixes \texttt{c90549974af46c78} (Spanish) and \texttt{254c83a74644b3e5} (English), and the tests check that the generator reproduces them byte for byte. The two languages share worlds, option order and answers, and should be reported separately.
+
+\paragraph{Use of AI tools.} An AI coding assistant was used for the audit code and for drafting this text. The author is responsible for the content.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\bibitem{cladder} Z.~Jin, Y.~Chen, F.~Leeb, L.~Gresele, O.~Kamal, Z.~Lyu, K.~Blin, F.~Gonzalez Adauto, M.~Kleiman-Weiner, M.~Sachan, and B.~Sch\"olkopf. CLadder: Assessing causal reasoning in language models. \emph{NeurIPS}, 2023. arXiv:2312.04350.
+\bibitem{corr2cause} Z.~Jin, J.~Liu, Z.~Lyu, S.~Poff, M.~Sachan, R.~Mihalcea, M.~Diab, and B.~Sch\"olkopf. Can large language models infer causation from correlation? \emph{ICLR}, 2024. arXiv:2306.05836.
+\bibitem{causalflip} Y.~Wang, Y.~Zhu, and J.~Li. CausalFlip: A benchmark for LLM causal judgment beyond semantic matching. arXiv:2602.20094, 2026.
+\bibitem{causalds} A.~Leban, T.~Saarinen, and Y.~Sun. CausalDS: Benchmarking causal reasoning in data-science agents. arXiv:2607.08093, 2026.
+\bibitem{gururangan} S.~Gururangan, S.~Swayamdipta, O.~Levy, R.~Schwartz, S.~Bowman, and N.~A.~Smith. Annotation artifacts in natural language inference data. \emph{NAACL}, 2018. arXiv:1803.02324.
+\bibitem{poliak} A.~Poliak, J.~Naradowsky, A.~Haldar, R.~Rudinger, and B.~Van~Durme. Hypothesis only baselines in natural language inference. \emph{*SEM}, 2018. arXiv:1805.01042.
+\bibitem{feng} S.~Feng, E.~Wallace, and J.~Boyd-Graber. Misleading failures of partial-input baselines. \emph{ACL}, pages 5533--5538, 2019.
+\bibitem{geirhos} R.~Geirhos, J.-H.~Jacobsen, C.~Michaelis, R.~Zemel, W.~Brendel, M.~Bethge, and F.~A.~Wichmann. Shortcut learning in deep neural networks. arXiv:2004.07780, 2020.
+\bibitem{pearl} J.~Pearl. \emph{Causality: Models, Reasoning, and Inference}, 2nd edition. Cambridge University Press, 2009.
+\bibitem{pearl95} J.~Pearl. Causal diagrams for empirical research. \emph{Biometrika}, 82(4):669--688, 1995.
+\bibitem{tianpearl} J.~Tian and J.~Pearl. A general identification condition for causal effects. \emph{AAAI}, pages 567--573, 2002.
+\bibitem{shpitser} I.~Shpitser and J.~Pearl. Identification of joint interventional distributions in recursive semi-Markovian causal models. \emph{AAAI}, pages 1219--1226, 2006.
+\end{thebibliography}
+\end{document}

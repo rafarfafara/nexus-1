@@ -81,6 +81,11 @@ front = [("U", "X"), ("U", "Y"), ("X", "M"), ("M", "Y")]
 assert v31.is_identifiable(["U", "X", "M", "Y"], ["U"], front)
 assert not v31.is_identifiable(["U", "X", "M", "Y"], ["U"], front + [("X", "Y")])
 
+for cause, graphs in v31.ATE_GRAPHS.items():
+    for nodes, latent, edges, _ in graphs:
+        confounded_arrow = ("X", "Y") in edges and any({(u, "X"), (u, "Y")} <= set(edges) for u in latent)
+        assert v31.is_identifiable(nodes, latent, edges) == (cause != "not_identifiable") == (not confounded_arrow)
+
 # 3) The audit still detects v3's flaws (so it is a real test) and v3.1 does not have them.
 res = audit.run(n_seeds=6)
 old, new = res["v3"], res["v3.1"]

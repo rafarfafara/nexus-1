@@ -221,7 +221,8 @@ Backlog: [`documentacion/BACKLOG_PROFUNDIDAD.md`](documentacion/BACKLOG_PROFUNDI
 - Repositorio: <https://github.com/rafarfafara/nexus-1> (Apache 2.0, [`LICENSE`](LICENSE))
 - DOI v1.0.0: <https://doi.org/10.5281/zenodo.25423451> (concepto, todas las versiones: <https://doi.org/10.5281/zenodo.25423450>)
 - Demo interactiva (GitHub Pages): <https://rafarfafara.github.io/nexus-1/>
-- Preprint PDF: [`preprint/NEXUS-1_Preprint.pdf`](preprint/NEXUS-1_Preprint.pdf) (fuente: [`preprint/nexus1.tex`](preprint/nexus1.tex))
+- Paper sobre la auditoría de atajos de v3 y v3.1: [`preprint/NEXUS-CausalBench_Paper.pdf`](preprint/NEXUS-CausalBench_Paper.pdf) (fuente: [`preprint/causalbench.tex`](preprint/causalbench.tex))
+- PDF del informe técnico: [`preprint/NEXUS-1_Preprint.pdf`](preprint/NEXUS-1_Preprint.pdf) (fuente: [`preprint/nexus1.tex`](preprint/nexus1.tex))
 - Notas de la release v1.0.0: [`release/RELEASE_NOTES_v1.0.0.md`](release/RELEASE_NOTES_v1.0.0.md)
 - Dataset en Hugging Face (500 ítems): <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2> (card: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md))
 - Dataset 50k trazas en Hugging Face: <https://huggingface.co/datasets/rafaaaa121212/nexus-causal-traces-50k> · PyPI: <https://pypi.org/project/nexus-causal/2.0.0/>

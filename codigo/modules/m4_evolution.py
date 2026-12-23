@@ -35,6 +35,7 @@ from core.genome import decode_traits, mutate, hamming_distance_bits
 from core.life_math import sample_near, depth_for_cell
 from core.climate_math import ELEV_SCALE_M
 from core.grid import latlon_to_cell
+from core.fenotipo_bridge import disease_resistance
 from core.social import (
     SocialSystem, life_stage_for_age, derive_morphology,
     determine_orientation_affinity, maybe_assign_disability,
@@ -251,9 +252,8 @@ class EvolutionModule(Module):
             else:
                 agent.health = min(1.0, agent.health + HEALTH_RECOVERY_RATE)
                 # Fenotipo V2: el microbioma modula la susceptibilidad.
-                from core.fenotipo_bridge import modifiers_from_species
                 _sp = state.species.get(agent.species_id)
-                _res = modifiers_from_species(_sp).get("disease_resistance", 0.0) if _sp else 0.0
+                _res = disease_resistance(_sp) if _sp else 0.0
                 if state.rng.chance(self.disease_spontaneous_chance * (1.0 - _res)):
                     agent.infected = True
                     # Un evento por especie por VENTANA de tiempo, no por
@@ -322,7 +322,7 @@ class EvolutionModule(Module):
             skill, prof = "exploracion", 0.1
 
         before = agent.learning.learned_skills.get(skill, 0.0)
-        SocialSystem.learn_skill(agent, skill, proficiency=prof)
+        SocialSystem.learn_skill(agent, skill, proficiency=prof, current_year=state.year)
         after = agent.learning.learned_skills.get(skill, 0.0)
 
         # Ancla: ELDER_NOTABLE_CHANCE (0.02), hito raro de agente.
@@ -415,7 +415,8 @@ class EvolutionModule(Module):
         # Ensenanza intergeneracional (cierra MENTOR/STUDENT): antes de
         # caer a amistad generica, ver si uno de los dos tiene algo que
         # ensenarle al otro.
-        if SocialSystem.maybe_mentor(agent, other, rng) or SocialSystem.maybe_mentor(other, agent, rng):
+        if (SocialSystem.maybe_mentor(agent, other, rng, state.year)
+                or SocialSystem.maybe_mentor(other, agent, rng, state.year)):
             return
 
         SocialSystem.form_bond(agent, other, RelationshipType.FRIEND, bond_strength=0.3)

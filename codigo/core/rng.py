@@ -61,6 +61,7 @@ T = TypeVar("T")
 
 _MASK64 = (1 << 64) - 1
 _GOLDEN_GAMMA = 0x9E3779B97F4A7C15
+_TWO53 = float(1 << 53)
 
 
 def _seed_from_path(path: bytes) -> int:
@@ -99,13 +100,17 @@ class Rng:
     def _next_float01(self) -> float:
         """Float uniforme en [0, 1) con 53 bits de mantisa (misma
         precision que random.random())."""
-        return (self._next_uint64() >> 11) / float(1 << 53)
+        return (self._next_uint64() >> 11) / _TWO53
 
     # API publica (identica a las versiones anteriores),
 
     def chance(self, probability: float) -> bool:
         """True con probabilidad `probability` (0.0 a 1.0)."""
-        return self._next_float01() < probability
+        # _next_float01() escrito en linea: es la llamada mas frecuente del motor.
+        self._state = z = (self._state + _GOLDEN_GAMMA) & _MASK64
+        z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & _MASK64
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & _MASK64
+        return ((z ^ (z >> 31)) >> 11) / _TWO53 < probability
 
     def uniform(self, low: float, high: float) -> float:
         return low + (high - low) * self._next_float01()

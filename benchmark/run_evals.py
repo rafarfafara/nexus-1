@@ -202,7 +202,9 @@ def extract_answer_ex(text, choices):
     pat = re.compile(
         r"(?:respuesta(?:\s+final)?|answer(?:\s+final)?|opci[o\u00f3]n|option|letra|letter|resultado)"
         r"\s*(?:correcta\s*)?(?:es|is|:|=)?[\s*_`\"\'\(\[]*([A-D])(?![A-Za-z0-9])", re.I)
-    marks = [mm.group(1) for mm in pat.finditer(raw)]
+    # A lowercase letter followed by another word is prose ("answer a question"), not an option.
+    marks = [mm.group(1) for mm in pat.finditer(raw)
+             if mm.group(1).isupper() or not re.match(r"[ \t]+[^\W\d_]", raw[mm.end():])]
     if marks:
         resolved = _distinct_choices(_choice_from_letter(x, choices) for x in marks)
         if len(resolved) == 1:
@@ -561,6 +563,10 @@ def _evaluate_interactive_v22(item: dict, call_fn, max_probes=None):
 def evaluate_interactive(item: dict, call_fn, max_probes=None):
     """Evalúa un item del Nivel 5; call_fn(prompt)->texto; hasta 3 sondas reales."""
     gt = item.get("ground_truth") or {}
+    if item.get("lang") == "en":  # the loop's own messages are written in Spanish
+        from i18n_v31 import english_turns
+        ask, base = call_fn, item["prompt"]
+        call_fn = lambda prompt: ask(english_turns(prompt, base))  # noqa: E731
     if gt.get("probe_version") == "v3":
         import nexus_v3
         return nexus_v3.evaluate_interactive_v3(item, call_fn, max_probes=max_probes)

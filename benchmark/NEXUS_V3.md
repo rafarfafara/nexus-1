@@ -145,3 +145,7 @@ Still open: discarding descendants of X and taking the largest remaining set sol
 - `qsd_sensitivity` is a one-step product-law sensitivity/intervention task; it is closer to interventional reasoning than v2 readout but still stylised.
 - `probe_pair` uses a shared weight and two inhibitors; richer per-base weights/interactions and distributed session storage remain future work.
 - Public dev files include answers and are not held-out; use the private commit-reveal exam or fresh SCM worlds for held-out claims. v3 has no frontier leaderboard yet; no fabricated scores.
+
+### English version of v3.1
+
+`python benchmark/nexus_v31.py --out dev_en.jsonl --lang en` and `python benchmark/generar_examen_v3_privado.py --lang en --assert-fresh` render the same exam in English. Worlds, option order, letters, canaries and probe results are identical; `ground_truth.source_id` names the Spanish item. `tests/verificar_v31_en.py` translates every prompt back and compares it with the original. Report each language separately.

@@ -38,7 +38,7 @@ import nexus_v31 as v31  # noqa: E402
 import secret_seed as ss  # noqa: E402
 
 GENERATOR = "nexus-v3.1"
-EXAM_KEYS = ("id", "nivel", "tarea", "track", "split", "year", "prompt", "choices", "interactive")
+EXAM_KEYS = ("id", "nivel", "tarea", "track", "split", "year", "prompt", "choices", "interactive", "lang")
 
 
 def sha_text(s: str) -> str:
@@ -53,8 +53,8 @@ def commitment_for(exam_sha: str, key_sha: str, n: int, split: str = "private_v3
     }))
 
 
-def build_private_exam(secret_seed: int):
-    rows = v31.build_benchmark(int(secret_seed), split="private")
+def build_private_exam(secret_seed: int, lang: str = "es"):
+    rows = v31.build_benchmark(int(secret_seed), split="private", lang=lang)
     v31.check_ground_truth(rows)
     exam_rows, key_items = [], {}
     for r in rows:
@@ -79,8 +79,10 @@ def build_private_exam(secret_seed: int):
         "key_sha256": sha_text(key_text),
         "method": "sha256(canon({generator,split,n,exam_sha256,key_sha256})); reveal exam+key after run",
     }
+    if lang != "es":
+        commit_obj["lang"] = lang
     report = {
-        "n": len(exam_rows), "secret_seed": int(secret_seed), "split": "private_v3",
+        "lang": lang, "n": len(exam_rows), "secret_seed": int(secret_seed), "split": "private_v3",
         "exam_sha256": key_obj["exam_sha256"], "key_sha256": sha_text(key_text),
         "commitment": commitment,
         "identifiable": sum(1 for r in rows if int(r["nivel"]) == 2 and r["ground_truth"].get("identifiable")),
@@ -142,6 +144,8 @@ def check_fresh(exam_rows, exam_text, secret_seed):
     priv_full = v31.build_benchmark(int(secret_seed), split="private")
     # Compare questions, not ids: ids hash the seed, so they differ even for repeated questions.
     pub_bodies = {v31.prompt_body(r) for mod in (v3, v31) for r in mod.build_benchmark()}
+    if any(r.get("lang") == "en" for r in exam_rows):
+        pub_bodies |= {v31.prompt_body(r) for r in v31.build_benchmark(lang="en")}
     repeated = sum(v31.prompt_body(r) in pub_bodies for r in exam_rows)
     if repeated:
         problems.append("%d preguntas privadas ya tienen respuesta publica" % repeated)
@@ -167,6 +171,7 @@ def check_fresh(exam_rows, exam_text, secret_seed):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ss.add_seed_arguments(ap)
+    ap.add_argument("--lang", choices=("es", "en"), default="es", help="idioma de los enunciados")
     ap.add_argument("--out", default="")
     ap.add_argument("--key-out", default="")
     ap.add_argument("--commitment-out", default="")
@@ -187,7 +192,7 @@ def main() -> int:
         return 0
     a.secret_seed = ss.resolve_secret_seed(a.secret_seed, a.allow_weak_seed)
     tag = ss.seed_tag(a.secret_seed)
-    exam_text, key_text, commit_obj, report = build_private_exam(a.secret_seed)
+    exam_text, key_text, commit_obj, report = build_private_exam(a.secret_seed, a.lang)
     out = Path(a.out) if a.out else BENCH / "private" / ("nexus_v31_privado_%s.jsonl" % tag)
     key_out = Path(a.key_out) if a.key_out else BENCH / "private" / ("nexus_v31_privado_%s_key.json" % tag)
     commit_out = Path(a.commitment_out) if a.commitment_out else BENCH / "private" / ("nexus_v31_privado_%s_commitment.json" % tag)

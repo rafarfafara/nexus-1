@@ -22,7 +22,7 @@ The row schema, 4 causes x 25, letter balance and canary counts match v3, so
 
 Usage:
   python benchmark/nexus_v31.py --selftest
-  python benchmark/nexus_v31.py --out <dev.jsonl>
+  python benchmark/nexus_v31.py --out <dev.jsonl> [--lang en]
 """
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ MAX_ATTEMPTS = 20000
 
 def prompt_body(row: dict) -> str:
     """Question text without its options (whose order depends on the seed)."""
-    return row["prompt"].split("\n\nOpciones:")[0]
+    return row["prompt"].split("\n\nOptions:" if row.get("lang") == "en" else "\n\nOpciones:")[0]
 
 
 def _specs(track_idx, tag, causes, master_seed):
@@ -437,20 +437,28 @@ def build_observer_items(master_seed, split):
 # ===========================================================================
 # Assembly
 # ===========================================================================
-def build_benchmark(master_seed=PUBLIC_MASTER_SEED, split="public"):
+def build_benchmark(master_seed=PUBLIC_MASTER_SEED, split="public", lang="es"):
     salt = "v3.1|%s" % master_seed
     rows = v3.build_qsd_items(master_seed, split, alias_salt=salt)
     rows += build_ate_items(master_seed, split)
     rows += build_adjustment_items(master_seed, split)
     rows += build_observer_items(master_seed, split)
     rows += v3.build_probe_pair_items(master_seed, split, alias_salt=salt)
-    return v3.finalize_v3(rows)
+    rows = v3.finalize_v3(rows)
+    if lang == "es":
+        return rows
+    if lang != "en":
+        raise ValueError("idioma no soportado: %r" % lang)
+    import i18n_v31  # lazy: it only matters for the English rendering
+    return i18n_v31.to_english(rows)
 
 
 def check_ground_truth(rows):
     """Recompute every answer of tracks 2-4 with code that does not build them."""
+    from i18n_v31 import ABSTAIN_EN, NONE_EN
     for r in rows:
         gt, choices = r["ground_truth"], r["choices"]
+        abstain, none = (ABSTAIN_EN, NONE_EN) if r.get("lang") == "en" else (v3.ABSTAIN, v3.NONE_OPTION)
         if r["nivel"] == 2:
             dag = gt["full_dag"]
             edges = [tuple(e) for e in dag["edges"]]
@@ -459,16 +467,16 @@ def check_ground_truth(rows):
             assert abs(sum(joint.values()) - 1) < 1e-9, r["id"]
             est = solve_ate(gt["observed_nodes"], joint, gt["estimand"])
             if est is None:
-                assert r["answer"] == v3.ABSTAIN, r["id"]
+                assert r["answer"] == abstain, r["id"]
             else:
                 assert abs(est - gt["ate_true"]) < 1e-6, (r["id"], est, gt["ate_true"])
-                nums = [c for c in choices if c != v3.ABSTAIN]
+                nums = [c for c in choices if c != abstain]
                 assert min(nums, key=lambda c: abs(float(c) - est)) == r["answer"], r["id"]
         elif r["nivel"] == 3:
             edges = [tuple(e) for e in gt["edges"]]
             valid = [t for t, s in gt["option_sets_canonical"].items() if s is not None
                      and v3.is_valid_backdoor(edges, gt["latent_nodes"], gt["observed_nodes"], "X", "Y", s)]
-            assert (valid or [v3.NONE_OPTION]) == [r["answer"]], (r["id"], valid)
+            assert (valid or [none]) == [r["answer"]], (r["id"], valid)
         elif r["nivel"] == 4:
             fits = [s for s, rule in v3.OBSERVER_RULES.items()
                     if all(rule[o["risk"]] == o["action"] for o in gt["visible_rounds"])]
@@ -480,10 +488,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--out", default="")
+    ap.add_argument("--lang", choices=("es", "en"), default="es")
     a = ap.parse_args()
     if not (a.selftest or a.out):
         ap.error("indicar --selftest o --out")
-    rows = build_benchmark()
+    rows = build_benchmark(lang=a.lang)
     check_ground_truth(rows)
     if a.out:
         Path(a.out).write_text("".join(v3.canon(r) + "\n" for r in rows), encoding="utf-8", newline="\n")

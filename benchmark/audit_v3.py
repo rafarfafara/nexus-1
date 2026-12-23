@@ -74,6 +74,14 @@ def adj_no_descendants(r):
     return max(good, key=len) if good else v3.NONE_OPTION
 
 
+def adj_common_causes(r):
+    """Smallest offered set with the direct common causes of X and Y, ignoring other paths."""
+    gt = r["ground_truth"]
+    sets = {t: s for t, s in gt["option_sets_canonical"].items() if s is not None}
+    pick = v31.common_cause_rule([tuple(e) for e in gt["edges"]], gt["latent_nodes"], list(sets.values()))
+    return next((t for t, s in sets.items() if s == pick), v3.NONE_OPTION)
+
+
 # --- Track 4 ----------------------------------------------------------------
 def obs_same_risk(r):
     """Copy the action already seen at the final risk (no strategy inference)."""
@@ -100,7 +108,8 @@ ATTACKS = {
         "options only: largest magnitude": _by_magnitude(2),
         "confounded estimate + 'U' rule": ate_naive},
     3: {"options only: largest set": adj_largest,
-        "drop descendants, take largest": adj_no_descendants},
+        "drop descendants, take largest": adj_no_descendants,
+        "adjust for direct common causes": adj_common_causes},
     4: {"copy action seen at same risk": obs_same_risk,
         "copy last visible action": obs_last},
     1: {"first option": always_first},

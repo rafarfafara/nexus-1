@@ -19,11 +19,52 @@ def run(*args):
                           text=True, encoding="utf-8", errors="replace")
 
 
+def separated_backdoor(edges, x, y, given):
+    """Backdoor criterion through the moral graph of the ancestors (v3 enumerates paths)."""
+    children = {}
+    for a, b in edges:
+        children.setdefault(a, set()).add(b)
+    below, stack = set(), [x]
+    while stack:
+        for c in children.get(stack.pop(), ()):
+            if c not in below:
+                below.add(c)
+                stack.append(c)
+    if below & set(given):
+        return False
+    kept = [(a, b) for a, b in edges if a != x]  # only paths that enter X
+    ancestors = {x, y, *given}
+    while True:
+        more = {a for a, b in kept if b in ancestors} - ancestors
+        if not more:
+            break
+        ancestors |= more
+    links = {n: set() for n in ancestors}
+    for a, b in kept:
+        if b in ancestors:
+            parents = {p for p, c in kept if c == b}
+            for u, w in [(a, b)] + [(p, q) for p in parents for q in parents if p != q]:
+                links[u].add(w)
+                links[w].add(u)
+    seen, stack = {x}, [x]
+    while stack:
+        for n in links[stack.pop()] - seen - set(given):
+            seen.add(n)
+            stack.append(n)
+    return y not in seen
+
+
 # 1) Every answer recomputed independently, in public and private exams; deterministic.
 for seed, split in ((v31.PUBLIC_MASTER_SEED, "public"), (1 << 200, "private"), ((1 << 200) + 1, "private")):
     rows = v31.build_benchmark(seed, split)
     v31.check_ground_truth(rows)
     assert len(rows) == 500 and rows == v31.build_benchmark(seed, split)
+    for r in (x for x in rows if x["nivel"] == 3):
+        gt = r["ground_truth"]
+        sets = {t: s for t, s in gt["option_sets_canonical"].items() if s is not None}
+        assert not any(set(s) & set(gt["latent_nodes"]) for s in sets.values()), r["id"]
+        valid = [t for t, s in sets.items() if separated_backdoor(gt["edges"], "X", "Y", s)]
+        assert (valid or [v31.v3.NONE_OPTION]) == [r["answer"]], (r["id"], valid)
 
 # 2) Identifiability oracle on textbook graphs.
 bow = [("U", "X"), ("U", "Y"), ("X", "Y")]
@@ -39,7 +80,7 @@ old, new = res["v3"], res["v3.1"]
 assert old["public_overlap"]["T3"] == 100 and not any(new["public_overlap"].values()), res
 assert old["attacks"]["T2 options only: decoy arithmetic"] > 70
 for name, acc in new["attacks"].items():
-    limit = 35 if "options only" in name or "first option" in name else 66
+    limit = 35 if "options only" in name or "first option" in name else 45
     assert acc <= limit, (name, acc)
 
 # 4) Guessable seeds are recovered from the exam, hence refused; random ones are long.

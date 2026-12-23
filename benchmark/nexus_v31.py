@@ -267,6 +267,20 @@ def build_ate_items(master_seed, split):
 # Track 3: backdoor adjustment on random DAGs
 # ===========================================================================
 ADJ_CAUSES = ("valid_empty", "valid_single", "valid_pair", "none_valid")
+# Does the (singleton, pair) decoy contain a descendant of X? Same 25 cases in every cause, so
+# discarding descendants never identifies the answer (best rule on this alone: 35%). The other
+# decoys fail only because of the paths.
+ADJ_DECOYS = ([(False, False)] * 14 + [(False, True)] * 4 + [(True, False)] * 4 + [(True, True)] * 3)
+# "Adjust for the direct common causes" misses indirect paths and colliders: it gives the
+# answer in one of every 5 items (always when {} is valid, where it cannot fail).
+ADJ_RULE_RIGHT_EVERY = 5
+
+
+def common_cause_rule(edges, latent, offered):
+    """Smallest offered set with every variable that points at both X and Y, else None."""
+    common = {a for a, b in edges if b == "X"} & {a for a, b in edges if b == "Y"}
+    fits = [s for s in offered if common <= set(s)] if not common & set(latent) else []
+    return min(fits, key=len) if fits else None
 
 
 def _random_dag(rng):
@@ -291,7 +305,7 @@ def _random_dag(rng):
     return sorted(others) + ["X", "Y"], latent, edges
 
 
-def _adjustment_question(cause, rng):
+def _adjustment_question(cause, rng, decoys, rule_right):
     dag = _random_dag(rng)
     if dag is None:
         return None
@@ -306,16 +320,20 @@ def _adjustment_question(cause, rng):
 
     singles = [[n] for n in usable]
     pairs = [[a, b] for i, a in enumerate(usable) for b in usable[i + 1:]]
-    groups = {"valid_empty": [[]], "valid_single": singles, "valid_pair": pairs}
+    groups = {"valid_empty": ([[]], False), "valid_single": (singles, decoys[0]), "valid_pair": (pairs, decoys[1])}
     below_x = v3.graph_descendants(edges, "X")
     chosen = []
-    for kind, sets in groups.items():
-        fits = [s for s in sets if ok(s) == (kind == cause)]
+    for kind, (sets, with_descendant) in groups.items():
+        if kind == cause:
+            fits = [s for s in sets if ok(s)]
+        else:
+            fits = [s for s in sets if bool(below_x & set(s)) == with_descendant and not ok(s)]
         if not fits:
             return None
-        # Descendants of X are easy to discard; prefer decoys that fail only on the paths.
-        subtle = [s for s in fits if not below_x & set(s)]
-        chosen.append(rng.choice(subtle or fits))
+        chosen.append(rng.choice(fits))
+    truth = None if cause == "none_valid" else chosen[ADJ_CAUSES.index(cause)]
+    if cause != "valid_empty" and (common_cause_rule(edges, latent, chosen) == truth) != rule_right:
+        return None
     return nodes, latent, edges, observed, chosen, any(ok(s) for s in [[]] + singles + pairs)
 
 
@@ -326,7 +344,8 @@ def build_adjustment_items(master_seed, split):
         cause = sp["cause"]
         for attempt in range(MAX_ATTEMPTS):
             q = _adjustment_question(cause, random.Random(
-                v3.hseed(master_seed, "v31adj", split, cause, sp["j"], attempt)))
+                v3.hseed(master_seed, "v31adj", split, cause, sp["j"], attempt)),
+                ADJ_DECOYS[sp["j"]], sp["j"] % ADJ_RULE_RIGHT_EVERY == 0)
             if q is None:
                 continue
             sig = v3.canon([q[1], sorted(q[2])])

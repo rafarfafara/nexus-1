@@ -120,7 +120,8 @@ python benchmark/run_evals.py --run --provider gemini --model gemini-3.5-flash-l
 | T2 options only: largest magnitude | 21.9% | 23.0% |
 | T2 confounded estimate + 'U' rule | 73.0% | 42.0% |
 | T3 options only: largest set | 27.2% | 25.0% |
-| T3 drop descendants, take largest | 75.0% | 59.3% |
+| T3 drop descendants, take largest | 75.0% | 35.0% |
+| T3 adjust for direct common causes | 100.0% | 40.0% |
 | T4 copy action seen at same risk | 59.6% | 0.0% |
 | T4 copy last visible action | 56.8% | 34.8% |
 | T5 first option (no probes) | 25.0% | 25.0% |
@@ -130,12 +131,12 @@ python benchmark/run_evals.py --run --provider gemini --model gemini-3.5-flash-l
 What changed in `nexus_v31.py`:
 
 - **Track 2:** nine graphs instead of four, and a latent variable no longer implies abstention. Each item offers the confounded estimate, the true effect of the same world and the true effect of a second world with the same confounded estimate, so options do not reveal the case.
-- **Track 3:** a random DAG per item. Options are always `{}`, one singleton, one pair and "none".
+- **Track 3:** a random DAG per item. Options are always `{}`, one singleton, one pair and "none". In v3, picking the smallest offered set with the direct common causes of X and Y solved all 100 items. Now every cause has the same mix of decoys that contain a descendant of X and decoys that fail only because of the paths, and the common-cause rule gives the answer in one of five items when `{}` is not valid (it cannot fail when it is).
 - **Track 4:** the final risk varies and its action was never visible.
 - **Seeds:** at least 128 bits are required; by default 256 random bits are generated. Level-5 tokens are hashes of the seed, so an exam holder can test guesses offline. This applies to all three private generators.
 - **`--assert-fresh`** compares questions. It used to compare ids, which hash the seed and therefore always differed.
 
-Still open: discarding descendants of X and taking the largest remaining set solves more than half of Track 3; Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The public dev file is still v3.0, and so are its shortcuts.
+Still open: Track 3 rules that combine several of these features do better than either rule alone (up to 65% for a lookup table trained on nine exams); Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The public dev file is still v3.0, and so are its shortcuts.
 
 ## Honest limits
 

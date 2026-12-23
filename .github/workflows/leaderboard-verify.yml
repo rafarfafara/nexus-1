@@ -69,7 +69,7 @@ jobs:
             echo '```';
             cat verify.log;
             echo '```';
-            echo "Verified scope: public dev set only (v3 default; v2.2, superseded v2.1 or legacy v2.0 accepted if declared; 500 items). After merge the leaderboard is updated automatically.";
+            echo "Verified scope: public dev set only (v3.1 default; superseded v3, v2.2, superseded v2.1 or legacy v2.0 accepted if declared; 500 items). After merge the leaderboard is updated automatically.";
           } > comment.md
           gh pr comment "${{ github.event.pull_request.number }}" --body-file comment.md
 

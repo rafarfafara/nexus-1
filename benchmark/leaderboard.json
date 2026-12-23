@@ -780,5 +780,65 @@
       }
     },
     "modelos": []
+  },
+  "v3_1": {
+    "benchmark": "causal_bench_v3_1_500.jsonl",
+    "bench_sha256": "2cd7f9bd17037e3ffd0f876ddefa1a4ab8b7c93dea4371864234d2e8a43ccff5",
+    "meta": {
+      "total": 500,
+      "niveles": {
+        "1": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "rank_mayor",
+            "rank_menor",
+            "rank_segundo",
+            "rank_tercero"
+          ]
+        },
+        "2": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "latente_backdoor",
+            "latente_sin_backdoor",
+            "no_identificable",
+            "sin_latentes"
+          ]
+        },
+        "3": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "dos_nodos",
+            "ninguno",
+            "un_nodo",
+            "vacio"
+          ]
+        },
+        "4": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "analizar",
+            "atraer",
+            "evitar",
+            "oportunismo"
+          ]
+        },
+        "5": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "estabilidad + legitimidad",
+            "estabilidad + riesgo",
+            "legitimidad + innovacion",
+            "riesgo + innovacion"
+          ]
+        }
+      }
+    },
+    "modelos": []
   }
 }

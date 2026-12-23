@@ -77,8 +77,10 @@ def _acc(rows):
 def compute_curve(lb_path: Path = LEADERBOARD, section: str | None = None) -> dict:
     lb = json.loads(Path(lb_path).read_text(encoding="utf-8"))
     if section in (None, "auto", ""):
-        # Prefer v3, then v2_2, then v2_1, when they have models; otherwise keep v2.0 pilot.
-        if (lb.get("v3") or {}).get("modelos"):
+        # Prefer v3_1, then v3, then v2_2, then v2_1, when they have models; otherwise keep v2.0 pilot.
+        if (lb.get("v3_1") or {}).get("modelos"):
+            section = "v3_1"
+        elif (lb.get("v3") or {}).get("modelos"):
             section = "v3"
         elif (lb.get("v2_2") or {}).get("modelos"):
             section = "v2_2"
@@ -225,8 +227,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--leaderboard", default=str(LEADERBOARD))
-    ap.add_argument("--section", default="auto", choices=["auto", "v2", "v2_1", "v2_2", "v3"],
-                    help="leaderboard.json section (auto: v3, then v2_2, then v2_1 if they have models, else v2 legacy pilot)")
+    ap.add_argument("--section", default="auto", choices=["auto", "v2", "v2_1", "v2_2", "v3", "v3_1"],
+                    help="leaderboard.json section (auto: v3_1, then v3, then v2_2, then v2_1 if they have models, else v2 legacy pilot)")
     ap.add_argument("--json-out", default=str(JSON_OUT))
     ap.add_argument("--md-out", default=str(MD_OUT))
     ap.add_argument("--svg-out", default=str(SVG_OUT))

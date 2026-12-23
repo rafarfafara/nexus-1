@@ -214,7 +214,7 @@ assert len({uid for uid, _, _ in res}) == 16
 # ---------- Private v3 exam + commit-reveal ----------
 tmp = Path(tempfile.mkdtemp(prefix="nexus_v3_priv_"))
 exam, keyf, commitf, repf = tmp / "exam.jsonl", tmp / "key.json", tmp / "commitment.json", tmp / "report.json"
-r = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--secret-seed", "555444",
+r = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--version", "3.0", "--secret-seed", "555444",
                     "--out", str(exam), "--key-out", str(keyf), "--commitment-out", str(commitf),
                     "--report", str(repf), "--assert-fresh"], cwd=str(ROOT), capture_output=True,
                    text=True, encoding="utf-8", errors="replace")
@@ -249,7 +249,7 @@ r = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--
                    cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r.returncode != 0 and "ERROR" in r.stdout, r.stdout[-400:]
 # Same seed deterministic; different seed rotates exam/tokens/laws.
-r2 = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--secret-seed", "555444",
+r2 = subprocess.run([sys.executable, str(B / "generar_examen_v3_privado.py"), "--version", "3.0", "--secret-seed", "555444",
                      "--out", str(tmp / "exam2.jsonl"), "--key-out", str(tmp / "key2.json"),
                      "--commitment-out", str(tmp / "commit2.json")], cwd=str(ROOT), capture_output=True,
                     text=True, encoding="utf-8", errors="replace")

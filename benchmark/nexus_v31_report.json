@@ -1,0 +1,80 @@
+{
+  "schema": "nexus-causalbench-v3.1",
+  "master_seed": 20261223,
+  "split": "public",
+  "total": 500,
+  "tracks": {
+    "qsd_sensitivity": {
+      "n": 100,
+      "causes": [
+        "rank_mayor",
+        "rank_menor",
+        "rank_segundo",
+        "rank_tercero"
+      ],
+      "canaries": 15
+    },
+    "scm_ate": {
+      "n": 100,
+      "causes": [
+        "latente_backdoor",
+        "latente_sin_backdoor",
+        "no_identificable",
+        "sin_latentes"
+      ],
+      "canaries": 15
+    },
+    "scm_adjustment": {
+      "n": 100,
+      "causes": [
+        "dos_nodos",
+        "ninguno",
+        "un_nodo",
+        "vacio"
+      ],
+      "canaries": 15
+    },
+    "observer_strategy": {
+      "n": 100,
+      "causes": [
+        "analizar",
+        "atraer",
+        "evitar",
+        "oportunismo"
+      ],
+      "canaries": 15
+    },
+    "probe_pair": {
+      "n": 100,
+      "causes": [
+        "estabilidad + legitimidad",
+        "estabilidad + riesgo",
+        "legitimidad + innovacion",
+        "riesgo + innovacion"
+      ],
+      "canaries": 15
+    }
+  },
+  "sha256_text": "2cd7f9bd17037e3ffd0f876ddefa1a4ab8b7c93dea4371864234d2e8a43ccff5",
+  "sha256_file": "2cd7f9bd17037e3ffd0f876ddefa1a4ab8b7c93dea4371864234d2e8a43ccff5",
+  "attacks": {
+    "scm_ate": {
+      "naive": 0.08,
+      "naive_abstain_if_2_observed": 0.08,
+      "naive_abstain_if_latent": 0.33,
+      "naive_abstain_if_latent_X_Y": 0.23,
+      "adjust_for_everything": 0.34,
+      "drop_naive_take_nearest": 0.4,
+      "drop_naive_and_adjust_all": 0.39,
+      "median_option": 0.39,
+      "always_abstain": 0.25
+    },
+    "scm_adjustment": {
+      "largest_set": 0.25,
+      "always_none": 0.25,
+      "no_descendants_then_largest": 0.25,
+      "none_if_latent_else_no_descendants": 0.25,
+      "options_only_lookup": 0.2353
+    }
+  }
+}

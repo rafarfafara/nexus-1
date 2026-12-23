@@ -1,5 +1,7 @@
 # NEXUS-CausalBench v3 — five-track exact benchmark ("con esteroides")
 
+> **Superseded by [v3.1](NEXUS_V3_1.md) (2026-12-23).** Track 2 scored 75/100 by plain association, track 3 was solvable from the options alone, and private exams reused public canary aliases. The file stays frozen for reproducibility; use v3.1 for new runs. The private-exam script now defaults to v3.1 (`--version 3.0` reproduces old exams).
+
 **Status (2026-12-21):** generated, verified offline and integrated with `run_evals.py` / leaderboard sections (`v3`). Files:
 
 - `benchmark/causal_bench_v3_500.jsonl` — 500 public dev items (5 tracks × 100; answers included for development; SHA-256 `52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f`).

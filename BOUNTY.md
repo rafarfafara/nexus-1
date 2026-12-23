@@ -52,7 +52,8 @@ Please give maintainers a **30-day window** to fix a critical shortcut before pu
 | Date | Reporter | Target | Finding | Tier | Issue/PR |
 |---|---|---|---|---|---|
 | 2026-12-20 | External reviewer (anonymous; relayed by a community reviewer) | v2.0 L4, v2.0 L3, answer-masked copy | Reproduced: L4 option-only shortcut 100/100 (incl. 15/15 canaries); L3 non-identifiability without abstention option; answer-masked 'blind' copy = same 500 public dev questions. Fixed/documented in v2.1 (`audit_v21_report.json`, `tests/verificar_ataques.py`). | Strong | audit_v21_report.json |
-| - | *No other verified reports yet - try to break v2.2!* | - | - | - | - |
+| 2026-12-22 | Internal attack (Claude Code session run by the maintainer) | v3 tracks 2 and 3, v3 private canaries | Track 2: plain association scored 75/100. Track 3: options alone gave the answer (85/85 non-canary items). Canary aliases did not depend on the secret seed, so public files leaked private canary answers. Fixed in v3.1 (`benchmark/NEXUS_V3_1.md`, `tests/verificar_nexus_v31.py`). | Internal | - |
+| - | *No other verified reports yet - try to break v3.1!* | - | - | - | - |
 
 ## Current mitigations already in place
 
@@ -62,6 +63,7 @@ Please give maintainers a **30-day window** to fix a critical shortcut before pu
 - v2.1 external-audit fixes: Level-4 option symmetry (v2.0 shortcut 100/100 → all tested option-only heuristics at chance, max 0.25); Level-3 explicit `no_alcanza_la_informacion` with 16/100 verified ambiguity witnesses; regression tests in `tests/verificar_ataques.py` and `benchmark/audit_shortcuts.py`.
 - v2.2 follow-up audit (2026-12-21): fixed a Level-5 token leak in v2.0/v2.1 (`universe_id` was publicly derivable from the hidden base; 85/85 non-canary L5 items solved by token lookup). v2.2 has 100/100 unique laws and opaque per-exam tokens, probe values restricted to [0.15, 0.85] (old `value=0` probe rejected), a strict 3-probe budget and information-gain experiment-quality metrics; legacy token lookup falls to chance (25/100). Regression: `tests/verificar_l5_v22.py`, `benchmark/audit_shortcuts.py`.
 - v3 five-track exact benchmark (2026-12-21): five new 100-item tracks (`qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`) with fresh worlds per seed, held-out SCM mechanism families in private exams, exact ground truth, explicit abstention, unique probe laws/opaque tokens, experiment-quality metrics and commit-reveal private exams (`tests/verificar_nexus_v3.py`, `benchmark/NEXUS_V3.md`).
+- v3.1 (2026-12-23): tracks 2 and 3 rebuilt on random DAGs, seed-salted canary aliases, and shortcut attacks run as regression tests on public and private exams (`tests/verificar_nexus_v31.py`).
 - Pilot raw traces published in `benchmark/traces/public_pilot_2026-12-19/`; leaderboard shows N and does not treat mixed-N pilot subsets as a cross-model ranking.
 - Hidden-state leak checks in `tests/verificar_redteam.py`; numeric/answer checks in `tests/verificar_bench_v2.py`, `tests/verificar_traces_50k.py` and `tests/verificar_splits.py`.
 - The bot recomputes all metrics from traces and audits SHA-256 chains (`scripts/verify_leaderboard_submission.py`).

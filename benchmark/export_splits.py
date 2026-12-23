@@ -124,6 +124,11 @@ def export_defaults():
         out["v22"] = export_splits(v22,
                                    BENCH / "causal_bench_v2_2_500_answer_masked.jsonl",
                                    BENCH / "private" / "v22_answer_key.json")
+    v31 = BENCH / "causal_bench_v3_1_500.jsonl"
+    if v31.exists():
+        out["v31"] = export_splits(v31,
+                                   BENCH / "causal_bench_v3_1_500_answer_masked.jsonl",
+                                   BENCH / "private" / "v31_answer_key.json")
     v3p = BENCH / "causal_bench_v3_500.jsonl"
     if v3p.exists():
         out["v3"] = export_splits(v3p,

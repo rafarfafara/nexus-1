@@ -154,7 +154,7 @@ def _select_canary_keys(specs, master_seed, track_idx):
     return chosen
 
 
-def build_qsd_items(master_seed, split):
+def build_qsd_items(master_seed, split, alias_salt=""):
     rank_names = ("menor", "segundo", "tercero", "mayor")
     specs = []
     for ci, rname in enumerate(rank_names):
@@ -188,7 +188,7 @@ def build_qsd_items(master_seed, split):
             raise RuntimeError("could not generate unique qsd item")
         vals, a, base_p, cand, winner, target = chosen
         is_canary = sp["key"] in canary_keys
-        alias = _alias_map(QSD_BASES, sp["key"], "factor") if is_canary else {}
+        alias = _alias_map(QSD_BASES, sp["key"] + alias_salt, "factor") if is_canary else {}
         disp = [alias.get(b, b) for b in QSD_BASES]
         answer = disp[winner]
         prompt_body = (
@@ -657,7 +657,10 @@ def observer_trace(strategy, risks):
     return [OBSERVER_RULES[strategy][r] for r in risks]
 
 
-def build_observer_items(master_seed, split):
+def build_observer_items(master_seed, split, alias_salt="", unique=False):
+    """`unique` rejects repeated questions; off by default to keep v3 output frozen
+    (about 2% of v3 seeds repeat an item exactly and fail validation)."""
+    used = set()
     specs = []
     for ci, strategy in enumerate(OBSERVER_STRATEGIES):
         for j in range(PER_CAUSE):
@@ -676,7 +679,9 @@ def build_observer_items(master_seed, split):
                        for t in range(4) if t != hide_idx]
             matches = [s for s in OBSERVER_STRATEGIES
                        if all(OBSERVER_RULES[s][r] == a for _, r, a in visible)]
-            if matches == [strategy]:
+            question = (strategy, tuple(risks), hide_idx)
+            if matches == [strategy] and not (unique and question in used):
+                used.add(question)
                 chosen = (risks, hide_idx, visible)
                 break
         if chosen is None:
@@ -685,7 +690,7 @@ def build_observer_items(master_seed, split):
         full_trace = observer_trace(strategy, risks)
         answer_canon = full_trace[4]
         is_canary = sp["key"] in canary_keys
-        alias = _alias_map(OBSERVER_ACTIONS, sp["key"], "accion") if is_canary else {}
+        alias = _alias_map(OBSERVER_ACTIONS, sp["key"] + alias_salt, "accion") if is_canary else {}
         disp_actions = [alias.get(a, a) for a in OBSERVER_ACTIONS]
         disp_strategy_rules = {
             s: {r: alias.get(OBSERVER_RULES[s][r], OBSERVER_RULES[s][r]) for r in range(4)}
@@ -919,7 +924,7 @@ def _pair_label(pair, alias):
     return " + ".join(alias.get(b, b) for b in PROBE_BASES if b in set(pair))
 
 
-def build_probe_pair_items(master_seed, split):
+def build_probe_pair_items(master_seed, split, alias_salt=""):
     specs = []
     for ci, pair in enumerate(PROBE_PAIRS):
         for j in range(PER_CAUSE):
@@ -950,7 +955,7 @@ def build_probe_pair_items(master_seed, split):
         seen_tokens.add(token)
         baseline = v3_baseline_observations(law)
         is_canary = sp["key"] in canary_keys
-        alias = _alias_map(PROBE_BASES, sp["key"], "base") if is_canary else {}
+        alias = _alias_map(PROBE_BASES, sp["key"] + alias_salt, "base") if is_canary else {}
         disp_bases = [alias.get(b, b) for b in PROBE_BASES]
         obs_disp = [{"factores": {alias.get(b, b): v for b, v in o["factores"].items()},
                      "p": o["p"]} for o in baseline]

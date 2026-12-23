@@ -28,8 +28,11 @@ ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
 sys.path.insert(0, str(BENCH))
 import nexus_v3 as v3  # noqa: E402
+import nexus_v31 as v31  # noqa: E402
 
-GENERATOR = "nexus-v3.0"
+# 3.0 is kept only to reproduce old exams: its canary aliases leak answers.
+VERSIONS = {"3.1": ("nexus-v3.1", v31.build_benchmark, "causal_bench_v3_1_500.jsonl"),
+            "3.0": ("nexus-v3.0", v3.build_benchmark, "causal_bench_v3_500.jsonl")}
 EXAM_KEYS = ("id", "nivel", "tarea", "track", "split", "year", "prompt", "choices", "interactive")
 
 
@@ -37,15 +40,17 @@ def sha_text(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
-def commitment_for(exam_sha: str, key_sha: str, n: int, split: str = "private_v3") -> str:
+def commitment_for(exam_sha: str, key_sha: str, n: int, split: str = "private_v3",
+                   generator: str = "nexus-v3.0") -> str:
     return sha_text(v3.canon({
-        "generator": GENERATOR, "split": split, "n": int(n),
+        "generator": generator, "split": split, "n": int(n),
         "exam_sha256": exam_sha, "key_sha256": key_sha,
     }))
 
 
-def build_private_exam(secret_seed: int):
-    rows = v3.build_benchmark(int(secret_seed), split="private")
+def build_private_exam(secret_seed: int, version: str = "3.1"):
+    generator, build, _ = VERSIONS[version]
+    rows = build(int(secret_seed), split="private")
     exam_rows, key_items = [], {}
     for r in rows:
         exam_rows.append({k: r[k] for k in EXAM_KEYS if k in r} | {"split": "private_v3"})
@@ -57,14 +62,15 @@ def build_private_exam(secret_seed: int):
         }
     exam_text = "".join(v3.canon(r) + "\n" for r in exam_rows)
     key_obj = {
-        "schema": 3, "generator": GENERATOR, "scope": "fresh_private_v3_exam_NOT_public",
+        "schema": 3, "generator": generator, "scope": "fresh_private_v3_exam_NOT_public",
         "split": "private_v3", "secret_seed": int(secret_seed), "n": len(exam_rows),
         "exam_sha256": sha_text(exam_text), "items": key_items,
     }
     key_text = json.dumps(key_obj, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
-    commitment = commitment_for(key_obj["exam_sha256"], sha_text(key_text), len(exam_rows))
+    commitment = commitment_for(key_obj["exam_sha256"], sha_text(key_text), len(exam_rows),
+                                generator=generator)
     commit_obj = {
-        "schema": 1, "generator": GENERATOR, "split": "private_v3", "n": len(exam_rows),
+        "schema": 1, "generator": generator, "split": "private_v3", "n": len(exam_rows),
         "commitment": commitment, "exam_sha256": key_obj["exam_sha256"],
         "key_sha256": sha_text(key_text),
         "method": "sha256(canon({generator,split,n,exam_sha256,key_sha256})); reveal exam+key after run",
@@ -94,7 +100,8 @@ def verify_reveal(exam_path: Path, key_path: Path, commitment_path: Path) -> lis
     if key_sha != commit_obj.get("key_sha256"):
         problems.append("key_sha256 no coincide con commitment.json")
     recomputed = commitment_for(exam_sha, key_sha, int(commit_obj.get("n", 0)),
-                                commit_obj.get("split", "private_v3"))
+                                commit_obj.get("split", "private_v3"),
+                                commit_obj.get("generator", "nexus-v3.0"))
     if recomputed != commit_obj.get("commitment"):
         problems.append("commitment recalculado no coincide")
     rows = [json.loads(l) for l in exam_bytes.decode("utf-8").splitlines() if l.strip()]
@@ -112,9 +119,10 @@ def verify_reveal(exam_path: Path, key_path: Path, commitment_path: Path) -> lis
     return problems
 
 
-def check_fresh(exam_rows, exam_text, secret_seed):
+def check_fresh(exam_rows, exam_text, secret_seed, version="3.1"):
+    _, build, public_name = VERSIONS[version]
     problems = []
-    pub_path = BENCH / "causal_bench_v3_500.jsonl"
+    pub_path = BENCH / public_name
     pub_ids, pub_tokens, pub_laws = set(), set(), set()
     if pub_path.exists():
         pub = [json.loads(l) for l in pub_path.read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -128,7 +136,7 @@ def check_fresh(exam_rows, exam_text, secret_seed):
     if ids & pub_ids:
         problems.append("%d ids privados coinciden con el benchmark público v3" % len(ids & pub_ids))
     # Inspect private probe tokens/laws from the seed directly (exam rows are masked).
-    priv_full = v3.build_benchmark(int(secret_seed), split="private")
+    priv_full = build(int(secret_seed), split="private")
     p5 = [r for r in priv_full if r["nivel"] == 5]
     ptokens = {r["ground_truth"]["universe_id"] for r in p5}
     plaws = {v3.canon(r["ground_truth"]["probe_law"]) for r in p5}
@@ -151,6 +159,7 @@ def check_fresh(exam_rows, exam_text, secret_seed):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--secret-seed", type=int, default=None)
+    ap.add_argument("--version", choices=sorted(VERSIONS), default="3.1")
     ap.add_argument("--out", default="")
     ap.add_argument("--key-out", default="")
     ap.add_argument("--commitment-out", default="")
@@ -171,7 +180,7 @@ def main() -> int:
         return 0
     if a.secret_seed is None:
         raise SystemExit("--secret-seed requerido (o usar --verify-reveal)")
-    exam_text, key_text, commit_obj, report = build_private_exam(a.secret_seed)
+    exam_text, key_text, commit_obj, report = build_private_exam(a.secret_seed, a.version)
     out = Path(a.out) if a.out else BENCH / "private" / ("nexus_v3_privado_seed_%d.jsonl" % a.secret_seed)
     key_out = Path(a.key_out) if a.key_out else BENCH / "private" / ("nexus_v3_privado_seed_%d_key.json" % a.secret_seed)
     commit_out = Path(a.commitment_out) if a.commitment_out else BENCH / "private" / ("nexus_v3_privado_seed_%d_commitment.json" % a.secret_seed)
@@ -196,7 +205,7 @@ def main() -> int:
           "| track2 abstention:", report["abstention_items"], "identifiable:", report["identifiable"])
     if a.assert_fresh:
         exam_rows = [json.loads(l) for l in exam_text.splitlines() if l.strip()]
-        problems = check_fresh(exam_rows, exam_text, a.secret_seed)
+        problems = check_fresh(exam_rows, exam_text, a.secret_seed, a.version)
         if problems:
             for p in problems:
                 print("ERROR:", p)

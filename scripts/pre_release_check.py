@@ -122,14 +122,14 @@ def check_cross_numbers():
     counts = {t: sum(1 for r in rows if int(r.get("tarea", 0)) == t) for t in (1, 2, 3, 4)}
     total = len(rows)
     docs = {}
-    for rel in ("README.md", "preprint/nexus1.tex", "benchmark/leaderboard.json"):
+    for rel in ("documentacion/README_COMPLETO_EN.md", "preprint/nexus1.tex", "benchmark/leaderboard.json"):
         p = ROOT / rel
         docs[rel] = p.read_text(encoding="utf-8", errors="ignore") if p.exists() else ""
         if not docs[rel]:
             problems.append("falta doc %s" % rel)
     # Cifras nucleares que deben aparecer en README y preprint
     must = ["274", "88a6519a", "17c2d030", "271.6", "65.5"]
-    for rel in ("README.md", "preprint/nexus1.tex"):
+    for rel in ("documentacion/README_COMPLETO_EN.md", "preprint/nexus1.tex"):
         txt = docs[rel]
         for m in must:
             if m not in txt:

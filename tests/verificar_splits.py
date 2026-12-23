@@ -35,7 +35,7 @@ SECRET = {"answer", "answer_letter", "ground_truth", "is_canary", "canary_alias"
 assert not (B / "causal_bench_v2_500_blind.jsonl").exists(), "old blind file must stay removed/renamed"
 exported_keys = {}
 for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500", "causal_bench_v2_2_500",
-             "causal_bench_v3_500"):
+             "causal_bench_v3_500", "causal_bench_v3_1_500"):
     dev = load(B / (stem + ".jsonl"))
     masked = load(B / (stem + "_answer_masked.jsonl"))
     assert len(dev) == 500 and len(masked) == 500
@@ -66,7 +66,8 @@ for stem in ("causal_bench_v2_500", "causal_bench_v2_1_500", "causal_bench_v2_2_
     key_name = {"causal_bench_v2_500": "v2_answer_key.json",
                 "causal_bench_v2_1_500": "v21_answer_key.json",
                 "causal_bench_v2_2_500": "v22_answer_key.json",
-                "causal_bench_v3_500": "v3_answer_key.json"}[stem]
+                "causal_bench_v3_500": "v3_answer_key.json",
+                "causal_bench_v3_1_500": "v31_answer_key.json"}[stem]
     local_key = B / "private" / key_name
     if local_key.exists():
         local = json.loads(local_key.read_text(encoding="utf-8"))

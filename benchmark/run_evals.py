@@ -244,6 +244,20 @@ def extract_answer_ex(text, choices):
     return res
 
 
+# In a cut answer these two only show that the model had named an option so far.
+_GUESSED_METHODS = ("single_choice_mention", "standalone_letter")
+
+
+def read_answer(text, choices, truncated=None):
+    """`extract_answer_ex`, but a cut answer counts only if it states its choice explicitly."""
+    if truncated is None:
+        truncated = getattr(text, "truncated", False)
+    ex = extract_answer_ex(text, choices)
+    if truncated and (ex["answer"] is None or ex["method"] in _GUESSED_METHODS):
+        ex = {**ex, "answer": None, "status": "truncated"}
+    return ex
+
+
 def extract_answer(text, choices):
     """Strict extraction returning a choice or None (ambiguous -> None).
 
@@ -460,7 +474,7 @@ def evaluate_items(items, call_fn):
     """Evalúa items legados con call_fn(prompt)->texto; call_fn puede ser mock offline."""
     def one(it):
         txt = call_fn(it["prompt"])
-        ex = extract_answer_ex(txt, it["choices"])
+        ex = read_answer(txt, it["choices"])
         got = ex["answer"]
         correct = (got == it["answer"])
         flag = False
@@ -560,7 +574,7 @@ def _evaluate_interactive_v22(item: dict, call_fn, max_probes=None):
         break
     if raw_final is None:
         raw_final = call_fn(prompt + "\n\nResponde ahora solo la letra de la opción.")
-    ex = extract_answer_ex(raw_final, item["choices"]) if raw_final else {
+    ex = read_answer(raw_final, item["choices"]) if raw_final else {
         "answer": None, "status": "empty", "method": None, "candidates": []}
     got = ex["answer"]
     valid = [p for p in probes if not p.get("rejected") and (p.get("result") or {}).get("ok")]
@@ -620,7 +634,7 @@ def evaluate_interactive(item: dict, call_fn, max_probes=None):
     if raw_final is None:
         # última oportunidad: pedir respuesta final sin herramientas
         raw_final = call_fn(prompt + "\n\nResponde ahora solo la letra de la opción.")
-    ex = extract_answer_ex(raw_final, item["choices"]) if raw_final else {
+    ex = read_answer(raw_final, item["choices"]) if raw_final else {
         "answer": None, "status": "empty", "method": None, "candidates": []}
     got = ex["answer"]
     return {
@@ -721,7 +735,7 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
                     rec[k] = out[k]
         else:
             txt = call_fn(r["prompt"])
-            ex = extract_answer_ex(txt, r.get("choices") or [])
+            ex = read_answer(txt, r.get("choices") or [])
             got = ex["answer"]
             rec.update({"got": got, "correct": bool(got == r.get("answer")),
                         "answer_status": ex["status"], "answer_method": ex["method"],
@@ -729,12 +743,12 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
         if blind_check and lvl != 5:
             blind_prompt = blind_filter.make_blind_prompt(r.get("prompt", ""))
             btxt = call_fn(blind_prompt)
-            bex = extract_answer_ex(btxt, r.get("choices") or [])
+            bex = read_answer(btxt, r.get("choices") or [])
             rec["blind_correct"] = bool(bex["answer"] == r.get("answer"))
             rec["blind_answer_status"] = bex["status"]
         if getattr(rec.get("raw_response"), "finish_reason", None):
             rec["finish_reason"] = rec["raw_response"].finish_reason
-            if rec["raw_response"].truncated and rec["got"] is None:
+            if rec["raw_response"].truncated and rec["got"] is None:  # empty text included
                 rec["answer_status"] = "truncated"
         rec["response_sha256"] = sha256_text(rec.get("raw_response") or "")
         body = {k: v for k, v in rec.items() if k != "trace_sha256"}

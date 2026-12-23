@@ -26,6 +26,16 @@ assert re_._read_gemini({}) == "" and re_._read_openai({"choices": []}) == ""
 cut = re_.evaluate_v2(static, lambda p: re_.ModelText.of("", "length"), workers=1)
 assert {t["answer_status"] for t in cut} == {"truncated"}
 assert re_.summarize(cut)["missing_responses"] == len(static)
+# A cut answer that has only named one option so far is not an answer; an explicit one is.
+opts = ["risk", "stability", "legitimacy", "innovation"]
+for text, whole, cut_answer in (("We compute the factors: stability", "stability", None),
+                                ("so we look at option (A", "risk", "risk"), ("first consider B", "stability", None),
+                                ("Answer: C. Because", "legitimacy", "legitimacy"), ("\\boxed{D}", "innovation", "innovation")):
+    assert re_.read_answer(re_.ModelText.of(text, "stop"), opts)["answer"] == whole, text
+    got_cut = re_.read_answer(re_.ModelText.of(text, "length"), opts)
+    assert got_cut["answer"] == cut_answer and (cut_answer or got_cut["status"] == "truncated"), text
+cut = re_.evaluate_v2(static, lambda p: re_.ModelText.of("Factors: stability", "length"), workers=1)
+assert {(t["got"], t["answer_status"]) for t in cut} == {(None, "truncated")}
 
 # 2) Reanudar: una línea cortada no pierde el resto y solo se reutiliza la misma pregunta.
 calls = []

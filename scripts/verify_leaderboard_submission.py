@@ -133,11 +133,19 @@ def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None 
         if got is not None and got not in (r.get("choices") or []):
             fail("got is not one of the item choices for %s" % tid)
         # `got` is written by the submitter: it must follow from the raw response.
-        parsed = run_evals.extract_answer_ex(t.get("raw_response"), r.get("choices") or [])["answer"]
+        parsed_ex = run_evals.extract_answer_ex(t.get("raw_response"), r.get("choices") or [])
+        parsed = parsed_ex["answer"]
         if parsed != got:
             fail("got does not follow from raw_response for %s (got=%r parsed=%r)" % (tid, got, parsed))
         tt = dict(t)
         tt["correct"] = correct
+        # Statuses and probe metrics reach the leaderboard: recompute them too.
+        tt["answer_status"] = "truncated" if t.get("answer_status") == "truncated" and got is None else parsed_ex["status"]
+        if int(r.get("nivel", 0)) == 5:
+            try:
+                run_evals.replay_probes(r, t)
+            except ValueError as exc:
+                fail("probes of %s cannot be reproduced: %s" % (tid, exc))
         verified.append(tt)
     if seen != set(by_id):
         fail("traces do not cover all 500 benchmark ids")

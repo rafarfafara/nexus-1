@@ -27,6 +27,8 @@ TRACES_DIR = BENCH / "traces"
 SUBMISSIONS = ROOT / "leaderboard" / "submissions"
 JSON_OUT = BENCH / "canary_curve.json"
 MD_OUT = BENCH / "CANARY_CURVE.md"
+sys.path.insert(0, str(BENCH))
+from run_evals import canary_drop  # noqa: E402
 SVG_OUT = ROOT / "docs" / "assets" / "canary_curve.svg"
 
 
@@ -38,30 +40,18 @@ def _sha256_text(s: str) -> str:
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
-def _load_traces_for(provider: str, model: str, expected_n: int | None = None) -> list[dict]:
-    cands = []
-    if TRACES_DIR.exists():
-        cands += sorted(TRACES_DIR.rglob("*.jsonl"))
-    if SUBMISSIONS.exists():
-        cands += sorted(SUBMISSIONS.glob("**/traces.jsonl"))
-        cands += sorted(SUBMISSIONS.glob("**/*.jsonl"))
-    seen, out = set(), []
-    for p in cands:
+def _load_traces_for(root: str) -> list[dict]:
+    """Traces of a leaderboard row, found by content: the same model has several pilots."""
+    if not root:
+        return []
+    for p in sorted(TRACES_DIR.rglob("*.jsonl")) + sorted(SUBMISSIONS.rglob("*.jsonl")):
         try:
             rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
-        except Exception:
+        except ValueError:
             continue
-        if not rows:
-            continue
-        if (rows[0].get("provider") == provider and rows[0].get("model") == model
-                and len(rows) > 0 and (expected_n is None or len(rows) == expected_n)):
-            key = sha256_rows(rows)
-            if key in seen:
-                continue
-            seen.add(key)
-            out = rows
-            break
-    return out
+        if rows and all(isinstance(r, dict) for r in rows) and sha256_rows(rows) == root:
+            return rows
+    return []
 
 
 def sha256_rows(rows: list[dict]) -> str:
@@ -77,8 +67,10 @@ def _acc(rows):
 def compute_curve(lb_path: Path = LEADERBOARD, section: str | None = None) -> dict:
     lb = json.loads(Path(lb_path).read_text(encoding="utf-8"))
     if section in (None, "auto", ""):
-        # Prefer v3, then v2_2, then v2_1, when they have models; otherwise keep v2.0 pilot.
-        if (lb.get("v3") or {}).get("modelos"):
+        # Prefer the newest section that has models; otherwise keep the v2.0 pilot.
+        if (lb.get("v3_1") or {}).get("modelos"):
+            section = "v3_1"
+        elif (lb.get("v3") or {}).get("modelos"):
             section = "v3"
         elif (lb.get("v2_2") or {}).get("modelos"):
             section = "v2_2"
@@ -103,16 +95,19 @@ def compute_curve(lb_path: Path = LEADERBOARD, section: str | None = None) -> di
         non_correct = max(0, total_correct - can_correct)
         non_acc = round(non_correct / non_n, 4)
         can_acc_f = round(float(can_acc or 0.0), 4)
+        drop = canary_drop({"n": n_can, "correct": can_correct}, {"n": n - n_can, "correct": non_correct})
         rec = {
             "provider": provider, "model": model, "raw_score": round(raw, 4),
             "n": n, "canary_n": n_can, "canary_correct": can_correct, "non_canary_n": non_n,
             "non_canary_correct": non_correct,
             "canary_accuracy": can_acc_f, "non_canary_accuracy": non_acc,
             "canary_drop": round(can_acc_f - non_acc, 4),
+            "canary_drop_ci95": (drop or {}).get("ci95"),
+            "distinguishable": (drop or {}).get("distinguishable"),
             "traces_sha256_root": m.get("traces_sha256_root", ""),
             "per_level": None,
         }
-        traces = _load_traces_for(provider, model, n)
+        traces = _load_traces_for(m.get("traces_sha256_root", ""))
         if traces:
             per = {}
             for lvl in range(1, 6):
@@ -131,7 +126,7 @@ def compute_curve(lb_path: Path = LEADERBOARD, section: str | None = None) -> di
     models.sort(key=lambda x: (-x["n"], -x["raw_score"], x["provider"], x["model"]))
     return {"section": section, "benchmark": v2.get("benchmark"), "bench_sha256": v2.get("bench_sha256"),
             "note": ("Canary = integrity check on renamed-label items; drop = canary accuracy minus "
-                     "non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Not a scientific capability correction."),
+                     "non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Brackets: 95% interval; a drop whose interval contains 0 (ns) is compatible with sampling noise. Not a scientific capability correction."),
             "status": "ok" if models else "pending_api_keys", "n_models": len(models), "models": models}
 
 
@@ -159,7 +154,7 @@ def render_svg(curve: dict) -> str:
     bw = min(46.0, gw * 0.28)
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" aria-label="Canary integrity curve">' % (W, H),
              '<rect width="100%" height="100%" fill="#0b1020"/>',
-             '<text x="24" y="20" fill="#e6edf7" font-family="monospace" font-size="13">Canary integrity curve: canary vs non-canary accuracy (public dev, 500 items)</text>']
+             '<text x="24" y="20" fill="#e6edf7" font-family="monospace" font-size="13">Canary integrity curve: canary vs non-canary accuracy (public dev; ns = drop compatible with noise)</text>']
     for v in (0, 0.25, 0.5, 0.75, 1.0):
         y = y0 + h * (1 - v)
         parts.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#24304a"/>' % (x0, x0 + w, y, y))
@@ -173,7 +168,8 @@ def render_svg(curve: dict) -> str:
             parts.append('<text x="%.1f" y="%.1f" fill="#e6edf7" font-family="monospace" font-size="9" text-anchor="middle">%.2f</text>' % (bx + bw / 2, y0 + h - bh - 4, float(val)))
         label = (m["model"][:18] + ("..." if len(m["model"]) > 18 else ""))
         parts.append('<text x="%.1f" y="%.1f" fill="#e6edf7" font-family="monospace" font-size="10" text-anchor="middle">%s</text>' % (cx, y0 + h + 16, label))
-        parts.append('<text x="%.1f" y="%.1f" fill="#93a4c3" font-family="monospace" font-size="9" text-anchor="middle">drop %+.2f</text>' % (cx, y0 + h + 32, m["canary_drop"]))
+        parts.append('<text x="%.1f" y="%.1f" fill="#93a4c3" font-family="monospace" font-size="9" text-anchor="middle">N=%d, drop %+.2f%s</text>' % (
+            cx, y0 + h + 32, m["n"], m["canary_drop"], "" if m["distinguishable"] else " (ns)"))
     parts.append('<rect x="24" y="%d" width="10" height="10" fill="#f6ad55"/><text x="40" y="%d" fill="#93a4c3" font-family="monospace" font-size="10">canary (renamed labels)</text>' % (H - 22, H - 13))
     parts.append('<rect x="250" y="%d" width="10" height="10" fill="#4fd1c5"/><text x="266" y="%d" fill="#93a4c3" font-family="monospace" font-size="10">non-canary</text>' % (H - 22, H - 13))
     parts.append('</svg>')
@@ -181,22 +177,25 @@ def render_svg(curve: dict) -> str:
 
 
 def render_md(curve: dict) -> str:
-    lines = ["# NEXUS-CausalBench v2 — Canary integrity curve", "",
+    lines = ["# NEXUS-CausalBench — Canary integrity curve", "",
              "Generated by `benchmark/canary_curve.py`. " + curve["note"], ""]
     if not curve["models"]:
         lines += ["**Status: PENDING real model evaluations.** No LLM was called (no API keys were available).",
                   "", "Planned first curve (open/free models): Gemini 2.5 Pro, Gemini 2.5 Flash, DeepSeek-R1, Qwen QwQ-32B, Llama 3.3 70B.",
                   "", "Run `python benchmark/run_leaderboard.py --run --provider <provider> --model <model>` and then `python benchmark/canary_curve.py --write`.", ""]
         return "\n".join(lines)
-    lines += ["| Model | Provider | Raw score | Accuracy | Canary accuracy | Non-canary accuracy | Canary drop | Traces |",
+    lines += ["| Model | Provider | N | Raw score | Canary accuracy | Non-canary accuracy | Canary drop | Traces |",
               "|---|---|---:|---:|---:|---:|---:|---:|"]
     for m in curve["models"]:
-        lines.append("| %s | %s | %.3f | %.3f | %.3f | %.3f | %+.3f | %s |" % (
-            m["model"], m["provider"], m["raw_score"], m["raw_score"], m["canary_accuracy"],
-            m["non_canary_accuracy"], m["canary_drop"], "yes" if m["traces_loaded"] else "no"))
+        ci = m["canary_drop_ci95"]
+        drop = "%+.3f" % m["canary_drop"] + (" [%+.2f, %+.2f]%s" % (*ci, "" if m["distinguishable"] else " ns") if ci else "")
+        lines.append("| %s | %s | %d | %.3f | %.3f (n=%d) | %.3f | %s | %s |" % (
+            m["model"], m["provider"], m["n"], m["raw_score"], m["canary_accuracy"], m["canary_n"],
+            m["non_canary_accuracy"], drop, "yes" if m["traces_loaded"] else "no"))
     with_levels = [m for m in curve["models"] if m.get("per_level")]
     if with_levels:
         lines += ["", "## Per-level canary vs non-canary accuracy", "",
+                  "Each cell has 1 to 7 canaries in the pilots: read this table as raw data, not as a result.", "",
                   "| Model | Level | Canary | Non-canary | Drop |", "|---|---:|---:|---:|---:|"]
         for m in with_levels:
             for lvl in range(1, 6):
@@ -225,8 +224,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--leaderboard", default=str(LEADERBOARD))
-    ap.add_argument("--section", default="auto", choices=["auto", "v2", "v2_1", "v2_2", "v3"],
-                    help="leaderboard.json section (auto: v3, then v2_2, then v2_1 if they have models, else v2 legacy pilot)")
+    ap.add_argument("--section", default="auto", choices=["auto", "v2", "v2_1", "v2_2", "v3", "v3_1"],
+                    help="leaderboard.json section (auto: v3_1, then v3, then v2_2, then v2_1 if they have models, else v2 legacy pilot)")
     ap.add_argument("--json-out", default=str(JSON_OUT))
     ap.add_argument("--md-out", default=str(MD_OUT))
     ap.add_argument("--svg-out", default=str(SVG_OUT))

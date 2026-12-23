@@ -44,6 +44,7 @@ LEADERBOARD_MD = BENCH_DIR / "LEADERBOARD_V2.md"
 LEADERBOARD_MD_21 = BENCH_DIR / "LEADERBOARD_V2_1.md"
 LEADERBOARD_MD_22 = BENCH_DIR / "LEADERBOARD_V2_2.md"
 LEADERBOARD_MD_V3 = BENCH_DIR / "LEADERBOARD_V3.md"
+LEADERBOARD_MD_V31 = BENCH_DIR / "LEADERBOARD_V3_1.md"
 TRACES_DIR = BENCH_DIR / "traces"
 sys.path.insert(0, str(BENCH_DIR))
 sys.path.insert(0, str(ROOT / "codigo"))
@@ -342,6 +343,45 @@ def _retry_after_seconds(err, attempt):
     return min(70.0, max(2.0, 2.0 ** attempt + 1.0))
 
 
+class ModelText(str):
+    """Response text plus why generation stopped (a cut answer is not a wrong one)."""
+
+    finish_reason = None
+
+    @classmethod
+    def of(cls, text, finish_reason):
+        out = cls(text or "")
+        out.finish_reason = str(finish_reason) if finish_reason else None
+        return out
+
+    @property
+    def truncated(self):
+        return (self.finish_reason or "").lower() in ("length", "max_tokens")
+
+
+# Output budget. Reasoning models spend it before writing: with the former limits (1536,
+# or 768 for Qwen) gpt-oss-120b returned 15/50 empty answers in the 2026-12-21 pilot.
+DEFAULT_MAX_OUTPUT_TOKENS = {"gemini": 8192, "groq": 4096, "openrouter": 8192}
+
+
+def max_output_tokens(provider):
+    env = os.environ.get("NEXUS_MAX_OUTPUT_TOKENS")
+    return int(env) if env else DEFAULT_MAX_OUTPUT_TOKENS.get(provider, 4096)
+
+
+def _read_gemini(j):
+    cand = (j.get("candidates") or [{}])[0]
+    parts = (cand.get("content") or {}).get("parts") or []
+    # An answer may span several parts; `thought` parts are not part of it.
+    text = "".join(p.get("text") or "" for p in parts if not p.get("thought"))
+    return ModelText.of(text, cand.get("finishReason"))
+
+
+def _read_openai(j):
+    choice = (j.get("choices") or [{}])[0]
+    return ModelText.of((choice.get("message") or {}).get("content"), choice.get("finish_reason"))
+
+
 def call_provider(provider, model, prompt, max_retries=8):
     """Real call only if the API key is in the environment (external action approved).
     Paces requests per (provider, model), honors HTTP 429 retry delays and retries transient errors."""
@@ -352,20 +392,21 @@ def call_provider(provider, model, prompt, max_retries=8):
     if provider == "gemini":
         url = endpoint % model
         payload = {"contents": [{"parts": [{"text": prompt}]}],
-                   "generationConfig": {"temperature": 0.0, "maxOutputTokens": 1536}}
+                   "generationConfig": {"temperature": 0.0,
+                                        "maxOutputTokens": max_output_tokens(provider)}}
         headers = {"Content-Type": "application/json", "x-goog-api-key": key,
                    "User-Agent": "NEXUS-CausalBench/1.0"}
-        extract = lambda j: (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text", "")
+        extract = _read_gemini
     else:
         url = endpoint
-        mt = 768 if "qwen" in str(model).lower() else 1536
         payload = {"model": model, "temperature": 0.0,
-                   "messages": [{"role": "user", "content": prompt}], "max_tokens": mt}
+                   "messages": [{"role": "user", "content": prompt}],
+                   "max_tokens": max_output_tokens(provider)}
         headers = {"Content-Type": "application/json", "Authorization": "Bearer " + key,
                    "User-Agent": "NEXUS-CausalBench/1.0"}
         if provider == "openrouter":
             headers["X-Title"] = "NEXUS CausalBench"
-        extract = lambda j: (((j.get("choices") or [{}])[0].get("message") or {}).get("content", ""))
+        extract = _read_openai
     last = None
     for attempt in range(max_retries + 1):
         _pace(provider, model)
@@ -413,6 +454,9 @@ def evaluate_items(items, call_fn):
 
 # ---------------------------------------------------------------------------
 # Nivel 5: bucle agéntico con presupuesto de sondas
+
+PROBE_METRICS = ("probe_calls", "probe_budget", "probe_info_gain", "probe_effective",
+                 "experiment_quality", "candidates_left", "probe_version")
 
 
 def parse_tool_call(text: str):
@@ -562,6 +606,29 @@ def evaluate_interactive(item: dict, call_fn, max_probes=None):
     }
 
 
+def replay_probes(item: dict, trace: dict) -> dict:
+    """Re-run the probes recorded in a Level-5 trace and return the recomputed result.
+
+    The hidden law is deterministic, so observations, budget and quality metrics follow
+    from the calls alone. Raises ValueError when the trace reports something else.
+    """
+    script = []
+    for p in trace.get("probes") or []:
+        call = p.get("call") or {}
+        script.append(json.dumps({"tool": "run_probe_experiment",
+                                  "arguments": {k: call[k] for k in ("variable", "value", "universe_id")
+                                                if k in call}}))
+    script.append(str(trace.get("raw_response") or ""))
+    turns = iter(script)
+    out = evaluate_interactive(item, lambda _prompt: next(turns, script[-1]))
+    if canon(out["probes"]) != canon(trace.get("probes") or []):
+        raise ValueError("probe results do not match the hidden universe")
+    for k in PROBE_METRICS:
+        if out.get(k) != trace.get(k):
+            raise ValueError("%s is %r, recomputed %r" % (k, trace.get(k), out.get(k)))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Evaluación v2, trazas SHA-256, leaderboard y tabla Markdown
 
@@ -570,15 +637,21 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
                 progress_path=None, resume=False):
     cache = {}
     if resume and progress_path and Path(progress_path).exists():
-        try:
-            for line in Path(progress_path).read_text(encoding="utf-8").splitlines():
-                if not line.strip():
-                    continue
+        wanted = {r["id"]: sha256_text(r.get("prompt", "")) for r in rows}
+        text = Path(progress_path).read_text(encoding="utf-8")
+        for line in text.splitlines():
+            try:
                 tr = json.loads(line)
-                if tr.get("provider") == provider and tr.get("model") == model:
-                    cache[tr.get("id")] = tr
-        except Exception:
-            cache = {}
+            except ValueError:  # the run was killed while writing this line
+                continue
+            # Ids repeat across exams: reuse an answer only for the same question.
+            if (isinstance(tr, dict) and tr.get("provider") == provider and tr.get("model") == model
+                    and tr.get("prompt_sha256") == wanted.get(tr.get("id"), "")
+                    and tr.get("answer_status") not in ("empty", "truncated")):
+                cache[tr["id"]] = tr
+        if text and not text.endswith("\n"):
+            with open(progress_path, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write("\n")
         print("[run_evals] resume %s: %d cached traces" % (Path(progress_path).name, len(cache)), flush=True)
     if progress_path and not resume:
         try:
@@ -616,8 +689,7 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
                         "answer_method": out.get("answer_method"),
                         "raw_response": out["raw_response"], "probes": out["probes"],
                         "probe_calls": out["probe_calls"], "probe_budget": out["probe_budget"]})
-            for k in ("probe_info_gain", "probe_effective", "experiment_quality",
-                      "candidates_left", "probe_version"):
+            for k in PROBE_METRICS:
                 if k in out:
                     rec[k] = out[k]
         else:
@@ -633,6 +705,10 @@ def evaluate_v2(rows, call_fn, provider="mock", model="mock", blind_check=False,
             bex = extract_answer_ex(btxt, r.get("choices") or [])
             rec["blind_correct"] = bool(bex["answer"] == r.get("answer"))
             rec["blind_answer_status"] = bex["status"]
+        if getattr(rec.get("raw_response"), "finish_reason", None):
+            rec["finish_reason"] = rec["raw_response"].finish_reason
+            if rec["raw_response"].truncated and rec["got"] is None:
+                rec["answer_status"] = "truncated"
         rec["response_sha256"] = sha256_text(rec.get("raw_response") or "")
         body = {k: v for k, v in rec.items() if k != "trace_sha256"}
         rec["trace_sha256"] = sha256_text(canon(body))
@@ -650,6 +726,32 @@ def _answer_status(r):
     if st:
         return st
     return "ok" if r.get("got") is not None else "unparsed"
+
+
+def wilson_ci(correct, n, z=1.96):
+    """95% Wilson interval for an accuracy; meaningful also for the small canary subsets."""
+    if not n:
+        return [0.0, 1.0]
+    p, d = correct / n, 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(max(0.0, mid - half), 4), round(min(1.0, mid + half), 4)]
+
+
+def canary_drop(canary, no_canary):
+    """Accuracy change on renamed labels with its 95% interval (Newcombe).
+
+    `distinguishable` is False when the interval contains 0: the drop is then
+    compatible with sampling noise and must not be read as memorisation.
+    """
+    if not canary["n"] or not no_canary["n"]:
+        return None
+    a, b = canary["correct"] / canary["n"], no_canary["correct"] / no_canary["n"]
+    (la, ua), (lb, ub) = (wilson_ci(x["correct"], x["n"]) for x in (canary, no_canary))
+    lo = a - b - math.hypot(a - la, ub - b)
+    hi = a - b + math.hypot(ua - a, b - lb)
+    return {"drop": round(a - b, 4), "ci95": [round(lo, 4), round(hi, 4)],
+            "distinguishable": bool(lo > 0 or hi < 0)}
 
 
 def summarize(results):
@@ -698,6 +800,11 @@ def summarize(results):
         "ambiguous_responses": ambiguous,
         "ambiguous_rate": round(ambiguous / len(results), 4) if results else 0.0,
         "response_status_counts": status_counts,
+        # No usable answer at all: an evaluation problem until proven otherwise.
+        "missing_responses": sum(not str(r.get("raw_response") or "").strip()
+                                 or _answer_status(r) == "truncated" for r in results),
+        "raw_ci95": wilson_ci(total["correct"], total["n"]),
+        "canary_drop": canary_drop(acc(all_can), acc(all_no)),
         "metric_note": ("canary_accuracy (alias legado deprecado "
                         "score_ajustado_causalidad_pura) es la exactitud en los items canary "
                         "(etiquetas renombradas): chequeo de integridad, no una correccion "
@@ -741,6 +848,8 @@ def _bench_meta(rows):
 def leaderboard_section_for_bench(bench_path):
     """Return leaderboard.json section: v3 > v2_2 > v2_1 > v2 (legacy v2.0)."""
     name = Path(bench_path).name.lower()
+    if "v3_1" in name or "v31" in name:
+        return "v3_1"
     if "v3" in name or "v2_3" in name:
         return "v3"
     if "v2_2" in name or "v2.2" in name:
@@ -751,6 +860,8 @@ def leaderboard_section_for_bench(bench_path):
 
 
 def default_md_for_section(section):
+    if section == "v3_1":
+        return LEADERBOARD_MD_V31
     if section == "v3":
         return LEADERBOARD_MD_V3
     if section == "v2_2":
@@ -773,7 +884,7 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
     if md_path is None:
         md_path = default_md_for_section(section)
     bench_sha = sha256_text(Path(bench_path).read_text(encoding="utf-8")) if Path(bench_path).exists() else ""
-    trace_root = sha256_text("".join(sorted(t["trace_sha256"] for t in traces)))
+    trace_root = traces_root(traces)
     entry = {
         "provider": provider, "model": model,
         "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -789,6 +900,8 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
                           "ambiguous": int(v.get("ambiguous", 0))}
                       for k, v in summary["por_nivel"].items()},
         "canary": summary["canary"], "total": summary["total"],
+        "raw_ci95": summary["raw_ci95"], "canary_drop": summary["canary_drop"],
+        "missing_responses": summary["missing_responses"],
         "bench_sha256": bench_sha, "traces_sha256_root": trace_root,
         "n_trazas": len(traces),
     }
@@ -812,8 +925,50 @@ def update_leaderboard(summary, provider, model, rows, traces, lb_path=LEADERBOA
     return entry
 
 
+def traces_root(traces):
+    return sha256_text("".join(sorted(str(t.get("trace_sha256", "")) for t in traces)))
+
+
+def refresh_leaderboard(lb_path=LEADERBOARD, traces_dir=TRACES_DIR, write_md=True):
+    """Add intervals, canary drop and missing answers to published rows from their own traces.
+
+    Scores are never edited: a row changes only if the traces with its exact SHA-256 root
+    are found and reproduce its raw score.
+    """
+    lb_path = Path(lb_path)
+    lb = json.loads(lb_path.read_text(encoding="utf-8"))
+    by_root = {}
+    for p in sorted(Path(traces_dir).rglob("*.jsonl")):
+        rows = load_jsonl(p)
+        if rows and all(isinstance(r, dict) and "trace_sha256" in r for r in rows):
+            by_root[traces_root(rows)] = rows
+    done = []
+    for section, sec in lb.items():
+        if not isinstance(sec, dict) or not sec.get("modelos"):
+            continue
+        for m in sec["modelos"]:
+            rows = by_root.get(m.get("traces_sha256_root"))
+            if not rows:
+                continue
+            s = summarize(rows)
+            if s["raw_score"] != m.get("raw_score", m.get("score_bruto")):
+                raise ValueError("traces do not reproduce %s in %s" % (m.get("model"), section))
+            m.update({k: s[k] for k in ("raw_ci95", "canary_drop", "missing_responses")})
+            done.append((section, m["model"]))
+        if write_md:
+            default_md_for_section(section).write_text(
+                _render_leaderboard_md(sec["modelos"], section=section, bench_name=sec.get("benchmark")),
+                encoding="utf-8")
+    lb_path.write_text(json.dumps(lb, ensure_ascii=False, indent=2), encoding="utf-8")
+    return done
+
+
 def _render_leaderboard_md(modelos, section="v2", bench_name=None):
-    if section == "v3":
+    if section == "v3_1":
+        title = "# NEXUS-CausalBench v3.1, leaderboard"
+        scope = ("v3.1 keeps the five v3 tracks without the shortcuts measured by `audit_v3.py` and "
+                 "lets models reason before answering. Rows are public-dev results, not held-out.")
+    elif section == "v3":
         title = "# NEXUS-CausalBench v3 (five-track exact benchmark), leaderboard"
         scope = ("v3 has five 100-item tracks (qsd_sensitivity, scm_ate, scm_adjustment, "
                  "observer_strategy, probe_pair) with fresh worlds per seed, held-out mechanism "
@@ -842,16 +997,16 @@ def _render_leaderboard_md(modelos, section="v2", bench_name=None):
         title,
         "",
         "Generated by `benchmark/run_evals.py`. Raw score = total correct / N. "
-        + ("Tracks: 1=qsd_sensitivity, 2=scm_ate, 3=scm_adjustment, 4=observer_strategy, 5=probe_pair. " if section == "v3" else "") + 
+        + ("Tracks: 1=qsd_sensitivity, 2=scm_ate, 3=scm_adjustment, 4=observer_strategy, 5=probe_pair. " if section in ("v3", "v3_1") else "") + 
         "Rows are grouped by N and different N values are NOT comparable as a single ranking. Canary accuracy (JSON key `canary_accuracy`; deprecated legacy aliases `score_ajustado_canaries`, `score_ajustado_causalidad_pura`) = accuracy on renamed-label canary items: "
-        "an integrity check, not a capability correction. Ambiguous = responses with conflicting options/final formats without a clear answer (marked incorrect, never guessed). Chance with 4 options = 25%. "
+        "an integrity check, not a capability correction. Ambiguous = responses with conflicting options/final formats without a clear answer (marked incorrect, never guessed). Chance with 4 options = 25%. Brackets are 95% intervals; a canary drop marked `ns` is compatible with noise. No answer = empty or cut responses, counted as incorrect: a high value means the run, not the model, needs checking. "
         "The public file is a development set; the answer-masked copy is the same questions (NOT held-out). Use fresh private-seed exams (generar_split_privado.py) or v3 exact SCM worlds for held-out scoring. " + scope,
         "",
-        "| Model | Provider | N | Raw score | Canary accuracy | Ambiguous | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Model | Provider | N | Raw score | Canary accuracy | Canary drop | No answer | Ambiguous | Level 1 | Level 2 | Level 3 | Level 4 | Level 5 | Trace SHA-256 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     if not modelos:
-        lines.append("| (pendiente de keys) | - | - | - | - | - | - | - | - | - | - | - |")
+        lines.append("| (pendiente de keys) | - | - | - | - | - | - | - | - | - | - | - | - | - |")
     for m in modelos:
         pl = m.get("por_nivel", {})
         cells = []
@@ -863,9 +1018,13 @@ def _render_leaderboard_md(modelos, section="v2", bench_name=None):
         can = m.get("canary_accuracy", m.get("score_ajustado_canaries", 0.0))
         amb = m.get("ambiguous_rate")
         amb_cell = ("%.1f%%" % (100 * amb)) if amb is not None else "-"
-        lines.append("| %s | %s | %s | %.1f%% | %.1f%% | %s | %s | %s |" % (
-            m["model"], m["provider"], n_total, 100 * raw,
-            100 * can, amb_cell, " | ".join(cells),
+        ci, drop, missing = m.get("raw_ci95"), m.get("canary_drop"), m.get("missing_responses")
+        raw_cell = "%.1f%%" % (100 * raw) + (" [%.0f, %.0f]" % tuple(100 * x for x in ci) if ci else "")
+        drop_cell = "-" if not drop else "%+.1f [%+.0f, %+.0f]%s" % (
+            100 * drop["drop"], *(100 * x for x in drop["ci95"]), "" if drop["distinguishable"] else " ns")
+        lines.append("| %s | %s | %s | %s | %.1f%% | %s | %s | %s | %s | %s |" % (
+            m["model"], m["provider"], n_total, raw_cell,
+            100 * can, drop_cell, "-" if missing is None else missing, amb_cell, " | ".join(cells),
             m.get("traces_sha256_root", "")[:16]))
     lines += ["", "N = 500 is the full public development battery (5 levels x 100). Rows with N < 500 are deterministic stratified pilot subsets (sampled evenly within each level) and must not be compared directly with full-500 rows. "
                   "No LLM is called by this renderer; rows are written only by `benchmark/run_evals.py --run` under explicit approval.", ""]
@@ -1039,6 +1198,8 @@ def main():
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--init-leaderboard", action="store_true",
                     help="crea la sección v2 y LEADERBOARD_V2.md sin modelos (sin llamadas externas)")
+    ap.add_argument("--refresh-leaderboard", action="store_true",
+                    help="agrega intervalos y respuestas faltantes a las filas publicadas, desde sus trazas")
     ap.add_argument("--run", action="store_true", help="requiere keys y aprobación externa")
     ap.add_argument("--provider", choices=list(PROVIDERS), default="gemini")
     ap.add_argument("--model", default="gemini-2.5-flash")
@@ -1064,6 +1225,10 @@ def main():
         sec = init_leaderboard_v2(Path(a.bench), Path(a.leaderboard), md_path, section=sec_name)
         print("leaderboard %s inicializado | items: %s | bench_sha256: %s | modelos: %s" % (
             sec_name, sec["meta"]["total"], sec["bench_sha256"][:16], len(sec["modelos"])))
+        return 0
+    if a.refresh_leaderboard:
+        for section, model in refresh_leaderboard(Path(a.leaderboard)):
+            print("refreshed", section, model)
         return 0
     if a.selftest or not a.run:
         return selftest()

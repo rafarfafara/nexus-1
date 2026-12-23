@@ -155,7 +155,20 @@
         "raw_score": 0.5824,
         "canary_accuracy": 0.4615,
         "ambiguous_responses": 0,
-        "ambiguous_rate": 0.0
+        "ambiguous_rate": 0.0,
+        "raw_ci95": [
+          0.5072,
+          0.6539
+        ],
+        "canary_drop": {
+          "drop": -0.1426,
+          "ci95": [
+            -0.3325,
+            0.0585
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 0
       },
       {
         "provider": "gemini",
@@ -218,7 +231,20 @@
         "raw_score": 0.5529,
         "canary_accuracy": 0.4615,
         "ambiguous_responses": 0,
-        "ambiguous_rate": 0.0
+        "ambiguous_rate": 0.0,
+        "raw_ci95": [
+          0.4779,
+          0.6257
+        ],
+        "canary_drop": {
+          "drop": -0.1079,
+          "ci95": [
+            -0.2986,
+            0.0933
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 0
       },
       {
         "provider": "groq",
@@ -281,7 +307,20 @@
         "raw_score": 0.46,
         "canary_accuracy": 0.2,
         "ambiguous_responses": 0,
-        "ambiguous_rate": 0.0
+        "ambiguous_rate": 0.0,
+        "raw_ci95": [
+          0.3297,
+          0.596
+        ],
+        "canary_drop": {
+          "drop": -0.325,
+          "ci95": [
+            -0.5293,
+            0.0192
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 0
       },
       {
         "provider": "groq",
@@ -344,7 +383,20 @@
         "raw_score": 0.42,
         "canary_accuracy": 0.3,
         "ambiguous_responses": 0,
-        "ambiguous_rate": 0.0
+        "ambiguous_rate": 0.0,
+        "raw_ci95": [
+          0.2937,
+          0.5577
+        ],
+        "canary_drop": {
+          "drop": -0.15,
+          "ci95": [
+            -0.3949,
+            0.1852
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 18
       }
     ]
   },
@@ -528,7 +580,20 @@
         },
         "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
         "traces_sha256_root": "7107b74349ffbc15102282b93e09d30988596fc3992da9b35c37b8945ffc111c",
-        "n_trazas": 170
+        "n_trazas": 170,
+        "raw_ci95": [
+          0.5368,
+          0.6818
+        ],
+        "canary_drop": {
+          "drop": -0.114,
+          "ci95": [
+            -0.3025,
+            0.0738
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 0
       },
       {
         "provider": "gemini",
@@ -591,7 +656,20 @@
         },
         "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
         "traces_sha256_root": "096be05ca463d619aa4623a5dc63576379c49c5fe2f40d8513e921fc845eb452",
-        "n_trazas": 170
+        "n_trazas": 170,
+        "raw_ci95": [
+          0.3687,
+          0.5163
+        ],
+        "canary_drop": {
+          "drop": -0.1162,
+          "ci95": [
+            -0.2832,
+            0.0825
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 0
       },
       {
         "provider": "groq",
@@ -654,7 +732,20 @@
         },
         "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
         "traces_sha256_root": "7cefdbe140f1b635b963cfab3a5efd8ea9df7be01838025cffd107bd0812244d",
-        "n_trazas": 50
+        "n_trazas": 50,
+        "raw_ci95": [
+          0.3297,
+          0.596
+        ],
+        "canary_drop": {
+          "drop": 0.1296,
+          "ci95": [
+            -0.2234,
+            0.4329
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 0
       },
       {
         "provider": "groq",
@@ -717,7 +808,20 @@
         },
         "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
         "traces_sha256_root": "9f9440c940880e09db7a6f60dcf4b3bc71b011954b1e796ddcb3cb3771ab7ffa",
-        "n_trazas": 50
+        "n_trazas": 50,
+        "raw_ci95": [
+          0.2414,
+          0.4986
+        ],
+        "canary_drop": {
+          "drop": -0.0864,
+          "ci95": [
+            -0.3388,
+            0.2915
+          ],
+          "distinguishable": false
+        },
+        "missing_responses": 15
       }
     ]
   },

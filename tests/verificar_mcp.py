@@ -52,6 +52,7 @@ msgs = [
                               "session_id": "otro-cliente"}}},
 ]
 payload = "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in msgs)
+payload = "[1, 2]\n5\n" + payload  # JSON válido que no es una petición: el servidor debe seguir vivo
 out, err = p.communicate(payload, timeout=120)
 assert p.returncode == 0, (p.returncode, err[:1000])
 lines = [l for l in out.splitlines() if l.strip()]
@@ -62,6 +63,7 @@ for r in resps:
     assert r.get("jsonrpc") == "2.0"
     if "id" in r:
         by_id[r["id"]] = r
+assert resps[0]["error"]["code"] == resps[1]["error"]["code"] == -32600, resps[:2]
 assert by_id[1]["result"]["serverInfo"]["name"] == "nexus-causal-mcp"
 assert by_id[1]["result"]["capabilities"]["tools"] == {}
 tools = by_id[2]["result"]["tools"]

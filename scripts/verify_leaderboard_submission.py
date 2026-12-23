@@ -203,7 +203,8 @@ def main() -> int:
     lb_path = Path(a.leaderboard)
     allowed_benches = {p.name: p for p in (
         BENCH_DIR / "causal_bench_v2_500.jsonl", BENCH_DIR / "causal_bench_v2_1_500.jsonl",
-        BENCH_DIR / "causal_bench_v2_2_500.jsonl", BENCH_DIR / "causal_bench_v3_500.jsonl") if p.exists()}
+        BENCH_DIR / "causal_bench_v2_2_500.jsonl", BENCH_DIR / "causal_bench_v3_500.jsonl",
+        BENCH_DIR / "causal_bench_v3_1_500.jsonl", BENCH_DIR / "causal_bench_v3_1_en_500.jsonl") if p.exists()}
 
     def expected_sha_for(section: str):
         if not lb_path.exists():
@@ -236,7 +237,7 @@ def main() -> int:
                     fail("unknown benchmark %r (allowed: %s)" % (declared, ", ".join(sorted(allowed_benches))))
                 bench_path = allowed_benches[declared]
             else:
-                bench_path = Path(a.bench) if a.bench else (BENCH_DIR / "causal_bench_v3_500.jsonl")
+                bench_path = Path(a.bench) if a.bench else run_evals.BENCH_V31
             section = a.section or run_evals.leaderboard_section_for_bench(bench_path)
             md_path = Path(a.md) if a.md else run_evals.default_md_for_section(section)
             expected_sha = expected_sha_for(section)

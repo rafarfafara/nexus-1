@@ -22,11 +22,13 @@ The row schema, 4 causes x 25, letter balance and canary counts match v3, so
 
 Usage:
   python benchmark/nexus_v31.py --selftest
+  python benchmark/nexus_v31.py --write-public   # benchmark/causal_bench_v3_1[_en]_500.jsonl
   python benchmark/nexus_v31.py --out <dev.jsonl> [--lang en]
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import random
 import sys
 from pathlib import Path
@@ -39,6 +41,7 @@ import nexus_v3 as v3  # noqa: E402
 VERSION = "3.1"
 PUBLIC_MASTER_SEED = 20261223
 MAX_ATTEMPTS = 20000
+PUBLIC_FILES = {"es": BENCH / "causal_bench_v3_1_500.jsonl", "en": BENCH / "causal_bench_v3_1_en_500.jsonl"}
 
 
 def prompt_body(row: dict) -> str:
@@ -503,18 +506,30 @@ def check_ground_truth(rows):
             assert len(fits) == 1 and gt["canary_alias"].get(action, action) == r["answer"], r["id"]
 
 
+def to_jsonl(rows):
+    return "".join(v3.canon(r) + "\n" for r in rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--write-public", action="store_true", help="escribe los dos archivos dev publicos")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--out", default="")
     ap.add_argument("--lang", choices=("es", "en"), default="es")
     a = ap.parse_args()
+    if a.write_public:
+        for lang, path in PUBLIC_FILES.items():
+            rows = build_benchmark(lang=lang)
+            check_ground_truth(rows)
+            path.write_text(to_jsonl(rows), encoding="utf-8", newline="\n")
+            print("NEXUS V3.1 publico:", path.name, "sha256", hashlib.sha256(path.read_bytes()).hexdigest())
+        return 0
     if not (a.selftest or a.out):
-        ap.error("indicar --selftest o --out")
+        ap.error("indicar --selftest, --out o --write-public")
     rows = build_benchmark(lang=a.lang)
     check_ground_truth(rows)
     if a.out:
-        Path(a.out).write_text("".join(v3.canon(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
+        Path(a.out).write_text(to_jsonl(rows), encoding="utf-8", newline="\n")
     print("NEXUS V3.1: PASS", {"total": len(rows), "out": a.out or None})
     return 0
 

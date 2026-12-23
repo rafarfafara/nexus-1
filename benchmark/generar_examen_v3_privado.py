@@ -191,7 +191,7 @@ def main() -> int:
         print("COMMIT-REVEAL VERIFY: PASS (exam+key match commitment; no answers in exam)")
         return 0
     a.secret_seed = ss.resolve_secret_seed(a.secret_seed, a.allow_weak_seed)
-    tag = ss.seed_tag(a.secret_seed)
+    tag = ("" if a.lang == "es" else a.lang + "_") + ss.seed_tag(a.secret_seed)
     exam_text, key_text, commit_obj, report = build_private_exam(a.secret_seed, a.lang)
     out = Path(a.out) if a.out else BENCH / "private" / ("nexus_v31_privado_%s.jsonl" % tag)
     key_out = Path(a.key_out) if a.key_out else BENCH / "private" / ("nexus_v31_privado_%s_key.json" % tag)

@@ -45,13 +45,14 @@ print(evaluate(items, solver_causal)["accuracy_tol"])
 - `nexus_causal._engine`: minimal deterministic engine (`core` + 23 `modules`, including `m22_reflex`), Apache-2.0, synced from the repository by `scripts/sync_python_package.py`.
 - `nexus_causal.worlds`: NEXUS Generalization Challenge v3 prototype (binary SCMs, enumeration-exact ground truth, backdoor/front-door adjustment or abstention).
 - `nexus_causal.data`:
-  - `causal_bench_v3_500.jsonl` — **v3 five-track exact benchmark** public dev (500 items = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; 75 canaries; SHA-256 `52128cbd…`). Fresh worlds/seed, held-out mechanism families in private exams and commit-reveal private exams live in the repository (`benchmark/nexus_v3.py`, `benchmark/generar_examen_v3_privado.py`, `benchmark/NEXUS_V3.md`).
+  - `causal_bench_v3_1_500.jsonl` (Spanish) and `causal_bench_v3_1_en_500.jsonl` (English), new in 2.1.0 — **v3.1, the default benchmark** (500 items, same worlds and answers in both), with their `_answer_masked.jsonl` copies: **NOT held-out**.
+  - `causal_bench_v3_500.jsonl` — v3 public dev, superseded: a naive rule solves its Track 3 (100/100) (500 items = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; 75 canaries; SHA-256 `52128cbd…`). Fresh worlds/seed, held-out mechanism families in private exams and commit-reveal private exams live in the repository (`benchmark/nexus_v3.py`, `benchmark/generar_examen_v3_privado.py`, `benchmark/NEXUS_V3.md`).
   - `causal_bench_v3_500_answer_masked.jsonl` — same 500 v3 questions without answers: **NOT held-out**.
   - `causal_bench_v2_2_500.jsonl` — **v2.2 corrected** public dev (500 items): v2.1 Levels 1–4 fixes + hardened Level 5 (unique laws, opaque tokens, probes `[0.15, 0.85]`, experiment-quality metrics).
   - `causal_bench_v2_2_500_answer_masked.jsonl` — same v2.2 questions without answers: **NOT held-out**.
   - `causal_bench_v2_1_500.jsonl` / `_answer_masked.jsonl` — v2.1 (superseded: Level-5 token leak); **NOT held-out** masked copy.
   - `causal_bench_v2_500.jsonl` / `_answer_masked.jsonl` — v2.0 frozen legacy; **NOT held-out** masked copy.
-  - `leaderboard.json` — sections `v3` (initialized, no fabricated results), `v2_2` (real 2026-12-21 pilot), `v2_1` and `v2` (legacy v2.0 pilot).
+  - `leaderboard.json` — sections `v3_1`, `v3_1_en` and `v3` (initialized, no fabricated results), `v2_2` (real 2026-12-21 pilot), `v2_1` and `v2` (legacy v2.0 pilot).
 
 ## Notes and limits
 

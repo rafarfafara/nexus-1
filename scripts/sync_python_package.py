@@ -34,6 +34,9 @@ COPIES = [
     (ROOT / "benchmark" / "causal_bench_v2_2_500_answer_masked.jsonl", DATA_DST / "causal_bench_v2_2_500_answer_masked.jsonl"),
     (ROOT / "benchmark" / "causal_bench_v3_500.jsonl", DATA_DST / "causal_bench_v3_500.jsonl"),
     (ROOT / "benchmark" / "causal_bench_v3_500_answer_masked.jsonl", DATA_DST / "causal_bench_v3_500_answer_masked.jsonl"),
+    *((ROOT / "benchmark" / name, DATA_DST / name) for name in (
+        "causal_bench_v3_1_500.jsonl", "causal_bench_v3_1_500_answer_masked.jsonl",
+        "causal_bench_v3_1_en_500.jsonl", "causal_bench_v3_1_en_500_answer_masked.jsonl")),
     (ROOT / "benchmark" / "leaderboard.json", DATA_DST / "leaderboard.json"),
 ]
 

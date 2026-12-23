@@ -36,9 +36,25 @@ pip install ./nexus-causal && nexus-causal selftest
 Fresh 500-item private exam: `python benchmark/generar_split_privado.py --assert-fresh`.
 Evaluate a frontier model: `python benchmark/run_evals.py --run --provider gemini --model gemini-2.5-flash` (needs your key).
 
+## NEXUS-CausalBench v3.1 (2026-12-23) — default benchmark
+
+**Use this one.** 500 items, five tracks × 100, exact answers recomputed by independent code, in Spanish and English with the same worlds and answers:
+
+| File | Language | SHA-256 |
+|---|---|---|
+| [`benchmark/causal_bench_v3_1_500.jsonl`](benchmark/causal_bench_v3_1_500.jsonl) | Spanish (default) | `c9054997…` |
+| [`benchmark/causal_bench_v3_1_en_500.jsonl`](benchmark/causal_bench_v3_1_en_500.jsonl) | English (`ground_truth.source_id` = Spanish item) | `254c83a7…` |
+
+It replaces v3, whose Track 3 (backdoor adjustment) is solved **100/100** by a rule that ignores the paths: pick the smallest offered set with the direct common causes of X and Y. The same rule scores 40% in v3.1 (chance is 25%). `python benchmark/audit_v3.py` reproduces both numbers without calling any model.
+
+- **Run a model:** `python benchmark/run_evals.py --run --provider <p> --model <m>` (add `--bench benchmark/causal_bench_v3_1_en_500.jsonl` for English).
+- **Held-out exam:** `python benchmark/generar_examen_v3_privado.py --assert-fresh [--lang en]`, with a random 256-bit seed and commit-reveal.
+- **No model has been run on v3.1 yet.** Languages are reported separately and never merged. The public files include answers, so they are development sets.
+- Details, all measured shortcuts and open limits: [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md).
+
 ## NEXUS-CausalBench v2 — "La Prueba Máxima" (5 levels × 100 items)
 
-Files: **`benchmark/causal_bench_v3_500.jsonl`** is the **v3 five-track benchmark** (500 items = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; fresh worlds per seed, exact ground truth, abstention, opaque tokens, experiment-quality metrics; commit-reveal private exam via `benchmark/generar_examen_v3_privado.py`; spec in [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md)). **`benchmark/causal_bench_v2_2_500.jsonl`** is **v2.2 corrected** (v2.1 Levels 1–4 + hardened Level-5 single-inhibitor design; see below). **`benchmark/causal_bench_v2_1_500.jsonl`** is v2.1 (superseded: public Level-5 token leak). **`benchmark/causal_bench_v2_500.jsonl`** is frozen v2.0 legacy. All `*_answer_masked.jsonl` files repeat their dev questions with answers removed — **NOT held-out**; true held-out uses fresh private-seed exams / v3 SCM worlds.
+Files: **`benchmark/causal_bench_v3_500.jsonl`** is the superseded **v3 five-track benchmark** (500 items = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; fresh worlds per seed, exact ground truth, abstention, opaque tokens, experiment-quality metrics; commit-reveal private exam via `benchmark/generar_examen_v3_privado.py`; spec in [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md)). **`benchmark/causal_bench_v2_2_500.jsonl`** is **v2.2 corrected** (v2.1 Levels 1–4 + hardened Level-5 single-inhibitor design; see below). **`benchmark/causal_bench_v2_1_500.jsonl`** is v2.1 (superseded: public Level-5 token leak). **`benchmark/causal_bench_v2_500.jsonl`** is frozen v2.0 legacy. All `*_answer_masked.jsonl` files repeat their dev questions with answers removed — **NOT held-out**; true held-out uses fresh private-seed exams / v3 SCM worlds.
 Dataset: [Hugging Face](https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2) (configs `default` = v2.0 dev, `answer_masked_legacy`, `v2_1`, `v2_1_answer_masked`, **`v2_2`** and **`v2_2_answer_masked`**; `blind_test` removed) · Card: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md) · Spec, audit status and roadmap: [`benchmark/PRUEBA_MAXIMA_V2.md`](benchmark/PRUEBA_MAXIMA_V2.md).
 
 | Level | Category | What it measures | Cause classes (25 items each) |
@@ -50,9 +66,9 @@ Dataset: [Hugging Face](https://huggingface.co/datasets/rafaaaa121212/nexus-caus
 | 5 | Experimental identification (3-probe budget) | Identify the inhibitory base of a hidden universe (3 `mul` + 1 `inhib`, weight 0.8, anchor 2.0) with up to 3 calls to `run_probe_experiment` (4th rejected). The token is derived from the base name and a zero probe reveals it: constrained identification, **not** deep agentic reasoning | `estabilidad`, `legitimidad`, `riesgo`, `innovacion` |
 
 - **Evaluation-integrity protocol:** 75 renamed-label canaries (15 per level), **Raw score** + **canary accuracy** (primary JSON key `canary_accuracy`; deprecated legacy aliases `score_ajustado_canaries`/`score_ajustado_causalidad_pura`: accuracy on canary items — an integrity check, not a capability correction), ≥3 factors/evidence per item, 25 correct answers per letter A/B/C/D and 4 causes × 25 items per level, number-blind **lexical offline** filter (`benchmark/blind_filter.py`, 28% threshold; detects obvious lexical cues only, not immunity to trained models), strict answer extraction (conflicting options/final formats are marked ambiguous and counted as incorrect, never guessed; `ambiguous_responses`/`ambiguous_rate` reported), fresh private exam via Live Seed (`benchmark/generar_split_privado.py`), SHA-256 evaluation traces, `leaderboard.json` (v2 section) and `benchmark/LEADERBOARD_V2.md`.
-- **Status:** v2.0 frozen legacy + v2.1 superseded + v2.2 corrected (pilot run on 2026-12-21) + **v3 five-track exact benchmark** (`benchmark/causal_bench_v3_500.jsonl`, SHA-256 `52128cbd…`; verified by `tests/verificar_nexus_v3.py`; commit-reveal private exams). The **first real leaderboard** was run on 2026-12-19 on v2.0 public dev with stratified pilot subsets (N=170 Gemini / N=50 Groq) because of free-tier quotas; raw traces are public, no overall canary drop is distinguishable from noise (95% interval), and rows with different N are **not** a cross-model ranking. The offline `--selftest` uses a simulated scientist, not a capability measurement. v3 has no frontier results yet.
+- **Status:** v2.0 frozen legacy + v2.1 superseded + v2.2 corrected (pilot run on 2026-12-21) + **v3 five-track exact benchmark** (`benchmark/causal_bench_v3_500.jsonl`, SHA-256 `52128cbd…`; verified by `tests/verificar_nexus_v3.py`; commit-reveal private exams). The **first real leaderboard** was run on 2026-12-19 on v2.0 public dev with stratified pilot subsets (N=170 Gemini / N=50 Groq) because of free-tier quotas; raw traces are public, no overall canary drop is distinguishable from noise (95% interval), and rows with different N are **not** a cross-model ranking. The offline `--selftest` uses a simulated scientist, not a capability measurement. v3 and v3.1 have no frontier results yet.
 
-## NEXUS-CausalBench v3 (2026-12-21) — five-track exact benchmark
+## NEXUS-CausalBench v3 (2026-12-21) — superseded by v3.1
 
 v3 replaces the five constructs with cleaner exact-ground-truth tracks (`benchmark/causal_bench_v3_500.jsonl`, 500 items, 4 causes × 25 / 25 letters / 15 canaries per track):
 

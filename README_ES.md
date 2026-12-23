@@ -36,9 +36,25 @@ pip install ./nexus-causal && nexus-causal selftest
 Examen privado fresco de 500 ítems: `python benchmark/generar_split_privado.py --assert-fresh`.
 Evaluar un modelo frontera: `python benchmark/run_evals.py --run --provider gemini --model gemini-2.5-flash` (requiere tu key).
 
+## NEXUS-CausalBench v3.1 (2026-12-23) — benchmark por defecto
+
+**Usá este.** 500 ítems, cinco tracks × 100, respuestas exactas recalculadas con código independiente, en español y en inglés con los mismos mundos y respuestas:
+
+| Archivo | Idioma | SHA-256 |
+|---|---|---|
+| [`benchmark/causal_bench_v3_1_500.jsonl`](benchmark/causal_bench_v3_1_500.jsonl) | Español (por defecto) | `c9054997…` |
+| [`benchmark/causal_bench_v3_1_en_500.jsonl`](benchmark/causal_bench_v3_1_en_500.jsonl) | Inglés (`ground_truth.source_id` = ítem en español) | `254c83a7…` |
+
+Reemplaza a v3, cuyo Track 3 (ajuste backdoor) se resuelve **100/100** con una regla que ignora los caminos: elegir el conjunto ofrecido más chico que tenga las causas comunes directas de X e Y. La misma regla acierta 40% en v3.1 (el azar es 25%). `python benchmark/audit_v3.py` reproduce los dos números sin llamar a ningún modelo.
+
+- **Correr un modelo:** `python benchmark/run_evals.py --run --provider <p> --model <m>` (para inglés, agregar `--bench benchmark/causal_bench_v3_1_en_500.jsonl`).
+- **Examen held-out:** `python benchmark/generar_examen_v3_privado.py --assert-fresh [--lang en]`, con semilla aleatoria de 256 bits y commit-reveal.
+- **Todavía no se corrió ningún modelo en v3.1.** Los idiomas se reportan por separado y nunca se mezclan. Los archivos públicos incluyen las respuestas, así que son sets de desarrollo.
+- Detalle, todos los atajos medidos y límites abiertos: [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md).
+
 ## NEXUS-CausalBench v2 — "La Prueba Máxima" (5 niveles × 100 ítems)
 
-Archivos: **`benchmark/causal_bench_v3_500.jsonl`** es el **benchmark v3 de cinco tracks** (500 ítems = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; mundos nuevos por semilla, ground truth exacto, abstención, tokens opacos, métricas de calidad de experimentos; examen privado commit-reveal con `benchmark/generar_examen_v3_privado.py`; spec en [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md)). **`benchmark/causal_bench_v2_2_500.jsonl`** es **v2.2 corregido** (Niveles 1–4 de v2.1 + Nivel 5 endurecido de un inhibidor; ver abajo). **`benchmark/causal_bench_v2_1_500.jsonl`** es v2.1 (superado: fuga del token de Nivel 5). **`benchmark/causal_bench_v2_500.jsonl`** es v2.0 legacy congelado. Todos los `*_answer_masked.jsonl` repiten las preguntas de su dev sin respuestas — **NO held-out**; el held-out real usa exámenes privados frescos o mundos SCM v3.
+Archivos: **`benchmark/causal_bench_v3_500.jsonl`** es el **benchmark v3 de cinco tracks**, superado por v3.1 (500 ítems = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; mundos nuevos por semilla, ground truth exacto, abstención, tokens opacos, métricas de calidad de experimentos; examen privado commit-reveal con `benchmark/generar_examen_v3_privado.py`; spec en [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md)). **`benchmark/causal_bench_v2_2_500.jsonl`** es **v2.2 corregido** (Niveles 1–4 de v2.1 + Nivel 5 endurecido de un inhibidor; ver abajo). **`benchmark/causal_bench_v2_1_500.jsonl`** es v2.1 (superado: fuga del token de Nivel 5). **`benchmark/causal_bench_v2_500.jsonl`** es v2.0 legacy congelado. Todos los `*_answer_masked.jsonl` repiten las preguntas de su dev sin respuestas — **NO held-out**; el held-out real usa exámenes privados frescos o mundos SCM v3.
 Dataset: [Hugging Face](https://huggingface.co/datasets/rafaaaa121212/nexus-causal-bench-v2) (configs `default` = dev v2.0, `answer_masked_legacy`, `v2_1`, `v2_1_answer_masked`, **`v2_2`** y **`v2_2_answer_masked`**; `blind_test` eliminada) · Card: [`benchmark/HF_DATASET_CARD.md`](benchmark/HF_DATASET_CARD.md) · Especificación, estado de auditoría y hoja de ruta: [`benchmark/PRUEBA_MAXIMA_V2.md`](benchmark/PRUEBA_MAXIMA_V2.md).
 
 | Nivel | Categoría | Qué mide | Clases de causa (25 ítems c/u) |
@@ -50,9 +66,9 @@ Dataset: [Hugging Face](https://huggingface.co/datasets/rafaaaa121212/nexus-caus
 | 5 | Identificación experimental (presupuesto de 3 sondas) | Descubrir la base inhibitoria de un universo oculto (3 `mul` + 1 `inhib`, peso 0.8, ancla 2.0) con hasta 3 llamadas a `run_probe_experiment` (la 4.ª se rechaza). El token se deriva del nombre de la base y una sonda a 0.0 la revela: identificación bajo restricciones, **no** razonamiento agéntico profundo | `estabilidad`, `legitimidad`, `riesgo`, `innovacion` |
 
 - **Protocolo de integridad:** 75 canaries con etiquetas renombradas (15 por nivel), **Raw score** + **canary accuracy** (clave JSON primaria `canary_accuracy`; alias legados deprecados `score_ajustado_canaries`/`score_ajustado_causalidad_pura`: exactitud en canaries — chequeo de integridad, no una corrección de capacidad), ≥3 factores/evidencias por ítem, 25 respuestas correctas por letra A/B/C/D y 4 causas × 25 ítems por nivel, filtro ciego **léxico offline** (`benchmark/blind_filter.py`, umbral 28%; detecta pistas obvias, no certifica inmunidad), extracción estricta de respuestas (si hay opciones o formatos finales en conflicto se marca ambiguo y cuenta como incorrecto, nunca se adivina; se reportan `ambiguous_responses`/`ambiguous_rate`), examen privado fresco con Live Seed (`benchmark/generar_split_privado.py`), trazas SHA-256, `leaderboard.json` (sección v2) y `benchmark/LEADERBOARD_V2.md`.
-- **Estado:** v2.0 legacy congelado + v2.1 superado + v2.2 corregido (piloto 2026-12-21) + **v3 benchmark exacto de cinco tracks** (`benchmark/causal_bench_v3_500.jsonl`, SHA-256 `52128cbd…`; verificado por `tests/verificar_nexus_v3.py`; exámenes privados commit-reveal). El **primer leaderboard real** se corrió el 2026-12-19 sobre dev público v2.0 con subconjuntos piloto estratificados (N=170 Gemini / N=50 Groq) por límites gratuitos; las trazas crudas son públicas, ninguna caída total de canarios se distingue del ruido (intervalo del 95%), y filas con distinto N **no** forman un ranking entre modelos. El `--selftest` offline usa un científico simulado, no mide capacidad. v3 aún no tiene resultados frontera.
+- **Estado:** v2.0 legacy congelado + v2.1 superado + v2.2 corregido (piloto 2026-12-21) + **v3 benchmark exacto de cinco tracks** (`benchmark/causal_bench_v3_500.jsonl`, SHA-256 `52128cbd…`; verificado por `tests/verificar_nexus_v3.py`; exámenes privados commit-reveal). El **primer leaderboard real** se corrió el 2026-12-19 sobre dev público v2.0 con subconjuntos piloto estratificados (N=170 Gemini / N=50 Groq) por límites gratuitos; las trazas crudas son públicas, ninguna caída total de canarios se distingue del ruido (intervalo del 95%), y filas con distinto N **no** forman un ranking entre modelos. El `--selftest` offline usa un científico simulado, no mide capacidad. v3 y v3.1 aún no tienen resultados frontera.
 
-## NEXUS-CausalBench v3 (2026-12-21) — benchmark exacto de cinco tracks
+## NEXUS-CausalBench v3 (2026-12-21) — superado por v3.1
 
 v3 reemplaza los cinco constructos por tracks con ground truth exacto (`benchmark/causal_bench_v3_500.jsonl`, 500 ítems, 4 causas × 25 / 25 letras / 15 canaries por track):
 
@@ -75,7 +91,7 @@ Mismas claves de Gemini/Groq y mismos tamaños piloto estratificados que el pilo
 | qwen/qwen3.8-27b (Groq) | 50 | 0.4600 | 0.5714 | **+0.130** | 0.0% | 70.0% |
 | openai/gpt-oss-120b (Groq) | 50 | 0.3600 | 0.2857 | −0.086 | 0.0% | 0.0% |
 
-`openai/gpt-oss-20b` volvió a fallar con HTTP 400 del proveedor y quedó excluido. Ninguna caída total de canarios se distingue del ruido con estos tamaños. En el Nivel 1 los dos Gemini sí pierden exactitud cuando se renombran las etiquetas (4/7 contra 27/27 y 3/7 contra 25/27). GPT-OSS 120B devolvió 15 respuestas vacías de 50, 8 de ellas en el Nivel 5, porque el límite de salida se agotó mientras razonaba: su fila, incluido el 0% del Nivel 5, mide la corrida y no el modelo. El límite ya es más alto; la fila necesita una corrida nueva. v3 aún no tiene resultados frontera.
+`openai/gpt-oss-20b` volvió a fallar con HTTP 400 del proveedor y quedó excluido. Ninguna caída total de canarios se distingue del ruido con estos tamaños. En el Nivel 1 los dos Gemini sí pierden exactitud cuando se renombran las etiquetas (4/7 contra 27/27 y 3/7 contra 25/27). GPT-OSS 120B devolvió 15 respuestas vacías de 50, 8 de ellas en el Nivel 5, porque el límite de salida se agotó mientras razonaba: su fila, incluido el 0% del Nivel 5, mide la corrida y no el modelo. El límite ya es más alto; la fila necesita una corrida nueva. v3 y v3.1 aún no tienen resultados frontera.
 
 ## Auditoría externa (2026-12-20) y correcciones v2.1
 

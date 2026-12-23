@@ -255,7 +255,7 @@ def _probe_items():
     global _PROBE_ITEMS
     if _PROBE_ITEMS is None:
         bench = ROOT / "benchmark"
-        paths = [bench / "causal_bench_v2_2_500.jsonl", bench / "causal_bench_v3_500.jsonl"]
+        paths = [bench / ("causal_bench_%s_500.jsonl" % v) for v in ("v2_2", "v3", "v3_1_en", "v3_1")]
         if os.environ.get("NEXUS_PROBE_BENCH"):
             paths.append(Path(os.environ["NEXUS_PROBE_BENCH"]))
         items = {}
@@ -265,7 +265,11 @@ def _probe_items():
             for line in path.read_text(encoding="utf-8").splitlines():
                 gt = (json.loads(line).get("ground_truth") or {}) if line.strip() else {}
                 if gt.get("probe_law") and gt.get("universe_id"):
-                    items[gt["universe_id"]] = gt
+                    # v3.1 comparte universos entre idiomas: vale el nombre de cualquiera.
+                    prev = items.get(gt["universe_id"], {}).get("shown_names", {})
+                    canonical = gt.get("canary_alias") or {b: b for b in gt.get("allowed_variables") or ()}
+                    items[gt["universe_id"]] = dict(
+                        gt, shown_names={**prev, **{shown: c for c, shown in canonical.items()}})
         _PROBE_ITEMS = items
     return _PROBE_ITEMS
 
@@ -274,7 +278,7 @@ def _new_probe_session(uid, pu):
     gt = _probe_items().get(uid)
     if gt is None:
         return pu.ProbeSession(uid, max_probes=pu.MAX_PROBES)
-    alias = {display: canonical for canonical, display in (gt.get("canary_alias") or {}).items()}
+    alias = gt["shown_names"]
     limit = int(gt.get("max_probes", pu.MAX_PROBES))
     if gt.get("probe_version") == "v3":
         import nexus_v3

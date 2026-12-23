@@ -884,5 +884,125 @@
       }
     },
     "modelos": []
+  },
+  "v3_1": {
+    "benchmark": "causal_bench_v3_1_500.jsonl",
+    "bench_sha256": "c90549974af46c78c263e444225892aca389dd1dbc226e82e32474d3b3106cb9",
+    "meta": {
+      "total": 500,
+      "niveles": {
+        "1": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "rank_mayor",
+            "rank_menor",
+            "rank_segundo",
+            "rank_tercero"
+          ]
+        },
+        "2": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "confounded",
+            "frontdoor",
+            "not_identifiable",
+            "unconfounded"
+          ]
+        },
+        "3": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "none_valid",
+            "valid_empty",
+            "valid_pair",
+            "valid_single"
+          ]
+        },
+        "4": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "analizar",
+            "atraer",
+            "evitar",
+            "oportunismo"
+          ]
+        },
+        "5": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "estabilidad + legitimidad",
+            "estabilidad + riesgo",
+            "legitimidad + innovacion",
+            "riesgo + innovacion"
+          ]
+        }
+      }
+    },
+    "modelos": []
+  },
+  "v3_1_en": {
+    "benchmark": "causal_bench_v3_1_en_500.jsonl",
+    "bench_sha256": "254c83a74644b3e5ad90f7cb665a1196ab0350c89b728d623101e844ae1b3a6e",
+    "meta": {
+      "total": 500,
+      "niveles": {
+        "1": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "rank_mayor",
+            "rank_menor",
+            "rank_segundo",
+            "rank_tercero"
+          ]
+        },
+        "2": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "confounded",
+            "frontdoor",
+            "not_identifiable",
+            "unconfounded"
+          ]
+        },
+        "3": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "none_valid",
+            "valid_empty",
+            "valid_pair",
+            "valid_single"
+          ]
+        },
+        "4": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "analizar",
+            "atraer",
+            "evitar",
+            "oportunismo"
+          ]
+        },
+        "5": {
+          "n": 100,
+          "canary": 15,
+          "causas": [
+            "estabilidad + legitimidad",
+            "estabilidad + riesgo",
+            "legitimidad + innovacion",
+            "riesgo + innovacion"
+          ]
+        }
+      }
+    },
+    "modelos": []
   }
 }

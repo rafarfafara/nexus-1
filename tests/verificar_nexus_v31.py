@@ -66,6 +66,13 @@ for seed, split in ((v31.PUBLIC_MASTER_SEED, "public"), (1 << 200, "private"), (
         valid = [t for t, s in sets.items() if separated_backdoor(gt["edges"], "X", "Y", s)]
         assert (valid or [v31.v3.NONE_OPTION]) == [r["answer"]], (r["id"], valid)
 
+# The published dev files are exactly what the generator writes.
+for lang, path in v31.PUBLIC_FILES.items():
+    assert path.read_text(encoding="utf-8") == v31.to_jsonl(v31.build_benchmark(lang=lang)), path.name
+assert run_evals.leaderboard_section_for_bench("nexus_v31_privado_en_ab.jsonl") == "v3_1_en_private"
+assert run_evals.leaderboard_section_for_bench(v31.PUBLIC_FILES["en"]) == "v3_1_en"
+assert run_evals.leaderboard_section_for_bench(v31.PUBLIC_FILES["es"]) == "v3_1"
+
 # 2) Identifiability oracle on textbook graphs.
 bow = [("U", "X"), ("U", "Y"), ("X", "Y")]
 assert not v31.is_identifiable(["U", "X", "Y"], ["U"], bow)
@@ -101,20 +108,30 @@ seed = str(json.loads(key.read_text(encoding="utf-8"))["secret_seed"])
 for text in (exam.read_text(encoding="utf-8"), commit.read_text(encoding="utf-8"), r.stdout, r.stderr):
     assert seed not in text
 
-# 6) A submission whose `got` does not follow from its raw responses is rejected.
-bench = B / "causal_bench_v3_500.jsonl"
-items = run_evals.load_jsonl(bench)
-traces = run_evals.evaluate_v2(items, lambda _p: "No tengo idea.", provider="test", model="forged")
-for t, item in zip(traces, items):
-    t.pop("trace_sha256")
-    t.update(got=item["answer"], correct=True)
-    t["trace_sha256"] = run_evals.sha256_text(run_evals.canon(t))
-(tmp / "traces.jsonl").write_text("".join(run_evals.canon(t) + "\n" for t in traces), encoding="utf-8")
+# 6) The default benchmark accepts an honest submission in each language, and rejects one
+#    whose `got` does not follow from its raw responses.
 lb = json.loads((B / "leaderboard.json").read_text(encoding="utf-8"))
-(tmp / "submission.json").write_text(json.dumps({
-    "schema_version": 1, "model": "forged", "provider": "test", "benchmark": bench.name,
-    "bench_sha256": lb["v3"]["bench_sha256"]}), encoding="utf-8")
-r = run(ROOT / "scripts" / "verify_leaderboard_submission.py", "--submission-dir", tmp)
-assert r.returncode != 0 and "does not follow from raw_response" in r.stdout, r.stdout[-400:]
+for lang, bench in v31.PUBLIC_FILES.items():
+    items = run_evals.load_jsonl(bench)
+    letters = {x["prompt"]: x["answer_letter"] for x in items}
+    section = run_evals.leaderboard_section_for_bench(bench)
+    for forged in (False, True):
+        answer = (lambda _p: "No tengo idea.") if forged else letters.get
+        traces = run_evals.evaluate_v2(items, answer, provider="test", model="m")
+        if forged:
+            for t, item in zip(traces, items):
+                t.pop("trace_sha256")
+                t.update(got=item["answer"], correct=True)
+                t["trace_sha256"] = run_evals.sha256_text(run_evals.canon(t))
+        (tmp / "traces.jsonl").write_text("".join(run_evals.canon(t) + "\n" for t in traces), encoding="utf-8")
+        (tmp / "submission.json").write_text(json.dumps({
+            "schema_version": 1, "model": "m", "provider": "test", "benchmark": bench.name,
+            "bench_sha256": lb[section]["bench_sha256"]}), encoding="utf-8")
+        extra = [] if lang == "es" else ["--bench", bench]  # Spanish is the default
+        r = run(ROOT / "scripts" / "verify_leaderboard_submission.py", "--submission-dir", tmp, *extra)
+        if forged:
+            assert r.returncode != 0 and "does not follow from raw_response" in r.stdout, r.stdout[-400:]
+        else:
+            assert r.returncode == 0 and '"raw_score": 1.0' in r.stdout and '"%s"' % section in r.stdout, r.stdout[-400:]
 
 print("NEXUS V3.1: PASS", new)

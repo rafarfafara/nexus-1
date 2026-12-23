@@ -1,6 +1,8 @@
 # NEXUS-CausalBench v3 — five-track exact benchmark ("con esteroides")
 
-**Status (2026-12-21):** generated, verified offline and integrated with `run_evals.py` / leaderboard sections (`v3`). Files:
+> **Superseded by v3.1 (2026-12-23), the default benchmark.** Files: `causal_bench_v3_1_500.jsonl` (Spanish, SHA-256 `c90549974af46c78c263e444225892aca389dd1dbc226e82e32474d3b3106cb9`) and `causal_bench_v3_1_en_500.jsonl` (English, `254c83a74644b3e5ad90f7cb665a1196ab0350c89b728d623101e844ae1b3a6e`), written by `python benchmark/nexus_v31.py --write-public`. See the v3.1 section below. v3.0 stays frozen.
+
+**Status of v3.0 (2026-12-21):** generated, verified offline and integrated with `run_evals.py` / leaderboard sections (`v3`). Files:
 
 - `benchmark/causal_bench_v3_500.jsonl` — 500 public dev items (5 tracks × 100; answers included for development; SHA-256 `52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f`).
 - `benchmark/causal_bench_v3_500_answer_masked.jsonl` — same 500 questions without answers; **NOT held-out** (answers recoverable from dev).
@@ -107,7 +109,7 @@ python benchmark/run_evals.py --run --provider gemini --model gemini-3.5-flash-l
   --bench benchmark/causal_bench_v3_500.jsonl
 ```
 
-## v3.1 (2026-12-23): private exams
+## v3.1 (2026-12-23): default benchmark and private exams
 
 `audit_v3.py` answers without the intended reasoning. Mean accuracy over 10 private exams per version, 25% is chance:
 
@@ -136,7 +138,7 @@ What changed in `nexus_v31.py`:
 - **Seeds:** at least 128 bits are required; by default 256 random bits are generated. Level-5 tokens are hashes of the seed, so an exam holder can test guesses offline. This applies to all three private generators.
 - **`--assert-fresh`** compares questions. It used to compare ids, which hash the seed and therefore always differed.
 
-Still open: Track 3 rules that combine several of these features do better than either rule alone (up to 65% for a lookup table trained on nine exams); Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The public dev file is still v3.0, and so are its shortcuts.
+Still open: Track 3 rules that combine several of these features do better than either rule alone (up to 65% for a lookup table trained on nine exams); Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The v3.0 public file is frozen and keeps its shortcuts.
 
 ## Honest limits
 

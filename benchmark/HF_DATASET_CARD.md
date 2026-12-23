@@ -24,6 +24,22 @@ configs:
     data_files:
       - split: train
         path: causal_bench_v2_2_500_answer_masked.jsonl
+  - config_name: v3_1
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_500.jsonl
+  - config_name: v3_1_en
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_en_500.jsonl
+  - config_name: v3_1_answer_masked
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_500_answer_masked.jsonl
+  - config_name: v3_1_en_answer_masked
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_en_500_answer_masked.jsonl
   - config_name: v3
     data_files:
       - split: train
@@ -33,7 +49,7 @@ configs:
       - split: train
         path: causal_bench_v3_500_answer_masked.jsonl
 license: apache-2.0
-pretty_name: NEXUS-CausalBench v3 / v2.2 / v2.1 / v2.0
+pretty_name: NEXUS-CausalBench v3.1 / v3 / v2.2 / v2.1 / v2.0
 language:
 - es
 - en
@@ -50,14 +66,16 @@ size_categories:
 - n<1K
 ---
 
-# NEXUS-CausalBench v3 (five-track exact), v2.2 (corrected), v2.1 (superseded) and v2.0 (legacy)
+# NEXUS-CausalBench v3.1 (default), v3 (superseded), v2.2 (corrected), v2.1 (superseded) and v2.0 (legacy)
+
+> **Use `v3_1` (Spanish) or `v3_1_en` (English).** Same 500 worlds, letters and answers in both. They replace `v3`, whose Track 3 is solved 100/100 by a naive rule (adjust for the direct common causes of X and Y); that rule scores 40% in v3.1, where chance is 25%. Report each language separately. The `default` config is still v2.0 so that existing code keeps loading the same rows.
 
 Reproducible **500-item benchmarks** for causal reasoning: **v3** (five tracks x 100 items with exact/deterministic ground truth: qsd interventional sensitivity, exact binary-SCM ATE with abstention, backdoor adjustment-set selection, synthetic hidden-strategy observer, two-inhibitor probe universe) and **v2.2** (five levels x 100, corrected audit benchmark; v2.1/v2.0 frozen legacy).
 Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:
 <https://rafarfafara.github.io/nexus-1/>.
 
 > **CRITICAL — read before evaluating.**
-> 1. **Every file here is public.** The `default`/`v2_1`/`v2_2`/`v3` configs include answers.
+> 1. **Every file here is public.** The `default`/`v2_1`/`v2_2`/`v3`/`v3_1`/`v3_1_en` configs include answers.
 >    `answer_masked_*` files contain the **same 500 questions** as their public dev
 >    file with the answer fields removed — they are **NOT held-out benchmarks**:
 >    any answer can be recovered from the public dev file. The old `blind_test`
@@ -78,7 +96,10 @@ Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:
 | `v2_1_answer_masked` | `causal_bench_v2_1_500_answer_masked.jsonl` | v2.1 **answer-masked copy of the same questions** (NOT held-out). |
 | `v2_2` | `causal_bench_v2_2_500.jsonl` | **v2.2 corrected public dev** (v2.1 Levels 1–4 + hardened Level 5: 100 unique laws, opaque tokens, probe values [0.15,0.85], experiment-quality metrics; answers included). |
 | `v2_2_answer_masked` | `causal_bench_v2_2_500_answer_masked.jsonl` | v2.2 **answer-masked copy of the same questions** (NOT held-out). |
-| `v3` | `causal_bench_v3_500.jsonl` | **v3 five-track exact benchmark public dev** (500 items = 5 tracks x 100; 75 canaries; answers included; sha256 `52128cbd...`). |
+| `v3_1` | `causal_bench_v3_1_500.jsonl` | **v3.1 public dev, default benchmark**, Spanish (500 items; answers included; sha256 `c9054997...`). |
+| `v3_1_en` | `causal_bench_v3_1_en_500.jsonl` | The same v3.1 items in English (`ground_truth.source_id` = Spanish id; sha256 `254c83a7...`). |
+| `v3_1_answer_masked`, `v3_1_en_answer_masked` | `causal_bench_v3_1[_en]_500_answer_masked.jsonl` | v3.1 **answer-masked copies of the same questions** (NOT held-out). |
+| `v3` | `causal_bench_v3_500.jsonl` | v3 public dev, superseded by v3.1 (500 items = 5 tracks x 100; 75 canaries; answers included; sha256 `52128cbd...`). |
 | `v3_answer_masked` | `causal_bench_v3_500_answer_masked.jsonl` | v3 **answer-masked copy of the same questions** (NOT held-out). |
 
 Every masked row carries `masked_sha256` (public fields only) and `split: public_answer_masked`.
@@ -184,10 +205,10 @@ Findings reproduced and fixed/recorded:
 
 ```bash
 python benchmark/run_evals.py --selftest
-# v3 public dev (for development; answers included):
+# v3.1 public dev (for development; answers included):
 python benchmark/run_evals.py --run --provider gemini --model <model> \
-  --bench benchmark/causal_bench_v3_500.jsonl
-# v3 commit-reveal private exam (TRUE held-out; never publish key before run):
+  --bench benchmark/causal_bench_v3_1_500.jsonl   # or causal_bench_v3_1_en_500.jsonl
+# v3.1 commit-reveal private exam (TRUE held-out; never publish key before run):
 python benchmark/generar_examen_v3_privado.py --assert-fresh
 # v2.2 public dev (for development; answers included):
 python benchmark/run_evals.py --run --provider gemini --model <model> \

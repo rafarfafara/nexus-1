@@ -267,7 +267,8 @@
    "retellings": 70
   }
  ],
- "events_hash": "b875b80cbc37eddf35b7403075d40fca09034b43e6d6ea558a3114aca1604f90",
+ "events_float_digits": 9,
+ "events_hash": "8d360a18aabea0fb6ef4b795963955625bb0a91632b58269c158c025abb14e48",
  "total_civilizations": 3,
  "year": 1600000
 }

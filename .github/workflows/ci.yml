@@ -54,9 +54,12 @@ jobs:
         run: python scripts/build_wasm.py --check
 
   unittest-core:
-    name: Historical unittest suite
-    # Windows only: the frozen golden events_hash depends on the platform.
-    runs-on: windows-latest
+    name: Historical unittest suite (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

@@ -128,7 +128,7 @@ def check_cross_numbers():
         if not docs[rel]:
             problems.append("falta doc %s" % rel)
     # Cifras nucleares que deben aparecer en README y preprint
-    must = ["274", "88a6519a", "17c2d030", "271.6", "65.5"]
+    must = ["274", "88a6519a", "326ec293", "271.6", "65.5"]
     for rel in ("README.md", "preprint/nexus1.tex"):
         txt = docs[rel]
         for m in must:

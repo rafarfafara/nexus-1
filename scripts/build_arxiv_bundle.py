@@ -27,7 +27,7 @@ META = ARXIV / "metadata.json"
 ABSTRACT = ARXIV / "abstract.txt"
 TEX = PRE / "nexus1.tex"
 PDF = PRE / "NEXUS-1_Preprint.pdf"
-REQUIRED = ("274", "88a6519a", "17c2d030", "271.6", "65.5", "311", "10.5281/zenodo.25423451")
+REQUIRED = ("274", "88a6519a", "326ec293", "271.6", "65.5", "311", "10.5281/zenodo.25423451")
 
 
 def validate_source() -> dict:

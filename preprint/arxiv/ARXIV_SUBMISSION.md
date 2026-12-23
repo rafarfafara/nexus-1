@@ -30,7 +30,7 @@ python tests/verificar_arxiv_bundle.py
 python scripts/pre_release_check.py --no-suite
 ```
 
-The verifier checks: metadata fields, abstract length, PDF first page contains DOI/code/dataset, all required repository numbers (`274`, `88a6519a`, `17c2d030`, `271.6`, `65.5`, `311`), no unresolved placeholders, and an arXiv-style tar.gz source bundle that compiles from a clean temporary directory.
+The verifier checks: metadata fields, abstract length, PDF first page contains DOI/code/dataset, all required repository numbers (`274`, `88a6519a`, `326ec293`, `271.6`, `65.5`, `311`), no unresolved placeholders, and an arXiv-style tar.gz source bundle that compiles from a clean temporary directory.
 
 ## Honest content checks (already reflected in the PDF)
 

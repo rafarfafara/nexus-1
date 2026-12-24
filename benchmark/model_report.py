@@ -2,8 +2,9 @@
 
 Reads every trace file of `run_evals.py` in a folder and writes, for each run: accuracy
 with its 95% Wilson interval, missing answers, the most repeated letter, and how often the
-model picks the option of a naive rule in the items where that rule is wrong. It calls no
-model.
+model picks the option of a naive rule in the items where that rule is wrong. The same
+questions in two languages, or answered directly and step by step, are compared in pairs.
+It calls no model.
 
 Usage:
   python benchmark/model_report.py [--traces benchmark/traces/local_v3_1] [--json out.json]
@@ -26,6 +27,7 @@ from run_evals import ADJUSTED_CAUSES, load_jsonl, wilson_ci  # noqa: E402
 
 TRACES = BENCH / "traces" / "local_v3_1"
 REPORT = BENCH / "local_models_report.json"
+STEPS = " (step by step)"  # suffix that `run_evals.py --step-by-step` adds to the model name
 
 
 def ate_unadjusted(r):
@@ -45,6 +47,14 @@ def score(pairs):
     pairs = list(pairs)
     ok = sum(pairs)
     return {"correct": ok, "n": len(pairs), "ci95": wilson_ci(ok, len(pairs))}
+
+
+def paired(answers, a, b):
+    """Same questions under two conditions; `answers` holds {condition: (correct, option)}."""
+    both = [x for x in answers if a in x and b in x]
+    only_a, only_b = (sum(x[i][0] and not x[j][0] for x in both) for i, j in ((a, b), (b, a)))
+    return {"n": len(both), "same_option": sum(x[a][1] == x[b][1] for x in both),
+            "only_%s_right" % a: only_a, "only_%s_right" % b: only_b, "mcnemar_p": mcnemar(only_a, only_b)}
 
 
 def mcnemar(only_a, only_b):
@@ -102,23 +112,26 @@ def reference(rows):
 
 def run(folder=TRACES):
     bench = {lang: {r["id"]: r for r in load_jsonl(p)} for lang, p in v31.PUBLIC_FILES.items()}
-    runs, answers = [], {}
+    runs, langs, modes = [], collections.defaultdict(dict), collections.defaultdict(dict)
     for path in sorted(Path(folder).glob("*.jsonl")):
         traces = load_jsonl(path)
         lang = next(k for k, items in bench.items() if traces[0]["id"] in items)
         name = traces[0]["model"]
+        base, mode = (name[:-len(STEPS)], "steps") if name.endswith(STEPS) else (name, "direct")
         chosen = picks(bench, lang, traces)
-        runs.append({"model": name, "lang": lang, "file": path.name, **analyse(chosen, traces)})
+        runs.append({"model": base, "lang": lang, "mode": mode, "file": path.name, **analyse(chosen, traces)})
         for (r, k), t in zip(chosen, traces):
-            answers.setdefault((name, r["id"]), {})[lang] = (t["correct"], k)
-    pairs = []
-    for name in sorted({k[0] for k in answers}):
-        both = [a for (m, _), a in answers.items() if m == name and len(a) == 2]
-        if both:
-            es, en = (sum(a[x][0] and not a[y][0] for a in both) for x, y in (("es", "en"), ("en", "es")))
-            pairs.append({"model": name, "n": len(both), "same_option": sum(a["es"][1] == a["en"][1] for a in both),
-                          "only_es_right": es, "only_en_right": en, "mcnemar_p": mcnemar(es, en)})
-    return {"reference": reference(list(bench["es"].values())), "runs": runs, "languages": pairs}
+            langs[base, mode, r["id"]][lang] = (t["correct"], k)
+            modes[base, lang, r["nivel"], r["id"]][mode] = (t["correct"], k)
+    by_lang, by_mode = [], []
+    for base, mode in sorted({k[:2] for k, a in langs.items() if len(a) == 2}):
+        by_lang.append({"model": base, "mode": mode,
+                        **paired([a for k, a in langs.items() if k[:2] == (base, mode)], "es", "en")})
+    for base, lang, track in sorted({k[:3] for k, a in modes.items() if len(a) == 2}):
+        by_mode.append({"model": base, "lang": lang, "track": track,
+                        **paired([a for k, a in modes.items() if k[:3] == (base, lang, track)], "direct", "steps")})
+    return {"reference": reference(list(bench["es"].values())), "runs": runs,
+            "languages": by_lang, "step_by_step": by_mode}
 
 
 def main():
@@ -128,11 +141,12 @@ def main():
     a = ap.parse_args()
     res = run(a.traces)
     for r in res["runs"]:
-        print("%s [%s] missing=%d top letter=%s" % (r["model"], r["lang"], r["missing"], r.get("top_letter")))
+        print("%s [%s, %s] missing=%d top letter=%s" % (
+            r["model"], r["lang"], r["mode"], r["missing"], r.get("top_letter")))
         for t, s in r["tracks"].items():
             print("  T%s %3d/%d  CI %.0f-%.0f%%  %s" % (t, s["correct"], s["n"], *(100 * x for x in s["ci95"]), " ".join(
                 "%s=%d/%d" % (k, v["correct"], v["n"]) for k, v in s.get("picks_rule_when_wrong", {}).items())))
-    for p in res["languages"]:
+    for p in res["languages"] + res["step_by_step"]:
         print(p)
     if a.json:
         a.json.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

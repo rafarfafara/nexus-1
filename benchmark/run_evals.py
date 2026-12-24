@@ -144,6 +144,23 @@ def _distinct_choices(values):
     return out
 
 
+def _closing_option(raw, choices):
+    """Letter that the last line gives as the answer: ``B``, ``B) text`` or ``... is B) text``.
+
+    The text must be that of option B. The end of a list of options is not an answer.
+    """
+    lines = [x.strip() for x in raw.splitlines() if x.strip()]
+    if re.fullmatch(r"[*_`\"'(\[]*[A-D][\s*_`\"')\].]*", lines[-1]):
+        letter = re.search("[A-D]", lines[-1]).group()
+        return letter if ord(letter) - ord("A") < len(choices) else None
+    m = re.fullmatch(r"(.*\b(?:is|are|es|son)\b:?)?[\s*_`\"'(\[]*([A-D])[).:][\s*_`\"']*(.+?)[\s*_`\"'.]*", lines[-1])
+    if not m or ord(m.group(2)) - ord("A") >= len(choices):
+        return None
+    listed = not m.group(1) and len(lines) > 1 and re.match(r"[-*_`\s(\[]*[A-D][).:]", lines[-2])
+    same = m.group(3).lower() == str(choices[ord(m.group(2)) - ord("A")]).lower()
+    return m.group(2) if same and not listed else None
+
+
 def extract_answer_ex(text, choices):
     """Deterministic, strict answer extraction (issue #8 contract).
 
@@ -151,8 +168,8 @@ def extract_answer_ex(text, choices):
       1. LaTeX ``\\boxed{...}`` (one distinct valid value; conflicting boxes = ambiguous).
       2. JSON object ``{"answer": ...}`` (single string/letter; conflicting list = ambiguous).
       3. Explicit final-answer markers (``Respuesta: D``, ``Answer: D``); without any, a last
-         line with only the letter; without it, ``opción B``. One distinct value;
-         conflicting markers = ambiguous.
+         line that gives the option (``D``, ``D) text``, ``... is D) text``); without it,
+         ``opción B``. One distinct value; conflicting markers = ambiguous.
       4. A standalone final letter token (e.g. ``... so it is D``).
       5. Exactly one option text mentioned anywhere in the response.
     If several different options are mentioned without a clear final format, the
@@ -165,7 +182,8 @@ def extract_answer_ex(text, choices):
     raw = text.strip()
 
     # 1) \boxed{...}: collect every box; conflicting boxes are ambiguous.
-    boxed = re.findall(r"\\boxed\s*\{([^{}]*)\}", raw)
+    boxed = (re.findall(r"\\boxed\s*\{([^{}]*)\}", raw)
+             or re.findall(r"\bboxed\s*\{\s*([A-D])\s*\}", raw))  # some models drop the backslash
     if boxed:
         resolved = _distinct_choices(_resolve_candidate(b, choices) for b in boxed)
         if len(resolved) == 1:
@@ -205,15 +223,17 @@ def extract_answer_ex(text, choices):
 
     # 3) Explicit final-answer markers: collect ALL; conflicting markers are ambiguous.
     # "Option A" is also how a response names the options it goes through, so it only counts
-    # when there is no "Answer: X" and the last line is not just a letter.
+    # when there is no "Answer: X" and the last line does not give the option.
     marks = []
-    last_line = re.fullmatch(r"[\s*_`\"'(\[]*([A-D])[\s*_`\"')\].]*", raw.splitlines()[-1])
+    closing = _closing_option(raw, choices)
     for word in (r"respuesta(?:\s+final)?|answer(?:\s+final)?|resultado", r"opci[o\u00f3]n|option|letra|letter"):
         pat = re.compile(r"(?:" + word + r")\s*(?:correcta\s*)?(?:es|is|:|=)?"
                          r"[\s*_`\"\'\(\[]*([A-D])(?![A-Za-z0-9])", re.I)
         # A lowercase letter followed by another word is prose ("answer a question"), not an option.
-        if word.startswith("opci") and last_line:
-            break
+        if word.startswith("opci") and closing and not marks:
+            got = _choice_from_letter(closing, choices)
+            res.update(answer=got, status="ok", method="standalone_letter", candidates=[got])
+            return res
         marks = marks or [mm.group(1) for mm in pat.finditer(raw)
                           if mm.group(1).isupper() or not re.match(r"[ \t]+[^\W\d_]", raw[mm.end():])]
     if marks:

@@ -48,6 +48,15 @@ assert re_mod.extract_answer(_last, _opts) == "c"
 assert re_mod.extract_answer("Answer: B\n\nC", _opts) == "b"
 assert re_mod.extract_answer(_last + "\nor maybe D", _opts) is None
 assert re_mod.read_answer(re_mod.ModelText.of(_last, "length"), _opts)["status"] == "truncated"
+# Lo mismo con la letra y el texto de esa opcion; el final de una lista o un descarte no responden.
+_sets = ["none is valid", "{V3}", "{}", "{V3, V4}"]
+for _end, _want in [("the set is:\n\nB) {V3}", "{V3}"), ("the best one is **C) {}**.", "{}"),
+                    ("the answer is\nboxed{D}", "{V3, V4}"), ("the best one is B) {V4}", None),
+                    ("it is not B) {V3}", None), ("they are C) {} and B) {V3}", None),
+                    ("A) none is valid\nB) {V3}\nC) {}\nD) {V3, V4}", None)]:
+    _got = re_mod.extract_answer_ex("A) {} fails and {V3} may work, or {V3, V4}.\n" + _end, _sets)
+    assert _got["answer"] == _want, (_end, _got)
+assert re_mod.read_answer(re_mod.ModelText.of("{} or {V3}: B) {V3}", "length"), _sets)["status"] == "truncated"
 # Una sola mencion de opcion en texto largo -> ok.
 ex_one = re_mod.extract_answer_ex("Tras analizar todo, creo que la unica opcion razonable es la opcion D.", _opts)
 assert ex_one["answer"] == "d" and ex_one["status"] == "ok", ex_one

@@ -1,10 +1,13 @@
 """Verify v3.1: exact answers, no v3 shortcuts, unguessable seeds, honest submissions."""
+import contextlib
+import io
 import itertools
 import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 B = ROOT / "benchmark"
@@ -154,6 +157,21 @@ assert r.returncode == 0, (r.stdout[-500:], r.stderr[-500:])
 seed = str(json.loads(key.read_text(encoding="utf-8"))["secret_seed"])
 for text in (exam.read_text(encoding="utf-8"), commit.read_text(encoding="utf-8"), r.stdout, r.stderr):
     assert seed not in text
+
+# A seed that repeats a public law by chance is refused and writes nothing; if the seed was drawn
+# by the program, it draws another. A generator that never gives a fresh exam still fails.
+import generar_examen_v3_privado as gen  # noqa: E402
+repeats = 97738599525770120682514146793960349418060314412450351926564317355488940386136
+r = run(B / "generar_examen_v3_privado.py", "--secret-seed", repeats, "--out", tmp / "no.jsonl",
+        "--key-out", tmp / "no.json", "--commitment-out", tmp / "no_c.json", "--assert-fresh")
+assert r.returncode == 3 and "leyes de Nivel 5" in r.stdout and not list(tmp.glob("no*")), r.stdout[-400:]
+argv = ["gen", "--assert-fresh", "--out", str(exam), "--key-out", str(key), "--commitment-out", str(commit)]
+for seeds, code in (([repeats, int(seed)], 0), ([repeats] * 3, 3)):
+    draws = iter(seeds)
+    with mock.patch.object(gen.ss, "resolve_secret_seed", lambda *_: next(draws)), mock.patch.object(sys, "argv", argv), \
+            contextlib.redirect_stdout(io.StringIO()):
+        assert gen.main() == code
+    assert not list(draws)
 
 # 6) The default benchmark accepts an honest submission in each language, and rejects one
 #    whose `got` does not follow from its raw responses.

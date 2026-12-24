@@ -190,9 +190,21 @@ def main() -> int:
             return 3
         print("COMMIT-REVEAL VERIFY: PASS (exam+key match commitment; no answers in exam)")
         return 0
-    a.secret_seed = ss.resolve_secret_seed(a.secret_seed, a.allow_weak_seed)
-    tag = ("" if a.lang == "es" else a.lang + "_") + ss.seed_tag(a.secret_seed)
-    exam_text, key_text, commit_obj, report = build_private_exam(a.secret_seed, a.lang)
+    # About one seed in 160 repeats, by chance, one Level-5 law of the public v3 file. If the
+    # seed was drawn here, draw another; a generator that ignores its seed fails every time.
+    for _ in range(3 if a.secret_seed is None else 1):
+        seed = ss.resolve_secret_seed(a.secret_seed, a.allow_weak_seed)
+        exam_text, key_text, commit_obj, report = build_private_exam(seed, a.lang)
+        exam_rows = [json.loads(l) for l in exam_text.splitlines() if l.strip()]
+        problems = check_fresh(exam_rows, exam_text, seed) if a.assert_fresh else []
+        if not problems:
+            break
+    for p in problems:
+        print("ERROR:", p)
+    if problems:
+        print("No se escribio ningun archivo. Usa otra semilla.")
+        return 3
+    tag = ("" if a.lang == "es" else a.lang + "_") + ss.seed_tag(seed)
     out = Path(a.out) if a.out else BENCH / "private" / ("nexus_v31_privado_%s.jsonl" % tag)
     key_out = Path(a.key_out) if a.key_out else BENCH / "private" / ("nexus_v31_privado_%s_key.json" % tag)
     commit_out = Path(a.commitment_out) if a.commitment_out else BENCH / "private" / ("nexus_v31_privado_%s_commitment.json" % tag)
@@ -216,12 +228,6 @@ def main() -> int:
     print("SCM held-out families:", report["scm_families"],
           "| track2 abstention:", report["abstention_items"], "identifiable:", report["identifiable"])
     if a.assert_fresh:
-        exam_rows = [json.loads(l) for l in exam_text.splitlines() if l.strip()]
-        problems = check_fresh(exam_rows, exam_text, a.secret_seed)
-        if problems:
-            for p in problems:
-                print("ERROR:", p)
-            return 3
         problems = verify_reveal(out, key_out, commit_out)
         if problems:
             for p in problems:

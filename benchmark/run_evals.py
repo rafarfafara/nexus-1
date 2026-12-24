@@ -150,9 +150,10 @@ def extract_answer_ex(text, choices):
     Priority order:
       1. LaTeX ``\\boxed{...}`` (one distinct valid value; conflicting boxes = ambiguous).
       2. JSON object ``{"answer": ...}`` (single string/letter; conflicting list = ambiguous).
-      3. Explicit final-answer markers (``Respuesta: D``, ``Answer: D``); without any,
-         ``opción B``. One distinct value; conflicting markers = ambiguous.
-      4. A standalone final letter token (e.g. ``...\\n\\nD``).
+      3. Explicit final-answer markers (``Respuesta: D``, ``Answer: D``); without any, a last
+         line with only the letter; without it, ``opción B``. One distinct value;
+         conflicting markers = ambiguous.
+      4. A standalone final letter token (e.g. ``... so it is D``).
       5. Exactly one option text mentioned anywhere in the response.
     If several different options are mentioned without a clear final format, the
     result is ``status="ambiguous"`` and ``answer=None`` (never guess).
@@ -203,13 +204,16 @@ def extract_answer_ex(text, choices):
         return res
 
     # 3) Explicit final-answer markers: collect ALL; conflicting markers are ambiguous.
-    # "Option A" is also how a response names the options it goes through, so it only
-    # counts when no "Answer: X" is present.
+    # "Option A" is also how a response names the options it goes through, so it only counts
+    # when there is no "Answer: X" and the last line is not just a letter.
     marks = []
+    last_line = re.fullmatch(r"[\s*_`\"'(\[]*([A-D])[\s*_`\"')\].]*", raw.splitlines()[-1])
     for word in (r"respuesta(?:\s+final)?|answer(?:\s+final)?|resultado", r"opci[o\u00f3]n|option|letra|letter"):
         pat = re.compile(r"(?:" + word + r")\s*(?:correcta\s*)?(?:es|is|:|=)?"
                          r"[\s*_`\"\'\(\[]*([A-D])(?![A-Za-z0-9])", re.I)
         # A lowercase letter followed by another word is prose ("answer a question"), not an option.
+        if word.startswith("opci") and last_line:
+            break
         marks = marks or [mm.group(1) for mm in pat.finditer(raw)
                           if mm.group(1).isupper() or not re.match(r"[ \t]+[^\W\d_]", raw[mm.end():])]
     if marks:

@@ -91,7 +91,7 @@ Same Gemini/Groq keys and same stratified pilot sizes as the 2026-12-19 pilot, n
 | qwen/qwen3.8-27b (Groq) | 50 | 0.4600 | 0.5714 | **+0.130** | 0.0% | 70.0% |
 | openai/gpt-oss-120b (Groq) | 50 | 0.3600 | 0.2857 | −0.086 | 0.0% | 0.0% |
 
-`openai/gpt-oss-20b` failed again with provider HTTP 400 and was excluded. No overall canary drop is distinguishable from noise with these sizes. On Level 1 both Gemini models do lose accuracy when labels are renamed (4/7 vs 27/27 and 3/7 vs 25/27). GPT-OSS 120B returned 15 empty answers out of 50, 8 of them on Level 5, because the output budget ran out while reasoning: its row, including the 0% on Level 5, measures the run and not the model. The budget is now larger; the row needs a new run. No v3 frontier results exist yet.
+`openai/gpt-oss-20b` failed again with provider HTTP 400 and was excluded. No overall canary drop is distinguishable from noise with these sizes. On Level 1 both Gemini models do lose accuracy when labels are renamed (4/7 vs 27/27 and 3/7 vs 25/27). GPT-OSS 120B returned 15 empty answers out of 50, 8 of them on Level 5, because the output budget ran out while reasoning: its row, including the 0% on Level 5, measures the run and not the model. The budget is now larger; the row needs a new run. One Gemini 3.5 answer that ended with the letter alone was read as ambiguous; the evaluator now reads it, and it is correct. The table keeps the published score (with that answer: 0.4471 raw, 0.3793 canary). No v3 frontier results exist yet.
 
 ## External audit (2026-12-20) and v2.1 corrections
 

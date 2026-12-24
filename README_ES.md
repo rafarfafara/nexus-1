@@ -91,7 +91,7 @@ Mismas claves de Gemini/Groq y mismos tamaños piloto estratificados que el pilo
 | qwen/qwen3.8-27b (Groq) | 50 | 0.4600 | 0.5714 | **+0.130** | 0.0% | 70.0% |
 | openai/gpt-oss-120b (Groq) | 50 | 0.3600 | 0.2857 | −0.086 | 0.0% | 0.0% |
 
-`openai/gpt-oss-20b` volvió a fallar con HTTP 400 del proveedor y quedó excluido. Ninguna caída total de canarios se distingue del ruido con estos tamaños. En el Nivel 1 los dos Gemini sí pierden exactitud cuando se renombran las etiquetas (4/7 contra 27/27 y 3/7 contra 25/27). GPT-OSS 120B devolvió 15 respuestas vacías de 50, 8 de ellas en el Nivel 5, porque el límite de salida se agotó mientras razonaba: su fila, incluido el 0% del Nivel 5, mide la corrida y no el modelo. El límite ya es más alto; la fila necesita una corrida nueva. v3 y v3.1 aún no tienen resultados frontera.
+`openai/gpt-oss-20b` volvió a fallar con HTTP 400 del proveedor y quedó excluido. Ninguna caída total de canarios se distingue del ruido con estos tamaños. En el Nivel 1 los dos Gemini sí pierden exactitud cuando se renombran las etiquetas (4/7 contra 27/27 y 3/7 contra 25/27). GPT-OSS 120B devolvió 15 respuestas vacías de 50, 8 de ellas en el Nivel 5, porque el límite de salida se agotó mientras razonaba: su fila, incluido el 0% del Nivel 5, mide la corrida y no el modelo. El límite ya es más alto; la fila necesita una corrida nueva. Una respuesta de Gemini 3.5 que cerraba con la letra sola se leyó como ambigua; el evaluador ahora la lee, y es correcta. La tabla conserva el puntaje publicado (con esa respuesta: 0.4471 raw, 0.3793 canary). v3 y v3.1 aún no tienen resultados frontera.
 
 ## Auditoría externa (2026-12-20) y correcciones v2.1
 

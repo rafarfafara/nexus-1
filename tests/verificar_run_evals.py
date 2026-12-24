@@ -42,6 +42,12 @@ _walk = "Option A: 0.9\n### Option B: 0.4\n- Option C: 0.2\nOption D: 0.7\n**Opt
 assert re_mod.extract_answer(_walk, _opts) == "c"
 assert re_mod.extract_answer_ex(_walk.replace("Answer: **C**", ""), _opts)["status"] == "ambiguous"
 assert re_mod.extract_answer(_walk + "\nAnswer: D", _opts) is None
+# Tambien es explicita una ultima linea con la letra sola, salvo que la respuesta este cortada.
+_last = _walk.replace("Answer: **C**", "Thus, the best choice is:\n\n**C**")
+assert re_mod.extract_answer(_last, _opts) == "c"
+assert re_mod.extract_answer("Answer: B\n\nC", _opts) == "b"
+assert re_mod.extract_answer(_last + "\nor maybe D", _opts) is None
+assert re_mod.read_answer(re_mod.ModelText.of(_last, "length"), _opts)["status"] == "truncated"
 # Una sola mencion de opcion en texto largo -> ok.
 ex_one = re_mod.extract_answer_ex("Tras analizar todo, creo que la unica opcion razonable es la opcion D.", _opts)
 assert ex_one["answer"] == "d" and ex_one["status"] == "ok", ex_one

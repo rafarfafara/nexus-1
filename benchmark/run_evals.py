@@ -405,6 +405,26 @@ def _read_openai(j):
     return ModelText.of((choice.get("message") or {}).get("content"), choice.get("finish_reason"))
 
 
+class WrongModelError(RuntimeError):
+    """The local server answered with a model that is not the one being evaluated."""
+
+
+def check_served_model(asked, reply):
+    """A local server may hold another model and answer anyway, whatever name was asked.
+
+    llama.cpp does: its reply names the file it has loaded. Without this check those answers
+    would be saved under the wrong name.
+    """
+    def name(x):
+        x = re.split(r"[\\/]", str(x or "").strip())[-1].lower()
+        return re.sub(r"(\.gguf|:latest)$", "", x)
+
+    served = reply.get("model")
+    if served and name(served) != name(asked):
+        raise WrongModelError("El servidor local respondió con '%s' y se pidió '%s': "
+                              "cargá ese modelo o corregí --model" % (name(served), asked))
+
+
 def call_provider(provider, model, prompt, max_retries=8):
     """Real call only if the API key is in the environment (external action approved).
     Paces requests per (provider, model), honors HTTP 429 retry delays and retries transient errors."""
@@ -437,7 +457,11 @@ def call_provider(provider, model, prompt, max_retries=8):
         _pace(provider, model)
         try:
             j = _http_post(url, payload, headers, timeout=3600 if provider == "local" else 60)
+            if provider == "local":
+                check_served_model(model, j)
             return extract(j)
+        except WrongModelError:
+            raise  # asking again would not load the right model
         except urllib.error.HTTPError as e:
             last = e
             if e.code in (429, 500, 502, 503, 504) and attempt < max_retries:

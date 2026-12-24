@@ -79,6 +79,35 @@ res2 = re_mod.evaluate_items([dict(c, canary=True) for c in can],
 assert all(r["correct"] and not r["heuristic_bias_flag"] for r in res2)
 print("RUN_EVALS CANARY+MOCK: PASS", {"canaries": len(can), "heuristic_flags": sum(r["heuristic_bias_flag"] for r in res)})
 
+# Servidor local: responde con el modelo que tiene cargado, aunque se le pida otro.
+_calls = []
+
+
+def _fake_post(served):
+    def post(url, payload, headers, timeout=60):
+        _calls.append(payload["model"])
+        reply = {"choices": [{"message": {"content": "B"}, "finish_reason": "stop"}]}
+        return dict(reply, model=served) if served else reply
+    return post
+
+
+_real_post = re_mod._http_post
+try:
+    for served in ("/models/Qwen3-4B-Q4.gguf", "C:\\models\\qwen3-4b-q4.GGUF", "Qwen3-4B-Q4:latest", None):
+        re_mod._http_post = _fake_post(served)
+        assert re_mod.call_provider("local", "Qwen3-4B-Q4", "p") == "B", served
+    _calls.clear()
+    re_mod._http_post = _fake_post("/models/Llama-3.2-3B-Q4.gguf")
+    try:
+        re_mod.call_provider("local", "Qwen3-4B-Q4", "p")
+        raise AssertionError("guardaria respuestas de Llama con el nombre de Qwen")
+    except re_mod.WrongModelError as e:
+        assert "llama-3.2-3b-q4" in str(e)
+    assert len(_calls) == 1, "no tiene sentido reintentar"
+finally:
+    re_mod._http_post = _real_post
+print("RUN_EVALS LOCAL SERVER MODEL: PASS")
+
 # SVG puro
 svg_mod = load_mod("render_svg_charts", ROOT / "benchmark" / "render_svg_charts.py")
 svg_mod.main()

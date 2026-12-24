@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "benchmark"))
 import audit_shortcuts as old  # noqa: E402
 import model_report as mr  # noqa: E402
 import nexus_v31 as v31  # noqa: E402
-from run_evals import sha256_text  # noqa: E402
+from run_evals import load_jsonl, sha256_text  # noqa: E402
 
 TEX = (ROOT / "preprint" / "causalbench.tex").read_text(encoding="utf-8")
 AUDIT = json.loads((ROOT / "benchmark" / "audit_v3_report.json").read_text(encoding="utf-8"))
@@ -77,6 +77,18 @@ assert max(r["tracks"]["3"]["correct"] for r in full if "3" in r["tracks"]) < ba
 decide = {r["model"][:5]: r["tracks"]["5"]["experiments_decide"] for r in LOCAL["runs"] if "5" in r["tracks"]}
 assert "answer in %d items, and it gives that answer in %d of them" % (decide["Llama"]["n"], decide["Llama"]["correct"]) in TEX
 assert "do so in only %d items" % decide["gemma"]["n"] in TEX
+holm, steps = 0.0, sorted(LOCAL["step_by_step"], key=lambda p: p["mcnemar_p"])
+significant = []
+for i, p in enumerate(steps):
+    holm = max(holm, p["mcnemar_p"] * (len(steps) - i))
+    if holm < 0.05:
+        significant.append((p["model"][:5], p["track"]))
+        assert "$p=%s$" % p["mcnemar_p"] in TEX
+assert significant == [("Llama", 2), ("gemma", 1)] and len(steps) == 9 and "only two of our nine comparisons" in TEX
+qwen = load_jsonl(mr.TRACES / "qwen3-4b_en_steps.jsonl")
+assert "with %d cut, and it abstains in %d of the %d that it finished" % (
+    sum(t["answer_status"] == "truncated" for t in qwen), sum(t["got"] == "not_enough_information" for t in qwen),
+    sum(t["got"] is not None for t in qwen)) in TEX
 langs = {p["model"][:5]: p for p in LOCAL["languages"]}
 assert "$p=%.2f$ and $p=%.2f$" % (langs["gemma"]["mcnemar_p"], langs["Llama"]["mcnemar_p"]) in TEX
 assert "in %d and %d of the 400 questions" % tuple(400 - langs[m]["same_option"] for m in ("gemma", "Llama")) in TEX

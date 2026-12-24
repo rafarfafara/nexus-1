@@ -23,7 +23,7 @@ counts as wrong. Up to 16 questions were asked at a time.
 |---|---|---|---|---|
 | Gemma 3 4B | Tracks 1-4 | Tracks 1-4 | Tracks 1-4 | yes |
 | Llama 3.2 3B | Tracks 1-4 | Tracks 1-4 | Tracks 1-4 | yes |
-| Qwen3 4B | Tracks 1-4 | not run | Track 2, still running | not run |
+| Qwen3 4B | Tracks 1-4 | not run | Track 2 only | not run |
 
 Qwen3 writes long answers, about two hours for 100 questions here, so we left out its other
 conditions to save time. We decided that before any of its step-by-step answers existed.
@@ -73,6 +73,7 @@ colliders 54, and one that reads the graph of Track 2 without adjusting 75.
 | `Llama-3.2-3B-Instruct-Q4_K_M` | direct | es | 23 | 23 | 5 | 25 | 42 | - | 0 |
 | `Llama-3.2-3B-Instruct-Q4_K_M` | steps | en | 21 | 8 | 1 | 18 | 42 | - | 59 |
 | `Qwen3-4B-Instruct-2507-Q4_K_M` | direct | en | 89 | 21 | 2 | 15 | 100 | - | 79 |
+| `Qwen3-4B-Instruct-2507-Q4_K_M` | steps | en | - | 17 | 0 | - | - | - | 59 |
 
 The 15 of Qwen3 on Track 3 is a floor: 67 of its 100 answers there were cut.
 

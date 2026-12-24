@@ -221,6 +221,7 @@ Llama 3.2 3B & letter & es & 23 & 23 & 5 & 25 & 42 & -- & 0 \\
 Llama 3.2 3B & steps & en & 21 & 8 & 1 & 18 & 42 & -- & 59 \\
 \addlinespace
 Qwen3 4B & letter & en & 89 & 21 & 2 & 15 & 100 & -- & 79 \\
+Qwen3 4B & steps & en & -- & 17 & 0 & -- & -- & -- & 59 \\
 \midrule
 \multicolumn{3}{@{}l}{Uniform guess} & 25 & 25 & 12.5 & 25 & 25 & 25 & \\
 \multicolumn{3}{@{}l}{Always abstain, or ``none is valid''} & & 25 & 0 & 25 & & & \\
@@ -236,7 +237,7 @@ Qwen3 4B & letter & en & 89 & 21 & 2 & 15 & 100 & -- & 79 \\
 
 \paragraph{Tracks 1 and 4 are within reach of a 4B model.} Qwen3 writes out its work even when the question asks for the letter only. It answers all of Track 4 and 89 items of Track 1, where the other 11 answers were cut and none of the finished ones is wrong. These tracks ask for arithmetic and for the application of a stated rule. We expect them to saturate with stronger models, and an average over the five tracks would hide it. Scores on v3.1 should be reported per track.
 
-\paragraph{Asking for the steps does not always help.} Gemma improves on Track 1, from 28 to 48 (exact McNemar test, $p=0.0045$). Llama gets worse on Track 2, from 23 to 8 ($p=0.0007$), where 47 of its 100 answers were cut before they stated an option. These are the only two of our eight comparisons, one per model and track, that remain significant after a Holm correction. For small models under a fixed output limit, longer reasoning can cost more answers than it corrects.
+\paragraph{Asking for the steps does not always help.} Gemma improves on Track 1, from 28 to 48 (exact McNemar test, $p=0.0045$). Llama gets worse on Track 2, from 23 to 8 ($p=0.0007$), where 47 of its 100 answers were cut before they stated an option. These are the only two of our nine comparisons, one per model and track, that remain significant after a Holm correction. Qwen3 has 17 correct answers on Track 2 instead of 21, with 59 cut, and it abstains in 39 of the 41 that it finished. For small models under a fixed output limit, longer reasoning can cost more answers than it corrects.
 
 \paragraph{Experiments without conclusions.} Both models that we ran on Track 5 are at chance. The experiments that Llama chose leave a single possible answer in 37 items, and it gives that answer in 14 of them. Those of Gemma do so in only 5 items.
 

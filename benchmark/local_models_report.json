@@ -927,6 +927,58 @@
     "letter": "C",
     "share": 0.293
    }
+  },
+  {
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "lang": "en",
+   "mode": "steps",
+   "file": "qwen3-4b_en_steps.jsonl",
+   "tracks": {
+    "2": {
+     "correct": 17,
+     "n": 100,
+     "ci95": [
+      0.1089,
+      0.2555
+     ],
+     "needs_adjustment": {
+      "correct": 0,
+      "n": 50,
+      "ci95": [
+       0.0,
+       0.0714
+      ]
+     },
+     "picks_rule_when_wrong": {
+      "unadjusted difference": {
+       "correct": 0,
+       "n": 75,
+       "ci95": [
+        0.0,
+        0.0487
+       ]
+      },
+      "abstain": {
+       "correct": 22,
+       "n": 75,
+       "ci95": [
+        0.2024,
+        0.4044
+       ]
+      }
+     },
+     "groups_solved": [
+      0,
+      50
+     ]
+    }
+   },
+   "missing": 59,
+   "truncated": 59,
+   "top_letter": {
+    "letter": "B",
+    "share": 0.268
+   }
   }
  ],
  "languages": [
@@ -989,6 +1041,16 @@
    "only_direct_right": 17,
    "only_steps_right": 30,
    "mcnemar_p": 0.0789
+  },
+  {
+   "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+   "lang": "en",
+   "track": 2,
+   "n": 100,
+   "same_option": 32,
+   "only_direct_right": 9,
+   "only_steps_right": 5,
+   "mcnemar_p": 0.424
   },
   {
    "model": "gemma-3-4b-it-Q4_K_M",

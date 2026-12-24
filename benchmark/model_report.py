@@ -2,7 +2,8 @@
 
 Reads every trace file of `run_evals.py` in a folder and writes, for each run: accuracy
 with its 95% Wilson interval, missing answers, the most repeated letter, and how often the
-model picks the option of a naive rule in the items where that rule is wrong. The same
+model picks the option of a naive rule in the items where that rule is wrong. On Track 5 it
+counts the items that the model's own experiments decide, and how many it gets right. The same
 questions in two languages, or answered directly and step by step, are compared in pairs.
 It calls no model.
 
@@ -101,6 +102,8 @@ def analyse(chosen, traces):
             for r, got in rows:
                 groups[r["ground_truth"]["matched_group"]].append(got == r["answer"])
             res["groups_solved"] = [sum(all(g) for g in groups.values()), len(groups)]
+        if track == 5:  # items where the model's own experiments leave a single possible answer
+            res["experiments_decide"] = score(t["correct"] for t in traces if t["nivel"] == 5 and t["candidates_left"] == 1)
     return out
 
 
@@ -144,8 +147,9 @@ def main():
         print("%s [%s, %s] missing=%d top letter=%s" % (
             r["model"], r["lang"], r["mode"], r["missing"], r.get("top_letter")))
         for t, s in r["tracks"].items():
+            extra = {**s.get("picks_rule_when_wrong", {}), **{k: s[k] for k in ("experiments_decide",) if k in s}}
             print("  T%s %3d/%d  CI %.0f-%.0f%%  %s" % (t, s["correct"], s["n"], *(100 * x for x in s["ci95"]), " ".join(
-                "%s=%d/%d" % (k, v["correct"], v["n"]) for k, v in s.get("picks_rule_when_wrong", {}).items())))
+                "%s=%d/%d" % (k, v["correct"], v["n"]) for k, v in extra.items())))
     for p in res["languages"] + res["step_by_step"]:
         print(p)
     if a.json:

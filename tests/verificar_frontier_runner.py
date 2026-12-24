@@ -101,7 +101,7 @@ assert lb["v3"]["benchmark"] == "causal_bench_v3_500.jsonl"
 assert lb["v3"]["bench_sha256"] == CFG["v3_bench_sha256"]
 for sec, prefix in (("v3_1", ""), ("v3_1_en", "v3_1_en_")):
     assert lb[sec]["benchmark"] == CFG[prefix + "benchmark"] and lb[sec]["bench_sha256"] == CFG[prefix + "bench_sha256"]
-    assert lb[sec]["modelos"] == [], "no model has been run on v3.1 yet"
+    assert lb[sec]["modelos"] == [], "the runs on v3.1 so far are local tests: benchmark/local_models_report.json"
     assert (B / ("LEADERBOARD_%s.md" % sec.upper())).exists()
 assert lb["v3"]["modelos"] == [], "v3 leaderboard must stay empty until real model runs exist"
 assert (B / "LEADERBOARD_V2_1.md").exists() and (B / "LEADERBOARD_V2_2.md").exists() and (B / "LEADERBOARD_V3.md").exists()

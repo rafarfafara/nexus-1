@@ -137,6 +137,18 @@ def run(folder=TRACES):
             "languages": by_lang, "step_by_step": by_mode}
 
 
+def table(report):
+    """{(model, mode, language): T1, T2, T2 items that need adjustment, T3, T4, T5, cut answers}."""
+    rows = {}
+    for r in report["runs"]:  # Track 5 has its own trace file and shares the row
+        row = rows.setdefault((r["model"], r["mode"], r["lang"]), ["-"] * 7)
+        for track, res in r["tracks"].items():
+            row[{"1": 0, "2": 1, "3": 3, "4": 4, "5": 5}[track]] = res["correct"]
+        if "2" in r["tracks"]:
+            row[2], row[6] = r["tracks"]["2"]["needs_adjustment"]["correct"], r["truncated"]
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--traces", type=Path, default=TRACES)

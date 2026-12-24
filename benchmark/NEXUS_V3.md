@@ -158,6 +158,7 @@ Still open:
 
 - **Track 3: local arrows are worth at most 31%** (31 groups in 100 items, chance is 25%). Following every path but forgetting colliders gives 58.3%: that solver does most of the intended work, so read scores near 58 as "paths without colliders".
 - **Track 2: local arrows are worth about 50%** (50 pairs). A solver that reads the whole graph and computes only the unadjusted difference E[Y|X=1] - E[Y|X=0] still gets 75%: 25 abstentions, 25 unconfounded items, and a guess between two options in the other 50. The leaderboard therefore shows accuracy on those 50 items next to the Level 2 score; there, 50% is what that solver gets.
+- **Three small open models** (4-bit, on a CPU) stay below those solvers on Tracks 2 and 3, and one of them gets 100/100 on Track 4 and 89/100 on Track 1. Report scores per track, not only the average. Answers, settings and table: [`traces/local_v3_1/`](traces/local_v3_1/README.md); `python benchmark/model_report.py` reproduces the numbers.
 - Track 4 remains a rule lookup; Track 5 offers four of the six possible pairs and the tool reports how many candidates are left. The v3.0 public file is frozen and keeps its shortcuts.
 
 ## Honest limits
@@ -167,7 +168,7 @@ Still open:
 - `observer_strategy` is a synthetic deterministic rule-based observer; it tests hidden-strategy inference under partial information, not human-like theory of mind.
 - `qsd_sensitivity` is a one-step product-law sensitivity/intervention task; it is closer to interventional reasoning than v2 readout but still stylised.
 - `probe_pair` uses a shared weight and two inhibitors; richer per-base weights/interactions and distributed session storage remain future work.
-- Public dev files include answers and are not held-out; use the private commit-reveal exam or fresh SCM worlds for held-out claims. v3 has no frontier leaderboard yet; no fabricated scores.
+- Public dev files include answers and are not held-out; use the private commit-reveal exam or fresh SCM worlds for held-out claims. v3 and v3.1 have no frontier leaderboard yet; no fabricated scores.
 
 ### English version of v3.1
 

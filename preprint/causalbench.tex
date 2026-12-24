@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Benchmarks of causal reasoning are often generated from structural causal models, so that every answer is exact. We show that exact answers do not make a benchmark measure causal reasoning. We audit NEXUS-CausalBench, a public benchmark of 500 multiple-choice items in five tracks, with solvers that see only part of the information that the intended reasoning needs: single rules, and lookup tables that learn on nine exams and answer a tenth. In version 3, whose answers are all correct, a rule that adjusts for the direct common causes of treatment and outcome solves 100\% of the backdoor adjustment track, and arithmetic on the options alone gives 81.7\% on the average-effect track (chance is 25\%). Private exams repeated every adjustment question of the public set, and date-like seeds could be recovered from the exam in under a millisecond. Version 3.1, which we release in Spanish and English, builds both tracks from matched groups: graphs that look the same around treatment and outcome and have different answers. This bounds every solver limited to that view, including those we did not think of, at 31\% on adjustment and 50\% on average effects. Two higher ceilings remain, and we report them with the benchmark: ignoring colliders gives 58.3\% on adjustment, and reading the graph without adjusting for anything gives 75\% on average effects. The audit runs in under a minute on one CPU core and calls no language model.
+\noindent Benchmarks of causal reasoning are often generated from structural causal models, so that every answer is exact. We show that exact answers do not make a benchmark measure causal reasoning. We audit NEXUS-CausalBench, a public benchmark of 500 multiple-choice items in five tracks, with solvers that see only part of the information that the intended reasoning needs: single rules, and lookup tables that learn on nine exams and answer a tenth. In version 3, whose answers are all correct, a rule that adjusts for the direct common causes of treatment and outcome solves 100\% of the backdoor adjustment track, and arithmetic on the options alone gives 81.7\% on the average-effect track (chance is 25\%). Private exams repeated every adjustment question of the public set, and date-like seeds could be recovered from the exam in under a millisecond. Version 3.1, which we release in Spanish and English, builds both tracks from matched groups: graphs that look the same around treatment and outcome and have different answers. This bounds every solver limited to that view, including those we did not think of, at 31\% on adjustment and 50\% on average effects. Two higher ceilings remain, and we report them with the benchmark: ignoring colliders gives 58.3\% on adjustment, and reading the graph without adjusting for anything gives 75\% on average effects. The audit runs in under a minute on one CPU core and calls no language model. In a first test, no run of three small open models reached these ceilings on either track, while one of the models answered 89\% and 100\% of two other tracks, so scores should be read per track.
 \end{abstract}
 
 \section{Introduction}
@@ -35,9 +35,10 @@ We report what happened when we attacked our own benchmark. The contributions ar
 \item An audit method for synthetic multiple-choice benchmarks, based on solvers with a stated information limit (Section~\ref{sec:audit}). It needs no model and no training budget.
 \item The results on two versions of NEXUS-CausalBench whose answer keys are both correct (Section~\ref{sec:results}). One of them fails on three of its five tracks, and its private exams were not private.
 \item A corrected version, v3.1, in Spanish and English, with the generation rules that removed the shortcuts (Section~\ref{sec:fix}) and with the ceilings that remain.
+\item A first use of v3.1 with three small open models (Section~\ref{sec:models}), and three errors of the evaluation itself that changed scores without raising an error.
 \end{enumerate}
 
-We have not evaluated language models on v3 or v3.1. The paper is about the instrument, and Section~\ref{sec:pilots} explains why we do not draw conclusions from the pilots we ran on earlier versions.
+The paper is about the instrument. We do not rank models, and Section~\ref{sec:pilots} explains why we do not draw conclusions from the pilots we ran on earlier versions.
 
 \section{Related work}
 
@@ -199,9 +200,53 @@ v3.1 & Items settled without adjusting; colliders ignored & 75\% and 58.3\% ceil
 \end{tabular}
 \end{table}
 
+\section{Three small open models}\label{sec:models}
+
+We ran three open models on v3.1 to see how its scores behave in practice: Gemma~3 4B~\cite{gemma}, Qwen3 4B~\cite{qwen} and Llama~3.2 3B~\cite{llama}, quantized to 4 bits, on a CPU, at temperature 0. The published question asks for the letter only. We also asked the same questions with a request to reason step by step. Every answer had the same limit of 2{,}048 tokens, and an answer cut there counts as wrong. This is a test of the instrument. Three small quantized models say nothing about larger ones, and one run per condition does not support a ranking.
+
+\begin{table}[t]
+\centering\small
+\caption{Correct answers out of 100 on the public v3.1 files. ``Adj.''\ counts the 50 items of Track 2 that need an adjustment. ``Cut'' counts the answers stopped by the output limit on Tracks 1 to 4. A dash means that we did not run it. With $n=100$, a score of 25 has a 95\% interval of 18 to 34, and a score of 50 one of 40 to 60.}
+\label{tab:models}
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+Model & Prompt & Lang. & T1 & T2 & Adj. & T3 & T4 & T5 & Cut \\
+\midrule
+Gemma 3 4B & letter & en & 28 & 28 & 4 & 28 & 36 & 22 & 0 \\
+Gemma 3 4B & letter & es & 30 & 25 & 0 & 28 & 26 & -- & 0 \\
+Gemma 3 4B & steps & en & 48 & 31 & 7 & 29 & 45 & -- & 9 \\
+\addlinespace
+Llama 3.2 3B & letter & en & 24 & 23 & 2 & 27 & 29 & 26 & 0 \\
+Llama 3.2 3B & letter & es & 23 & 23 & 5 & 25 & 42 & -- & 0 \\
+Llama 3.2 3B & steps & en & 21 & 8 & 1 & 18 & 42 & -- & 59 \\
+\addlinespace
+Qwen3 4B & letter & en & 89 & 21 & 2 & 15 & 100 & -- & 79 \\
+\midrule
+\multicolumn{3}{@{}l}{Uniform guess} & 25 & 25 & 12.5 & 25 & 25 & 25 & \\
+\multicolumn{3}{@{}l}{Always abstain, or ``none is valid''} & & 25 & 0 & 25 & & & \\
+\multicolumn{3}{@{}l}{Whole graph, unadjusted difference} & & 75 & 25 & & & & \\
+\multicolumn{3}{@{}l}{Adjust for the direct common causes} & & & & 31 & & & \\
+\multicolumn{3}{@{}l}{Block every path, ignore colliders} & & & & 54 & & & \\
+\multicolumn{3}{@{}l}{Copy the last visible action} & & & & & 38 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The causal tracks are not solved.} No run reaches the solvers at the bottom of Table~\ref{tab:models} that read part of the graph: 31 and 54 on Track 3, and 75 on Track 2. Asked for the letter only, the models mostly abstain on Track 2. They do it in 53 to 73 of the 75 items where abstaining is wrong. A solver that always abstains scores 25 there, so a score near 25 says little about what a model did. The 50 items that need an adjustment make the difference visible: the runs answer between 0 and 7 of them, below the 12.5 of a uniform guess.
+
+\paragraph{Tracks 1 and 4 are within reach of a 4B model.} Qwen3 writes out its work even when the question asks for the letter only. It answers all of Track 4 and 89 items of Track 1, where the other 11 answers were cut and none of the finished ones is wrong. These tracks ask for arithmetic and for the application of a stated rule. We expect them to saturate with stronger models, and an average over the five tracks would hide it. Scores on v3.1 should be reported per track.
+
+\paragraph{Asking for the steps does not always help.} Gemma improves on Track 1, from 28 to 48 (exact McNemar test, $p=0.0045$). Llama gets worse on Track 2, from 23 to 8 ($p=0.0007$), where 47 of its 100 answers were cut before they stated an option. These are the only two of our eight comparisons, one per model and track, that remain significant after a Holm correction. For small models under a fixed output limit, longer reasoning can cost more answers than it corrects.
+
+\paragraph{Experiments without conclusions.} Both models that we ran on Track 5 are at chance. The experiments that Llama chose leave a single possible answer in 37 items, and it gives that answer in 14 of them. Those of Gemma do so in only 5 items.
+
+\paragraph{Spanish and English.} Gemma and Llama answered the same questions in both languages. The accuracy does not differ detectably (exact McNemar test, $p=0.28$ and $p=0.38$), but the option chosen changes in 164 and 198 of the 400 questions. Near chance, similar scores in two languages do not mean similar behaviour.
+
+\paragraph{The evaluation had its own flaws.} Three errors in our pipeline changed results without raising an error. First, an output limit of 64 tokens looked enough for a question that asks for one letter, and it cut nearly all the answers of Qwen3. Even with 2{,}048 tokens, 67 of its 100 answers on Track 3 are cut, so the 15 in Table~\ref{tab:models} is a floor and not a measurement. Second, a local server answers with the model it has loaded, whatever name the request carries. Two of our runs shared a port, and 289 of 400 answers saved as Qwen3 came from Llama. We noticed because the two files gave the same option in nearly 90\% of the questions, and runs of different models agree in about half or less. Third, the program that reads the answers did not accept a last line such as ``C) send\_signal''. It discarded 23 finished answers of one run, 11 of them correct. We corrected the three errors, repeated the runs affected by the first two, and read every saved answer again. The evaluator now compares the model named in each reply with the one requested, and reports cut and unreadable answers apart from wrong ones.
+
 \section{Why we do not report a ranking}\label{sec:pilots}
 
-We ran small pilots on v2.0 and v2.2 with four models available on free tiers (170 items for two of them, 50 for the other two). They are public with their raw responses. We do not use them to compare models, for three reasons.
+Before v3 we ran small pilots on v2.0 and v2.2 with four models available on free tiers (170 items for two of them, 50 for the other two). They are public with their raw responses. We do not use them to compare models, for three reasons.
 
 First, the intervals are wide. The effect of renaming the variables ranges from $-32.5$ to $+13.0$ percentage points over the eight runs, and all eight 95\% intervals include zero. Second, one model returned no usable answer in 18 of 50 items in one pilot and 15 of 50 in the other, so its score mixes reasoning with a failure of the evaluation. Third, the versions contain the flaws listed above.
 
@@ -210,7 +255,7 @@ One observation is still useful. The event track of v2.0 could be solved complet
 \section{Limitations}
 
 \begin{itemize}\itemsep1pt
-\item No language model has been evaluated on v3 or v3.1. We do not know how hard v3.1 is for current models.
+\item Only three small quantized models have been evaluated on v3.1, once per condition and on the public file. We do not know how hard it is for current frontier models.
 \item The audit finds only what its features can express. A low score does not prove that no shortcut exists~\cite{feng}.
 \item Graphs have at most seven variables, and the models of Track 2 are binary. There is no estimation from finite samples and no discovery of the graph.
 \item Track 4 is the lookup of a stated rule. Track 5 offers four of the six possible pairs, and two well-chosen experiments are enough to decide.
@@ -219,13 +264,13 @@ One observation is still useful. The event track of v2.0 could be solved complet
 
 \section{Conclusion}
 
-An exact answer key is a property of the answers, and the validity of a benchmark is a property of the questions. In our case a benchmark with no wrong answers gave full marks to a rule that ignores the concept being tested. Solvers with a stated information limit found this in seconds and without a model. We suggest reporting their scores next to those of the models, as the level from which a result starts to mean something.
+An exact answer key is a property of the answers, and the validity of a benchmark is a property of the questions. In our case a benchmark with no wrong answers gave full marks to a rule that ignores the concept being tested. Solvers with a stated information limit found this in seconds and without a model. We suggest reporting their scores next to those of the models, as the level from which a result starts to mean something. On v3.1 the three small models that we ran stay below that level on the two causal tracks that we rebuilt.
 
 \section*{Reproducibility}
 
-Code and data: \url{https://github.com/rafarfafara/nexus-1}, DOI \href{https://doi.org/10.5281/zenodo.25423451}{10.5281/zenodo.25423451}. Table~\ref{tab:audit} is the output of \texttt{python benchmark/audit\_v3.py}, which uses only the Python standard library; the v2 rows of Table~\ref{tab:history} are the output of \texttt{python benchmark/audit\_shortcuts.py}. The public files of v3.1 have SHA-256 prefixes \texttt{17fd77455e6246cf} (Spanish) and \texttt{3b9bdda272fc4693} (English), and the tests check that the generator reproduces them byte for byte. The two languages share worlds, option order and answers, and should be reported separately.
+Code and data: \url{https://github.com/rafarfafara/nexus-1}, DOI \href{https://doi.org/10.5281/zenodo.25423451}{10.5281/zenodo.25423451}. Table~\ref{tab:audit} is the output of \texttt{python benchmark/audit\_v3.py}, which uses only the Python standard library; the v2 rows of Table~\ref{tab:history} are the output of \texttt{python benchmark/audit\_shortcuts.py}. Table~\ref{tab:models} is the output of \texttt{python benchmark/model\_report.py}, which reads the published answers in \texttt{benchmark/traces/local\_v3\_1}, where the models, their files and the server settings are listed. The public files of v3.1 have SHA-256 prefixes \texttt{17fd77455e6246cf} (Spanish) and \texttt{3b9bdda272fc4693} (English), and the tests check that the generator reproduces them byte for byte. The two languages share worlds, option order and answers, and should be reported separately.
 
-\paragraph{Use of AI tools.} An AI coding assistant was used for the audit code and for drafting this text. The author is responsible for the content.
+\paragraph{Use of AI tools.} An AI coding assistant was used for the audit and evaluation code and for drafting this text. The author is responsible for the content.
 
 \begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
 \bibitem{cladder} Z.~Jin, Y.~Chen, F.~Leeb, L.~Gresele, O.~Kamal, Z.~Lyu, K.~Blin, F.~Gonzalez Adauto, M.~Kleiman-Weiner, M.~Sachan, and B.~Sch\"olkopf. CLadder: Assessing causal reasoning in language models. \emph{NeurIPS}, 2023. arXiv:2312.04350.
@@ -240,5 +285,8 @@ Code and data: \url{https://github.com/rafarfafara/nexus-1}, DOI \href{https://d
 \bibitem{pearl95} J.~Pearl. Causal diagrams for empirical research. \emph{Biometrika}, 82(4):669--688, 1995.
 \bibitem{tianpearl} J.~Tian and J.~Pearl. A general identification condition for causal effects. \emph{AAAI}, pages 567--573, 2002.
 \bibitem{shpitser} I.~Shpitser and J.~Pearl. Identification of joint interventional distributions in recursive semi-Markovian causal models. \emph{AAAI}, pages 1219--1226, 2006.
+\bibitem{gemma} Gemma Team, Google DeepMind. Gemma 3 technical report. arXiv:2503.19786, 2025.
+\bibitem{qwen} Qwen Team. Qwen3 technical report. arXiv:2505.09388, 2025.
+\bibitem{llama} Llama Team, AI @ Meta. The Llama 3 herd of models. arXiv:2407.21783, 2024.
 \end{thebibliography}
 \end{document}

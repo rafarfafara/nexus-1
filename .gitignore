@@ -21,3 +21,5 @@ release/arxiv_submission/
 nexus-causal/dist/
 nexus-causal/build/
 nexus-causal/*.egg-info/
+causal-audit/build/
+causal-audit/*.egg-info/

@@ -4,7 +4,7 @@
   "primary_category": "cs.CL",
   "cross_list_categories": ["cs.AI", "cs.LG"],
   "comments": "14 pages, 7 tables. Code, data and reports: https://github.com/rafarfafara/nexus-1",
-  "doi_of_the_code": "10.5281/zenodo.25423451",
+  "doi_of_earlier_software_release": "10.5281/zenodo.25423451",
   "abstract_file": "causalbench_abstract.txt",
   "source_tex": "causalbench.tex",
   "status": "READY_LOCAL_NOT_SUBMITTED: the arXiv account, the endorsement and the submission are the author's."

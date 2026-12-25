@@ -1,4 +1,4 @@
-"""Adaptador oficial para UK AISI Inspect AI (Pieza 4).
+"""Adaptador histórico (v1) para UK AISI Inspect AI. Para v3.1: integrations/inspect_nexus.py.
 
 Con `inspect_ai` instalado usa Task/Sample/solver/scorer reales. Sin la
 dependencia (entorno local sin crates/paquetes pesados) provee stubs

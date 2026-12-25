@@ -1,3 +1,4 @@
+# Historical adapter for v1. For v3.1 use integrations/lm_eval_nexus/nexus_causalbench.yaml
 task: nexus_causal_bench
 dataset_path: json
 dataset_kwargs:

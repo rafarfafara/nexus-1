@@ -1,0 +1,31 @@
+# NEXUS-CausalBench v3.1, English, Tracks 1 to 4 (Track 5 needs a tool loop: use Inspect AI or run_evals.py).
+#   lm_eval --include_path integrations/lm_eval_nexus --tasks nexus_causalbench --model hf --model_args pretrained=... --apply_chat_template
+task: nexus_causalbench
+custom_dataset: !function utils.load
+test_split: test
+output_type: generate_until
+doc_to_text: "{{prompt}}"
+doc_to_target: "{{answer}}"
+process_results: !function utils.process_results
+generation_kwargs:
+  until: []
+  do_sample: false
+  max_gen_toks: 2048
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: track_1
+    aggregation: !function utils.mean_of_track
+    higher_is_better: true
+  - metric: track_2
+    aggregation: !function utils.mean_of_track
+    higher_is_better: true
+  - metric: track_3
+    aggregation: !function utils.mean_of_track
+    higher_is_better: true
+  - metric: track_4
+    aggregation: !function utils.mean_of_track
+    higher_is_better: true
+metadata:
+  version: 3.1

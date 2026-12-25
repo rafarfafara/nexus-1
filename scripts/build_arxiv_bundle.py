@@ -1,4 +1,4 @@
-"""Build the arXiv source bundle for the NEXUS-1 preprint.
+"""Build the arXiv source bundle: the NEXUS-1 preprint by default, or the paper with --paper causalbench.
 
 Copies the LaTeX source, compiled PDF, abstract and metadata into a temporary
 staging directory, verifies required contents, and writes a tar.gz ready for
@@ -7,6 +7,7 @@ arXiv upload. Does not submit anything; arXiv login/endorsement are manual.
 Usage:
   python scripts/build_arxiv_bundle.py [--out release/arxiv_submission]
   python scripts/build_arxiv_bundle.py --check
+  python scripts/build_arxiv_bundle.py --paper causalbench   # one .tex file, and the reports in anc/
 """
 from __future__ import annotations
 
@@ -90,11 +91,59 @@ def build(out_dir: Path) -> Path:
         shutil.rmtree(stage, ignore_errors=True)
 
 
+CB_TEX = PRE / "causalbench.tex"
+CB_PDF = PRE / "NEXUS-CausalBench_Paper.pdf"
+CB_META = ARXIV / "causalbench_metadata.json"
+# arXiv shows the files of anc/ next to the paper. These are the reports that its figures come from.
+CB_REPORTS = [ROOT / "benchmark" / (n + "_report.json") for n in (
+    "audit_v3", "local_models", "reasoning", "neural_attack", "external_audit", "extended_tracks", "agent_envs", "local_bounds")] + [
+    ROOT / "realworld" / "causal_cases_report.json"]
+
+
+def validate_causalbench() -> dict:
+    meta, tex = json.loads(CB_META.read_text(encoding="utf-8")), CB_TEX.read_text(encoding="utf-8")
+    abstract = (ARXIV / meta["abstract_file"]).read_text(encoding="utf-8").strip()
+    if len(abstract.encode()) > 1920:
+        raise SystemExit("abstract too long for arXiv: %d" % len(abstract.encode()))
+    shown = tex[tex.index("\\noindent Benchmarks"):tex.index("\\end{abstract}")].replace("\\noindent ", "").replace("\\%", "%").replace("{,}", ",").strip()
+    if shown != abstract:
+        raise SystemExit("the abstract of the paper and causalbench_abstract.txt differ")
+    if "\\includegraphics" in tex or "\\input{" in tex:
+        raise SystemExit("the paper needs a second file: add it to the bundle")
+    title = " ".join(tex[tex.index("\\title{"):tex.index("\\author{")].replace("\\\\", " ").split())
+    if any(word not in title for word in meta["title"].split()):
+        raise SystemExit("the titles differ: %s" % title)
+    for p in [CB_PDF, *CB_REPORTS]:
+        if not p.exists():
+            raise SystemExit("missing %s" % p)
+    return meta
+
+
+def build_causalbench(out_dir: Path) -> Path:
+    meta = validate_causalbench()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "causalbench_arxiv.tar.gz"
+    with tarfile.open(path, "w:gz") as tf:
+        tf.add(CB_TEX, arcname="causalbench.tex")
+        for p in CB_REPORTS:
+            tf.add(p, arcname="anc/" + p.name)
+    for p in (CB_PDF, ARXIV / meta["abstract_file"], CB_META):
+        shutil.copyfile(p, out_dir / p.name)
+    return path
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "release" / "arxiv_submission"))
     ap.add_argument("--check", action="store_true", help="only validate source files")
+    ap.add_argument("--paper", choices=("nexus1", "causalbench"), default="nexus1")
     a = ap.parse_args()
+    if a.paper == "causalbench":
+        if a.check:
+            print("ARXIV BUNDLE SOURCE: OK", validate_causalbench()["title"])
+        else:
+            print("[arxiv] built", build_causalbench(Path(a.out)), "; nothing submitted")
+        return 0
     if a.check:
         meta = validate_source()
         print("ARXIV BUNDLE SOURCE: OK", {"title": meta["title"][:60], "primary": meta["primary_category"],

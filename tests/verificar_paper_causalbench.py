@@ -93,10 +93,94 @@ langs = {p["model"][:5]: p for p in LOCAL["languages"]}
 assert "$p=%.2f$ and $p=%.2f$" % (langs["gemma"]["mcnemar_p"], langs["Llama"]["mcnemar_p"]) in TEX
 assert "in %d and %d of the 400 questions" % tuple(400 - langs[m]["same_option"] for m in ("gemma", "Llama")) in TEX
 
+# ---------------------------------------------------------------- sections added in December 2026
+load = lambda name, folder="benchmark": json.loads((ROOT / folder / (name + "_report.json")).read_text(encoding="utf-8"))
+pc = lambda x: "%.1f" % (100 * x + 1e-9)
+flat = re.sub(r"\s+", " ", TEX).replace("{,}", "").replace("\\%", "%").replace("\\$", "$")
+
+
+def said(*texts):
+    for t in texts:
+        assert t in flat, ("not in the paper", t)
+
+
+def rows_of(label):
+    part = TEX[TEX.index(r"\label{%s}" % label):]
+    return part[:part.index(r"\end{table}")]
+
+
+ext = load("external_audit")
+clad, c2c, flip = ext["cladder"], ext["corr2cause"], ext["causalflip"]
+count = clad["solvers"]["formula chosen by the count of numbers, no graph"]
+want = [clad["solvers"][k]["questions with numbers"] for k in ("last sentence only", "everything except the numbers", "learned from the numbers, no graph", "formula chosen by the count of numbers, no graph")]
+want += [c2c["solvers"][k] for k in ("always no", "claim only", "statements about the pair")]
+want += [flip["structures"][k]["solvers"]["form and event names, unseen events"] for k in ("confounder", "chain", "collider")]
+table = rows_of("tab:external")
+for cell in want:
+    assert "& %s & %s to %s" % (pc(cell["accuracy"]), pc(cell["ci95"][0]), pc(cell["ci95"][1])) in table, cell
+said("%s%% of the CLadder questions that give numbers" % pc(count["questions with numbers"]["accuracy"]), "Of its %d errors" % clad["wrong with numbers"],
+     "The other %d questions" % (clad["n"] - clad["questions with numbers"]), "on all %d is %s%%" % (clad["n"], pc(count["accuracy"])))
+marks = c2c["labels"]
+said("%d of the %d test labels (%s%%)" % (marks["test"]["label wrong under every reading"], c2c["n"], pc(marks["test"]["label wrong under every reading"] / c2c["n"])),
+     "%d of the %d development labels (%s%%)" % (marks["dev"]["label wrong under every reading"], marks["dev"]["n"], pc(marks["dev"]["label wrong under every reading"] / marks["dev"]["n"])),
+     "they are %d and %d" % (marks["test"]["label wrong under the first reading"], marks["dev"]["label wrong under the first reading"]),
+     "about only %d different premises" % marks["test"]["premises"], "from 0 to %.2f without" % c2c["solvers"]["statements about the pair"]["f1"])
+later = c2c["claims that a later letter directly causes an earlier one, true / all"].values()
+assert sum(t for t, _ in later) == 0
+said("in all %d cases" % sum(n for _, n in later))
+reverse = [flip["structures"][k]["solvers"]["official split: reverse the training answer for the same events"]["accuracy"] for k in ("confounder", "chain", "collider")]
+said("scores %s%%, %s%% and %s%%" % tuple(map(pc, reverse)), "at least %s%% of the test" % pc(min(reverse)))
+
+red = load("neural_attack")
+get = lambda t, n, v="v3.1": pc(red[v][t][n]["accuracy"])
+said("it gets %s%% on Track 2 and %s%% on Track 3" % (get("T2", "arrows that touch X or Y"), get("T3", "arrows that touch X or Y")),
+     "give %s%%, and not the 49.4%%" % get("T2", "surface features"), "a bag of words gives %s%% (%s%% in v3)" % (get("T4", "bag of words"), get("T4", "bag of words", "v3")),
+     "two at a time gives %s%%" % get("T3", "whole graph, up to two arrows at a time"), "on %d exams made by" % red["train_exams"], "on %d exams with other seeds" % red["test_exams"])
+
+why = load("reasoning")
+gem, lla = why["gemma-3-4b"], why["llama-3.2-3b"]
+said("Of Gemma's %d right answers on Track 1, only %d rest on" % (gem["T1"]["right"], gem["T1"]["right and supported"]),
+     "Of its %d right answers on Track 3, %d use" % (gem["T3"]["right"], gem["T3"]["right with a false statement"]),
+     "so do %d of Llama's %d" % (lla["T3"]["right with a false statement"], lla["T3"]["right"]),
+     "%d of the %d right answers of Gemma and %d of the %d of Llama" % (gem["T4"]["right with a false statement"], gem["T4"]["right"], lla["T4"]["right with a false statement"], lla["T4"]["right"]))
+
+more, table = load("extended_tracks"), rows_of("tab:beyond")
+for track, solver, words in (("X1", "difference of means", "difference of means"), ("X1", "right set, error rate ignored", "right set, ignoring the errors in the outcome"),
+                             ("X1", "reference: right set, error rate and missing values", "reference: right set, error rate and missing values"),
+                             ("X2", "linear, right set", "linear regression on the right set"), ("X2", "nonlinear, adjusts for everything", "nonlinear regression on every variable"),
+                             ("X2", "reference: nonlinear, right set", "reference: nonlinear regression on the right set"), ("X3", "no experiments", "no experiments"),
+                             ("X3", "random experiments", "two experiments chosen at random"), ("X3", "reference: most uncertain node", "reference: two experiments on the most uncertain variable")):
+    cell = more[track][solver]
+    assert "%s & %d of %d" % (words, cell.get("right", cell.get("exact")), cell["of"]) in table, (track, solver)
+x4 = more["X4"]
+assert pc(x4["neural network, arrows up to k steps"]["accuracy"]) + "\\%" in table and pc(x4["neural network, every arrow alone and in pairs"]["accuracy"]) + "\\%" in table
+
+env = load("agent_envs")
+said("catches %s%%, against %s%% at random" % (env["observer"]["reference: belief and two rounds ahead"]["caught, %"], env["observer"]["random"]["caught, %"]),
+     "in %d of %d games, against %d with equal spacing" % (env["design"]["reference: information per unit of cost"]["both"], env["design"]["random"]["games"], env["design"]["evenly spaced"]["both"]))
+
+real = load("causal_cases", "realworld")
+jobs, dollars = real["jobs"]["estimates"], lambda x: "$%s" % format(round(abs(x)), "d")
+best = jobs["reference: doubly robust, all the covariates"]
+said("a gain of %s" % dollars(real["jobs"]["experiment"]), "a loss of %s" % dollars(jobs["difference of means"]["value"]), "gives %s, and a doubly robust estimate %s"
+     % (dollars(jobs["regression on all the covariates"]["value"]), dollars(best["value"])))
+bias = real["health"]["estimates"]
+said("off by %s points" % pc(bias["difference of means"]["bias"]))
+assert max(abs(v["bias"]) for k, v in bias.items() if "all the covariates" in k) <= 0.0041 and "reduces this to 0.4 or less" in flat
+
+local = load("local_bounds")
+grid = {(r["variables"], r["mean degree"], r["k"]): r for r in local["random graphs"]}
+for n, d in ((10, 2), (20, 2), (50, 2), (50, 3)):
+    assert " & ".join([str(n), str(d)] + [pc(grid[n, d, k]["bound"]) for k in (1, 2, 3)] + [pc(grid[n, d, 1]["always the commoner answer"])]) in rows_of("tab:random"), (n, d)
+sparse = {r["variables"]: 100 * r["open backdoor path"] for r in local["sparse graphs"]}
+said("exists in %.1f%% of the graphs with 50 variables, %.1f%% with 200, %.1f%% with 1000 and %.2f%% with 20000" % (sparse[50], sparse[200], sparse[1000], sparse[20000]))
+
 # The PDF is the one of this text. LaTeX once compiled an old copy without a warning.
 if shutil.which("pdftotext"):
     pdf = subprocess.run(["pdftotext", "-layout", str(PDF), "-"], capture_output=True, text=True, check=True).stdout
     lines = {" ".join(line.replace("\u2013", "--").split()) for line in pdf.splitlines()}
+    for cell in want:
+        assert any(line.endswith("%s %s to %s" % (pc(cell["accuracy"]), pc(cell["ci95"][0]), pc(cell["ci95"][1]))) for line in lines), ("not in the PDF", cell)
     for key, row in rows.items():
         assert " ".join([*key, *row]) in lines, ("not in the PDF", key, row)
 print("PAPER CAUSALBENCH: PASS", len(shown), "audit rows and", len(rows), "model rows")

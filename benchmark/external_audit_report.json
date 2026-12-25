@@ -388,7 +388,9 @@
     }
    }
   },
+  "kind of question read from its wording": 1.0,
   "questions with numbers": 7110,
+  "wrong with numbers": 223,
   "count of numbers by type": {
    "ate": {
     "2": 790,

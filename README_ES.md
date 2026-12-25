@@ -52,6 +52,25 @@ Reemplaza a v3, cuyo Track 3 (ajuste backdoor) se resuelve **100/100** con una r
 - **Primeras corridas: tres modelos abiertos chicos en CPU** (Gemma 3 4B, Qwen3 4B, Llama 3.2 3B, cuantizados a 4 bits). Ninguno supera a las reglas ingenuas en los Tracks 2 y 3. Qwen3 saca 100/100 en el Track 4 y 89/100 en el Track 1, así que conviene leer los puntajes por track. Todas las respuestas y la configuración están en [`benchmark/traces/local_v3_1/`](benchmark/traces/local_v3_1/README.md). No se corrió ningún modelo frontera. Los idiomas se reportan por separado y nunca se mezclan. Los archivos públicos incluyen las respuestas, así que son sets de desarrollo.
 - Detalle, todos los atajos medidos y límites abiertos: [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md).
 
+## Más allá de v3.1 (2026-12-25): otros benchmarks, tracks más difíciles, agentes
+
+Paper: [`preprint/NEXUS-CausalBench_Paper.pdf`](preprint/NEXUS-CausalBench_Paper.pdf). `python scripts/reproduce_paper.py` corre todas las comprobaciones que lo respaldan, sin red, sin claves y sin ningún modelo de lenguaje.
+
+| Qué | Resultado principal | Dónde |
+|---|---|---|
+| Auditoría de tres benchmarks públicos | Un programa que nunca usa el grafo responde bien el 96,9% de las preguntas de CLadder que dan números. En Corr2Cause, 16 de 1.162 etiquetas de test están mal con cualquier lectura. En CausalFlip, lo contrario de la respuesta de entrenamiento acierta en al menos el 99,6% del test | [`benchmark/external_audit.py`](benchmark/external_audit.py) |
+| `causal-audit` | La misma auditoría para cualquier benchmark de opción múltiple, como librería y comando (solo numpy) | [`causal-audit/`](causal-audit/README.md) |
+| Teorema | Grafos que ningún método limitado a *k* pasos alrededor de X e Y puede distinguir, para todo *k* | apéndice del paper; [`benchmark/local_bounds.py`](benchmark/local_bounds.py) |
+| Ataque con redes chicas entrenadas | Respeta las cotas de los Tracks 2 y 3, y aprende el Track 4 (72%), cuyas cuatro estrategias nunca cambian | [`benchmark/neural_attack.py`](benchmark/neural_attack.py) |
+| Pasos escritos por los modelos locales | 17 de los 29 aciertos de Gemma en el Track 3 usan una flecha que no existe | [`benchmark/audit_reasoning.py`](benchmark/audit_reasoning.py) |
+| Tracks X1 a X4 | 5.000 filas con ruido y faltantes; efectos no lineales; descubrimiento con experimentos; grafos de 20 a 50 variables | [`benchmark/extended_tracks.py`](benchmark/extended_tracks.py) |
+| Agentes | Un observador que se adapta, un experimento con costo para diseñar, y una clave de respuestas al alcance, con y sin señales de evaluación | [`benchmark/agent_envs.py`](benchmark/agent_envs.py) |
+| Dos casos reales | Un programa de empleo y uno de testeo de VIH, comparados con sus experimentos aleatorizados | [`realworld/causal_cases.py`](realworld/causal_cases.py) |
+| Inspect AI, lm-eval, HELM | Adaptadores que corren desde un clon; los tres proyectos todavía no los aceptaron | [`integrations/`](integrations/README.md) |
+| Rondas privadas | Un examen nuevo por mes con la clave comprometida de antemano; para arrancar necesita un secreto del repositorio | [`scripts/leaderboard_rounds.py`](scripts/leaderboard_rounds.py) |
+
+**Sin hacer, y sin afirmarlo:** no se evaluó ningún modelo frontera ([calculadora de costo](scripts/frontier_plan.py)), no hay línea de base humana ([protocolo](human_study/PROTOCOL.md)), nadie midió el efecto de entrenar con las 50.000 trazas ([protocolo](release/training/FINETUNING_PROTOCOL.md)) y no hay auditoría externa ([cómo hacer una](AUDIT.md)).
+
 ## NEXUS-CausalBench v2 — "La Prueba Máxima" (5 niveles × 100 ítems)
 
 Archivos: **`benchmark/causal_bench_v3_500.jsonl`** es el **benchmark v3 de cinco tracks**, superado por v3.1 (500 ítems = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; mundos nuevos por semilla, ground truth exacto, abstención, tokens opacos, métricas de calidad de experimentos; examen privado commit-reveal con `benchmark/generar_examen_v3_privado.py`; spec en [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md)). **`benchmark/causal_bench_v2_2_500.jsonl`** es **v2.2 corregido** (Niveles 1–4 de v2.1 + Nivel 5 endurecido de un inhibidor; ver abajo). **`benchmark/causal_bench_v2_1_500.jsonl`** es v2.1 (superado: fuga del token de Nivel 5). **`benchmark/causal_bench_v2_500.jsonl`** es v2.0 legacy congelado. Todos los `*_answer_masked.jsonl` repiten las preguntas de su dev sin respuestas — **NO held-out**; el held-out real usa exámenes privados frescos o mundos SCM v3.

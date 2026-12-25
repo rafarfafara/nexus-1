@@ -155,12 +155,40 @@ def random_bound(n, degree, k, views=400, redraws=101, seed=0):
             "reached": round(sum(reach) / views, 3), "always the commoner answer": round(max(p, 1 - p), 3)}
 
 
+class Parents(dict):
+    """Parents of each node of a random ordered graph, drawn only when a search asks for them."""
+
+    def __init__(self, rng, q):
+        super().__init__()
+        self.rng, self.q = rng, q
+
+    def __missing__(self, v):
+        # The gaps between successes of independent draws are geometric.
+        out, a = set(), -1
+        while True:
+            a += 1 + int(math.log(1 - self.rng.random()) / math.log(1 - self.q))
+            if a >= v:
+                self[v] = out
+                return out
+            out.add(a)
+
+
+def sparse_share(n, degree, draws=20000, seed=0):
+    """Share of random graphs with an open backdoor path, next to the bound n q^2 (1 + q)^(2n) of the appendix."""
+    rng, q, hits = random.Random(seed), degree / (n - 1), 0
+    for _ in range(draws):
+        x, y = sorted(rng.sample(range(n), 2))
+        hits += confounded(Parents(rng, q), x, y)
+    return {"variables": n, "mean degree": degree, "open backdoor path": round(hits / draws, 4), "limit": round(min(1, n * q * q * (1 + q) ** (2 * n)), 4)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", type=Path)
     a = ap.parse_args()
     res = {"construction": [check_construction(k, p) for k in (1, 2, 3, 4) for p in (1, 2, 3)],
-           "random graphs": [random_bound(n, d, k) for n, d in ((10, 2), (20, 2), (50, 2), (50, 3)) for k in (1, 2, 3)]}
+           "random graphs": [random_bound(n, d, k) for n, d in ((10, 2), (20, 2), (50, 2), (50, 3)) for k in (1, 2, 3)],
+           "sparse graphs": [sparse_share(n, 2) for n in (50, 200, 1000, 5000, 20000)]}
     for part in res.values():
         for row in part:
             print(row)

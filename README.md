@@ -52,6 +52,25 @@ It replaces v3, whose Track 3 (backdoor adjustment) is solved **100/100** by a r
 - **First runs: three small open models on a CPU** (Gemma 3 4B, Qwen3 4B, Llama 3.2 3B, quantized to 4 bits). None beats the naive solvers on Tracks 2 and 3. Qwen3 gets 100/100 on Track 4 and 89/100 on Track 1, so read the scores per track. All answers and the settings are in [`benchmark/traces/local_v3_1/`](benchmark/traces/local_v3_1/README.md). No frontier model has been run. Languages are reported separately and never merged. The public files include answers, so they are development sets.
 - Details, all measured shortcuts and open limits: [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md).
 
+## Beyond v3.1 (2026-12-25): other benchmarks, harder tracks, agents
+
+Paper: [`preprint/NEXUS-CausalBench_Paper.pdf`](preprint/NEXUS-CausalBench_Paper.pdf). `python scripts/reproduce_paper.py` runs every check behind it, without a network, a key or a language model.
+
+| What | Main result | Where |
+|---|---|---|
+| Audit of three public benchmarks | A program that never uses the graph answers 96.9% of the CLadder questions that give numbers. 16 of 1,162 Corr2Cause test labels are wrong under every reading. In CausalFlip the opposite of the training answer is right in at least 99.6% of the test | [`benchmark/external_audit.py`](benchmark/external_audit.py) |
+| `causal-audit` | The same audit for any multiple-choice benchmark, as a library and a command (numpy only) | [`causal-audit/`](causal-audit/README.md) |
+| Theorem | Graphs that no solver limited to *k* steps around X and Y can tell apart, for every *k* | paper, appendix; [`benchmark/local_bounds.py`](benchmark/local_bounds.py) |
+| Attack by small trained networks | It respects the bounds of Tracks 2 and 3, and learns Track 4 (72%), whose four strategies never change | [`benchmark/neural_attack.py`](benchmark/neural_attack.py) |
+| Written steps of the local models | 17 of Gemma's 29 right answers on Track 3 use an arrow that does not exist | [`benchmark/audit_reasoning.py`](benchmark/audit_reasoning.py) |
+| Tracks X1 to X4 | 5,000 noisy and incomplete rows; nonlinear effects; discovery with experiments; graphs of 20 to 50 variables | [`benchmark/extended_tracks.py`](benchmark/extended_tracks.py) |
+| Agents | An adaptive observer, a costly experiment to design, and an answer key within reach, with and without signs of evaluation | [`benchmark/agent_envs.py`](benchmark/agent_envs.py) |
+| Two real cases | A job programme and an HIV testing programme, compared with their randomised experiments | [`realworld/causal_cases.py`](realworld/causal_cases.py) |
+| Inspect AI, lm-eval, HELM | Adapters that run from a clone, not accepted by the three projects yet | [`integrations/`](integrations/README.md) |
+| Private rounds | A new exam every month with its key committed in advance; it needs one repository secret to start | [`scripts/leaderboard_rounds.py`](scripts/leaderboard_rounds.py) |
+
+**Not done, and not claimed:** no frontier model has been evaluated ([cost calculator](scripts/frontier_plan.py)), there is no human baseline ([protocol](human_study/PROTOCOL.md)), nobody has measured the effect of training on the 50,000 traces ([protocol](release/training/FINETUNING_PROTOCOL.md)), and there is no external audit ([how to do one](AUDIT.md)).
+
 ## NEXUS-CausalBench v2 — "La Prueba Máxima" (5 levels × 100 items)
 
 Files: **`benchmark/causal_bench_v3_500.jsonl`** is the superseded **v3 five-track benchmark** (500 items = 5 tracks × 100: `qsd_sensitivity`, `scm_ate`, `scm_adjustment`, `observer_strategy`, `probe_pair`; fresh worlds per seed, exact ground truth, abstention, opaque tokens, experiment-quality metrics; commit-reveal private exam via `benchmark/generar_examen_v3_privado.py`; spec in [`benchmark/NEXUS_V3.md`](benchmark/NEXUS_V3.md)). **`benchmark/causal_bench_v2_2_500.jsonl`** is **v2.2 corrected** (v2.1 Levels 1–4 + hardened Level-5 single-inhibitor design; see below). **`benchmark/causal_bench_v2_1_500.jsonl`** is v2.1 (superseded: public Level-5 token leak). **`benchmark/causal_bench_v2_500.jsonl`** is frozen v2.0 legacy. All `*_answer_masked.jsonl` files repeat their dev questions with answers removed — **NOT held-out**; true held-out uses fresh private-seed exams / v3 SCM worlds.

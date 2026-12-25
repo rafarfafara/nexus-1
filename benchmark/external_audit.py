@@ -53,6 +53,16 @@ KINDS = ("through", "disregard the mediation", "instead of", "overall", "observi
          "does it mean", "does the chance")
 
 
+WORDING = (("nde", r"^If we disregard the mediation"), ("collider_bias", r"^If we look at .*does it mean"), ("exp_away", r"^If we look at .*does the chance"),
+           ("ett", r"^For .*would it be"), ("correlation", r"^Is the chance of .*when observing"), ("marginal", r"^Is .*overall\?$"),
+           ("nie", r"^Does .* through "), ("ate", r"^Will .* the chance of"), ("backadj", r"^To understand how"), ("det-counterfactual", r"^Would "))
+
+
+def kind_of_question(ask):
+    """The kind is read from the wording of the last sentence, not from the metadata of the data set."""
+    return next((kind for kind, words in WORDING if re.search(words, ask)), None)
+
+
 def cladder_items(folder):
     out = []
     for r in rows(Path(folder) / "full_v1.5_default.csv"):
@@ -83,7 +93,7 @@ def by_count(it):
     It never sees the arrows. The statements always come in the same order, so the count is
     enough to know which conditional probabilities they are.
     """
-    n, kind = [x / 100 for x in it["numbers"]], it["type"]
+    n, kind = [x / 100 for x in it["numbers"]], kind_of_question(it["ask"])
     if kind == "marginal":
         return n[0] * n[2] + (1 - n[0]) * n[1] - 0.5
     if kind == "correlation":
@@ -134,7 +144,8 @@ def audit_cladder(folder):
     last["by type"] = {t: r for t, r in last["by type"].items() if t not in ("backadj", "det-counterfactual")}
     last["accuracy"], last["ci95"] = round(float(exact.mean()), 4), ca.interval(exact, [it["group"] for it in items])
     return {"n": len(items), "chance": 0.5, "groups": "story, held out", "solvers": res,
-            "questions with numbers": sum(asks), "count of numbers by type": {t: dict(sorted(collections.Counter(
+            "kind of question read from its wording": round(float(np.mean([kind_of_question(it["ask"]) == it["type"] for it in items])), 4),
+            "questions with numbers": sum(asks), "wrong with numbers": int(sum(asks) - last["questions with numbers"]["accuracy"] * sum(asks) + 0.5), "count of numbers by type": {t: dict(sorted(collections.Counter(
                 len(it["numbers"]) for it in items if it["type"] == t).items())) for t in kinds}}
 
 

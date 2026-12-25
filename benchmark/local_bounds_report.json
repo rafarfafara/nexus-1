@@ -194,5 +194,37 @@
    "reached": 0.996,
    "always the commoner answer": 0.765
   }
+ ],
+ "sparse graphs": [
+  {
+   "variables": 50,
+   "mean degree": 2,
+   "open backdoor path": 0.0891,
+   "limit": 1
+  },
+  {
+   "variables": 200,
+   "mean degree": 2,
+   "open backdoor path": 0.0298,
+   "limit": 1
+  },
+  {
+   "variables": 1000,
+   "mean degree": 2,
+   "open backdoor path": 0.0063,
+   "limit": 0.2188
+  },
+  {
+   "variables": 5000,
+   "mean degree": 2,
+   "open backdoor path": 0.0016,
+   "limit": 0.0437
+  },
+  {
+   "variables": 20000,
+   "mean degree": 2,
+   "open backdoor path": 0.0004,
+   "limit": 0.0109
+  }
  ]
 }

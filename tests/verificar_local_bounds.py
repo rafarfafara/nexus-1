@@ -23,4 +23,8 @@ for _ in range(400):
 assert min(seen) > 50
 again = lb.random_bound(20, 2, 1)
 assert again in rep["random graphs"] and again["always the commoner answer"] <= again["reached"] <= again["bound"]
+few = [lb.sparse_share(n, 2, 4000) for n in (50, 1000)]
+assert few[0]["open backdoor path"] > 5 * few[1]["open backdoor path"] and all(f["open backdoor path"] <= f["limit"] for f in few + rep["sparse graphs"])
+plain = sum(lb.confounded([{a for a in range(b) if rng.random() < 2 / 49} for b in range(50)], *sorted(rng.sample(range(50), 2))) for _ in range(4000)) / 4000
+assert abs(plain - few[0]["open backdoor path"]) < 0.02  # drawing parents on demand changes nothing
 print("LOCAL BOUNDS: PASS", len(rep["construction"]), "constructions,", seen, "graphs without and with confounding")

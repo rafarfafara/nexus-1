@@ -1,10 +1,10 @@
 # arXiv submission checklist — NEXUS-1 v1.1
 
-**Two manuscripts (2026-12-23).**
+**Two manuscripts (2026-12-25).**
 
 | Manuscript | Source | Use |
 |---|---|---|
-| *Exact Answers Are Not Enough: Auditing Shortcuts in a Causal Reasoning Benchmark* (6 pages) | `preprint/causalbench.tex`, `preprint/NEXUS-CausalBench_Paper.pdf`, abstract in `causalbench_abstract.txt` | **Recommended submission.** One claim, reproducible without any model. Upload the single `.tex`. Suggested category cs.CL, cross-list cs.AI and cs.LG. `tests/verificar_paper_causalbench.py` ties its numbers to the audit |
+| *Exact Answers Are Not Enough: Auditing Shortcuts in Causal Reasoning Benchmarks* (14 pages) | `preprint/causalbench.tex`, `preprint/NEXUS-CausalBench_Paper.pdf`, abstract in `causalbench_abstract.txt` | **Recommended submission.** One claim, reproducible without any model. Run `python scripts/build_arxiv_bundle.py --paper causalbench` and upload `release/arxiv_submission/causalbench_arxiv.tar.gz`: one `.tex` file and the reports as ancillary files. Title, comments and categories are in `causalbench_metadata.json`. Suggested category cs.CL, cross-list cs.AI and cs.LG. `tests/verificar_paper_causalbench.py` ties its numbers to the audit |
 | *NEXUS-1* technical report | `preprint/nexus1.tex` | Describes the whole project. The rest of this file is about it |
 
 Before submitting, the author should read the whole text, check that the statement on the use of AI tools is accurate, and confirm that every reference supports the sentence that cites it.

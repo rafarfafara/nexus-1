@@ -66,14 +66,16 @@ premise = ("Suppose there is a closed system of 4 variables, A, B, C and D. All 
 graphs = xa.equivalent_graphs(*xa.independences(premise))
 assert len(graphs) > 1 and all(all(xa.readings("has_collider", up, "A", "B")) for up in graphs)
 
-# The solver of CLadder reads the numbers, the kind of question and its direction. Nothing else.
-item = {"type": "ate", "numbers": [26.0, 76.0], "sign": 1}
-assert xa.by_count(item) == 0.5 and xa.by_count({**item, "type": "ett"}) == -0.5
-assert abs(xa.by_count({"type": "ate", "numbers": [23, 57, 43, 79, 17], "sign": 1}) - (0.83 * 0.34 + 0.17 * 0.36)) < 1e-9
-assert xa.by_count({"type": "backadj", "numbers": [], "sign": 1}) is None
+# The solver of CLadder reads the numbers and the last sentence. Nothing else.
+item = {"numbers": [26.0, 76.0], "ask": "Will zuph increase the chance of glimx?"}
+assert xa.by_count(item) == 0.5
+assert xa.by_count({**item, "ask": "For those who are zuph, would it be more likely to see glimx if the individual was not zuph?"}) == -0.5
+assert abs(xa.by_count({**item, "numbers": [23, 57, 43, 79, 17]}) - (0.83 * 0.34 + 0.17 * 0.36)) < 1e-9
+assert xa.by_count({"numbers": [], "ask": "To understand how a affects b, is it more correct to use the Method 1 than Method 2?"}) is None
 
 rep = json.loads(xa.REPORT.read_text(encoding="utf-8"))
 assert set(rep) == set(xa.AUDITS)
+assert rep["cladder"]["kind of question read from its wording"] == 1.0
 assert rep["cladder"]["solvers"]["formula chosen by the count of numbers, no graph"]["questions with numbers"]["accuracy"] > 0.95
 assert rep["corr2cause"]["labels"]["test"] == {"n": 1162, "premises": 21, "label wrong under every reading": 16, "label wrong under the first reading": 44}
 for s in rep["causalflip"]["structures"].values():

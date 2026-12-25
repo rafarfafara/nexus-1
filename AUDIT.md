@@ -16,7 +16,7 @@ and their tools. This page is for anyone who wants to check the claims without t
 
 ## How
 1. Clone the repository at a commit that you choose, and write its hash down.
-2. `python scripts/reproduce_paper.py --json my_report.json` runs every check behind the paper (about two minutes on four cores, no network and no key).
+2. `python scripts/reproduce_paper.py --json my_report.json` runs every check behind the paper (about two minutes on four cores, no network and no key; it needs numpy and Rust's `cargo`).
 3. Generate exams with your own seed: `python benchmark/generar_examen_v3_privado.py --secret-seed N --lang en`.
 4. Write your own attack. `causal-audit/` is a starting point, and using something else is better.
 5. For the external benchmarks, download the data yourself from the sources listed in `benchmark/external_audit.py`.

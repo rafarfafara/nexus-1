@@ -2,7 +2,8 @@
 
   python scripts/reproduce_paper.py [--json report.json] [--jobs 4]
 
-A check that needs something extra (LaTeX's pdftotext, the Rust core) says so in its own output. The report
+It needs Python 3.10 or later, numpy, and Rust's cargo: one check uses the Rust core, which is built here the
+first time (it has no dependencies). With pdftotext installed, the PDF is checked too. The report
 records the commit, the machine, and the last line of each check. It is meant to be attached to an audit (AUDIT.md).
 """
 import argparse
@@ -11,6 +12,7 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -24,6 +26,17 @@ CHECKS = {
     "extended tracks and agents": "tests/verificar_extended_tracks.py", "games of the local models": "tests/verificar_agent_traces.py", "written reasoning": "tests/verificar_reasoning_audit.py",
     "real cases": "tests/verificar_causal_cases.py", "private rounds": "tests/verificar_rounds.py", "integrations": "tests/verificar_integrations.py",
     "figures quoted in the paper": "tests/verificar_paper_causalbench.py"}
+
+
+def build_core():
+    lib = ROOT / "nexus-core" / "target" / "release" / {"win32": "nexus_core.dll", "darwin": "libnexus_core.dylib"}.get(sys.platform, "libnexus_core.so")
+    if lib.exists():
+        return
+    if not shutil.which("cargo"):
+        print("cargo is not installed: the check of the answer reader will fail")
+        return
+    print("Building the Rust core once, without network...", flush=True)
+    subprocess.run(["cargo", "build", "--release", "--offline", "--quiet", "--manifest-path", str(ROOT / "nexus-core" / "Cargo.toml")], check=True)
 
 
 def run(job):
@@ -40,6 +53,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     a = ap.parse_args()
     git = lambda *c: subprocess.run(["git", *c], cwd=ROOT, capture_output=True, text=True).stdout.strip()  # noqa: E731
+    build_core()
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as pool:
         checks = {}
         for name, r in pool.map(run, CHECKS.items()):

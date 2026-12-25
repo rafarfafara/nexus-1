@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "causal-audit"
+name = "nexus-causal-audit"
 version = "0.1.0"
 description = "Find how much of a multiple-choice benchmark can be answered without the reasoning it claims to test"
 readme = "README.md"

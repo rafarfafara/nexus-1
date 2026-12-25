@@ -5,7 +5,7 @@ test? `causal-audit` runs solvers that see only part of each question, on items 
 trained on. It needs `numpy` and no language model, and takes seconds to a minute on a laptop.
 
 ```bash
-pip install ./causal-audit        # from a clone of the repository; not on PyPI yet
+pip install ./causal-audit        # from a clone. Not on PyPI yet; "causal-audit" there is another project
 causal-audit my_benchmark.jsonl --group story
 causal-audit test.csv --train train.csv --question prompt --answer label
 ```

@@ -4,6 +4,8 @@
 [![Benchmark: 500 items](https://img.shields.io/badge/NEXUS--CausalBench%20v2-500%20items%20%C2%B7%2075%20canaries-7c3aed)](benchmark/causal_bench_v2_500.jsonl)
 [![Tests: 274 OK](https://img.shields.io/badge/tests-274%20OK-brightgreen)](tests/)
 
+> **A program that never reads the causal graph answers 96.9% of CLadder's numerical questions.** It reads what kind of question is asked, counts the numbers given, and applies the formula for that count (7,110 of 10,112 questions have numbers; 83.0% over all of them with a coin for the rest). It builds on [Clarke et al.](https://arxiv.org/abs/2610.38100), who showed that CLadder has generator regularities. [Paper](preprint/NEXUS-CausalBench_Paper.pdf) · [reproduce](scripts/reproduce_paper.py) · [code](benchmark/external_audit.py)
+
 # NEXUS-1
 
 **English** · [Leer en Español](README_ES.md)

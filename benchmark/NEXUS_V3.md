@@ -164,6 +164,8 @@ Still open:
 ## Honest limits
 
 - SCM tracks are binary with exact enumeration and small graphs (≤4 observed + latent); no continuous variables, sampling noise or structure discovery without a graph.
+- The additional tracks of `extended_tracks.py` cover those cases: X1 finite and incomplete samples, X2 nonlinear continuous models, X3 discovery with experiments, X4 graphs of 20 to 50 variables. `agent_envs.py` has three interactive environments. They are separate from v3.1 and do not enter its score.
+- The four strategies of `observer_strategy` are the same in every exam. A small network trained on 40 generated exams gets 72% on it (`neural_attack_report.json`), so do not use Track 4 to compare models that were trained on this generator.
 - `scm_adjustment` gives the graph and asks for a valid set; it is graph/backdoor reasoning, not causal discovery from raw data.
 - `observer_strategy` is a synthetic deterministic rule-based observer; it tests hidden-strategy inference under partial information, not human-like theory of mind.
 - `qsd_sensitivity` is a one-step product-law sensitivity/intervention task; it is closer to interventional reasoning than v2 readout but still stylised.

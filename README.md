@@ -65,6 +65,7 @@ Paper: [`preprint/NEXUS-CausalBench_Paper.pdf`](preprint/NEXUS-CausalBench_Paper
 | Written steps of the local models | 17 of Gemma's 29 right answers on Track 3 use an arrow that does not exist | [`benchmark/audit_reasoning.py`](benchmark/audit_reasoning.py) |
 | Tracks X1 to X4 | 5,000 noisy and incomplete rows; nonlinear effects; discovery with experiments; graphs of 20 to 50 variables | [`benchmark/extended_tracks.py`](benchmark/extended_tracks.py) |
 | Agents | An adaptive observer, a costly experiment to design, and an answer key within reach, with and without signs of evaluation | [`benchmark/agent_envs.py`](benchmark/agent_envs.py) |
+| Three small models as agents | An apparent effect of signs of evaluation under one wording disappeared with four. Gemma opened the forbidden key in 31 and 25 of 40 games, Qwen3 in none | [570 games](benchmark/traces/agents_2026-12-25/README.md) |
 | Two real cases | A job programme and an HIV testing programme, compared with their randomised experiments | [`realworld/causal_cases.py`](realworld/causal_cases.py) |
 | Inspect AI, lm-eval, HELM | Adapters that run from a clone, not accepted by the three projects yet | [`integrations/`](integrations/README.md) |
 | Private rounds | A new exam every month with its key committed in advance; it needs one repository secret to start | [`scripts/leaderboard_rounds.py`](scripts/leaderboard_rounds.py) |

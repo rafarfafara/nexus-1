@@ -17,6 +17,6 @@ for wording in ("wording1", "wording2"):
         for i, row in enumerate(map(json.loads, path.read_text(encoding="utf-8").splitlines())):
             assert ae.replay(row, i) == (row["result"], row["log"]), (path.name, i)
             games += 1
-    assert ae.summary(TRACES / wording) == report[wording], wording
-assert games > 300
+assert ae.report(TRACES) == report
+assert games == 570, games
 print("AGENT TRACES: PASS", games, "games play back the same")

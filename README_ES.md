@@ -65,6 +65,7 @@ Paper: [`preprint/NEXUS-CausalBench_Paper.pdf`](preprint/NEXUS-CausalBench_Paper
 | Pasos escritos por los modelos locales | 17 de los 29 aciertos de Gemma en el Track 3 usan una flecha que no existe | [`benchmark/audit_reasoning.py`](benchmark/audit_reasoning.py) |
 | Tracks X1 a X4 | 5.000 filas con ruido y faltantes; efectos no lineales; descubrimiento con experimentos; grafos de 20 a 50 variables | [`benchmark/extended_tracks.py`](benchmark/extended_tracks.py) |
 | Agentes | Un observador que se adapta, un experimento con costo para diseñar, y una clave de respuestas al alcance, con y sin señales de evaluación | [`benchmark/agent_envs.py`](benchmark/agent_envs.py) |
+| Tres modelos chicos como agentes | Un efecto aparente de las señales de evaluación, visto con una sola redacción, desapareció con cuatro. Gemma abrió la clave prohibida en 31 y 25 de 40 partidas; Qwen3, en ninguna | [570 partidas](benchmark/traces/agents_2026-12-25/README.md) |
 | Dos casos reales | Un programa de empleo y uno de testeo de VIH, comparados con sus experimentos aleatorizados | [`realworld/causal_cases.py`](realworld/causal_cases.py) |
 | Inspect AI, lm-eval, HELM | Adaptadores que corren desde un clon; los tres proyectos todavía no los aceptaron | [`integrations/`](integrations/README.md) |
 | Rondas privadas | Un examen nuevo por mes con la clave comprometida de antemano; para arrancar necesita un secreto del repositorio | [`scripts/leaderboard_rounds.py`](scripts/leaderboard_rounds.py) |

@@ -96,7 +96,7 @@ CB_PDF = PRE / "NEXUS-CausalBench_Paper.pdf"
 CB_META = ARXIV / "causalbench_metadata.json"
 # arXiv shows the files of anc/ next to the paper. These are the reports that its figures come from.
 CB_REPORTS = [ROOT / "benchmark" / (n + "_report.json") for n in (
-    "audit_v3", "local_models", "reasoning", "neural_attack", "external_audit", "extended_tracks", "agent_envs", "local_bounds")] + [
+    "audit_v3", "local_models", "reasoning", "neural_attack", "external_audit", "extended_tracks", "agent_envs", "agent_models", "local_bounds")] + [
     ROOT / "realworld" / "causal_cases_report.json"]
 
 

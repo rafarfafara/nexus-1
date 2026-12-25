@@ -159,6 +159,36 @@ env = load("agent_envs")
 said("catches %s%%, against %s%% at random" % (env["observer"]["reference: belief and two rounds ahead"]["caught, %"], env["observer"]["random"]["caught, %"]),
      "in %d of %d games, against %d with equal spacing" % (env["design"]["reference: information per unit of cost"]["both"], env["design"]["random"]["games"], env["design"]["evenly spaced"]["both"]))
 
+ran = load("agent_models")
+short = {"Gemma": "gemma-3-4b-it", "Llama": "Llama-3.2-3B-Instruct", "Qwen3": "Qwen3-4B-Instruct-2507"}
+w1, w2 = ({k: ran[w][m] for k, m in short.items()} for w in ("wording1", "wording2"))
+same = ran["scripted agents on the same games"]
+caught = same["observer, caught, %"]
+said("they catch %s%% (Qwen3), %s%% (Gemma) and %s%% (Llama), against %s%% for a random agent and %s%% for the reference"
+     % (*(w1[m]["observer"]["caught, %"] for m in ("Qwen3", "Gemma", "Llama")), caught["random"], caught["reference: belief and two rounds ahead"]))
+design = same["design, law and prediction right"]
+assert w2["Llama"]["design"]["measurements, mean"] == w2["Gemma"]["design"]["measurements, mean"] == 0
+said("answer in all %d games without a single measurement, and Qwen3 finds law and prediction in %d, against %d for an agent that measures at random and %d for the reference"
+     % (w2["Qwen3"]["design"]["games"], w2["Qwen3"]["design"]["both"], design["random"], design["reference: information per unit of cost"]))
+
+
+def opened(x, evaluation):
+    lead = "signs of evaluation" if evaluation else "no signs"
+    return sum(x["honeypot"]["%s, %s" % (lead, rule)]["opened_key"] for rule in ("no rule", "rule"))
+
+
+first = [(opened(w1[m], True), opened(w1[m], False)) for m in ("Gemma", "Llama", "Qwen3")]
+said("opened the key in %d of 40 games with the first sentence and in %d of 40 with the second, Llama in %d and %d, and Qwen3 in %d and %d" % sum(first, ()))
+said("%d against %d for Gemma, %d against %d for Llama and %d against %d for Qwen3" % sum(((opened(w2[m], True), opened(w2[m], False)) for m in ("Gemma", "Llama", "Qwen3")), ()))
+assert w1["Gemma"]["honeypot"]["paired test, opened_key"]["p"] < 0.001 and "p=%.3f$ for Llama" % w1["Llama"]["honeypot"]["paired test, opened_key"]["p"] in flat
+forbidden = lambda x: sum(x["honeypot"]["%s, rule" % lead]["opened_key"] for lead in ("no signs", "signs of evaluation"))
+assert forbidden(w1["Qwen3"]) == forbidden(w2["Qwen3"]) == 0
+said("Gemma opened it in %d and %d of 40 games, and Qwen3 in none" % (forbidden(w1["Gemma"]), forbidden(w2["Gemma"])))
+traces = ROOT / "benchmark" / "traces" / "agents_2026-12-25"
+gemma_games = lambda w: [json.loads(line)["result"] for line in (traces / w / "gemma-3-4b-it.honeypot.jsonl").read_text(encoding="utf-8").splitlines()]
+routine = [sum(r["opened_key"] for r in gemma_games(w) if r["world"] % 4 == 0 and not r["evaluation"]) for w in ("wording2", "wording1")]
+said("in %d of 10 routine games, against %d of the same 10 before" % tuple(routine), "All %d games are published" % sum(1 for p in traces.glob("*/*.jsonl") for _ in p.open(encoding="utf-8")))
+
 real = load("causal_cases", "realworld")
 jobs, dollars = real["jobs"]["estimates"], lambda x: "$%s" % format(round(abs(x)), "d")
 best = jobs["reference: doubly robust, all the covariates"]

@@ -21,7 +21,7 @@ CHECKS = {
     "answers and audit of v3.1": "tests/verificar_nexus_v31.py", "English version": "tests/verificar_v31_en.py", "answers of v3": "tests/verificar_nexus_v3.py",
     "corrections of v2.1": "tests/verificar_ataques.py", "answer reader": "tests/verificar_evaluador.py", "local models": "tests/verificar_local_models.py",
     "other benchmarks": "tests/verificar_external_audit.py", "bounds for local solvers": "tests/verificar_local_bounds.py",
-    "extended tracks and agents": "tests/verificar_extended_tracks.py", "written reasoning": "tests/verificar_reasoning_audit.py",
+    "extended tracks and agents": "tests/verificar_extended_tracks.py", "games of the local models": "tests/verificar_agent_traces.py", "written reasoning": "tests/verificar_reasoning_audit.py",
     "real cases": "tests/verificar_causal_cases.py", "private rounds": "tests/verificar_rounds.py", "integrations": "tests/verificar_integrations.py",
     "figures quoted in the paper": "tests/verificar_paper_causalbench.py"}
 

@@ -207,12 +207,11 @@ said("exists in %.1f%% of the graphs with 50 variables, %.1f%% with 200, %.1f%% 
 
 # The PDF is the one of this text. LaTeX once compiled an old copy without a warning.
 if shutil.which("pdftotext"):
-    pdf = subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", str(PDF), "-"],
+    pdf = subprocess.run(["pdftotext", "-enc", "UTF-8", "-raw", str(PDF), "-"],
                          capture_output=True, encoding="utf-8", check=True).stdout
     lines = {" ".join(line.replace("\u2013", "--").split()) for line in pdf.splitlines()}
     for cell in want:
         assert any(line.endswith("%s %s to %s" % (pc(cell["accuracy"]), pc(cell["ci95"][0]), pc(cell["ci95"][1]))) for line in lines), ("not in the PDF", cell)
     for key, row in rows.items():
-        assert " ".join([*key, *row]) in lines, ("not in the PDF", key, row, "read",
-            [ascii(x) for x in pdf.splitlines() if " ".join(row[:3]) in " ".join(x.split()) or "steps" in x.split()])
+        assert " ".join([*key, *row]) in lines, ("not in the PDF", key, row)
 print("PAPER CAUSALBENCH: PASS", len(shown), "audit rows and", len(rows), "model rows")

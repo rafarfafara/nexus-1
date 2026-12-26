@@ -207,7 +207,8 @@ said("exists in %.1f%% of the graphs with 50 variables, %.1f%% with 200, %.1f%% 
 
 # The PDF is the one of this text. LaTeX once compiled an old copy without a warning.
 if shutil.which("pdftotext"):
-    pdf = subprocess.run(["pdftotext", "-layout", str(PDF), "-"], capture_output=True, text=True, check=True).stdout
+    pdf = subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", str(PDF), "-"],
+                         capture_output=True, encoding="utf-8", check=True).stdout
     lines = {" ".join(line.replace("\u2013", "--").split()) for line in pdf.splitlines()}
     for cell in want:
         assert any(line.endswith("%s %s to %s" % (pc(cell["accuracy"]), pc(cell["ci95"][0]), pc(cell["ci95"][1]))) for line in lines), ("not in the PDF", cell)

@@ -214,5 +214,5 @@ if shutil.which("pdftotext"):
         assert any(line.endswith("%s %s to %s" % (pc(cell["accuracy"]), pc(cell["ci95"][0]), pc(cell["ci95"][1]))) for line in lines), ("not in the PDF", cell)
     for key, row in rows.items():
         assert " ".join([*key, *row]) in lines, ("not in the PDF", key, row, "read",
-            [ascii(x) for x in lines if x.startswith(" ".join(key))])
+            [ascii(x) for x in pdf.splitlines() if " ".join(row[:3]) in " ".join(x.split()) or "steps" in x.split()])
 print("PAPER CAUSALBENCH: PASS", len(shown), "audit rows and", len(rows), "model rows")

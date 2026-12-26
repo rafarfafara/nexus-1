@@ -1,0 +1,333 @@
+{
+ "train_exams": 40,
+ "test_exams": 8,
+ "chance": 0.25,
+ "v3": {
+  "T1": {
+   "options only": {
+    "accuracy": 0.24,
+    "ci95": [
+     0.2125,
+     0.2675
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.22,
+     0.28
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.2487,
+    "ci95": [
+     0.2187,
+     0.2775
+    ],
+    "n": 800
+   }
+  },
+  "T2": {
+   "options only": {
+    "accuracy": 0.3513,
+    "ci95": [
+     0.32,
+     0.3825
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.7412,
+    "ci95": [
+     0.7113,
+     0.77
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.5938,
+    "ci95": [
+     0.5575,
+     0.6275
+    ],
+    "n": 800
+   },
+   "arrows that touch X or Y": {
+    "accuracy": 0.7412,
+    "ci95": [
+     0.7113,
+     0.77
+    ],
+    "n": 800
+   },
+   "whole graph, up to two arrows at a time": {
+    "accuracy": 0.7412,
+    "ci95": [
+     0.7113,
+     0.77
+    ],
+    "n": 800
+   }
+  },
+  "T3": {
+   "options only": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.2225,
+     0.2787
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 800
+   },
+   "arrows that touch X or Y": {
+    "accuracy": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 800
+   },
+   "whole graph, up to two arrows at a time": {
+    "accuracy": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 800
+   }
+  },
+  "T4": {
+   "options only": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.2187,
+     0.28
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.6338,
+    "ci95": [
+     0.5988,
+     0.6688
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.9575,
+    "ci95": [
+     0.9437,
+     0.9712
+    ],
+    "n": 800
+   }
+  },
+  "T5": {
+   "options only": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.22,
+     0.2812
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.22,
+     0.2812
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.3563,
+    "ci95": [
+     0.325,
+     0.3887
+    ],
+    "n": 800
+   }
+  }
+ },
+ "v3.1": {
+  "T1": {
+   "options only": {
+    "accuracy": 0.24,
+    "ci95": [
+     0.21,
+     0.2688
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.2175,
+     0.28
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.2462,
+    "ci95": [
+     0.2137,
+     0.2763
+    ],
+    "n": 800
+   }
+  },
+  "T2": {
+   "options only": {
+    "accuracy": 0.235,
+    "ci95": [
+     0.205,
+     0.2662
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.6887,
+    "ci95": [
+     0.6562,
+     0.7212
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.2787,
+    "ci95": [
+     0.2475,
+     0.31
+    ],
+    "n": 800
+   },
+   "arrows that touch X or Y": {
+    "accuracy": 0.4875,
+    "ci95": [
+     0.4512,
+     0.52
+    ],
+    "n": 800
+   },
+   "whole graph, up to two arrows at a time": {
+    "accuracy": 0.6875,
+    "ci95": [
+     0.6562,
+     0.7175
+    ],
+    "n": 800
+   }
+  },
+  "T3": {
+   "options only": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.2188,
+     0.2787
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.31,
+    "ci95": [
+     0.2787,
+     0.3412
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.4775,
+    "ci95": [
+     0.4425,
+     0.5112
+    ],
+    "n": 800
+   },
+   "arrows that touch X or Y": {
+    "accuracy": 0.31,
+    "ci95": [
+     0.28,
+     0.3425
+    ],
+    "n": 800
+   },
+   "whole graph, up to two arrows at a time": {
+    "accuracy": 0.9163,
+    "ci95": [
+     0.8962,
+     0.9337
+    ],
+    "n": 800
+   }
+  },
+  "T4": {
+   "options only": {
+    "accuracy": 0.2462,
+    "ci95": [
+     0.22,
+     0.2787
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.3775,
+    "ci95": [
+     0.345,
+     0.41
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.72,
+    "ci95": [
+     0.6912,
+     0.7512
+    ],
+    "n": 800
+   }
+  },
+  "T5": {
+   "options only": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.22,
+     0.2787
+    ],
+    "n": 800
+   },
+   "surface features": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.22,
+     0.2787
+    ],
+    "n": 800
+   },
+   "bag of words": {
+    "accuracy": 0.25,
+    "ci95": [
+     0.2175,
+     0.28
+    ],
+    "n": 800
+   }
+  }
+ }
+}

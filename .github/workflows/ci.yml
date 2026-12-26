@@ -11,8 +11,12 @@ permissions:
 
 jobs:
   verifiers:
-    name: Static audit + verifier suite
-    runs-on: windows-latest
+    name: Static audit + verifier suite (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -26,8 +30,8 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - name: Install Python dependencies
-        run: python -m pip install --upgrade pip setuptools wheel numpy
-      - name: Build nexus-core native DLL
+        run: python -m pip install --upgrade pip setuptools wheel numpy pypdf
+      - name: Build nexus-core native library
         run: cargo build --release --manifest-path nexus-core/Cargo.toml
       - name: Pre-release static audit
         run: python scripts/pre_release_check.py --no-suite
@@ -50,8 +54,12 @@ jobs:
         run: python scripts/build_wasm.py --check
 
   unittest-core:
-    name: Historical unittest suite
-    runs-on: windows-latest
+    name: Historical unittest suite (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

@@ -132,8 +132,22 @@ def verify_submission(sub_dir: Path, bench_path: Path, expected_sha: str | None 
             fail("correct field mismatch for %s (got=%r expected=%r)" % (tid, got, r.get("answer")))
         if got is not None and got not in (r.get("choices") or []):
             fail("got is not one of the item choices for %s" % tid)
+        # `got` is written by the submitter: it must follow from the raw response.
+        raw = run_evals.ModelText.of(t.get("raw_response"), t.get("finish_reason"))
+        parsed_ex = run_evals.read_answer(raw, r.get("choices") or [])
+        parsed = parsed_ex["answer"]
+        if parsed != got:
+            fail("got does not follow from raw_response for %s (got=%r parsed=%r)" % (tid, got, parsed))
         tt = dict(t)
         tt["correct"] = correct
+        # Statuses and probe metrics reach the leaderboard: recompute them too.
+        tt["answer_status"] = "truncated" if t.get("answer_status") == "truncated" and got is None else parsed_ex["status"]
+        tt.update(run_evals.item_cause(r))
+        if int(r.get("nivel", 0)) == 5:
+            try:
+                run_evals.replay_probes(r, t)
+            except ValueError as exc:
+                fail("probes of %s cannot be reproduced: %s" % (tid, exc))
         verified.append(tt)
     if seen != set(by_id):
         fail("traces do not cover all 500 benchmark ids")
@@ -191,7 +205,8 @@ def main() -> int:
     lb_path = Path(a.leaderboard)
     allowed_benches = {p.name: p for p in (
         BENCH_DIR / "causal_bench_v2_500.jsonl", BENCH_DIR / "causal_bench_v2_1_500.jsonl",
-        BENCH_DIR / "causal_bench_v2_2_500.jsonl", BENCH_DIR / "causal_bench_v3_500.jsonl") if p.exists()}
+        BENCH_DIR / "causal_bench_v2_2_500.jsonl", BENCH_DIR / "causal_bench_v3_500.jsonl",
+        BENCH_DIR / "causal_bench_v3_1_500.jsonl", BENCH_DIR / "causal_bench_v3_1_en_500.jsonl") if p.exists()}
 
     def expected_sha_for(section: str):
         if not lb_path.exists():
@@ -224,7 +239,7 @@ def main() -> int:
                     fail("unknown benchmark %r (allowed: %s)" % (declared, ", ".join(sorted(allowed_benches))))
                 bench_path = allowed_benches[declared]
             else:
-                bench_path = Path(a.bench) if a.bench else (BENCH_DIR / "causal_bench_v3_500.jsonl")
+                bench_path = Path(a.bench) if a.bench else run_evals.BENCH_V31
             section = a.section or run_evals.leaderboard_section_for_bench(bench_path)
             md_path = Path(a.md) if a.md else run_evals.default_md_for_section(section)
             expected_sha = expected_sha_for(section)

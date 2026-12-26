@@ -20,7 +20,7 @@ SEED = 918273645
 tmp = Path(tempfile.mkdtemp(prefix="nexus_scm_exam_"))
 exam1, key1, rep1 = tmp / "exam.jsonl", tmp / "key.json", tmp / "report.json"
 r = subprocess.run([sys.executable, str(B / "generar_examen_scm_privado.py"),
-                    "--secret-seed", str(SEED), "--n", "24",
+                    "--allow-weak-seed", "--secret-seed", str(SEED), "--n", "24",
                     "--out", str(exam1), "--key-out", str(key1), "--report", str(rep1),
                     "--assert-fresh"], cwd=str(ROOT), capture_output=True, text=True,
                    encoding="utf-8", errors="replace")
@@ -50,14 +50,14 @@ assert any(not row["identifiable"] for row in rows)
 assert any(row["identifiable"] for row in rows)
 # Determinismo: misma semilla -> mismo examen/clave; semilla distinta -> distinto examen.
 r2 = subprocess.run([sys.executable, str(B / "generar_examen_scm_privado.py"),
-                     "--secret-seed", str(SEED), "--n", "24",
+                     "--allow-weak-seed", "--secret-seed", str(SEED), "--n", "24",
                      "--out", str(tmp / "exam2.jsonl"), "--key-out", str(tmp / "key2.json")],
                     cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r2.returncode == 0
 assert (tmp / "exam2.jsonl").read_text(encoding="utf-8") == exam_text
 assert json.loads((tmp / "key2.json").read_text(encoding="utf-8"))["items"] == key["items"]
 r3 = subprocess.run([sys.executable, str(B / "generar_examen_scm_privado.py"),
-                     "--secret-seed", str(SEED + 1), "--n", "24",
+                     "--allow-weak-seed", "--secret-seed", str(SEED + 1), "--n", "24",
                      "--out", str(tmp / "exam3.jsonl"), "--key-out", str(tmp / "key3.json")],
                     cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
 assert r3.returncode == 0

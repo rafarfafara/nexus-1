@@ -7,7 +7,8 @@ ambos y la base de la paridad diferencial. Se reportan cifras medidas, no estima
 import os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLL = os.path.join(ROOT, "nexus-core", "target", "release", "nexus_core.dll")
+LIB = {"win32": "nexus_core.dll", "darwin": "libnexus_core.dylib"}.get(sys.platform, "libnexus_core.so")
+DLL = os.path.join(ROOT, "nexus-core", "target", "release", LIB)
 sys.path.insert(0, os.path.join(ROOT, "nexus-causal"))
 sys.path.insert(0, os.path.join(ROOT, "codigo"))
 from nexus_causal.ffi import NexusCoreFFI

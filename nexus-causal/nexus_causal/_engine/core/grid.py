@@ -23,12 +23,17 @@ def index(col: int, row: int, grid_w: int) -> int:
 def latlon_to_cell(lat: float, lon: float, grid_w: int, grid_h: int) -> tuple[int, int]:
     """Inversa de cell_to_latlon: a que celda (col, row) pertenece un punto.
     Recorta lat a los polos y envuelve lon al rango [-180, 180)."""
-    lat = max(-90.0, min(90.0, lat))
+    if lat > 90.0:
+        lat = 90.0
+    elif lat < -90.0:
+        lat = -90.0
     lon = ((lon + 180.0) % 360.0) - 180.0
     col = int((lon + 180.0) / 360.0 * grid_w)
     row = int((90.0 - lat) / 180.0 * grid_h)
-    col = max(0, min(grid_w - 1, col))
-    row = max(0, min(grid_h - 1, row))
+    if col >= grid_w:
+        col = grid_w - 1
+    if row >= grid_h:
+        row = grid_h - 1
     return col, row
 
 

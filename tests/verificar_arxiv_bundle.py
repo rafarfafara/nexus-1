@@ -19,7 +19,7 @@ meta = ab.validate_source()
 assert meta["primary_category"] == "cs.AI" and meta["cross_list_categories"] == ["cs.MA"]
 assert meta["status"].startswith("READY_LOCAL_NOT_SUBMITTED")
 _abs = (ROOT / "preprint" / "arxiv" / "abstract.txt").read_text(encoding="utf-8")
-assert "50,000" in _abs and "negative canary drop" in _abs and "PyPI" in _abs
+assert "50,000" in _abs and "distinguishable from noise" in _abs and "PyPI" in _abs
 for p in (ROOT / "release" / "outreach" / "ENDORSEMENT_DIEGO_FERNANDEZ_SLEZAK.md",
           ROOT / "release" / "outreach" / "WORKSHOP_COVER_LETTER.md",
           ROOT / "preprint" / "arxiv" / "ARXIV_SUBMISSION.md",
@@ -55,10 +55,10 @@ try:
         assert needle in first_norm, needle
     full = "\n".join((pg.extract_text() or "") for pg in r.pages)
     norm_full = " ".join(full.split())
-    for needle in ("all four models show a negative", "PyPI", "nexus-causal-traces-50k", "Break-the-Bench", "Murat Aslan", "RealWorld v2", "v2.1"):
+    for needle in ("All four models scored lower", "Superseded by v3.1", "PyPI", "nexus-causal-traces-50k", "Break-the-Bench", "Murat Aslan", "RealWorld v2", "v2.1"):
         assert needle in norm_full, needle
 except ImportError:
-    pass
+    print("ARXIV BUNDLE: PDF text not checked (pypdf is not installed)")
 # CLI check mode.
 r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_arxiv_bundle.py"), "--check"],
                    cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")

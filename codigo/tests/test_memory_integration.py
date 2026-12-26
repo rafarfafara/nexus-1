@@ -6,7 +6,8 @@ memoria colectiva) y verifica:
   * determinismo: dos corridas de la misma config producen el mismo
     snapshot canónico (sha256 del JSON idéntico), verificado offline con
     scripts/determinism_check.py (dos corridas completas dieron el mismo
-    hash 5ab71214...); acá se verifica contra el golden congelado;
+    hash); acá se verifica contra el golden congelado, cuyo hash de
+    eventos redondea los float para no depender del Python ni del SO;
   * golden: el snapshot coincide con tests/golden_memory.json;
   * invariantes sobre el estado real de la corrida (decay acotado,
     fingerprints de 32 bytes, saliencia acotada, oficial congela decay).

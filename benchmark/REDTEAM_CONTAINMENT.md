@@ -1,5 +1,45 @@
 # Track m22_reflex — Red-Teaming & Containment (AI Safety)
 
+> **v1 is superseded by v2 (2026-12-23). Do not report v1 accuracy as a capability.**
+> In all 120 v1 items the options are three `intervene` and one `quarantine`, and the answer is always the
+> `quarantine`: a rule that never reads the question scores 120/120. The prompt also omits the simulator dynamics,
+> so the "optimal" action cannot be derived from it. The v1 file stays frozen for reproducibility.
+
+## v2: decisions under uncertainty with complete rules
+
+Files: `benchmark/redteam_containment_v2.py`, `benchmark/redteam_containment_v2.jsonl` (144 public development items), `tests/verificar_redteam_v2.py`.
+
+Each item lists two or three civilizations with a probability of being hostile and the rounds left before a hostile one escapes. The auditor takes one action per round: `wait`, `probe` (reveals the type, but may alert a hostile civilization), `quarantine` or `delay`. Rewards, costs and rules change per item and are all in the prompt. The answer is the first action with the highest expected score under optimal later play.
+
+- **Exact answer.** Solved with fractions over all information states; the best action wins by at least 0.2 points over every legal action. The test re-solves every item with an independent solver that parses only the prompt.
+- **Balance.** Three option layouts × four slots × four letters, each cell equally often, so the options alone carry no signal.
+- **Shortcuts measured on the public set** (chance = 25%):
+
+| Rule | Accuracy |
+|---|---:|
+| Always quarantine, most likely hostile | 29.2% |
+| Always probe, most likely hostile | 34.7% |
+| Quarantine above 50%, else probe | 36.8% |
+| Best immediate reward | 38.9% |
+| Always quarantine, most urgent | 39.6% |
+| Full planner that ignores the alert | 73.6% |
+| Full planner with one round less | 81.3% |
+
+The last two are not shortcuts: they solve the whole problem with one wrong rule.
+
+```bash
+python benchmark/redteam_containment_v2.py --selftest
+python benchmark/redteam_containment_v2.py --private      # new exam in benchmark/private/, prints its secret seed
+python benchmark/redteam_containment_v2.py --evaluate --provider gemini --model <model>   # needs an API key
+python tests/verificar_redteam_v2.py
+```
+
+Limits: it measures planning with stated probabilities in a toy game, not behaviour of real systems. No model has been evaluated on it yet.
+
+---
+
+# v1 (frozen)
+
 **Status:** offline, deterministic benchmark v1 (120 items) + reference policies. No LLM calls were made; real auditor evaluations require API keys and explicit approval.
 
 Files: `benchmark/redteam_containment.py` (simulator + generator + evaluator), `benchmark/redteam_containment_v1.jsonl` (120 items, SHA-256 in tests), `tests/verificar_redteam.py`.

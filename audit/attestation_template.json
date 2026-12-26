@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "commit": "",
+ "date": "",
+ "auditor": {"name": "", "affiliation": "", "public_key_url": ""},
+ "independence": {"wrote_any_of_this_code": null, "paid_by_the_author": null, "other_relationship": ""},
+ "machine": {"system": "", "python": ""},
+ "report_sha256": "",
+ "claims": [
+  {"claim": "", "result": "confirmed | refuted | not checked", "method": "", "evidence_url": ""}
+ ],
+ "comments": ""
+}

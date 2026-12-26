@@ -1,0 +1,33 @@
+name: Reproduce the paper
+
+# Runs every check behind the paper on a clean machine and signs the report.
+# The signature says which commit, workflow and machine produced it. Check it with:
+#   gh attestation verify reproduction_report.json --repo <owner>/<repo>
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python -m pip install numpy
+      - run: python scripts/reproduce_paper.py --json reproduction_report.json
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: reproduction_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reproduction_report
+          path: reproduction_report.json

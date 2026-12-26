@@ -7,7 +7,8 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLL = os.environ.get("NEXUS_CORE_DLL", os.path.join(ROOT, "nexus-core", "target", "release", "nexus_core.dll"))
+LIB = {"win32": "nexus_core.dll", "darwin": "libnexus_core.dylib"}.get(sys.platform, "libnexus_core.so")
+DLL = os.environ.get("NEXUS_CORE_DLL", os.path.join(ROOT, "nexus-core", "target", "release", LIB))
 lib = ctypes.CDLL(DLL)
 p_u64 = ctypes.POINTER(ctypes.c_uint64)
 p_i64 = ctypes.POINTER(ctypes.c_int64)

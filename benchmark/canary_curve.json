@@ -2,7 +2,7 @@
   "section": "v2_2",
   "benchmark": "causal_bench_v2_2_500.jsonl",
   "bench_sha256": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
-  "note": "Canary = integrity check on renamed-label items; drop = canary accuracy minus non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Not a scientific capability correction.",
+  "note": "Canary = integrity check on renamed-label items; drop = canary accuracy minus non-canary accuracy on the evaluated public dev set (N=170/50 pilot subsets or N=500 full). Brackets: 95% interval; a drop whose interval contains 0 (ns) is compatible with sampling noise. Not a scientific capability correction.",
   "status": "ok",
   "n_models": 4,
   "models": [
@@ -18,12 +18,18 @@
       "canary_accuracy": 0.5172,
       "non_canary_accuracy": 0.6312,
       "canary_drop": -0.114,
+      "canary_drop_ci95": [
+        -0.3025,
+        0.0738
+      ],
+      "distinguishable": false,
       "traces_sha256_root": "7107b74349ffbc15102282b93e09d30988596fc3992da9b35c37b8945ffc111c",
       "per_level": {
         "1": {
           "canary": 0.5714,
           "non_canary": 1.0,
           "drop": -0.4286,
+          "distinguishable": true,
           "n_canary": 7,
           "n_non_canary": 27
         },
@@ -31,6 +37,7 @@
           "canary": 0.5,
           "non_canary": 0.3929,
           "drop": 0.1071,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -38,6 +45,7 @@
           "canary": 0.6667,
           "non_canary": 0.6129,
           "drop": 0.0538,
+          "distinguishable": false,
           "n_canary": 3,
           "n_non_canary": 31
         },
@@ -45,6 +53,7 @@
           "canary": 0.1667,
           "non_canary": 0.3214,
           "drop": -0.1547,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -52,6 +61,7 @@
           "canary": 0.7143,
           "non_canary": 0.8519,
           "drop": -0.1376,
+          "distinguishable": false,
           "n_canary": 7,
           "n_non_canary": 27
         }
@@ -70,12 +80,18 @@
       "canary_accuracy": 0.3448,
       "non_canary_accuracy": 0.461,
       "canary_drop": -0.1162,
+      "canary_drop_ci95": [
+        -0.2832,
+        0.0825
+      ],
+      "distinguishable": false,
       "traces_sha256_root": "096be05ca463d619aa4623a5dc63576379c49c5fe2f40d8513e921fc845eb452",
       "per_level": {
         "1": {
           "canary": 0.4286,
           "non_canary": 0.9259,
           "drop": -0.4973,
+          "distinguishable": true,
           "n_canary": 7,
           "n_non_canary": 27
         },
@@ -83,6 +99,7 @@
           "canary": 0.1667,
           "non_canary": 0.3571,
           "drop": -0.1904,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -90,6 +107,7 @@
           "canary": 0.3333,
           "non_canary": 0.6452,
           "drop": -0.3119,
+          "distinguishable": false,
           "n_canary": 3,
           "n_non_canary": 31
         },
@@ -97,6 +115,7 @@
           "canary": 0.3333,
           "non_canary": 0.1786,
           "drop": 0.1547,
+          "distinguishable": false,
           "n_canary": 6,
           "n_non_canary": 28
         },
@@ -104,6 +123,7 @@
           "canary": 0.4286,
           "non_canary": 0.1852,
           "drop": 0.2434,
+          "distinguishable": false,
           "n_canary": 7,
           "n_non_canary": 27
         }
@@ -122,12 +142,18 @@
       "canary_accuracy": 0.5714,
       "non_canary_accuracy": 0.4419,
       "canary_drop": 0.1295,
+      "canary_drop_ci95": [
+        -0.2234,
+        0.4329
+      ],
+      "distinguishable": false,
       "traces_sha256_root": "7cefdbe140f1b635b963cfab3a5efd8ea9df7be01838025cffd107bd0812244d",
       "per_level": {
         "1": {
           "canary": 1.0,
           "non_canary": 0.7778,
           "drop": 0.2222,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -135,6 +161,7 @@
           "canary": 0.0,
           "non_canary": 0.6667,
           "drop": -0.6667,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -142,6 +169,7 @@
           "canary": 0.0,
           "non_canary": 0.1111,
           "drop": -0.1111,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -149,6 +177,7 @@
           "canary": 0.5,
           "non_canary": 0.0,
           "drop": 0.5,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         },
@@ -156,6 +185,7 @@
           "canary": 1.0,
           "non_canary": 0.625,
           "drop": 0.375,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         }
@@ -174,12 +204,18 @@
       "canary_accuracy": 0.2857,
       "non_canary_accuracy": 0.3721,
       "canary_drop": -0.0864,
+      "canary_drop_ci95": [
+        -0.3388,
+        0.2915
+      ],
+      "distinguishable": false,
       "traces_sha256_root": "9f9440c940880e09db7a6f60dcf4b3bc71b011954b1e796ddcb3cb3771ab7ffa",
       "per_level": {
         "1": {
           "canary": 1.0,
           "non_canary": 1.0,
           "drop": 0.0,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -187,6 +223,7 @@
           "canary": 0.0,
           "non_canary": 0.5556,
           "drop": -0.5556,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -194,6 +231,7 @@
           "canary": 0.0,
           "non_canary": 0.2222,
           "drop": -0.2222,
+          "distinguishable": false,
           "n_canary": 1,
           "n_non_canary": 9
         },
@@ -201,6 +239,7 @@
           "canary": 0.5,
           "non_canary": 0.0,
           "drop": 0.5,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         },
@@ -208,6 +247,7 @@
           "canary": 0.0,
           "non_canary": 0.0,
           "drop": 0.0,
+          "distinguishable": false,
           "n_canary": 2,
           "n_non_canary": 8
         }

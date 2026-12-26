@@ -1,5 +1,7 @@
 //! RNG determinista: SplitMix64 para tiradas + SHA 256 solo al derivar `fork(salt)`.
-//! Réplica del contrato de `core/rng.py`; los vectores sevalidan en tests/differential.rs.
+//! Del digest se conservan los primeros 64 bits, que son todo el estado de la rama: sirve para
+//! simular, no es un generador criptográfico.
+//! Réplica del contrato de `core/rng.py`; los vectores se validan en tests/differential.rs.
 
 use crate::sha256::sha256;
 

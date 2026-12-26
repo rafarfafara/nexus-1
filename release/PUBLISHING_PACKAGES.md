@@ -10,6 +10,8 @@
 | Rust crate `nexus1-core` 1.0.0 | ⚠️ **Packaged and token accepted; publication blocked by crates.io account e-mail verification** (HTTP 400: "A verified email address is required to publish crates") | verify e-mail at <https://crates.io/settings/profile>, then run the command below |
 | GitHub Pages / WASM | ✅ Live | <https://rafarfafara.github.io/nexus-1/> |
 
+**Prepared on 2026-12-23, NOT published yet:** `nexus-causal` 2.1.0 (adds v3.1 in Spanish and English) and the Hugging Face update (v3.1 configs, corrected 50k trace card). Hugging Face: `python scripts/upload_hf_updates.py` compares, `HF_TOKEN=... python scripts/upload_hf_updates.py --upload` publishes. PyPI: section 1 below.
+
 No token is stored in the repository. Do not print or commit tokens.
 
 ## 1. Python package — `nexus-causal` 1.1.0 (PyPI) — DONE

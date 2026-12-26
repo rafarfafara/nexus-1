@@ -1,0 +1,68 @@
+{
+ "jobs": {
+  "question": "effect of the programme on 1978 earnings, in dollars, for those who took part",
+  "experiment": 1794.3,
+  "experiment_se": 671.0,
+  "rows": 16177,
+  "estimates": {
+   "difference of means": {
+    "value": -8497.5,
+    "ci95": [
+     -9403.181,
+     -7586.463
+    ]
+   },
+   "regression on age and education only": {
+    "value": -6484.1,
+    "ci95": [
+     -7472.552,
+     -5262.278
+    ]
+   },
+   "regression on all the covariates": {
+    "value": 699.1,
+    "ci95": [
+     -281.46,
+     1707.622
+    ]
+   },
+   "reference: doubly robust, all the covariates": {
+    "value": 1413.0,
+    "ci95": [
+     -47.243,
+     2998.708
+    ]
+   }
+  }
+ },
+ "health": {
+  "question": "effect of offering any money on the share of people who collect their HIV test result",
+  "experiment": 0.4479,
+  "experiment_se": 0.021,
+  "trial_rows": 2816,
+  "rows_kept, mean": 619,
+  "samples": 300,
+  "estimates": {
+   "difference of means": {
+    "mean": 0.5167,
+    "bias": 0.0687,
+    "spread": 0.0248
+   },
+   "regression on age only": {
+    "mean": 0.4988,
+    "bias": 0.0509,
+    "spread": 0.0286
+   },
+   "regression on all the covariates": {
+    "mean": 0.4512,
+    "bias": 0.0033,
+    "spread": 0.0408
+   },
+   "reference: doubly robust, all the covariates": {
+    "mean": 0.4443,
+    "bias": -0.0036,
+    "spread": 0.0726
+   }
+  }
+ }
+}

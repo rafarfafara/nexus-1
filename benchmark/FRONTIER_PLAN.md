@@ -21,7 +21,7 @@
 | qwen/qwen3.8-27b | groq | 50 | **0.4600** | 0.2000 | 0.5250 | **−0.3250** | 80.0% | 50.0% | 0.0% | 40.0% | 60.0% | `c85209e3cc5b8bcc…` |
 | openai/gpt-oss-120b | groq | 50 | **0.4200** | 0.3000 | 0.4500 | **−0.1500** | 100.0% | 50.0% | 10.0% | 50.0% | 0.0% | `b9b1ca847b44e13c…` |
 
-**Headline:** every model scored **worse on renamed-label canary items than on non-canary items** (negative canary drop, −10.8 to −32.5 percentage points). The strongest pilot model, Gemini 3.1 Flash Lite, reaches 58.2% raw accuracy on 170 public-dev items, collapsing to 33.3% on its 6 Level-1 canary items (vs 90.3% on non-canary Level-1 items) and to 46.2% canary accuracy overall. With N=50 pilots and 10 canary items for the Groq models these numbers are noisy; they are a first real curve, not a final ranking.
+**Headline:** the four models scored lower on renamed-label canary items (−10.8 to −32.5 percentage points), but **every 95% interval for the overall drop contains zero**, so the pilot does not show a drop. The strongest pilot model, Gemini 3.1 Flash Lite, reaches 58.2% raw accuracy on 170 public-dev items, with 1 of 3 Level-1 canary items right (vs 28 of 31 non-canary Level-1 items) and 46.2% canary accuracy overall. GPT-OSS 120B returned 18 empty answers out of 50 because the output budget ran out, so its row measures the run and not the model. With N=50 pilots and 10 canary items for the Groq models these numbers are noisy; they are a first real curve, not a final ranking.
 
 **Failed / excluded:** `openai/gpt-oss-20b` (Groq) completed 46/50 pilot items and hit HTTP 400 `tool_use_failed` ("Tool choice is none, but model called a tool": `repo_browser.open_file`). It was excluded from the leaderboard rather than patched or reported partially.
 
@@ -52,7 +52,7 @@ The evaluator paces requests (`gemini` 4.4 s, `groq` 5.2 s per model), honours H
 
 - Small pilot N and canary counts (especially Groq N=50, 10 canaries) → wide uncertainty; not a scientific ranking.
 - Original target models could not be measured; successors/alternatives are not the same models.
-- Public dev set includes answers; contamination cannot be excluded. The old `blind` file was an answer-masked copy of the same dev questions (NOT held-out); true held-out requires fresh private-seed exams (`generar_split_privado.py --secret-seed <private>`) or v3 exact SCM worlds. This v2.0 pilot is **legacy**: 2026-12-20 audit found a v2.0 Level-4 option-only shortcut and Level-3 non-identifiability; fixed in v2.1 (`causal_bench_v2_1_500.jsonl`), which has no frontier results yet.
+- Public dev set includes answers; contamination cannot be excluded. The old `blind` file was an answer-masked copy of the same dev questions (NOT held-out); true held-out requires fresh private-seed exams (`generar_split_privado.py`) or v3 exact SCM worlds. This v2.0 pilot is **legacy**: 2026-12-20 audit found a v2.0 Level-4 option-only shortcut and Level-3 non-identifiability; fixed in v2.1 (`causal_bench_v2_1_500.jsonl`), which has no frontier results yet.
 - `gpt-oss-20b` failure and a few 429 retries are provider/API behavior; traces are exact, no results were invented.
 
 ## Post-run audit note (2026-12-20)

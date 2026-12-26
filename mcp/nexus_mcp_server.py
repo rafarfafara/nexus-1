@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ctypes
 import csv
+import hashlib
 import json
 import os
 import sys
@@ -19,7 +20,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DLL = os.environ.get("NEXUS_CORE_DLL", str(ROOT / "nexus-core" / "target" / "release" / "nexus_core.dll"))
+LIB = {"win32": "nexus_core.dll", "darwin": "libnexus_core.dylib"}.get(sys.platform, "libnexus_core.so")
+DLL = os.environ.get("NEXUS_CORE_DLL", str(ROOT / "nexus-core" / "target" / "release" / LIB))
 
 
 class BatchSeedResult(ctypes.Structure):
@@ -91,6 +93,9 @@ def tool_dag(args):
     if events is None:
         return {"error": "faltan events"}
     n = len(events)
+    keys = [str(e.get("event_id", i)) for i, e in enumerate(events)]
+    if len(set(keys)) != n:
+        return {"ok": False, "error": "event_id repetido: %s" % next(k for k in keys if keys.count(k) > 1)}
     ids = (ctypes.c_uint64 * n)()
     years = (ctypes.c_int64 * n)()
     idx = {}
@@ -98,16 +103,18 @@ def tool_dag(args):
         eid = e.get("event_id", str(i))
         try:
             v = int(eid, 16) if isinstance(eid, str) else int(eid)
-        except Exception:
-            v = abs(hash(eid)) & ((1 << 64) - 1)
+        except ValueError:  # hash() cambia en cada proceso; SHA-256 no
+            v = int(hashlib.sha256(eid.encode("utf-8")).hexdigest()[:16], 16)
         ids[i] = v & ((1 << 64) - 1)
         years[i] = int(e.get("year", 0))
-        idx[eid] = i
-    ef, et = [], []
+        idx[keys[i]] = i
+    ef, et, missing = [], [], set()
     for i, e in enumerate(events):
         for p in e.get("parent_event_ids", []) or []:
-            if p in idx:
-                ef.append(idx[p]); et.append(i)
+            if str(p) in idx:
+                ef.append(idx[str(p)]); et.append(i)
+            else:
+                missing.add(str(p))
     m = len(ef)
     pf = (ctypes.c_size_t * m)(*ef) if m else None
     pt = (ctypes.c_size_t * m)(*et) if m else None
@@ -120,7 +127,8 @@ def tool_dag(args):
     scores = list(outc)
     top = sorted(range(n), key=lambda i: (-scores[i], i))[:5]
     return {"ok": True, "rc": 0, "acyclic": True, "temporal_ok": True,
-            "n_nodes": n, "n_edges": m,
+            "n_nodes": n, "n_edges": m, "missing_parents": sorted(missing)[:20],
+            "n_missing_parents": len(missing),
             "max_centrality": max(scores) if scores else 0.0,
             "top_centrality": [{"index": i, "score": scores[i]} for i in top]}
 
@@ -236,6 +244,49 @@ _PROBE_LOCK = threading.Lock()
 _MAX_PROBE_SESSIONS = 4096
 
 
+_PROBE_ITEMS = None
+
+
+def _probe_items():
+    """universe_id -> ítem de Nivel 5 de los benchmarks vigentes (v2.2 en adelante).
+
+    NEXUS_PROBE_BENCH agrega el JSONL con respuestas de un examen privado.
+    """
+    global _PROBE_ITEMS
+    if _PROBE_ITEMS is None:
+        bench = ROOT / "benchmark"
+        paths = [bench / ("causal_bench_%s_500.jsonl" % v) for v in ("v2_2", "v3", "v3_1_en", "v3_1")]
+        if os.environ.get("NEXUS_PROBE_BENCH"):
+            paths.append(Path(os.environ["NEXUS_PROBE_BENCH"]))
+        items = {}
+        for path in paths:
+            if not path.exists():
+                continue
+            for line in path.read_text(encoding="utf-8").splitlines():
+                gt = (json.loads(line).get("ground_truth") or {}) if line.strip() else {}
+                if gt.get("probe_law") and gt.get("universe_id"):
+                    # v3.1 comparte universos entre idiomas: vale el nombre de cualquiera.
+                    prev = items.get(gt["universe_id"], {}).get("shown_names", {})
+                    canonical = gt.get("canary_alias") or {b: b for b in gt.get("allowed_variables") or ()}
+                    items[gt["universe_id"]] = dict(
+                        gt, shown_names={**prev, **{shown: c for c, shown in canonical.items()}})
+        _PROBE_ITEMS = items
+    return _PROBE_ITEMS
+
+
+def _new_probe_session(uid, pu):
+    gt = _probe_items().get(uid)
+    if gt is None:
+        return pu.ProbeSession(uid, max_probes=pu.MAX_PROBES)
+    alias = gt["shown_names"]
+    limit = int(gt.get("max_probes", pu.MAX_PROBES))
+    if gt.get("probe_version") == "v3":
+        import nexus_v3
+        return nexus_v3.ProbeSessionV3(uid, law=gt["probe_law"], max_probes=limit, alias=alias,
+                                       allowed_pairs=gt.get("allowed_pairs_canonical"))
+    return pu.ProbeSessionV22(uid, law=gt["probe_law"], max_probes=limit, alias=alias)
+
+
 def tool_probe(args):
     """Sonda del universo oculto del Nivel 5 con presupuesto estricto de 3 llamadas."""
     bench_dir = str(ROOT / "benchmark")
@@ -243,9 +294,12 @@ def tool_probe(args):
         sys.path.insert(0, bench_dir)
     import probe_universe as pu
     uid = str(args.get("universe_id", ""))
-    if pu.resolve_token(uid) is None:
+    current = uid in _probe_items()
+    if not current and pu.resolve_token(uid) is None:
         return {"ok": False, "error": "universe_id invalido"}
-    sid = str(args.get("session_id") or "default")
+    # El modelo elige session_id: si contara, cambiarlo le daría sondas ilimitadas. En los
+    # benchmarks vigentes el presupuesto es por universo y por proceso (un cliente stdio).
+    sid = "default" if current else str(args.get("session_id") or "default")
     if "variable" not in args or "value" not in args:
         return {"ok": False, "error": "faltan variable/value"}
     key = (sid, uid)
@@ -254,7 +308,7 @@ def tool_probe(args):
         if sess is None:
             if len(_PROBE_SESSIONS) >= _MAX_PROBE_SESSIONS:
                 _PROBE_SESSIONS.pop(next(iter(_PROBE_SESSIONS)), None)
-            sess = pu.ProbeSession(uid, max_probes=pu.MAX_PROBES)
+            sess = _new_probe_session(uid, pu)
             _PROBE_SESSIONS[key] = sess
         return sess.run(args.get("variable"), args.get("value"))
 
@@ -287,12 +341,12 @@ TOOLS = [
          "variable": {"type": "string"}, "year_from": {"type": "integer"}, "year_to": {"type": "integer"}},
          "required": [], "additionalProperties": False}},
     {"name": "run_probe_experiment",
-     "description": "Nivel 5: sonda un universo oculto (hasta 3 llamadas por session_id y universe_id) y devuelve p. session_id aísla el presupuesto entre clientes.",
+     "description": "Nivel 5: sonda un universo oculto (hasta 3 llamadas por universe_id) y devuelve p. Sirve para v2.2 y v3; en los universos legados v2.0/v2.1, session_id aísla el presupuesto entre clientes.",
      "inputSchema": {"type": "object", "properties": {
          "universe_id": {"type": "string"},
          "variable": {"type": "string"},
          "value": {"type": "number", "minimum": 0.0, "maximum": 1.0},
-         "session_id": {"type": "string", "description": "identificador de sesión/cliente; el presupuesto de 3 sondas es independiente por sesión"}},
+         "session_id": {"type": "string", "description": "solo universos legados v2.0/v2.1: el presupuesto de 3 sondas es independiente por sesión"}},
          "required": ["universe_id", "variable", "value"], "additionalProperties": False}},
 ]
 HANDLERS = {"nexus_batch_simulate": tool_batch, "nexus_validate_causal_dag": tool_dag,
@@ -342,7 +396,10 @@ def main():
         except Exception as e:
             print(json.dumps({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(e)}}), flush=True)
             continue
-        resp = handle(msg)
+        if not isinstance(msg, dict):
+            resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "se espera un objeto JSON-RPC"}}
+        else:
+            resp = handle(msg)
         if resp is not None:
             print(json.dumps(resp, ensure_ascii=False), flush=True)
 

@@ -38,7 +38,7 @@ assert s2.get("total", {}).get("institutional_novelty_emerged") == 7
 # links y textos de portada
 for needle in ("GitHub Repo", "Hugging Face Dataset (500 items)", "Preprint PDF",
                "Deterministic majority baseline shown below. Plug in your API key (run_evals.py) to benchmark frontier LLMs.",
-               "Stage 2 · 7 spontaneous architectural leaps"):
+               "Stage 2 · 7 architectural leaps"):
     assert needle in html, needle
 assert "sin créditos aprobados" not in html and "Leaderboard local" not in html
 assert "Canary integrity curve" in html and "canaryCurve" in html

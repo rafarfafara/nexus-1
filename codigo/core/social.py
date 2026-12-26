@@ -14,6 +14,7 @@ Core features:
 """
 
 from __future__ import annotations
+import os
 from typing import Optional, TYPE_CHECKING
 
 from core.types import (
@@ -25,6 +26,14 @@ from core.emergence_readers import disability_learning_modifier
 if TYPE_CHECKING:
     from core.state import SimState
     from core.rng import Rng
+
+# Feature flag: NEXUS_AGENT_MEMORY=1. Los agentes se actualizan una vez cada
+# EVOLUTION_STEP_YEARS (5.000 años), pero un recuerdo se borra en 80 años y un
+# vinculo pierde 1% por año: ambos llegan muertos al paso siguiente, asi que
+# miedo, trauma y memoria social nunca influyen. Con el flag, el tiempo de los
+# agentes se mide en pasos, como Agent.age. Apagado, los hashes no cambian.
+AGENT_MEMORY = os.environ.get("NEXUS_AGENT_MEMORY") == "1"
+AGENT_TIME_UNIT = 5_000 if AGENT_MEMORY else 1
 
 # ==================== ESTRATO 1: CUERPO Y CURSO DE VIDA ====================
 # Agent.age cuenta PASOS de evolucion (modules/m4_evolution.py,
@@ -161,7 +170,8 @@ class SocialSystem:
         agent.mood = min(1.0, agent.mood + intensity * 0.15)
 
     @staticmethod
-    def learn_skill(agent: Agent, skill: str, proficiency: float = 0.1) -> None:
+    def learn_skill(agent: Agent, skill: str, proficiency: float = 0.1,
+                    current_year: Optional[int] = None) -> None:
         """El agente aprende una habilidad.
 
         La variante neurodivergente acelera la ganancia: `maybe_assign_disability`
@@ -184,7 +194,10 @@ class SocialSystem:
         # para dar un pequeño bonus de curiosidad (aprender genera mas
         # curiosidad por aprender).
         SocialSystem.add_memory(agent, Memory(
-            type=MemoryType.SKILL, year=agent.age, description=f"Aprendio '{skill}'",
+            type=MemoryType.SKILL,
+            # Agent.age esta en pasos, no en años: solo se conserva con el flag apagado.
+            year=current_year if AGENT_MEMORY and current_year is not None else agent.age,
+            description=f"Aprendio '{skill}'",
             intensity=0.3 if is_new else 0.15,
         ))
 
@@ -200,7 +213,10 @@ class SocialSystem:
 
         # Las memorias frescas influyen fuertemente
         for memory in agent.memories:
-            if memory.is_fresh(current_year):
+            # Memory.is_fresh() escrito en linea (una llamada por recuerdo y por paso).
+            decay = (current_year - memory.year) // AGENT_TIME_UNIT * 0.01
+            memory.decay = decay = decay if decay < 1.0 else 1.0
+            if decay < 0.8:
                 strength = memory.recall_strength()
                 if memory.type == MemoryType.TRAUMA:
                     influence["fear"] += strength * 0.3
@@ -365,7 +381,8 @@ class SocialSystem:
         SocialSystem.add_memory(agent, memory)
 
     @staticmethod
-    def maybe_mentor(student: Agent, mentor: Agent, rng: Rng) -> bool:
+    def maybe_mentor(student: Agent, mentor: Agent, rng: Rng,
+                     current_year: Optional[int] = None) -> bool:
         """Ensenanza intergeneracional real (cierra MENTOR/STUDENT,
         definidos desde el inicio, jamas asignados): un agente joven con
         pocas skills puede aprender una de un agente con mas experiencia
@@ -382,7 +399,7 @@ class SocialSystem:
 
         skill = rng.choice(list(mentor.learning.learned_skills.keys()))
         proficiency = mentor.learning.learned_skills[skill] * 0.5
-        SocialSystem.learn_skill(student, skill, proficiency)
+        SocialSystem.learn_skill(student, skill, proficiency, current_year)
         return True
 
     @staticmethod
@@ -394,11 +411,11 @@ class SocialSystem:
     @staticmethod
     def age_relationships(agent: Agent, current_year: int) -> None:
         """Decae fuerza de relaciones por tiempo."""
-        for rel_id, rel in agent.relationships.items():
+        for rel in agent.relationships.values():
             if not rel.is_alive:
                 rel.bond_strength *= 0.95  # Las relaciones con muertos decaen
             else:
-                years_since = current_year - rel.last_interaction_year
+                years_since = (current_year - rel.last_interaction_year) // AGENT_TIME_UNIT
                 if years_since > 10:
                     rel.bond_strength *= (0.99 ** years_since)  # Decae por inactividad
 
@@ -415,7 +432,7 @@ class SocialSystem:
     @staticmethod
     def get_behavioral_modifiers(agent: Agent, current_year: int) -> dict:
         """Retorna modificadores de comportamiento basados en estado psicológico."""
-        SocialSystem.decay_memories(agent, current_year)
+        # get_memory_influence() refresca el decay de cada recuerdo al leerlo.
         SocialSystem.age_relationships(agent, current_year)
         SocialSystem.update_consciousness(agent)
 

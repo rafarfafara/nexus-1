@@ -37,6 +37,26 @@ assert re_mod.extract_answer('```json\n{"answer": "C"}\n```', _opts) == "c"
 # Marcador final explicito que resuelve aunque antes mencione otra opcion.
 assert re_mod.extract_answer("Primero pense A, pero la respuesta correcta es B.", _opts) == "b"
 assert re_mod.extract_answer("Respuesta: A. Luego digo Answer: B.", _opts) is None
+# Recorrer las opciones no es responderlas: manda el cierre explicito.
+_walk = "Option A: 0.9\n### Option B: 0.4\n- Option C: 0.2\nOption D: 0.7\n**Option C** is closest.\n\nAnswer: **C**"
+assert re_mod.extract_answer(_walk, _opts) == "c"
+assert re_mod.extract_answer_ex(_walk.replace("Answer: **C**", ""), _opts)["status"] == "ambiguous"
+assert re_mod.extract_answer(_walk + "\nAnswer: D", _opts) is None
+# Tambien es explicita una ultima linea con la letra sola, salvo que la respuesta este cortada.
+_last = _walk.replace("Answer: **C**", "Thus, the best choice is:\n\n**C**")
+assert re_mod.extract_answer(_last, _opts) == "c"
+assert re_mod.extract_answer("Answer: B\n\nC", _opts) == "b"
+assert re_mod.extract_answer(_last + "\nor maybe D", _opts) is None
+assert re_mod.read_answer(re_mod.ModelText.of(_last, "length"), _opts)["status"] == "truncated"
+# Lo mismo con la letra y el texto de esa opcion; el final de una lista o un descarte no responden.
+_sets = ["none is valid", "{V3}", "{}", "{V3, V4}"]
+for _end, _want in [("the set is:\n\nB) {V3}", "{V3}"), ("the best one is **C) {}**.", "{}"),
+                    ("the answer is\nboxed{D}", "{V3, V4}"), ("the best one is B) {V4}", None),
+                    ("it is not B) {V3}", None), ("they are C) {} and B) {V3}", None),
+                    ("A) none is valid\nB) {V3}\nC) {}\nD) {V3, V4}", None)]:
+    _got = re_mod.extract_answer_ex("A) {} fails and {V3} may work, or {V3, V4}.\n" + _end, _sets)
+    assert _got["answer"] == _want, (_end, _got)
+assert re_mod.read_answer(re_mod.ModelText.of("{} or {V3}: B) {V3}", "length"), _sets)["status"] == "truncated"
 # Una sola mencion de opcion en texto largo -> ok.
 ex_one = re_mod.extract_answer_ex("Tras analizar todo, creo que la unica opcion razonable es la opcion D.", _opts)
 assert ex_one["answer"] == "d" and ex_one["status"] == "ok", ex_one
@@ -73,6 +93,35 @@ res2 = re_mod.evaluate_items([dict(c, canary=True) for c in can],
                              lambda p: "\\boxed{%s}" % next(c["answer"] for c in can if c["prompt"] == p))
 assert all(r["correct"] and not r["heuristic_bias_flag"] for r in res2)
 print("RUN_EVALS CANARY+MOCK: PASS", {"canaries": len(can), "heuristic_flags": sum(r["heuristic_bias_flag"] for r in res)})
+
+# Servidor local: responde con el modelo que tiene cargado, aunque se le pida otro.
+_calls = []
+
+
+def _fake_post(served):
+    def post(url, payload, headers, timeout=60):
+        _calls.append(payload["model"])
+        reply = {"choices": [{"message": {"content": "B"}, "finish_reason": "stop"}]}
+        return dict(reply, model=served) if served else reply
+    return post
+
+
+_real_post = re_mod._http_post
+try:
+    for served in ("/models/Qwen3-4B-Q4.gguf", "C:\\models\\qwen3-4b-q4.GGUF", "Qwen3-4B-Q4:latest", None):
+        re_mod._http_post = _fake_post(served)
+        assert re_mod.call_provider("local", "Qwen3-4B-Q4", "p") == "B", served
+    _calls.clear()
+    re_mod._http_post = _fake_post("/models/Llama-3.2-3B-Q4.gguf")
+    try:
+        re_mod.call_provider("local", "Qwen3-4B-Q4", "p")
+        raise AssertionError("guardaria respuestas de Llama con el nombre de Qwen")
+    except re_mod.WrongModelError as e:
+        assert "llama-3.2-3b-q4" in str(e)
+    assert len(_calls) == 1, "no tiene sentido reintentar"
+finally:
+    re_mod._http_post = _real_post
+print("RUN_EVALS LOCAL SERVER MODEL: PASS")
 
 # SVG puro
 svg_mod = load_mod("render_svg_charts", ROOT / "benchmark" / "render_svg_charts.py")

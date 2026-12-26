@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SERVER = ROOT / "mcp" / "nexus_mcp_server.py"
 assert SERVER.exists()
 sys.path.insert(0, str(ROOT / "benchmark"))
+sys.path.insert(0, str(ROOT / "mcp"))
 from probe_universe import universe_token  # noqa: E402
 TOKEN = universe_token("riesgo")
 p = subprocess.Popen([sys.executable, str(SERVER)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -52,6 +53,7 @@ msgs = [
                               "session_id": "otro-cliente"}}},
 ]
 payload = "".join(json.dumps(m, ensure_ascii=False) + "\n" for m in msgs)
+payload = "[1, 2]\n5\n" + payload  # JSON válido que no es una petición: el servidor debe seguir vivo
 out, err = p.communicate(payload, timeout=120)
 assert p.returncode == 0, (p.returncode, err[:1000])
 lines = [l for l in out.splitlines() if l.strip()]
@@ -62,6 +64,7 @@ for r in resps:
     assert r.get("jsonrpc") == "2.0"
     if "id" in r:
         by_id[r["id"]] = r
+assert resps[0]["error"]["code"] == resps[1]["error"]["code"] == -32600, resps[:2]
 assert by_id[1]["result"]["serverInfo"]["name"] == "nexus-causal-mcp"
 assert by_id[1]["result"]["capabilities"]["tools"] == {}
 tools = by_id[2]["result"]["tools"]
@@ -99,6 +102,15 @@ assert by_id[10]["result"].get("isError") and rej.get("error") == "presupuesto_a
 # otro session_id no comparte el presupuesto agotado del session_id por defecto
 iso = content(by_id[11])
 assert iso["ok"] and iso["probes_left"] == 2 and iso["probes_used"] == 1, iso
+# v3.1: el mismo universo acepta los nombres en español y en inglés, con un solo presupuesto.
+import nexus_mcp_server as srv  # noqa: E402
+import nexus_v31 as v31  # noqa: E402
+for item in [r for r in v31.build_benchmark() if r["nivel"] == 5]:
+    uid = item["ground_truth"]["universe_id"]
+    names_es = item["ground_truth"]["allowed_variables"]
+    names_en = names_es if item["is_canary"] else ["stability", "legitimacy", "risk", "innovation"]
+    a, b = (srv.tool_probe({"universe_id": uid, "variable": n[2], "value": 0.2}) for n in (names_es, names_en))
+    assert a["ok"] and b["ok"] and a["observation"] == b["observation"] and b["probes_left"] == 1, (a, b)
 probe_schema = next(t for t in tools if t["name"] == "run_probe_experiment")["inputSchema"]
 assert "session_id" in probe_schema["properties"], probe_schema
 print("MCP PASS", {"tools": sorted(names), "batch_first": batch["results"][0]["final_hash"],

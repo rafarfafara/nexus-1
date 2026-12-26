@@ -1,0 +1,230 @@
+{
+ "construction": [
+  {
+   "k": 1,
+   "paths": 1,
+   "variables": 5,
+   "graphs with the same view": 2,
+   "bound": 0.5
+  },
+  {
+   "k": 1,
+   "paths": 2,
+   "variables": 8,
+   "graphs with the same view": 4,
+   "bound": 0.25
+  },
+  {
+   "k": 1,
+   "paths": 3,
+   "variables": 11,
+   "graphs with the same view": 8,
+   "bound": 0.125
+  },
+  {
+   "k": 2,
+   "paths": 1,
+   "variables": 7,
+   "graphs with the same view": 2,
+   "bound": 0.5
+  },
+  {
+   "k": 2,
+   "paths": 2,
+   "variables": 12,
+   "graphs with the same view": 4,
+   "bound": 0.25
+  },
+  {
+   "k": 2,
+   "paths": 3,
+   "variables": 17,
+   "graphs with the same view": 8,
+   "bound": 0.125
+  },
+  {
+   "k": 3,
+   "paths": 1,
+   "variables": 9,
+   "graphs with the same view": 2,
+   "bound": 0.5
+  },
+  {
+   "k": 3,
+   "paths": 2,
+   "variables": 16,
+   "graphs with the same view": 4,
+   "bound": 0.25
+  },
+  {
+   "k": 3,
+   "paths": 3,
+   "variables": 23,
+   "graphs with the same view": 8,
+   "bound": 0.125
+  },
+  {
+   "k": 4,
+   "paths": 1,
+   "variables": 11,
+   "graphs with the same view": 2,
+   "bound": 0.5
+  },
+  {
+   "k": 4,
+   "paths": 2,
+   "variables": 20,
+   "graphs with the same view": 4,
+   "bound": 0.25
+  },
+  {
+   "k": 4,
+   "paths": 3,
+   "variables": 29,
+   "graphs with the same view": 8,
+   "bound": 0.125
+  }
+ ],
+ "random graphs": [
+  {
+   "variables": 10,
+   "mean degree": 2,
+   "k": 1,
+   "bound": 0.931,
+   "bound, 95% limit": 0.992,
+   "reached": 0.93,
+   "always the commoner answer": 0.804
+  },
+  {
+   "variables": 10,
+   "mean degree": 2,
+   "k": 2,
+   "bound": 0.999,
+   "bound, 95% limit": 1,
+   "reached": 0.999,
+   "always the commoner answer": 0.794
+  },
+  {
+   "variables": 10,
+   "mean degree": 2,
+   "k": 3,
+   "bound": 1.0,
+   "bound, 95% limit": 1,
+   "reached": 1.0,
+   "always the commoner answer": 0.797
+  },
+  {
+   "variables": 20,
+   "mean degree": 2,
+   "k": 1,
+   "bound": 0.911,
+   "bound, 95% limit": 0.972,
+   "reached": 0.908,
+   "always the commoner answer": 0.838
+  },
+  {
+   "variables": 20,
+   "mean degree": 2,
+   "k": 2,
+   "bound": 0.994,
+   "bound, 95% limit": 1,
+   "reached": 0.994,
+   "always the commoner answer": 0.882
+  },
+  {
+   "variables": 20,
+   "mean degree": 2,
+   "k": 3,
+   "bound": 0.999,
+   "bound, 95% limit": 1,
+   "reached": 1.0,
+   "always the commoner answer": 0.822
+  },
+  {
+   "variables": 50,
+   "mean degree": 2,
+   "k": 1,
+   "bound": 0.944,
+   "bound, 95% limit": 1,
+   "reached": 0.942,
+   "always the commoner answer": 0.922
+  },
+  {
+   "variables": 50,
+   "mean degree": 2,
+   "k": 2,
+   "bound": 0.986,
+   "bound, 95% limit": 1,
+   "reached": 0.986,
+   "always the commoner answer": 0.906
+  },
+  {
+   "variables": 50,
+   "mean degree": 2,
+   "k": 3,
+   "bound": 1.0,
+   "bound, 95% limit": 1,
+   "reached": 1.0,
+   "always the commoner answer": 0.912
+  },
+  {
+   "variables": 50,
+   "mean degree": 3,
+   "k": 1,
+   "bound": 0.882,
+   "bound, 95% limit": 0.943,
+   "reached": 0.878,
+   "always the commoner answer": 0.766
+  },
+  {
+   "variables": 50,
+   "mean degree": 3,
+   "k": 2,
+   "bound": 0.971,
+   "bound, 95% limit": 1,
+   "reached": 0.97,
+   "always the commoner answer": 0.785
+  },
+  {
+   "variables": 50,
+   "mean degree": 3,
+   "k": 3,
+   "bound": 0.996,
+   "bound, 95% limit": 1,
+   "reached": 0.996,
+   "always the commoner answer": 0.765
+  }
+ ],
+ "sparse graphs": [
+  {
+   "variables": 50,
+   "mean degree": 2,
+   "open backdoor path": 0.0891,
+   "limit": 1
+  },
+  {
+   "variables": 200,
+   "mean degree": 2,
+   "open backdoor path": 0.0298,
+   "limit": 1
+  },
+  {
+   "variables": 1000,
+   "mean degree": 2,
+   "open backdoor path": 0.0063,
+   "limit": 0.2188
+  },
+  {
+   "variables": 5000,
+   "mean degree": 2,
+   "open backdoor path": 0.0016,
+   "limit": 0.0437
+  },
+  {
+   "variables": 20000,
+   "mean degree": 2,
+   "open backdoor path": 0.0004,
+   "limit": 0.0109
+  }
+ ]
+}

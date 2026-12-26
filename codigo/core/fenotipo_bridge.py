@@ -76,6 +76,12 @@ def modifiers_from_species(species) -> dict:
     return modifiers(getattr(species, "phenotype", {}) or {})
 
 
+def disease_resistance(species) -> float:
+    """Solo `disease_resistance` de modifiers(): se consulta por agente y por paso."""
+    mods = (getattr(species, "phenotype", {}) or {}).get("modulos", {})
+    return mods.get("simbiosis", {}).get("resistencia", 0.0)
+
+
 def modifiers(pheno: dict) -> dict:
     """Multiplicadores que los módulos existentes consumirán."""
     mods = pheno.get("modulos", {})

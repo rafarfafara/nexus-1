@@ -59,7 +59,12 @@ def bench_info() -> dict:
     v3 = _bench_stats("causal_bench_v3_500.jsonl") if v3p.exists() else None
     v3m = _bench_stats("causal_bench_v3_500_answer_masked.jsonl") if v3mp.exists() else None
     return {
-        "benchmark": "NEXUS-CausalBench v3 (five-track exact) + v2.2 (corrected) + v2.1 (superseded) + v2.0 (legacy)",
+        "benchmark": ("NEXUS-CausalBench v3.1 (default, Spanish and English) + v3 (superseded: Track 3 is solved "
+                      "by a naive rule) + v2.2 (corrected) + v2.1 (superseded) + v2.0 (legacy)"),
+        "v3_1": _bench_stats("causal_bench_v3_1_500.jsonl"),
+        "v3_1_answer_masked": _bench_stats("causal_bench_v3_1_500_answer_masked.jsonl"),
+        "v3_1_en": _bench_stats("causal_bench_v3_1_en_500.jsonl"),
+        "v3_1_en_answer_masked": _bench_stats("causal_bench_v3_1_en_500_answer_masked.jsonl"),
         "v2_0_legacy": dev,
         "v2_0_answer_masked": masked,
         "v2_1": v21,
@@ -70,7 +75,7 @@ def bench_info() -> dict:
         "v3_answer_masked": v3m,
         "held_out_note": ("Answer-masked files contain the SAME questions as their public dev file "
                           "(answers recoverable from dev) and are NOT held-out. True held-out "
-                          "requires fresh private-seed exams (generar_split_privado.py) or v3 SCM worlds."),
+                          "requires fresh private-seed exams (generar_split_privado.py) or a v3.1 commit-reveal exam (generar_examen_v3_privado.py)."),
         "audit_note": ("v2.0 is frozen legacy (Level-4 option-only shortcut 100/100; Level-3 no "
                        "abstention). v2.1 fixed Levels 3-4 (option heuristics chance max 0.25; 16/100 "
                        "Level-3 abstention witnesses) but its Level-5 token was derivable from the "
@@ -102,6 +107,9 @@ def cmd_selftest(args) -> int:
     if info.get("v3"):
         assert info["v3"]["sha256"].startswith("52128cbd65989c71"), info["v3"]["sha256"]
         assert info["v3_answer_masked"]["items"] == 500
+    for key, sha in (("v3_1", "17fd77455e6246cf"), ("v3_1_en", "3b9bdda272fc4693")):
+        assert info[key]["sha256"].startswith(sha) and info[key]["canaries"] == 75, key
+        assert info[key]["items"] == info[key + "_answer_masked"]["items"] == 500, key
     from . import make
     env = make("selftest", seed=999)
     obs0 = env.reset()
@@ -123,6 +131,8 @@ def cmd_selftest(args) -> int:
         "v2_1_sha256": info["v2_1"]["sha256"][:16],
         "v2_2_sha256": ((info.get("v2_2") or {}).get("sha256") or "")[:16],
         "v3_sha256": ((info.get("v3") or {}).get("sha256") or "")[:16],
+        "v3_1_sha256": info["v3_1"]["sha256"][:16],
+        "v3_1_en_sha256": info["v3_1_en"]["sha256"][:16],
         "engine_year_step": env.cfg.year_step,
         "held_out": False}))
     return 0

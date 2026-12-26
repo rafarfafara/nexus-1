@@ -20,6 +20,21 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# sum() y la libm cambian el ultimo bit de algunos float segun la version de Python y el
+# sistema operativo. Se redondea solo para el hash: el estado de la simulacion no se toca.
+EVENT_FLOAT_DIGITS = 9
+
+
+def stable(x):
+    """Copia de `x` con cada float redondeado a EVENT_FLOAT_DIGITS cifras significativas."""
+    if isinstance(x, float):
+        return float("%.*g" % (EVENT_FLOAT_DIGITS, x))
+    if isinstance(x, dict):
+        return {k: stable(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [stable(v) for v in x]
+    return x
+
 
 def run_summary(stop_at: int, seed: int = 42, checkpoint: str | None = None,
                 budget: float | None = None) -> dict:
@@ -61,9 +76,10 @@ def run_summary(stop_at: int, seed: int = 42, checkpoint: str | None = None,
         "year": state.year,
         "total_civilizations": state.total_civilizations,
         "events_hash": hashlib.sha256(
-            json.dumps([e.to_dict() for e in engine.bus.log],
+            json.dumps(stable([e.to_dict() for e in engine.bus.log]),
                        sort_keys=True, default=str).encode("utf-8")
         ).hexdigest(),
+        "events_float_digits": EVENT_FLOAT_DIGITS,
         "archives": [],
     }
     for cid in sorted(state.memory_archives):

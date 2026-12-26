@@ -150,7 +150,7 @@ select,input{background:#0a1324;color:var(--fg);border:1px solid var(--line);bor
 <div id="v2gtbox" class="card" style="margin-top:14px;display:none"></div>
 </div></section>
 <section id="v3">
-<div class="card" style="margin-bottom:16px"><h2>Stage 2 · 7 spontaneous architectural leaps (3.22M–4.84M yrs)</h2>
+<div class="card" style="margin-bottom:16px"><h2>Stage 2 · 7 architectural leaps (3.22M–4.84M yrs)</h2>
 <p><small>Natural <code>institutional_novelty_emerged</code> events with <code>op=salto_arquitectonico</code>, <code>leap=true</code>, <code>novel=true</code> across 4 seeds (5.8M years each). Every leap produces a new institutional hash that differs from the 4 legacy baselines.</small></p>
 <div id="stage2stats"></div><div id="stage2leaps"></div></div>
 <div class="grid"><div class="card"><h2>Meta-QSD · seed 123</h2><div id="metaTimeline"></div></div>

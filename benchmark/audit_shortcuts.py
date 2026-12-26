@@ -119,6 +119,13 @@ def l4_heuristic_report(rows):
     return out
 
 
+def l3_undetermined(rows):
+    """Items where a second law fits every observation and gives another answer (lower bound)."""
+    from generadores_niveles import _l3_witness
+    gts = [r["ground_truth"] for r in rows if int(r["nivel"]) == 3]
+    return sum(_l3_witness(g["rules"], g["observations"], g["scenarios"], g["winner"]) is not None for g in gts)
+
+
 def l3_ambiguity_report(rows):
     l3 = [r for r in rows if int(r["nivel"]) == 3]
     bad, ambiguous = 0, 0
@@ -238,6 +245,7 @@ def build_report():
                     "NOT held-out."),
         "v2_0_legacy": {
             "l4_option_only": l4_heuristic_report(v20),
+            "l3_undetermined_items": l3_undetermined(v20),
             "masked_overlap": masked_overlap_report(v20, m20),
             "note": "v2.0 is frozen as legacy: do not use for new rankings; use v2.1 or fresh private exams.",
         },
@@ -276,6 +284,8 @@ def main():
     if a.json:
         Path(a.json).write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("AUDIT SHORTCUTS REPORT")
+    print(" v2.0 legacy L3 items not determined by the observations (no abstention offered):",
+          rep["v2_0_legacy"]["l3_undetermined_items"])
     print(" v2.0 legacy L4 option-only:", {k: v["accuracy"] for k, v in rep["v2_0_legacy"]["l4_option_only"].items()})
     print(" v2.1 corrected L4 option-only:", {k: v["accuracy"] for k, v in rep["v2_1_corrected"]["l4_option_only"].items()})
     print(" v2.1 corrected L3 ambiguity:", rep["v2_1_corrected"]["l3_ambiguity"])

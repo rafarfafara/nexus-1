@@ -20,6 +20,7 @@ Outputs (defaults):
   - benchmark/private/v22_answer_key.json                (gitignored)
   - benchmark/causal_bench_v3_500.jsonl                  (v3 five-track benchmark, if present)
   - benchmark/causal_bench_v3_500_answer_masked.jsonl    (v3 answer-masked copy, if present)
+  - benchmark/causal_bench_v3_1[_en]_500*.jsonl          (v3.1 default benchmark, Spanish and English)
   - benchmark/private/v3_answer_key.json                 (gitignored)
 """
 from __future__ import annotations
@@ -33,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmark"
 
-MASKED_KEYS = ("id", "nivel", "tarea", "seed", "year", "prompt", "choices", "interactive")
+MASKED_KEYS = ("id", "nivel", "tarea", "seed", "year", "prompt", "choices", "interactive", "lang")
 SECRET_KEYS = ("answer", "answer_letter", "ground_truth", "is_canary", "canary_alias",
                "item_sha256", "sha256")
 
@@ -129,6 +130,11 @@ def export_defaults():
         out["v3"] = export_splits(v3p,
                                   BENCH / "causal_bench_v3_500_answer_masked.jsonl",
                                   BENCH / "private" / "v3_answer_key.json")
+    for tag in ("v3_1", "v3_1_en"):
+        dev = BENCH / ("causal_bench_%s_500.jsonl" % tag)
+        if dev.exists():
+            out[tag] = export_splits(dev, BENCH / ("causal_bench_%s_500_answer_masked.jsonl" % tag),
+                                     BENCH / "private" / ("%s_answer_key.json" % tag))
     return out
 
 

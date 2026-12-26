@@ -60,6 +60,7 @@
         "canary_n": 15
       }
     },
+    "l3_undetermined_items": 19,
     "masked_overlap": {
       "dev_n": 500,
       "masked_n": 500,
@@ -72,7 +73,7 @@
     "note": "v2.0 is frozen as legacy: do not use for new rankings; use v2.1 or fresh private exams."
   },
   "v2_1_corrected": {
-    "sha256_dev": "e5330d817b6eb2e87a90482a7c4bc8914ad247f09df70500f6b604f5fdefcc92",
+    "sha256_dev": "da2f12b15cd662e2924ab2fbedfa79dd8f21b6c049189eb54f0dc09aaf9cb2e7",
     "l4_option_only": {
       "no_event_option": {
         "correct": 25,
@@ -163,7 +164,7 @@
     "note": "v2.1 fixes option symmetry in Level 4 and makes non-identifiability an explicit answer in Level 3. Superseded by v2.2: its Level-5 token is still derivable from the hidden base with the public legacy token function (85/85 non-canary L5 items solved by token lookup)."
   },
   "v2_2_corrected": {
-    "sha256_dev": "b42d5ade13120c66738998956dcebdb03b2bc32e39060344741297f3538af69a",
+    "sha256_dev": "1995865676e9f02f54603125469624744818343bd0c7fed4ebe12385ee3e8101",
     "l4_option_only": {
       "no_event_option": {
         "correct": 25,

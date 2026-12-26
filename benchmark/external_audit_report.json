@@ -1,0 +1,693 @@
+{
+ "cladder": {
+  "source": [
+   "causal-nlp/CLadder (Hugging Face), data/full_v1.5_default.csv",
+   "18d684e444ed07cc57ae0f3a91ee983a79b8119a"
+  ],
+  "sha256": {
+   "full_v1.5_default.csv": "d9f74e43dcd7a3a9"
+  },
+  "n": 10112,
+  "chance": 0.5,
+  "groups": "story, held out",
+  "solvers": {
+   "last sentence only": {
+    "accuracy": 0.5168,
+    "ci95": [
+     0.4977,
+     0.5362
+    ],
+    "n": 10112,
+    "questions with numbers": {
+     "accuracy": 0.5233,
+     "ci95": [
+      0.496,
+      0.5494
+     ],
+     "n": 7110
+    },
+    "by type": {
+     "ate": {
+      "accuracy": 0.5063,
+      "ci95": [
+       0.4525,
+       0.5615
+      ],
+      "n": 1422
+     },
+     "backadj": {
+      "accuracy": 0.4968,
+      "ci95": [
+       0.4764,
+       0.5179
+      ],
+      "n": 1580
+     },
+     "collider_bias": {
+      "accuracy": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": 158
+     },
+     "correlation": {
+      "accuracy": 0.4866,
+      "ci95": [
+       0.4355,
+       0.5319
+      ],
+      "n": 1422
+     },
+     "det-counterfactual": {
+      "accuracy": 0.5063,
+      "ci95": [
+       0.4835,
+       0.5305
+      ],
+      "n": 1422
+     },
+     "ett": {
+      "accuracy": 0.4921,
+      "ci95": [
+       0.4611,
+       0.5244
+      ],
+      "n": 1264
+     },
+     "exp_away": {
+      "accuracy": 0.8228,
+      "ci95": [
+       0.68,
+       0.9308
+      ],
+      "n": 158
+     },
+     "marginal": {
+      "accuracy": 0.5,
+      "ci95": [
+       0.4619,
+       0.5419
+      ],
+      "n": 1580
+     },
+     "nde": {
+      "accuracy": 0.4873,
+      "ci95": [
+       0.4192,
+       0.538
+      ],
+      "n": 316
+     },
+     "nie": {
+      "accuracy": 0.5759,
+      "ci95": [
+       0.5007,
+       0.6553
+      ],
+      "n": 790
+     }
+    }
+   },
+   "everything except the numbers": {
+    "accuracy": 0.5367,
+    "ci95": [
+     0.5162,
+     0.5601
+    ],
+    "n": 10112,
+    "questions with numbers": {
+     "accuracy": 0.5155,
+     "ci95": [
+      0.4961,
+      0.5353
+     ],
+     "n": 7110
+    },
+    "by type": {
+     "ate": {
+      "accuracy": 0.5028,
+      "ci95": [
+       0.4647,
+       0.5429
+      ],
+      "n": 1422
+     },
+     "backadj": {
+      "accuracy": 0.6709,
+      "ci95": [
+       0.5965,
+       0.7485
+      ],
+      "n": 1580
+     },
+     "collider_bias": {
+      "accuracy": 0.962,
+      "ci95": [
+       0.8878,
+       1.0
+      ],
+      "n": 158
+     },
+     "correlation": {
+      "accuracy": 0.4866,
+      "ci95": [
+       0.4402,
+       0.5301
+      ],
+      "n": 1422
+     },
+     "det-counterfactual": {
+      "accuracy": 0.4937,
+      "ci95": [
+       0.4741,
+       0.5139
+      ],
+      "n": 1422
+     },
+     "ett": {
+      "accuracy": 0.5127,
+      "ci95": [
+       0.4858,
+       0.5395
+      ],
+      "n": 1264
+     },
+     "exp_away": {
+      "accuracy": 0.7595,
+      "ci95": [
+       0.57,
+       0.9091
+      ],
+      "n": 158
+     },
+     "marginal": {
+      "accuracy": 0.4652,
+      "ci95": [
+       0.439,
+       0.4901
+      ],
+      "n": 1580
+     },
+     "nde": {
+      "accuracy": 0.4842,
+      "ci95": [
+       0.4339,
+       0.5268
+      ],
+      "n": 316
+     },
+     "nie": {
+      "accuracy": 0.5696,
+      "ci95": [
+       0.5146,
+       0.6329
+      ],
+      "n": 790
+     }
+    }
+   },
+   "learned from the numbers, no graph": {
+    "accuracy": 0.6973,
+    "ci95": [
+     0.678,
+     0.7169
+    ],
+    "n": 10112,
+    "questions with numbers": {
+     "accuracy": 0.783,
+     "ci95": [
+      0.7569,
+      0.8077
+     ],
+     "n": 7110
+    },
+    "by type": {
+     "ate": {
+      "accuracy": 0.7588,
+      "ci95": [
+       0.6983,
+       0.8133
+      ],
+      "n": 1422
+     },
+     "backadj": {
+      "accuracy": 0.4918,
+      "ci95": [
+       0.4738,
+       0.5109
+      ],
+      "n": 1580
+     },
+     "collider_bias": {
+      "accuracy": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": 158
+     },
+     "correlation": {
+      "accuracy": 0.8516,
+      "ci95": [
+       0.8139,
+       0.8877
+      ],
+      "n": 1422
+     },
+     "det-counterfactual": {
+      "accuracy": 0.4972,
+      "ci95": [
+       0.4803,
+       0.5136
+      ],
+      "n": 1422
+     },
+     "ett": {
+      "accuracy": 0.625,
+      "ci95": [
+       0.5617,
+       0.6965
+      ],
+      "n": 1264
+     },
+     "exp_away": {
+      "accuracy": 0.8797,
+      "ci95": [
+       0.8041,
+       0.9495
+      ],
+      "n": 158
+     },
+     "marginal": {
+      "accuracy": 0.912,
+      "ci95": [
+       0.8926,
+       0.9289
+      ],
+      "n": 1580
+     },
+     "nde": {
+      "accuracy": 0.6551,
+      "ci95": [
+       0.6195,
+       0.6909
+      ],
+      "n": 316
+     },
+     "nie": {
+      "accuracy": 0.6861,
+      "ci95": [
+       0.5963,
+       0.7686
+      ],
+      "n": 790
+     }
+    }
+   },
+   "formula chosen by the count of numbers, no graph": {
+    "accuracy": 0.8295,
+    "ci95": [
+     0.8188,
+     0.8418
+    ],
+    "n": 10112,
+    "questions with numbers": {
+     "accuracy": 0.9686,
+     "ci95": [
+      0.9548,
+      0.9808
+     ],
+     "n": 7110
+    },
+    "by type": {
+     "ate": {
+      "accuracy": 0.988,
+      "ci95": [
+       0.9812,
+       0.9942
+      ],
+      "n": 1422
+     },
+     "collider_bias": {
+      "accuracy": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": 158
+     },
+     "correlation": {
+      "accuracy": 0.9648,
+      "ci95": [
+       0.9503,
+       0.9792
+      ],
+      "n": 1422
+     },
+     "ett": {
+      "accuracy": 0.928,
+      "ci95": [
+       0.8586,
+       0.9765
+      ],
+      "n": 1264
+     },
+     "exp_away": {
+      "accuracy": 0.9937,
+      "ci95": [
+       0.9815,
+       1.0
+      ],
+      "n": 158
+     },
+     "marginal": {
+      "accuracy": 0.9823,
+      "ci95": [
+       0.9722,
+       0.9908
+      ],
+      "n": 1580
+     },
+     "nde": {
+      "accuracy": 0.962,
+      "ci95": [
+       0.9302,
+       0.9848
+      ],
+      "n": 316
+     },
+     "nie": {
+      "accuracy": 0.9696,
+      "ci95": [
+       0.9501,
+       0.9862
+      ],
+      "n": 790
+     }
+    }
+   }
+  },
+  "kind of question read from its wording": 1.0,
+  "questions with numbers": 7110,
+  "wrong with numbers": 223,
+  "count of numbers by type": {
+   "ate": {
+    "2": 790,
+    "4": 158,
+    "5": 316,
+    "7": 158
+   },
+   "backadj": {
+    "0": 1580
+   },
+   "collider_bias": {
+    "1": 158
+   },
+   "correlation": {
+    "3": 1422
+   },
+   "det-counterfactual": {
+    "0": 1422
+   },
+   "ett": {
+    "2": 790,
+    "5": 158,
+    "6": 316
+   },
+   "exp_away": {
+    "5": 158
+   },
+   "marginal": {
+    "3": 1580
+   },
+   "nde": {
+    "6": 158,
+    "9": 158
+   },
+   "nie": {
+    "2": 316,
+    "6": 158,
+    "7": 158,
+    "9": 158
+   }
+  }
+ },
+ "corr2cause": {
+  "source": [
+   "causal-nlp/corr2cause (Hugging Face), train.csv, dev.csv, test.csv",
+   "main, read on 2026-12-25"
+  ],
+  "sha256": {
+   "dev.csv": "eff2a5c6bae98d7e",
+   "test.csv": "c7bc74205a19627a",
+   "train.csv": "a291c5422c8ba3e9"
+  },
+  "n": 1162,
+  "chance": 0.5,
+  "groups": "premise",
+  "solvers": {
+   "claim only": {
+    "accuracy": 0.8236,
+    "ci95": [
+     0.7737,
+     0.8726
+    ],
+    "n": 1162,
+    "f1": 0.0191
+   },
+   "statements about the pair": {
+    "accuracy": 0.8907,
+    "ci95": [
+     0.8663,
+     0.9156
+    ],
+    "n": 1162,
+    "f1": 0.6297
+   },
+   "pair and its neighbours": {
+    "accuracy": 0.8985,
+    "ci95": [
+     0.874,
+     0.9284
+    ],
+    "n": 1162,
+    "f1": 0.6093
+   },
+   "pair and its neighbours, neural": {
+    "accuracy": 0.8924,
+    "ci95": [
+     0.8697,
+     0.9171
+    ],
+    "n": 1162,
+    "f1": 0.6006
+   },
+   "always no": {
+    "accuracy": 0.8451,
+    "ci95": [
+     0.803,
+     0.8966
+    ],
+    "n": 1162,
+    "f1": 0.0
+   }
+  },
+  "labels": {
+   "dev": {
+    "n": 1076,
+    "premises": 22,
+    "label wrong under every reading": 25,
+    "label wrong under the first reading": 38
+   },
+   "test": {
+    "n": 1162,
+    "premises": 21,
+    "label wrong under every reading": 16,
+    "label wrong under the first reading": 44
+   }
+  },
+  "claims that a later letter directly causes an earlier one, true / all": {
+   "train": [
+    0,
+    34291
+   ],
+   "dev": [
+    0,
+    177
+   ],
+   "test": [
+    0,
+    194
+   ]
+  }
+ },
+ "causalflip": {
+  "source": [
+   "github.com/Yuzhe-W/CausalFlip, Causal_Pairs_*.csv, train_*.csv, test_*.csv",
+   "7237cd9d8abb987645abbc58495c69baeed003f7"
+  ],
+  "sha256": {
+   "Causal_Pairs_Chain.csv": "5cb513c3b1988121",
+   "Causal_Pairs_Collider.csv": "d55c4a7ade2b05b1",
+   "Causal_Pairs_Confounder.csv": "26d9dff4c7605a33",
+   "test_chain.csv": "6e25294ac1e50cd0",
+   "test_collider.csv": "2ff187f942da3b38",
+   "test_confounder.csv": "12854b458b676ea7",
+   "train_chain.csv": "5a72eeb8aa375eec",
+   "train_collider.csv": "c8771a1d68149821",
+   "train_confounder.csv": "27c1b7a6d7422a75"
+  },
+  "chance": 0.5,
+  "groups": "event triple",
+  "structures": {
+   "confounder": {
+    "n": 2000,
+    "test questions whose events are in train": 1000,
+    "solvers": {
+     "form of the question only": {
+      "accuracy": 0.482,
+      "ci95": [
+       0.453,
+       0.514
+      ],
+      "n": 2000
+     },
+     "form and event names, unseen events": {
+      "accuracy": 0.984,
+      "ci95": [
+       0.977,
+       0.9905
+      ],
+      "n": 2000
+     },
+     "official split: reverse the training answer for the same events": {
+      "accuracy": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": 1000
+     }
+    },
+    "leaks": {
+     "exact_duplicates": 0.0,
+     "copy the answer of the nearest training question": {
+      "accuracy": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 1000
+     },
+     "reverse the answer of the nearest training question": {
+      "accuracy": 1.0,
+      "ci95": [
+       1.0,
+       1.0
+      ],
+      "n": 1000
+     }
+    }
+   },
+   "chain": {
+    "n": 2000,
+    "test questions whose events are in train": 1000,
+    "solvers": {
+     "form of the question only": {
+      "accuracy": 0.462,
+      "ci95": [
+       0.4324,
+       0.495
+      ],
+      "n": 2000
+     },
+     "form and event names, unseen events": {
+      "accuracy": 0.9955,
+      "ci95": [
+       0.9915,
+       0.999
+      ],
+      "n": 2000
+     },
+     "official split: reverse the training answer for the same events": {
+      "accuracy": 0.996,
+      "ci95": [
+       0.992,
+       0.999
+      ],
+      "n": 1000
+     }
+    },
+    "leaks": {
+     "exact_duplicates": 0.004,
+     "copy the answer of the nearest training question": {
+      "accuracy": 0.084,
+      "ci95": [
+       0.067,
+       0.101
+      ],
+      "n": 1000
+     },
+     "reverse the answer of the nearest training question": {
+      "accuracy": 0.916,
+      "ci95": [
+       0.899,
+       0.933
+      ],
+      "n": 1000
+     }
+    }
+   },
+   "collider": {
+    "n": 2000,
+    "test questions whose events are in train": 1000,
+    "solvers": {
+     "form of the question only": {
+      "accuracy": 0.466,
+      "ci95": [
+       0.4341,
+       0.5
+      ],
+      "n": 2000
+     },
+     "form and event names, unseen events": {
+      "accuracy": 0.895,
+      "ci95": [
+       0.8753,
+       0.9119
+      ],
+      "n": 2000
+     },
+     "official split: reverse the training answer for the same events": {
+      "accuracy": 0.999,
+      "ci95": [
+       0.997,
+       1.0
+      ],
+      "n": 1000
+     }
+    },
+    "leaks": {
+     "exact_duplicates": 0.0,
+     "copy the answer of the nearest training question": {
+      "accuracy": 0.012,
+      "ci95": [
+       0.006,
+       0.0191
+      ],
+      "n": 1000
+     },
+     "reverse the answer of the nearest training question": {
+      "accuracy": 0.988,
+      "ci95": [
+       0.9809,
+       0.994
+      ],
+      "n": 1000
+     }
+    }
+   }
+  }
+ }
+}

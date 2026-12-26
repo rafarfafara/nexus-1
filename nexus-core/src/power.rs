@@ -191,6 +191,8 @@ fn clear_edge(bits: &mut [u8; GRAPH_BYTES], a: usize, b: usize) {
 }
 
 /// Salto arquitectónico: decisión distribuida archivo + agente autónomo + consenso.
+/// Transición programada: lleva a una configuración fija e ignora `pol`, `econ` e `ia`
+/// (igual que en Python). La simulación decide cuándo ocurre, no qué arquitectura resulta.
 /// `concentracion` replica la pequeña variación aleatoria de Python; el hash
 /// cuantizado sólo depende de que quede en el intervalo [0, 0.375).
 pub fn architectural_leap(

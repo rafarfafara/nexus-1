@@ -154,7 +154,7 @@ def _select_canary_keys(specs, master_seed, track_idx):
     return chosen
 
 
-def build_qsd_items(master_seed, split):
+def build_qsd_items(master_seed, split, alias_salt=""):
     rank_names = ("menor", "segundo", "tercero", "mayor")
     specs = []
     for ci, rname in enumerate(rank_names):
@@ -188,7 +188,7 @@ def build_qsd_items(master_seed, split):
             raise RuntimeError("could not generate unique qsd item")
         vals, a, base_p, cand, winner, target = chosen
         is_canary = sp["key"] in canary_keys
-        alias = _alias_map(QSD_BASES, sp["key"], "factor") if is_canary else {}
+        alias = _alias_map(QSD_BASES, sp["key"] + alias_salt, "factor") if is_canary else {}
         disp = [alias.get(b, b) for b in QSD_BASES]
         answer = disp[winner]
         prompt_body = (
@@ -919,7 +919,7 @@ def _pair_label(pair, alias):
     return " + ".join(alias.get(b, b) for b in PROBE_BASES if b in set(pair))
 
 
-def build_probe_pair_items(master_seed, split):
+def build_probe_pair_items(master_seed, split, alias_salt=""):
     specs = []
     for ci, pair in enumerate(PROBE_PAIRS):
         for j in range(PER_CAUSE):
@@ -950,7 +950,7 @@ def build_probe_pair_items(master_seed, split):
         seen_tokens.add(token)
         baseline = v3_baseline_observations(law)
         is_canary = sp["key"] in canary_keys
-        alias = _alias_map(PROBE_BASES, sp["key"], "base") if is_canary else {}
+        alias = _alias_map(PROBE_BASES, sp["key"] + alias_salt, "base") if is_canary else {}
         disp_bases = [alias.get(b, b) for b in PROBE_BASES]
         obs_disp = [{"factores": {alias.get(b, b): v for b, v in o["factores"].items()},
                      "p": o["p"]} for o in baseline]

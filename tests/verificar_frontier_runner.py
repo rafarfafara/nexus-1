@@ -14,11 +14,13 @@ assert {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "qwen3.8-27b", "gpt-os
 labels = {m["label"] for m in CFG["models"]}
 for lab in ("Gemini 3.5 Flash Lite", "Gemini 3.1 Flash Lite", "Qwen3.8 27B", "GPT-OSS 120B", "GPT-OSS 20B"):
     assert any(lab in x for x in labels), lab
-assert CFG["benchmark"] == "causal_bench_v3_500.jsonl"
+assert CFG["benchmark"] == "causal_bench_v3_1_500.jsonl"
+assert CFG["v3_benchmark"] == "causal_bench_v3_500.jsonl"
 assert CFG["v2_2_benchmark"] == "causal_bench_v2_2_500.jsonl"
 assert CFG["legacy_pilot_benchmark"] == "causal_bench_v2_500.jsonl"
 assert CFG["v2_1_benchmark"] == "causal_bench_v2_1_500.jsonl"
-assert CFG["bench_sha256"] == "52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f"
+assert CFG["bench_sha256"] == "17fd77455e6246cfce25727be164917d997ade4f393dcecdb4ed0431798e2769"
+assert CFG["v3_bench_sha256"] == "52128cbd65989c7112d7a801375d237438230fd9577ebe66984703eed891ff1f"
 orig = {m["name"] for m in CFG.get("requested_original_models", [])}
 assert {"gemini-2.5-pro", "gemini-2.5-flash", "deepseek-r1", "qwen-qwq-32b", "llama-3.3-70b"} <= orig
 for m in CFG["models"]:
@@ -68,7 +70,7 @@ assert p3["status"] == "ready" and p3["keys_present"]["GROQ_API_KEY"] is True
 ready = [x for x in p3["models"] if x["status"] == "ready"]
 assert len(ready) == 3 and all(x["chosen"]["provider"] == "groq" for x in ready)
 assert all(x["command"] and "--run" in x["command"] and "--resume" in x["command"]
-           and "--per-level" in x["command"] and "causal_bench_v3_500.jsonl" in " ".join(x["command"]) for x in ready)
+           and "--per-level" in x["command"] and "causal_bench_v3_1_500.jsonl" in " ".join(x["command"]) for x in ready)
 # Committed plan records the real run and its honest limits.
 committed = json.loads((B / "frontier_run_plan.json").read_text(encoding="utf-8"))
 assert committed["status"] == "ran_pilot_subsets"
@@ -96,7 +98,11 @@ assert lb["v2_1"]["modelos"] == []
 assert lb["v2_2"]["benchmark"] == "causal_bench_v2_2_500.jsonl"
 assert lb["v2_2"]["bench_sha256"] == CFG["v2_2_bench_sha256"]
 assert lb["v3"]["benchmark"] == "causal_bench_v3_500.jsonl"
-assert lb["v3"]["bench_sha256"] == CFG["bench_sha256"]
+assert lb["v3"]["bench_sha256"] == CFG["v3_bench_sha256"]
+for sec, prefix in (("v3_1", ""), ("v3_1_en", "v3_1_en_")):
+    assert lb[sec]["benchmark"] == CFG[prefix + "benchmark"] and lb[sec]["bench_sha256"] == CFG[prefix + "bench_sha256"]
+    assert lb[sec]["modelos"] == [], "the runs on v3.1 so far are local tests: benchmark/local_models_report.json"
+    assert (B / ("LEADERBOARD_%s.md" % sec.upper())).exists()
 assert lb["v3"]["modelos"] == [], "v3 leaderboard must stay empty until real model runs exist"
 assert (B / "LEADERBOARD_V2_1.md").exists() and (B / "LEADERBOARD_V2_2.md").exists() and (B / "LEADERBOARD_V3.md").exists()
 # Real v2.2 pilot (2026-12-21): 4 models, same pilot sizes; gpt-oss-20b failed HTTP 400.

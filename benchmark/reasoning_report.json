@@ -1,0 +1,81 @@
+{
+ "gemma-3-4b": {
+  "T1": {
+   "n": 100,
+   "right": 48,
+   "right and supported": 14,
+   "right with a false statement": 34,
+   "wrong with a false statement": 51
+  },
+  "T2": {
+   "n": 100,
+   "right": 31,
+   "right and supported": 2,
+   "right with a false statement": 2,
+   "wrong with a false statement": 4,
+   "backdoor paths named, %": 0.0,
+   "arrows quoted that do not exist, %": 2.2
+  },
+  "T3": {
+   "n": 100,
+   "right": 29,
+   "right and supported": 1,
+   "right with a false statement": 17,
+   "wrong with a false statement": 43,
+   "backdoor paths named, %": 18.0,
+   "arrows quoted that do not exist, %": 22.0
+  },
+  "T4": {
+   "n": 100,
+   "right": 45,
+   "right and supported": 32,
+   "right with a false statement": 13,
+   "wrong with a false statement": 49
+  }
+ },
+ "llama-3.2-3b": {
+  "T1": {
+   "n": 100,
+   "right": 21,
+   "right and supported": 1,
+   "right with a false statement": 20,
+   "wrong with a false statement": 79
+  },
+  "T2": {
+   "n": 100,
+   "right": 8,
+   "right and supported": 0,
+   "right with a false statement": 0,
+   "wrong with a false statement": 11,
+   "backdoor paths named, %": 0.0,
+   "arrows quoted that do not exist, %": 3.9
+  },
+  "T3": {
+   "n": 100,
+   "right": 18,
+   "right and supported": 0,
+   "right with a false statement": 11,
+   "wrong with a false statement": 52,
+   "backdoor paths named, %": 11.2,
+   "arrows quoted that do not exist, %": 39.5
+  },
+  "T4": {
+   "n": 100,
+   "right": 42,
+   "right and supported": 29,
+   "right with a false statement": 13,
+   "wrong with a false statement": 48
+  }
+ },
+ "qwen3-4b": {
+  "T2": {
+   "n": 100,
+   "right": 17,
+   "right and supported": 1,
+   "right with a false statement": 3,
+   "wrong with a false statement": 28,
+   "backdoor paths named, %": 15.6,
+   "arrows quoted that do not exist, %": 6.6
+  }
+ }
+}

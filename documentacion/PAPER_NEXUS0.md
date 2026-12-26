@@ -41,7 +41,9 @@ El RNG es SplitMix64 + SHA 256 con `fork(salt=...)`: ningún sorteo usa el RNG
 global. Golden canónico:
 `17c2d030abad3d0b0552264e9383367616a989da11cd451157686b974624c0ef`,
 `events_hash b875b80cbc37eddf35b7403075d40fca09034b43e6d6ea558a3114aca1604f90`,
-verificado con doble corrida byte idéntica bajo `PYTHONHASHSEED=0` y `1`.
+verificado con doble corrida byte idéntica bajo `PYTHONHASHSEED=0` y `1`. Desde el
+23/12 la misma corrida se identifica con `326ec293…`, que redondea los decimales
+de los eventos para coincidir entre versiones de Python (`KARDASHEV_REDISENO.md`).
 
 ### 1.2 Profundidad vs madurez
 

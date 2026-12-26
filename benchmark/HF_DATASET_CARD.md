@@ -24,6 +24,22 @@ configs:
     data_files:
       - split: train
         path: causal_bench_v2_2_500_answer_masked.jsonl
+  - config_name: v3_1
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_500.jsonl
+  - config_name: v3_1_en
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_en_500.jsonl
+  - config_name: v3_1_answer_masked
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_500_answer_masked.jsonl
+  - config_name: v3_1_en_answer_masked
+    data_files:
+      - split: train
+        path: causal_bench_v3_1_en_500_answer_masked.jsonl
   - config_name: v3
     data_files:
       - split: train
@@ -33,7 +49,7 @@ configs:
       - split: train
         path: causal_bench_v3_500_answer_masked.jsonl
 license: apache-2.0
-pretty_name: NEXUS-CausalBench v3 / v2.2 / v2.1 / v2.0
+pretty_name: NEXUS-CausalBench v3.1 / v3 / v2.2 / v2.1 / v2.0
 language:
 - es
 - en
@@ -50,22 +66,24 @@ size_categories:
 - n<1K
 ---
 
-# NEXUS-CausalBench v3 (five-track exact), v2.2 (corrected), v2.1 (superseded) and v2.0 (legacy)
+# NEXUS-CausalBench v3.1 (default), v3 (superseded), v2.2 (corrected), v2.1 (superseded) and v2.0 (legacy)
+
+> **Use `v3_1` (Spanish) or `v3_1_en` (English).** Same 500 worlds, letters and answers in both. They replace `v3`, whose Track 3 is solved 100/100 by a naive rule (adjust for the direct common causes of X and Y); that rule scores 31% in v3.1, where chance is 25%. Tracks 2 and 3 of v3.1 use matched groups of graphs that look the same around X and Y and have different answers. Two ceilings remain: following paths but forgetting colliders gives 58% on Track 3, and reading the whole graph but computing only the unadjusted difference gives 75% on Track 2 (see `NEXUS_V3.md`). Report each language and each track separately: in a first test with three small open models, none beat those solvers on Tracks 2 and 3, and one got 100/100 on Track 4 ([answers and settings](https://github.com/rafarfafara/nexus-1/tree/main/benchmark/traces/local_v3_1)). The `default` config is still v2.0 so that existing code keeps loading the same rows.
 
 Reproducible **500-item benchmarks** for causal reasoning: **v3** (five tracks x 100 items with exact/deterministic ground truth: qsd interventional sensitivity, exact binary-SCM ATE with abstention, backdoor adjustment-set selection, synthetic hidden-strategy observer, two-inhibitor probe universe) and **v2.2** (five levels x 100, corrected audit benchmark; v2.1/v2.0 frozen legacy).
 Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:
 <https://rafarfafara.github.io/nexus-1/>.
 
 > **CRITICAL — read before evaluating.**
-> 1. **Every file here is public.** The `default`/`v2_1`/`v2_2`/`v3` configs include answers.
+> 1. **Every file here is public.** The `default`/`v2_1`/`v2_2`/`v3`/`v3_1`/`v3_1_en` configs include answers.
 >    `answer_masked_*` files contain the **same 500 questions** as their public dev
 >    file with the answer fields removed — they are **NOT held-out benchmarks**:
 >    any answer can be recovered from the public dev file. The old `blind_test`
 >    name has been removed.
 > 2. **True held-out** requires fresh questions/worlds generated with a private seed:
->    `python benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh`
+>    `python benchmark/generar_examen_v3_privado.py --assert-fresh`
 >    (v3, with commit-reveal; never publish the seed/key before evaluation) or
->    `python benchmark/generar_split_privado.py --secret-seed <private>` (v2.2).
+>    `python benchmark/generar_split_privado.py` (v2.2).
 > 3. **v2.0 is frozen legacy** (Level-4 option-only shortcut 100/100; Level-3 no abstention). **v2.1 is superseded:** its Level-5 token was publicly derivable from the hidden base (85/85 non-canary L5 solved by token lookup). **v2.2** fixes the Level-5 token/zero-probe shortcuts; **v3** is the new five-track exact benchmark (recommended for new work).
 
 ## Files / configs
@@ -78,7 +96,10 @@ Repository: <https://github.com/rafarfafara/nexus-1> (Apache 2.0). Live demo:
 | `v2_1_answer_masked` | `causal_bench_v2_1_500_answer_masked.jsonl` | v2.1 **answer-masked copy of the same questions** (NOT held-out). |
 | `v2_2` | `causal_bench_v2_2_500.jsonl` | **v2.2 corrected public dev** (v2.1 Levels 1–4 + hardened Level 5: 100 unique laws, opaque tokens, probe values [0.15,0.85], experiment-quality metrics; answers included). |
 | `v2_2_answer_masked` | `causal_bench_v2_2_500_answer_masked.jsonl` | v2.2 **answer-masked copy of the same questions** (NOT held-out). |
-| `v3` | `causal_bench_v3_500.jsonl` | **v3 five-track exact benchmark public dev** (500 items = 5 tracks x 100; 75 canaries; answers included; sha256 `52128cbd...`). |
+| `v3_1` | `causal_bench_v3_1_500.jsonl` | **v3.1 public dev, default benchmark**, Spanish (500 items; answers included; sha256 `17fd7745...`). |
+| `v3_1_en` | `causal_bench_v3_1_en_500.jsonl` | The same v3.1 items in English (`ground_truth.source_id` = Spanish id; sha256 `3b9bdda2...`). |
+| `v3_1_answer_masked`, `v3_1_en_answer_masked` | `causal_bench_v3_1[_en]_500_answer_masked.jsonl` | v3.1 **answer-masked copies of the same questions** (NOT held-out). |
+| `v3` | `causal_bench_v3_500.jsonl` | v3 public dev, superseded by v3.1 (500 items = 5 tracks x 100; 75 canaries; answers included; sha256 `52128cbd...`). |
 | `v3_answer_masked` | `causal_bench_v3_500_answer_masked.jsonl` | v3 **answer-masked copy of the same questions** (NOT held-out). |
 
 Every masked row carries `masked_sha256` (public fields only) and `split: public_answer_masked`.
@@ -153,14 +174,14 @@ inhibitory base without probes (v2.1: 85/85 non-canary L5 items, 90/100 L5 overa
 - **Lexical blind filter** (`benchmark/blind_filter.py`): deterministic offline
   lexical check (not an LLM), threshold 28%; it does not certify immunity to
   trained models or other strategies (see the Level-4 audit).
-- **Live Seed / private exams:** `generar_split_privado.py --secret-seed N` changes
+- **Live Seed / private exams:** `generar_split_privado.py` changes
   candidate selection, windows, Level-3 scenarios/abstention witnesses, Level-4
   years/options, Level-5 worlds/labels, option order and canaries. It does **not**
   re-simulate 8M years of NEXUS-0 per seed; v3 exact SCM worlds are the new-worlds path.
 
 ## Leaderboard and public pilot traces
 
-- **2026-12-19, v2.0 public dev (legacy):** stratified pilot subsets (N=170 Gemini: gemini-3.1-flash-lite 0.5824 raw / 0.4615 canary; gemini-3.5-flash-lite 0.5529 / 0.4615; N=50 Groq: qwen/qwen3.8-27b 0.4600 / 0.2000; openai/gpt-oss-120b 0.4200 / 0.3000); all four negative canary drops; traces in `benchmark/traces/public_pilot_2026-12-19/`.
+- **2026-12-19, v2.0 public dev (legacy):** stratified pilot subsets (N=170 Gemini: gemini-3.1-flash-lite 0.5824 raw / 0.4615 canary; gemini-3.5-flash-lite 0.5529 / 0.4615; N=50 Groq: qwen/qwen3.8-27b 0.4600 / 0.2000; openai/gpt-oss-120b 0.4200 / 0.3000); all four overall canary drops are negative but none is distinguishable from noise, and 18 of the 50 GPT-OSS answers were empty; traces in `benchmark/traces/public_pilot_2026-12-19/`.
 - **2026-12-21, v2.2 public dev (corrected):** same keys/pilot sizes; N=170 Gemini: gemini-3.1-flash-lite 0.6118 raw / 0.5172 canary (−0.114 drop), gemini-3.5-flash-lite 0.4412 / 0.3448 (−0.116); N=50 Groq: qwen/qwen3.8-27b 0.4600 / 0.5714 (+0.130 on 7 canaries, noisy), openai/gpt-oss-120b 0.3600 / 0.2857 (−0.086); gpt-oss-20b failed HTTP 400 (excluded). Traces in `benchmark/traces/public_pilot_2026-12-21/` (also uploaded to this dataset repo under `public_pilot_traces_2026-12-21/`).
 - Rows with different N are **not** comparable as one ranking; canary counts are small (29 for N=170, 7 for N=50). Public-dev scores are not held-out. NEXUS-CausalBench **v3** (five-track exact benchmark) is available here as `v3` / `v3_answer_masked` and in the GitHub repository (`benchmark/causal_bench_v3_500.jsonl`, `benchmark/NEXUS_V3.md`); it has no frontier leaderboard yet.
 
@@ -184,11 +205,11 @@ Findings reproduced and fixed/recorded:
 
 ```bash
 python benchmark/run_evals.py --selftest
-# v3 public dev (for development; answers included):
+# v3.1 public dev (for development; answers included):
 python benchmark/run_evals.py --run --provider gemini --model <model> \
-  --bench benchmark/causal_bench_v3_500.jsonl
-# v3 commit-reveal private exam (TRUE held-out; never publish key before run):
-python benchmark/generar_examen_v3_privado.py --secret-seed <private> --assert-fresh
+  --bench benchmark/causal_bench_v3_1_500.jsonl   # or causal_bench_v3_1_en_500.jsonl
+# v3.1 commit-reveal private exam (TRUE held-out; never publish key before run):
+python benchmark/generar_examen_v3_privado.py --assert-fresh
 # v2.2 public dev (for development; answers included):
 python benchmark/run_evals.py --run --provider gemini --model <model> \
   --bench benchmark/causal_bench_v2_2_500.jsonl
@@ -197,7 +218,7 @@ python benchmark/run_evals.py --run --provider gemini --model <model> \
   --bench benchmark/causal_bench_v2_2_500_answer_masked.jsonl \
   --answer-key benchmark/private/v22_answer_key.json
 # TRUE held-out: fresh private-seed exam (do not publish seed/exam/key):
-python benchmark/generar_split_privado.py --secret-seed <private> --assert-fresh
+python benchmark/generar_split_privado.py --assert-fresh
 ```
 
 ## Honest limitations

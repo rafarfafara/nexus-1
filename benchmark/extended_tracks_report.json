@@ -1,0 +1,81 @@
+{
+ "X1": {
+  "difference of means": {
+   "right": 0,
+   "of": 48
+  },
+  "adjust for everything": {
+   "right": 0,
+   "of": 48
+  },
+  "right set, error rate ignored": {
+   "right": 1,
+   "of": 48
+  },
+  "missing outcomes read as 0": {
+   "right": 0,
+   "of": 48
+  },
+  "reference: right set, error rate and missing values": {
+   "right": 43,
+   "of": 48
+  }
+ },
+ "X2": {
+  "linear, no adjustment": {
+   "right": 0,
+   "of": 48
+  },
+  "linear, right set": {
+   "right": 0,
+   "of": 48
+  },
+  "nonlinear, no adjustment": {
+   "right": 0,
+   "of": 48
+  },
+  "nonlinear, adjusts for everything": {
+   "right": 0,
+   "of": 48
+  },
+  "reference: nonlinear, right set": {
+   "right": 48,
+   "of": 48
+  }
+ },
+ "X3": {
+  "no experiments": {
+   "exact": 8,
+   "of": 48,
+   "wrong pairs, mean": 1.54
+  },
+  "random experiments": {
+   "exact": 29,
+   "of": 48,
+   "wrong pairs, mean": 0.48
+  },
+  "reference: most uncertain node": {
+   "exact": 45,
+   "of": 48,
+   "wrong pairs, mean": 0.08
+  }
+ },
+ "X4": {
+  "neural network, arrows up to k steps": {
+   "accuracy": 0.2539,
+   "ci95": [
+    0.25,
+    0.2591
+   ],
+   "n": 768
+  },
+  "neural network, every arrow alone and in pairs": {
+   "accuracy": 0.5195,
+   "ci95": [
+    0.487,
+    0.5521
+   ],
+   "n": 768
+  }
+ }
+}

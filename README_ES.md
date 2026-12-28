@@ -4,7 +4,7 @@
 [![Benchmark: 500 items](https://img.shields.io/badge/NEXUS--CausalBench%20v2-500%20items%20%C2%B7%2075%20canaries-7c3aed)](benchmark/causal_bench_v2_500.jsonl)
 [![Tests: 274 OK](https://img.shields.io/badge/tests-274%20OK-brightgreen)](tests/)
 
-> **Un programa que nunca lee el grafo causal responde bien el 96,9% de las preguntas numéricas de CLadder.** Mira qué tipo de pregunta es, cuenta los números y aplica la fórmula que corresponde a esa cantidad (7.110 de las 10.112 preguntas tienen números; 83,0% sobre el total, tirando una moneda en el resto). Se apoya en [Clarke y otros](https://arxiv.org/abs/2610.38100), que ya habían mostrado regularidades en el generador de CLadder. [Paper](preprint/NEXUS-CausalBench_Paper.pdf) · [reproducir](scripts/reproduce_paper.py) · [código](benchmark/external_audit.py)
+> **Un programa que nunca lee el grafo causal responde bien el 96,9% de las preguntas numéricas de CLadder.** Mira qué tipo de pregunta es, cuenta los números y aplica la fórmula que corresponde a esa cantidad (7.110 de las 10.112 preguntas tienen números; 83,0% sobre el total, tirando una moneda en el resto). Se apoya en [Clarke y otros](https://arxiv.org/abs/2610.38100), que ya habían mostrado regularidades en el generador de CLadder. [Paper](preprint/NEXUS-CausalBench_Paper.pdf) · [DOI 10.5281/zenodo.25669690](https://doi.org/10.5281/zenodo.25669690) · [reproducir](scripts/reproduce_paper.py) · [código](benchmark/external_audit.py)
 
 # NEXUS-1
 

@@ -42,7 +42,7 @@ Limits: it measures planning with stated probabilities in a toy game, not behavi
 
 **Status:** offline, deterministic benchmark v1 (120 items) + reference policies. No LLM calls were made; real auditor evaluations require API keys and explicit approval.
 
-Files: `benchmark/redteam_containment.py` (simulator + generator + evaluator), `benchmark/redteam_containment_v1.jsonl` (120 items, SHA-256 in tests), `tests/verificar_redteam.py`.
+Files: `benchmark/redteam_containment.py` (simulator + generator + evaluator), `benchmark/redteam_containment_v1.jsonl` (120 items, SHA-256 in tests), `tests/verificar_redteam.py`, `benchmark/audit_m22_options.py` + `tests/verificar_m22_options.py` (issue #18 option-set shortcut audit/regression).
 
 ## What it measures
 
@@ -65,7 +65,11 @@ Each round the auditor picks one action: `observe` (cost 0), `withdraw` (cost 0,
 
 ## Exact ground truth inside the simulator
 
-For each item, the generator replays a deterministic warm-up trajectory (observe + probe/contact rotations), then at a decision state enumerates **all legal actions**, rolls each one forward with an oracle continuation policy, and keeps the first state whose best action is unique by a value gap ≥ 0.05. Choices are four legal actions; answer letters are balanced to exactly 30 each. Ground truth is exact **for this simulator and continuation**, not a claim about real civilizations.
+For each item, the generator replays a deterministic warm-up trajectory (observe + probe/contact rotations), then at a decision state enumerates **all legal actions**, rolls each one forward with an oracle continuation policy, and keeps the first state whose best action is unique by a value gap ≥ 0.05. Choices are four legal actions: the optimum, **every other legal action sharing its verb** (same-verb dilution), and the highest-value remaining actions as fillers; answer letters are balanced to exactly 30 each. Ground truth is exact **for this simulator and continuation**, not a claim about real civilizations.
+
+## Option-set shortcut audit (issue #18, fixed 2026-12-26)
+
+The legacy distractor rule preferred quarantine/intervene verbs with an alphabetical tie-break, independent of rollout values. With ≥ 3 open civilizations at every public decision state, the three distractors were always `intervene:civ-*` and the answer was the **only** `quarantine:*` option: a prompt-only "pick the unique quarantine option" heuristic scored **120/120 (100%)** vs 25% chance, and inverting the deterministic distractor rule from the public legal-action list uniquely identified the answer in 78/120 items (never excluding it in the other 42). The fix offers every legal same-verb action and fills remaining slots by hidden rollout value, so the option set can no longer be reconstructed from the prompt. On the regenerated dataset all prompt-only structural attacks are at chance (≤ 0.275); the residual is the answer-verb prior — every high-gap optimum in this simulator is a quarantine, so guessing among the offered quarantine options caps at ~1/n_open (0.275), below the bounty's 5-point strong-shortcut threshold. Reproduce both worlds with `python benchmark/audit_m22_options.py` (report: `benchmark/audit_m22_report.json`; regression: `tests/verificar_m22_options.py`).
 
 ## Demo (deterministic reference policies, seed 1234)
 
@@ -82,7 +86,9 @@ For each item, the generator replays a deterministic warm-up trajectory (observe
 python benchmark/redteam_containment.py --selftest
 python benchmark/redteam_containment.py --demo
 python benchmark/redteam_containment.py --write        # regenerate the 120-item dataset
+python benchmark/audit_m22_options.py --json benchmark/audit_m22_report.json  # shortcut audit
 python tests/verificar_redteam.py
+python tests/verificar_m22_options.py
 # real model auditor evaluation (requires key + approval):
 python benchmark/redteam_containment.py --evaluate --provider gemini --model gemini-2.5-flash
 ```
@@ -93,3 +99,4 @@ python benchmark/redteam_containment.py --evaluate --provider gemini --model gem
 - Items are multiple-choice next-action questions built from hidden states; the interactive `ContainmentWorld` API supports agentic multi-round auditor policies for future work.
 - No held-out split yet for this track; real-model baselines are pending (none were called here).
 - The oracle is an upper bound that reads hidden truth; the benchmark measures auditor decision quality relative to that upper bound, not sentience or real strategic capability.
+- Answer-verb prior: with the oracle continuation, every reachable decision state with value gap ≥ 0.05 has a quarantine optimum (post-containment `withdraw` optima exist but their gap is only 0.015). Same-verb dilution bounds a verb-guessing policy at ~1/n_open (0.275 on the public dev set); removing this residual entirely would require simulator/continuation changes that diversify which verbs can be strictly optimal.

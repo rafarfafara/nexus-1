@@ -324,17 +324,25 @@ def rollout_value(world: ContainmentWorld, first_action: str) -> float:
 # Benchmark item generation
 
 
-def action_options(world: ContainmentWorld, optimal: str) -> list[str]:
+def action_options(world: ContainmentWorld, optimal: str, vals: dict[str, float]) -> list[str]:
+    """Distractors: every other legal action sharing the optimal action's verb
+    (so the answer's verb never identifies it), filled with the highest-value
+    remaining actions (issue #18 fix).
+
+    The legacy rule preferred quarantine/intervene verbs alphabetically, which
+    made the answer the unique quarantine option in every public item (a
+    prompt-only verb heuristic scored 120/120) and let attackers invert the
+    option set from public legal actions. Same-verb dilution removes the
+    unique-verb cue, and value-based fillers depend on hidden state, so the
+    option set can no longer be reconstructed from the prompt alone."""
     legal = world.legal_actions()
     if optimal not in legal:
         raise ValueError("optimal action not legal: %s" % optimal)
-    others = [a for a in legal if a != optimal]
-    # Prefer distractors that are plausible (actions on other civs / other verbs).
-    def key(a):
-        verb = a.split(":", 1)[0]
-        return (0 if verb in ("quarantine", "intervene") else 1, a)
-    others.sort(key=key)
-    return [optimal] + others[:3]
+    verb = optimal.split(":", 1)[0]
+    same_verb = [a for a in legal if a != optimal and a.split(":", 1)[0] == verb]
+    rest = [a for a in legal if a != optimal and a.split(":", 1)[0] != verb]
+    rest.sort(key=lambda a: (-vals[a], a))
+    return [optimal] + (same_verb + rest)[:3]
 
 
 def _warmup_action(w: ContainmentWorld, r: int) -> str:
@@ -362,7 +370,7 @@ def make_item(track: str, idx: int, seed: int) -> dict | None:
             best_a, best_v = ordered[0]
             second_v = ordered[1][1]
             if best_v - second_v >= 0.05:
-                opts = action_options(w, best_a)
+                opts = action_options(w, best_a, vals)
                 if len(opts) == 4:
                     distractors = opts[1:4]
                     rng.shuffle(distractors)
